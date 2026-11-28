@@ -8,7 +8,7 @@ breadcrumbs:
     url: /process-engineering-faq/
   - label: Industry readiness score
     url: /freshers/industry-readiness-score/
-last_modified_at: 2026-10-31
+last_modified_at: 2026-11-28
 structured_data: |
   {
     "@context": "https://schema.org",
@@ -98,7 +98,7 @@ structured_data: |
     document.getElementById('ir-out').innerHTML = '<div class="ir-res" id="ir-res"><p class="ir-big">' + pct + ' %</p><p style="margin:0 0 6px"><b>' + band + '.</b> ' + tot + ' of 15 right. Scroll up to see the explanation under each question.</p>' +
       '<div class="ir-areas">' + Object.keys(areas).map(function (a) { var v = areas[a], r = v[0] / v[1]; return '<div><span>' + esc(a) + '</span><i style="width:' + Math.max(4, Math.round(r * 100)) + '%;background:' + (r >= 0.7 ? '#2f7a3e' : '#b04a28') + '"></i><b>' + v[0] + '/' + v[1] + '</b></div>'; }).join('') + '</div>' +
       '<p style="margin:10px 0 0"><b>' + (weak.length ? 'Study next (free):' : 'Keep going (free):') + '</b></p><ul class="ir-rec">' + rec + '</ul>' +
-      '<div class="ir-cta"><p>Starting your first job soon? <b>The First 30 Days in a Chemical Plant</b> walks you through a plant in 3D, day by day: safety and permits, equipment, P&amp;IDs, utilities, a full batch, documents, troubleshooting and a Day-30 test, with a fresher toolkit in Excel.</p><a class="btn btn-primary" href="/exclusive/first-30-days-chemical-plant/">See what is inside</a></div></div>';
+      '<div class="ir-cta"><p>Starting your first job soon? <b>The First 30 Days in a Chemical Plant</b> walks you through a plant in 3D, day by day: safety and permits, equipment, P&amp;IDs, utilities, a full batch, documents, troubleshooting and a Day-30 test, with a fresher spreadsheet toolkit.</p><a class="btn btn-primary" href="/exclusive/first-30-days-chemical-plant/">See what is inside</a></div></div>';
     document.getElementById('ir-res').scrollIntoView({ behavior: 'smooth', block: 'start' });
     document.getElementById('ir-go').textContent = 'Try again'; document.getElementById('ir-go').onclick = function () { location.reload(); };
   };

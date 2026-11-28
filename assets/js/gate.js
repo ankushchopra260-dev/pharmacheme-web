@@ -11,6 +11,12 @@
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } } };
   const L = i => String.fromCharCode(65 + i);
   let byId = Object.fromEntries(BANK.map(q => [q.id, q]));
+  /* Option order is shuffled per question (seeded), so the position of the right answer tells the student nothing. */
+  function shuf(q, seed) { if (!q || !q.o || q.t === 'NAT') return q; let h = seed | 0; for (const ch of String(q.id)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    const r = rng(h), p = q.o.map((_, i) => i); for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    const inv = []; p.forEach((orig, pos) => { inv[orig] = pos; });
+    return Object.assign({}, q, { o: p.map(i => q.o[i]), a: q.t === 'MCQ' ? inv[q.a] : q.a.map(i => inv[i]).sort((x, y) => x - y) }); }
+  const PSEED = Date.now() % 2147483647;
 
   /* ---------- answer checking and marks (GATE rules) ---------- */
   function isAnswered(q, a) { if (a == null) return false; if (q.t === 'MSQ') return Array.isArray(a) && a.length > 0; if (q.t === 'NAT') return String(a).trim() !== '' && isFinite(+a); return a !== '' && a != null; }
@@ -42,7 +48,7 @@
     root.innerHTML = '<div class="gp-filters"><div class="gp-chips" role="group" aria-label="Section">' + ['', ...secs].map(s => '<button type="button" data-sec="' + s + '" aria-pressed="' + (s === f.sec ? 'true' : 'false') + '">' + (s ? esc(SECS[s]) : 'All sections') + ' <span>' + BANK.filter(q => !s || q.sec === s).length + '</span></button>').join('') + '</div>' +
       '<div class="gp-row"><label>Type <select id="gp-t"><option value="">All</option><option>MCQ</option><option>MSQ</option><option>NAT</option></select></label><label>Marks <select id="gp-m"><option value="">All</option><option value="1">1 mark</option><option value="2">2 marks</option></select></label><label class="gp-unseen"><input type="checkbox" id="gp-new"> Only questions I have not answered correctly</label><button type="button" class="gp-calc">Calculator</button></div></div>' +
       '<div class="gp-main"><div class="gq-card" id="gp-card"></div><aside class="gp-side" id="gp-side"></aside></div>';
-    const filter = () => { const onlyNew = $('#gp-new').checked; list = BANK.filter(q => (!f.sec || q.sec === f.sec) && (!f.t || q.t === f.t) && (!f.m || q.m === +f.m) && (!onlyNew || prog[q.id] !== 1)); idx = 0; show(); };
+    const filter = () => { const onlyNew = $('#gp-new').checked; list = BANK.filter(q => (!f.sec || q.sec === f.sec) && (!f.t || q.t === f.t) && (!f.m || q.m === +f.m) && (!onlyNew || prog[q.id] !== 1)).map(q => shuf(q, PSEED)); idx = 0; show(); };
     $$('.gp-chips button').forEach(b => b.onclick = () => { f.sec = b.dataset.sec; $$('.gp-chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); filter(); });
     $('#gp-t').onchange = e => { f.t = e.target.value; filter(); }; $('#gp-m').onchange = e => { f.m = e.target.value; filter(); }; $('#gp-new').onchange = filter; $('.gp-calc').onclick = calc;
     function side() { const rows = secs.map(s => { const qs = BANK.filter(q => q.sec === s), done = qs.filter(q => prog[q.id] != null).length, ok = qs.filter(q => prog[q.id] === 1).length;
@@ -82,12 +88,12 @@
         (hist.length ? '<h3>Your earlier attempts</h3><table class="gm-hist"><tr><th>Date</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Time used</th></tr>' + hist.slice(-8).reverse().map(h => '<tr><td>' + esc(h.d) + '</td><td><b>' + h.score.toFixed(2) + '</b> / 100</td><td>' + h.c + '</td><td>' + h.w + '</td><td>' + h.t + ' min</td></tr>').join('') + '</table>' : '') + '</div>';
       if (opt.back) $('#gm-backl').onclick = e => { e.preventDefault(); opt.back(); };
       $('#gm-ok').onchange = e => { $('#gm-start').disabled = !e.target.checked; };
-      $('#gm-start').onclick = () => { const seed = Date.now() % 2147483647, ids = FIX ? FIX.slice() : draw(seed); st = { seed, ids, ans: {}, mark: {}, seen: { [ids[0]]: 1 }, cur: 0, end: Date.now() + 180 * 60000, start: Date.now() }; save(); exam(); }; }
+      $('#gm-start').onclick = () => { const seed = Date.now() % 2147483647, ids = FIX ? FIX.slice() : draw(seed); st = { seed, ids, sh: 1, ans: {}, mark: {}, seen: { [ids[0]]: 1 }, cur: 0, end: Date.now() + 180 * 60000, start: Date.now() }; save(); exam(); }; }
     function exam() { let timer = 0;
       root.innerHTML = '<div class="gm"><div class="gm-top"><b>' + esc(TITLE) + '</b><span class="gm-tabs"><button type="button" data-tab="ga">General Aptitude</button><button type="button" data-tab="ch">Chemical Engineering</button></span><span class="sp"></span><button type="button" class="gm-calcb">Calculator</button><span class="gm-time" id="gm-time" aria-live="off">3:00:00</span></div>' +
         '<div class="gm-body"><section class="gm-q" id="gm-q" aria-live="polite"></section><aside class="gm-pal"><div class="gm-legend"><span><i class="s-ans"></i>Answered</span><span><i class="s-no"></i>Not answered</span><span><i class="s-nv"></i>Not visited</span><span><i class="s-mr"></i>Marked for review</span><span><i class="s-amr"></i>Answered and marked</span></div><div class="gm-grid" id="gm-grid"></div><button type="button" class="prim" id="gm-submit">Submit test</button></aside></div>' +
         '<div class="gm-bar"><button type="button" id="gm-mark">Mark for review and next</button><button type="button" id="gm-clear">Clear response</button><span class="sp"></span><button type="button" id="gm-back">Previous</button><button type="button" class="prim" id="gm-save">Save and next</button></div></div>';
-      const qs = st.ids.map(id => byId[id]).filter(Boolean), N = qs.length;
+      const qs = st.ids.map(id => byId[id]).filter(Boolean).map(q => st.sh ? shuf(q, st.seed) : q), N = qs.length;
       const status = i => { const q = qs[i], a = st.ans[q.id], an = isAnswered(q, a), mr = !!st.mark[q.id]; return mr ? (an ? 's-amr' : 's-mr') : an ? 's-ans' : st.seen[q.id] ? 's-no' : 's-nv'; };
       function grid() { $('#gm-grid').innerHTML = qs.map((q, i) => '<button type="button" class="' + status(i) + (i === st.cur ? ' cur' : '') + '" data-i="' + i + '" aria-label="Question ' + (i + 1) + '">' + (i + 1) + '</button>').join('');
         $$('#gm-grid button').forEach(b => b.onclick = () => { keep(); go(+b.dataset.i); }); $$('.gm-tabs button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.tab === 'ga') === (st.cur < 10)))); }
@@ -107,7 +113,7 @@
       const tick = () => { const left = Math.max(0, st.end - Date.now()), s = Math.floor(left / 1000), t = Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'), el = $('#gm-time');
         if (!el) { clearInterval(timer); return; } el.textContent = t; el.classList.toggle('low', left < 5 * 60000); if (left <= 0) { keep(); alert('Time is up. Your test is being submitted.'); finish(); } };
       timer = setInterval(tick, 1000); tick(); show(); }
-    function grade() { const qs = st.ids.map(id => byId[id]).filter(Boolean); let score = 0, c = 0, w = 0, neg = 0; const sec = {};
+    function grade() { const qs = st.ids.map(id => byId[id]).filter(Boolean).map(q => st.sh ? shuf(q, st.seed) : q); let score = 0, c = 0, w = 0, neg = 0; const sec = {};
       qs.forEach(q => { const a = st.ans[q.id], mk = marks(q, a), S = sec[q.sec] = sec[q.sec] || { max: 0, got: 0, c: 0, w: 0, u: 0 }; S.max += q.m; S.got += mk; score += mk;
         if (!isAnswered(q, a)) S.u++; else if (isRight(q, a)) { c++; S.c++; } else { w++; S.w++; if (mk < 0) neg += mk; } });
       return { qs, score, c, w, neg, sec, mins: Math.round(((st.done || Date.now()) - st.start) / 60000) }; }

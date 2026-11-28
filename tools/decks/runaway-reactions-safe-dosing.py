@@ -10,36 +10,36 @@ S.append(cover('cover', 'Process safety training', 'Runaway<br>reactions',
     "Welcome. Today is about one question: if cooling stopped right now, how hot would this reactor get? Every one of us has a part in that answer. The operator controls the dosing, the supervisor checks the interlocks, the engineer knows the heat of reaction, and the plant head approves the safeguards. Keep it interactive. I will ask you to guess numbers before I show them, and near the end the room will call safe or unsafe on live cases. First question to start: who here has seen a reactor temperature climb faster than expected during an addition? Keep that picture in mind."))
 
 S.append(stats('hook', 'Heat is easy to make and hard to remove',
-    [('~2', 'kJ/kg/K: heat capacity of a typical organic reaction mass'),
-     ('~100 K', 'Adiabatic rise of a moderately exothermic step (illustrative)'),
-     ('0 K', 'Temperature rise the cooling system prevents once it has failed')],
+    [('~0.5', 'kcal/kg·°C: heat capacity of a typical organic reaction mass'),
+     ('~100 °C', 'Adiabatic rise of a moderately exothermic step (illustrative)'),
+     ('0 °C', 'Temperature rise the cooling system prevents once it has failed')],
     'Cooling only helps while it works. Safety is about what is left in the reactor when it stops.',
-    "Start with three numbers. A typical reaction mass has a heat capacity near 2 kJ per kilogram per kelvin, so it takes a lot of heat to warm it, but a lot of heat is also available. (Click.) A moderately exothermic step can raise the whole mass by around a hundred kelvin if no heat leaves. That number is illustrative, not from any one process. (Click.) And once cooling fails, the cooling system prevents none of that. Ask the room: in our plant, what is the first thing that stops when we lose power? Take two answers. Then reveal the closing line.", 'dark'))
+    "Start with three numbers. A typical reaction mass has a heat capacity near half a kilocalorie per kilogram per degree, so it takes a lot of heat to warm it, but a lot of heat is also available. (Click.) A moderately exothermic step can raise the whole mass by around a hundred degrees if no heat leaves. That number is illustrative, not from any one process. (Click.) And once cooling fails, the cooling system prevents none of that. Ask the room: in our plant, what is the first thing that stops when we lose power? Take two answers. Then reveal the closing line.", 'dark'))
 
 S.append(cards('whyrun', 'Why reactions run away', [
-    ('Heat made rises fast', 'Reaction rate roughly doubles for every 10 K. Heat release climbs exponentially with temperature.'),
+    ('Heat made rises fast', 'Reaction rate roughly doubles for every 10 °C. Heat release climbs exponentially with temperature.'),
     ('Heat removed rises slowly', 'Cooling through the wall is proportional to the temperature difference. It grows in a straight line.'),
     ('Reagent can pile up', 'If it is dosed faster than it reacts, unreacted reagent waits in the reactor like stored fuel.'),
     ('Big vessels cool worse', 'Volume grows faster than wall area as we scale up, so heat removal per litre falls.')],
     "Four reasons, one by one. (Click.) Heat made: reaction rate roughly doubles for every ten degrees, so heat release rises exponentially. (Click.) Heat removed rises in a straight line with the temperature difference across the wall. (Click.) Accumulation: reagent added faster than it reacts is stored energy. (Click.) Scale-up: our plant vessels have much less wall area per litre than a lab flask. Ask the room: which of these four do you think causes most trouble in our plant, and why? Write the votes on the board and come back to them at the end.", 'light'))
 
 S.append(compare('curves', 'Two curves decide the outcome',
-    ('Heat made by the reaction', ['Curves upward, exponential in T', 'Doubles roughly every 10 K', 'Depends on how much reagent is present', 'Cannot be switched off instantly']),
+    ('Heat made by the reaction', ['Curves upward, exponential in T', 'Doubles roughly every 10 °C', 'Depends on how much reagent is present', 'Cannot be switched off instantly']),
     ('Heat removed by cooling', ['A straight line in T', 'Limited by wall area and jacket temperature', 'Falls to zero if cooling fails', 'Needs the agitator running to work']),
     "Draw the two curves on the board while this slide is up. (Click.) The reaction heat curve bends upward. (Click.) The cooling line is straight. At low temperature the line is above the curve, so the reactor is stable. Where the curve crosses above the line, any small rise makes more heat than we can remove, and the temperature keeps climbing. That crossing is the point of no return. Ask the room: what can we change to move the cooling line up, and what can we change to push the reaction curve down? Expect answers like a colder jacket, a slower feed or more agitation.", 'dark'))
 
 S.append(bullets('dtad', 'Adiabatic temperature rise', [
-    'Q = heat released by the reagent charge, in kJ',
+    'Q = heat released by the reagent charge, in kcal',
     'm = mass of the reaction mixture, in kg',
-    'cp = heat capacity of the mixture, in kJ/kg/K',
+    'cp = heat capacity of the mixture, in kcal/kg·°C',
     'No cooling: the whole mass absorbs all the heat'],
     "This is the first formula. Delta T adiabatic equals Q divided by m times cp. Read the four lines in turn. (Click each.) Q is the heat the reagent would release if it all reacted. m is the mass of everything in the reactor. cp is the heat capacity of that mixture. And adiabatic means no heat leaves, which is exactly what a cooling failure looks like. It is not a measurement of how hard the reaction is. It is a measure of how far the temperature could go. Ask the room: if we double the concentration, what happens to this number? It doubles, and so does the risk.", 'light', callout=('ΔTad = Q / (m·cp)', 'The temperature the batch would climb by with no heat removed.')))
 
 S.append(guess('g1', 'Guess before you calculate',
-    'Reaction mass cp is 2.0 kJ/kg/K. The reagent is 1.0 mol per kg of mixture and releases 160 kJ/mol. What is the adiabatic rise?',
-    '80 K',
-    'Q per kg = 1.0 mol × 160 kJ/mol = 160 kJ/kg. Divide by cp: 160 / 2.0 = 80 K. Started at 60 °C, that reaches 140 °C.',
-    "Read the question and give people a minute. Ask three people to call out a number before anyone looks at the answer. Many will say 160, forgetting to divide by the heat capacity. (Click to reveal.) Heat per kilogram is 160 kilojoules. Divide by 2.0 and the rise is 80 kelvin. Start at 60 and you reach 140 degrees, which is above the boiling point of most of our common solvents. Ask: what would happen to the pressure in the reactor at that temperature? Then say the lesson: a modest looking charge can heat the whole batch past its boiling point.", 'dark'))
+    'Reaction mass cp is 0.48 kcal/kg·°C. The reagent is 1.0 mol per kg of mixture and releases 38 kcal/mol. What is the adiabatic rise?',
+    '80 °C',
+    'Q per kg = 1.0 mol × 38 kcal/mol = 38 kcal/kg. Divide by cp: 38 / 0.48 ≈ 80 °C. Started at 60 °C, that reaches 140 °C.',
+    "Read the question and give people a minute. Ask three people to call out a number before anyone looks at the answer. Many will say 38, forgetting to divide by the heat capacity. (Click to reveal.) Heat per kilogram is 38 kilocalories. Divide by 0.48 and the rise is about 80 degrees. Start at 60 and you reach 140 degrees, which is above the boiling point of most of our common solvents. Ask: what would happen to the pressure in the reactor at that temperature? Then say the lesson: a modest looking charge can heat the whole batch past its boiling point.", 'dark'))
 
 S.append(cards('semibatch', 'Batch or semi-batch?', [
     ('Batch: all in at once', 'All the energy is present from the start. Safe only for mild reactions or small scale.'),
@@ -62,10 +62,10 @@ S.append(compare('fastslow', 'Feed-controlled or accumulating?',
 
 S.append(stats('mtsr', 'MTSR: the worst case after a failure',
     [('60 °C', 'Process temperature, Tp'),
-     ('+40 K', 'X_acc 0.5 times a full-batch ΔTad of 80 K'),
+     ('+40 °C', 'X_acc 0.5 times a full-batch ΔTad of 80 °C'),
      ('100 °C', 'MTSR = Tp + X_acc × ΔTad')],
     'MTSR is the temperature the reactor reaches if cooling fails at the worst moment.',
-    "MTSR stands for maximum temperature of the synthesis reaction. It is the temperature we would reach if cooling failed at the worst moment, which is when accumulation is highest. The formula is simple. MTSR equals process temperature plus the accumulated fraction times the adiabatic rise. (Click.) Here Tp is 60. (Click.) Half the reagent is unreacted, and a full-batch rise of 80 kelvin makes 40. (Click.) So MTSR is 100 degrees. Ask the room: if we halve the accumulation, what happens? We lose 20 kelvin of risk. The lesson is that accumulation is something we can control by dose time and temperature.", 'dark'))
+    "MTSR stands for maximum temperature of the synthesis reaction. It is the temperature we would reach if cooling failed at the worst moment, which is when accumulation is highest. The formula is simple. MTSR equals process temperature plus the accumulated fraction times the adiabatic rise. (Click.) Here Tp is 60. (Click.) Half the reagent is unreacted, and a full-batch rise of 80 degrees makes 40. (Click.) So MTSR is 100 degrees. Ask the room: if we halve the accumulation, what happens? We lose 20 degrees of risk. The lesson is that accumulation is something we can control by dose time and temperature.", 'dark'))
 
 S.append(table('levels', 'Four temperatures to know',
     ['Symbol', 'Name', 'Question it answers'],
@@ -86,9 +86,9 @@ S.append(bullets('mtt', 'MTT: the technical limit', [
 S.append(bullets('tmr', 'TMRad and TD24: how much time?', [
     'TMRad = time from a given temperature to the maximum rate, with no cooling',
     'TD24 = the temperature where TMRad is 24 hours',
-    'Rule of thumb: every 10 K lower roughly doubles TMRad',
+    'Rule of thumb: every 10 °C lower roughly doubles TMRad',
     'Hours of warning means time to act; minutes means no time'],
-    "Temperature is only half the story. Time matters. TMRad is the time to maximum rate under adiabatic conditions. (Click.) Starting from a given temperature, it tells us how long before the reaction mass runs away. (Click.) TD24 is simply the temperature where that time is 24 hours. (Click.) A rough rule says that every 10 kelvin lower roughly doubles the time. It depends on the activation energy, so treat it as an estimate. (Click.) If we have hours, an operator can respond. If we have minutes, only an automatic safeguard can help. Ask the room: how long does our shift take to notice and respond to an alarm at night?", 'light'))
+    "Temperature is only half the story. Time matters. TMRad is the time to maximum rate under adiabatic conditions. (Click.) Starting from a given temperature, it tells us how long before the reaction mass runs away. (Click.) TD24 is simply the temperature where that time is 24 hours. (Click.) A rough rule says that every 10 degrees lower roughly doubles the time. It depends on the activation energy, so treat it as an estimate. (Click.) If we have hours, an operator can respond. If we have minutes, only an automatic safeguard can help. Ask the room: how long does our shift take to notice and respond to an alarm at night?", 'light'))
 
 S.append(table('classes', 'Stoessel criticality classes',
     ['Class', 'Cooling failure leads to', 'What it means'],
@@ -127,7 +127,7 @@ S.append(bullets('controls', 'Safe dosing controls', [
     "Now what do we put in place. (Click.) A high temperature interlock that stops the feed without waiting for an operator. (Click.) A minimum temperature for starting the feed, so we do not accumulate in a cold, slow reaction. (Click.) Proof that the agitator is running, cooling flow is present and the jacket is at the right temperature. (Click.) A quench or dump route, which must be sized and tested for the worst case and not just installed. Ask the room: which of these four does our plant have on every reactor, and which are only on some? Interlocks that are bypassed to save time are not safeguards. Say that plainly.", 'dark'))
 
 S.append(guess('worked', 'Worked example: will it stay safe?',
-    'Tp is 60 °C. ΔTad is 80 K. The feed was just stopped, with 40 % of the reagent unreacted when cooling failed. The solvent boils at 85 °C. What temperature does the batch reach?',
+    'Tp is 60 °C. ΔTad is 80 °C. The feed was just stopped, with 40 % of the reagent unreacted when cooling failed. The solvent boils at 85 °C. What temperature does the batch reach?',
     '92 °C',
     'MTSR = 60 + 0.40 × 80 = 92 °C. That is above the 85 °C boiling point, so the batch boils and the vent must handle the vapour. Class 3 or worse.',
     "Work this through in four steps on the board. Process temperature 60. Accumulation 0.40. Adiabatic rise 80. (Click to reveal.) MTSR is 60 plus 32, which is 92 degrees. Boiling point is 85. So after a cooling failure at this moment the batch passes its boiling point. Ask the room: what would we change? Good answers: lengthen dose time, raise Tp slightly so the reaction is faster and accumulation is lower, or add a stronger interlock. Point out that we got this from four numbers and a pencil. No simulation was needed to see the problem.", 'dark'))

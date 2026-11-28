@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-04",
-        "dateModified": "2026-11-04"
+        "dateModified": "2026-11-28"
       },
       {
         "@type": "FAQPage",
@@ -70,7 +70,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-04
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -109,14 +109,14 @@ last_modified_at: 2026-11-04
   <h3>The amidation itself</h3>
   <p>An acid chloride reacts with an amine very fast, and the base that captures the hydrogen chloride adds neutralisation heat. Because the reaction is fast, the heat release follows the dosing rate, so the cooling capacity decides the dosing time. The numbers below are illustrative.</p>
   <div class="formula-box">
-    Heat of reaction (illustrative): 100 kJ/mol<br>
-    Batch: 1,000 mol of acid chloride in 500 kg of mass, c<sub>p</sub> 1.8 kJ/kg&middot;K<br>
-    Total heat = 1,000 &times; 100 = 100,000 kJ<br>
-    &Delta;T<sub>ad</sub> = 100,000 / (500 &times; 1.8) &asymp; 110 K<br>
-    Dosed over 2 hours: average heat rate = 100,000 / 7,200 &asymp; 14 kW
+    Heat of reaction (illustrative): 24 kcal/mol<br>
+    Batch: 1,000 mol of acid chloride in 500 kg of mass, c<sub>p</sub> 0.43 kcal/kg&middot;&deg;C<br>
+    Total heat = 1,000 &times; 24 = 24,000 kcal<br>
+    &Delta;T<sub>ad</sub> = 24,000 / (500 &times; 0.43) &asymp; 110 &deg;C<br>
+    Dosed over 2 hours: average heat rate = 24,000 / 2 = 12,000 kcal/h
     <small>Measure the real heat of reaction by calorimetry before using it for a design.</small>
   </div>
-  <p>A 110 K adiabatic rise on a solvent that boils at 40 to 80 &deg;C is a serious number. This is the same logic as in <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">semi-batch dosing</a>: the dosing time must be long enough for the jacket, and the reaction must keep up with the feed so that little acid chloride accumulates.</p>
+  <p>A 110 &deg;C adiabatic rise on a solvent that boils at 40 to 80 &deg;C is a serious number. This is the same logic as in <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">semi-batch dosing</a>: the dosing time must be long enough for the jacket, and the reaction must keep up with the feed so that little acid chloride accumulates.</p>
   <p>Moisture matters twice. Water hydrolyses the acid chloride to the acid and hydrogen chloride, which wastes the reagent and consumes base, and damp solvent can also shift the temperature profile. Check the water content of the solvent and the amine before the charge.</p>
 
   <h2 id="base">Base choice and Schotten-Baumann <span class="lvl l2">Working level</span></h2>

@@ -68,7 +68,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-16
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/reaction-lab.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container rl-page">
@@ -79,7 +79,7 @@ last_modified_at: 2026-11-16
   <div class="rl-facts">
     <div><span>Gas evolved</span><b>Nitrogen</b></div>
     <div><span>Moisture sensitivity</span><b class="lv-1">Low</b></div>
-    <div><span>Heat</span><b>Net endothermic (needs sustained heating)</b></div>
+    <div><span>Heat</span><b>Exothermic overall, with N₂ release at 180–200 °C</b></div>
     <div><span>Type</span><b>Reduction</b></div>
   </div>
   <div class="rl-eq" id="rl-eq" aria-label="Reaction equation"></div>
@@ -93,8 +93,8 @@ last_modified_at: 2026-11-16
     <section><h2>Gas evolution</h2><p>Per 100 kg of ketone (acetophenone shown) (molar mass 120.2 g/mol), at full conversion:</p><div class="rl-tw"><table class="rl-t"><thead><tr><th>Gas</th><th>Mass</th><th>Volume at 25 °C</th><th>Handling</th></tr></thead><tbody><tr><td>Nitrogen</td><td>23.3 kg</td><td>20.4 m³</td><td>Inert, but released steadily at high temperature; size the vent for the heating rate.</td></tr></tbody></table></div><p class="rl-small">The gas comes off as fast as the reaction runs. In a dosing-controlled step the peak gas rate is about the dosing rate in kmol/h times the moles of gas per mole, so size the vent and scrubber on that.</p></section>
     <section><h2>By-products and how to control them</h2><div class="rl-tw"><table class="rl-t"><thead><tr><th>By-product</th><th>Cause and control</th></tr></thead><tbody><tr><td>Unreacted hydrazone</td><td>Insufficient base or temperature for the final step. Confirm KOH charge and hold temperature.</td></tr><tr><td>Azine (ketone + hydrazone condensation)</td><td>Excess ketone relative to hydrazine. Use hydrazine in excess, not the reverse.</td></tr><tr><td>Alcohol (incomplete reduction)</td><td>Hydrolysis of the hydrazone back toward the ketone/alcohol pathway under poor conditions. Keep the system properly basic and hot.</td></tr></tbody></table></div></section>
     <section><h2>Moisture sensitivity: <span class="lv-1">Low</span></h2><p>Some water is generated and removed during hydrazone formation; the reaction otherwise runs in a high-boiling solvent and is not sensitive to adventitious moisture in the way an organometallic step would be.</p></section>
-    <section><h2>Heat of reaction</h2><p>The overall sequence requires substantial external heat; it is not a reaction that runs away on its own.</p></section>
-    <section><h2>Plant tips</h2><ul><li>Heat-transfer capacity at 180–200 °C is the usual plant constraint, not reagent addition rate.</li><li>Hydrazine waste streams need dedicated treatment.</li><li>Milder variants (Huang-Minlon or catalysed low-temperature versions) exist if the harsh classical conditions are a constraint.</li></ul></section>
+    <section><h2>Heat of reaction</h2><p>Forming N₂ makes the overall reaction strongly exothermic (about −46 kcal/mol for acetone to propane), even though the batch needs heating to reach 180–200 °C. Hydrazine can also decompose at these temperatures. Get DSC data on the hydrazone, KOH and glycol mixture, and heat or dose in a controlled way.</p></section>
+    <section><h2>Plant tips</h2><ul><li>Heat-transfer capacity at 180–200 °C is the usual plant constraint, not reagent addition rate.</li><li>Hydrazine waste streams need dedicated treatment.</li><li>The Huang-Minlon procedure (diethylene glycol and KOH, distilling off water before heating to about 200 °C) is the usual plant form; lower-temperature variants exist if those conditions are a constraint.</li></ul></section>
   </div>
   <div class="related-box"><h3>Related</h3><a href="{{ '/articles/hydrogenation-and-reduction/' | relative_url }}">Hydrogenation and reductions in plants</a><a href="{{ '/molecules/reaction-lab/sodium-borohydride-reduction/' | relative_url }}">Sodium borohydride reduction (a milder carbonyl reduction)</a><a href="{{ '/molecules/reaction-lab/reductive-amination/' | relative_url }}">Reductive amination (also goes through an imine/hydrazone-like intermediate)</a><a href="{{ '/molecules/reaction/' | relative_url }}">Reaction Builder</a></div>
   <nav class="rl-nav" aria-label="Other reactions"><a href="{{ '/molecules/reaction-lab/reformatsky-reaction/' | relative_url }}">← Reformatsky reaction</a><a href="{{ '/molecules/reaction-lab/' | relative_url }}">All reactions</a><a href="{{ '/molecules/reaction-lab/darzens-glycidic-ester-synthesis/' | relative_url }}">Darzens condensation →</a></nav>

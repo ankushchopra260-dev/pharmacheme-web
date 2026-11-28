@@ -78,7 +78,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -117,7 +117,7 @@ last_modified_at: 2026-11-06
   <ul>
     <li><strong>Average alarm rate.</strong> EEMUA 191 treats fewer than one new alarm per 10 minutes in steady running as very likely acceptable, and fewer than ten in 10 minutes after an upset as manageable but difficult. A long-term average of about 12 alarms per hour (roughly two per 10 minutes) is often quoted as an upper limit for one operator.</li>
     <li><strong>Peak rate and floods.</strong> An alarm flood is commonly defined as a 10-minute period with more than 10 new alarms. ISA-18.2 (also quoted for EEMUA 191) treats the flood as continuing until a 10-minute period with fewer than five new alarms.</li>
-    <li><strong>Top contributors.</strong> If the ten most frequent alarms produce more than about 20 percent of the total, a few nuisance alarms are doing most of the damage. The good news is that fixing them is quick.</li>
+    <li><strong>Top contributors.</strong> ISA-18.2 suggests the ten most frequent alarms should make up only about 1 to 5 percent of the total at most. Well above that, a few nuisance alarms are doing most of the damage. The good news is that fixing them is quick.</li>
     <li><strong>Chattering alarms.</strong> A common test is three or more activations of the same alarm within one minute.</li>
     <li><strong>Stale or standing alarms.</strong> An alarm that stays active for an extended period, most often taken as 24 hours.</li>
     <li><strong>Priority distribution</strong> against the philosophy target.</li>
@@ -133,7 +133,7 @@ last_modified_at: 2026-11-06
 <tr><td>Flood periods (more than 10 in 10 min)</td><td>6 of 1,008 (0.6 %)</td><td>Peak 32 in 10 min</td></tr>
 <tr><td>Share of alarms inside flood periods</td><td>6.5 %</td><td>-</td></tr>
 <tr><td>Share from the top 5 tags</td><td>57 %</td><td>-</td></tr>
-<tr><td>Share from the top 10 tags</td><td>70 %</td><td>Above 20 % means nuisance alarms</td></tr>
+<tr><td>Share from the top 10 tags</td><td>70 %</td><td>Target about 1–5 % at most</td></tr>
 <tr><td>Priority split high / medium / low</td><td>3.8 / 47.7 / 48.6 %</td><td>Target near 5 / 15 / 80 %</td></tr>
 <tr><td>Chattering tags</td><td>1 (tag T00, 440 alarms)</td><td>3 or more in 1 minute</td></tr>
 </tbody></table></div>

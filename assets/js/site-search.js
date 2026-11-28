@@ -16,22 +16,39 @@
     }).catch(() => { loading = null; return []; });
     return loading;
   }
+  /* Plant shorthand: a query word also matches its other names. */
+  const SYN = [['dcm', 'mdc', 'dichloromethane', 'methylene chloride'], ['psv', 'prv', 'relief valve', 'safety valve'], ['ipa', 'isopropanol', 'isopropyl alcohol', '2-propanol'],
+    ['thf', 'tetrahydrofuran'], ['dmf', 'dimethylformamide'], ['dmso', 'dimethyl sulfoxide'], ['nmp', 'methyl-2-pyrrolidone'], ['moc', 'material of construction', 'materials of construction'],
+    ['tr', 'refrigeration', 'ton of refrigeration'], ['anfd', 'agitated nutsche filter dryer', 'filter dryer'], ['etp', 'effluent treatment'], ['kla', 'mass transfer coefficient'],
+    ['npsh', 'net positive suction head'], ['mek', 'methyl ethyl ketone'], ['mibk', 'methyl isobutyl ketone'], ['lel', 'lower explosive limit', 'flammable limit'], ['ait', 'autoignition'],
+    ['msds', 'sds', 'safety data sheet'], ['hazop', 'hazard and operability'], ['mtsr', 'maximum temperature of the synthesis reaction'], ['loc', 'limiting oxygen'], ['cip', 'clean in place']];
+  const ALT = {}; SYN.forEach(g => g.forEach(w => { ALT[w] = g; }));
+  const rx = w => new RegExp((w.length <= 3 ? '(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])' : '(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   function search(query) {
     const w = query.toLowerCase().trim(); if (!w || !data) return [];
     const toks = w.split(/\s+/).filter(Boolean), cas = /^\d{2,7}-?\d{2}-?\d$/.test(w) ? w.replace(/-/g, '') : null;
-    const out = [];
-    data.forEach(d => {
-      let sc = 0;
-      for (const t of toks) {
-        const inT = d.t.includes(t), inM = d.m.includes(t), inX = d.x.includes(t);
-        if (!inT && !inM && !inX && !(cas && d.x.replace(/-/g, '').includes(cas))) return;
-        sc += inT ? 3 : inM ? 1.5 : 1;
-      }
-      if (d.t === w) sc += 12; else if (d.t.startsWith(w)) sc += 7; else if (d.t.includes(w)) sc += 4;
-      if (/Calculator|Tool|Solvent data/.test(d.r.k)) sc += 0.8;
-      if (d.r.h) sc -= 0.8;
-      out.push([sc, d.r]);
-    });
+    const pats = toks.map(t => (ALT[t] || [t]).map(rx));
+    const run = needAll => {
+      const out = [];
+      data.forEach(d => {
+        let sc = 0, hit = 0;
+        for (const ps of pats) {
+          const inT = ps.some(r => r.test(d.t)), inM = !inT && ps.some(r => r.test(d.m)), inX = !inT && !inM && ps.some(r => r.test(d.x));
+          if (!inT && !inM && !inX) { if (needAll && !(cas && d.x.replace(/-/g, '').includes(cas))) return; continue; }
+          hit++; sc += inT ? 3 : inM ? 1.5 : 1;
+        }
+        if (!hit && !(cas && d.x.replace(/-/g, '').includes(cas))) return;
+        if (d.t === w) sc += 12; else if (d.t.startsWith(w)) sc += 7; else if (d.t.includes(w)) sc += 4;
+        if (/Calculator|Tool|Solvent data/.test(d.r.k)) sc += 0.8;
+        if (!/#/.test(d.r.u)) sc += 0.6;
+        if (toks.length === 1 && /^\/solvents\/[^#]+$/.test(d.r.u)) sc += 1;
+        if (d.r.h) sc -= 0.8;
+        out.push([needAll ? sc : sc - 2, d.r]);
+      });
+      return out;
+    };
+    let out = run(true);
+    if (out.length < 3 && toks.length > 1) out = out.concat(run(false));
     out.sort((a, b) => b[0] - a[0]);
     const seen = new Set(), top = [];
     for (const [, r] of out) { const key = clean(r.t).toLowerCase(); if (seen.has(key) || seen.has(r.u)) continue; seen.add(r.u); seen.add(key); top.push(r); if (top.length >= 10) break; }

@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-06",
-        "dateModified": "2026-11-06"
+        "dateModified": "2026-11-28"
       },
       {
         "@type": "FAQPage",
@@ -78,7 +78,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -119,27 +119,27 @@ last_modified_at: 2026-11-06
   <p>The gap check looked at reactor volume, materials of construction and filter size. It did <strong>not</strong> compare heat removal. The package said &ldquo;add reagent over 60 to 90 minutes&rdquo;, which was the pilot range. That one line hid the problem. For the document set behind a transfer, see <a href="{{ '/articles/technology-transfer-documents/' | relative_url }}">Technology transfer documents</a>.</p>
 
   <h2 id="heat">The heat numbers nobody checked <span class="lvl l2">Working level</span></h2>
-  <p>The reaction releases 110 kJ per mole of reagent. The lab ran 1 mole, the pilot 100 moles and the plant 1000 moles. The most heat a reactor can remove is jacket area times the overall heat transfer coefficient (U) times the temperature difference to the coolant. A short calculation for each scale gives the fastest addition each reactor can handle.</p>
+  <p>The reaction releases 26.3 kcal per mole of reagent. The lab ran 1 mole, the pilot 100 moles and the plant 1000 moles. The most heat a reactor can remove is jacket area times the overall heat transfer coefficient (U) times the temperature difference to the coolant. A short calculation for each scale gives the fastest addition each reactor can handle.</p>
   <div class="formula-box">
     <p><b>Minimum addition time</b> = total heat &divide; (U &times; A &times; &Delta;T)</p>
     <p>Practical minimum = the same, divided by a margin of 0.6, for fouling, control lag and ageing of the jacket.</p>
   </div>
   <p>The inputs below are illustrative: a 25 &deg;C difference between batch (20 &deg;C) and coolant (-5 &deg;C) for pilot and plant, and 20 &deg;C for the flask.</p>
   <div class="art-table-wrap"><table class="art-table"><thead><tr><th>Scale</th><th>Heat released</th><th>Heat transfer area, U</th><th>Max removal</th><th>Fastest addition</th><th>Practical minimum</th></tr></thead><tbody>
-  <tr><td>Lab, 1 L</td><td>110 kJ</td><td>0.06 m&sup2;, 300 W/m&sup2;K</td><td>0.36 kW</td><td>5 min</td><td>8 min</td></tr>
-  <tr><td>Pilot, 100 L</td><td>11 MJ</td><td>1.2 m&sup2;, 220 W/m&sup2;K</td><td>6.6 kW</td><td>28 min</td><td>46 min</td></tr>
-  <tr><td>Plant, 1000 L</td><td>110 MJ</td><td>5 m&sup2;, 150 W/m&sup2;K</td><td>18.75 kW</td><td>98 min</td><td>163 min</td></tr>
+  <tr><td>Lab, 1 L</td><td>26.3 kcal</td><td>0.06 m&sup2;, 258 kcal/h&middot;m&sup2;&middot;&deg;C</td><td>310 kcal/h</td><td>5 min</td><td>8 min</td></tr>
+  <tr><td>Pilot, 100 L</td><td>2,630 kcal</td><td>1.2 m&sup2;, 189 kcal/h&middot;m&sup2;&middot;&deg;C</td><td>5,670 kcal/h</td><td>28 min</td><td>46 min</td></tr>
+  <tr><td>Plant, 1000 L</td><td>26,300 kcal</td><td>5 m&sup2;, 129 kcal/h&middot;m&sup2;&middot;&deg;C</td><td>16,100 kcal/h</td><td>98 min</td><td>163 min</td></tr>
   </tbody></table></div>
-  <p>The lab ran a 30 minute addition. The pilot could take 60 minutes with room to spare, so nothing looked wrong. The plant needed about 163 minutes. A 60 minute addition would release heat at 30.6 kW, well above the 18.75 kW the plant jacket can take. Heat removal per litre drops at every step because area grows with the square of size and volume with the cube. The method is explained in <a href="{{ '/articles/heat-load-calculation/' | relative_url }}">Heat load calculation</a>.</p>
+  <p>The lab ran a 30 minute addition. The pilot could take 60 minutes with room to spare, so nothing looked wrong. The plant needed about 163 minutes. A 60 minute addition would release heat at 26,300 kcal/h, well above the 16,100 kcal/h the plant jacket can take. Heat removal per litre drops at every step because area grows with the square of size and volume with the cube. The method is explained in <a href="{{ '/articles/heat-load-calculation/' | relative_url }}">Heat load calculation</a>.</p>
   <div class="art-note"><b>Limit of this check</b><p>The table assumes the reagent reacts as fast as it is added. If the reaction is slow at low temperature, reagent can build up and release heat later. That is a separate hazard, covered in <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">Semi-batch dosing and accumulation</a>. Measure heat flow in a reaction calorimeter before you trust either calculation.</p></div>
 
   <h2 id="batches">Batch by batch <span class="lvl l2">Working level</span></h2>
   <h3>Engineering batch 1: the problem appears</h3>
-  <p>The operators set a 60 minute addition, as the package allowed. The jacket was at full cooling from the first minutes. A simple energy balance (reaction mass 900 kg, specific heat 1.8 kJ/kg K) shows the batch warming to about 33 &deg;C by the end of the addition. The control chart showed the same: the temperature controller saturated and the batch ran above its set point for most of the addition.</p>
-  <p>The side reaction speeds up with temperature. A model that scales the impurity made per mole of reagent by an Arrhenius factor (activation energy taken as 70 kJ/mol, an assumption) gives about 0.45 percent impurity. The plant reported 0.45 percent. The limit was 0.30.</p>
+  <p>The operators set a 60 minute addition, as the package allowed. The jacket was at full cooling from the first minutes. A simple energy balance (reaction mass 900 kg, specific heat 0.43 kcal/kg&middot;&deg;C) shows the batch warming to about 33 &deg;C by the end of the addition. The control chart showed the same: the temperature controller saturated and the batch ran above its set point for most of the addition.</p>
+  <p>The side reaction speeds up with temperature. A model that scales the impurity made per mole of reagent by an Arrhenius factor (activation energy taken as 16.7 kcal/mol, an assumption) gives about 0.45 percent impurity. The plant reported 0.45 percent. The limit was 0.30.</p>
   <p>The same batch also filtered badly. On the lab leaf filter the cake resistance was 3&times;10<sup>9</sup> m/kg, which would give about 24 minutes on the plant nutsche (1.5 m&sup2;, 1.5 bar). On this batch the measured value was 2.4&times;10<sup>10</sup> m/kg, eight times higher, so the same calculation gives 192 minutes. The cake held more liquor, so it dried slowly: from 28 percent wet it took about 14.4 hours to reach 0.5 percent loss on drying with a first-order drying constant of 0.28 per hour. Yield was 77.5 percent against 88 percent in the lab.</p>
   <h3>Engineering batch 2: the first fix</h3>
-  <p>The team stopped adding on a clock and added on a heat limit. The addition was extended to 165 minutes, so the heat release was 11.1 kW, about 59 percent of what the plant jacket can remove with the same -5 &deg;C coolant, which meets the 0.6 margin. The batch held at 20 &deg;C. The impurity returned to 0.20 percent. Yield improved to 83.8 percent. Filtration was still slow, so the cycle was no shorter.</p>
+  <p>The team stopped adding on a clock and added on a heat limit. The addition was extended to 165 minutes, so the heat release was about 9,560 kcal/h, about 59 percent of what the plant jacket can remove with the same -5 &deg;C coolant, which meets the 0.6 margin. The batch held at 20 &deg;C. The impurity returned to 0.20 percent. Yield improved to 83.8 percent. Filtration was still slow, so the cycle was no shorter.</p>
   <h3>Engineering batch 3: the second fix</h3>
   <p>A study of the crystallisation, with samples taken from the plant, found two causes of the fines. The antisolvent was added through a single nozzle at the top, creating a local zone of high supersaturation. And the agitator speed gave a tip speed much higher than the pilot, breaking crystals. The team added seed crystals, split the antisolvent addition into a slow first part and a faster second part with a subsurface dip pipe, slowed the agitator in the cooling stage and lengthened the cooling to 7 hours. Cake resistance came down to 4&times;10<sup>9</sup> m/kg. The filtration estimate fell from 192 to 32 minutes, the cake went in to the dryer at 18 percent wet, and drying time dropped to about 12.8 hours. Yield reached 86.6 percent. For more on this step see <a href="{{ '/articles/crystallisation-scale-up/' | relative_url }}">Crystallisation scale-up</a> and <a href="{{ '/articles/mixing-scale-up/' | relative_url }}">Mixing scale-up</a>.</p>
   <h3>Validation batches</h3>

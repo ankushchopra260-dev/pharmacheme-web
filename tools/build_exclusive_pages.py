@@ -31,8 +31,17 @@ def main():
             sd['instructor'] = sd.pop('author'); sd['offers']['category'] = 'Paid'
             sd['hasCourseInstance'] = {'@type': 'CourseInstance', 'courseMode': 'Online', 'courseWorkload': 'PT20H'}
         if kind == 'SoftwareApplication': sd['applicationCategory'] = 'EngineeringApplication'; sd['operatingSystem'] = 'Web browser'
-        title = it['title'].replace('Pro: ', '').replace('Excel: ', 'Excel ')
-        seo = (title[:52] + ' | PharmaChemE') if len(title) <= 52 else (title.split(':')[0][:52] + ' | PharmaChemE')
+        title = it['title'].replace('Pro: ', '')
+        if title.startswith('Excel: '): title = title[7:] + ' (Excel workbook)'
+        def cut(t, n=58):
+            t = t.strip()
+            if len(t) <= n: return t
+            if ', with ' in t and t.index(', with ') > 20: return t[:t.index(', with ')]
+            t = t[:n + 1].rsplit(' ', 1)[0].rstrip(' ,;:-(')
+            return t
+        base = title if len(title) <= 58 else title.split(':')[0]
+        base = cut(base); base = base[:1].upper() + base[1:]
+        seo = base + ' | PharmaChemE'
         desc = it.get('meta') or (it['short'] + ' ₹' + str(it['price']) + ' by UPI.')
         if it['group'] == 'excel':
             cs = open(os.path.join(ROOT, it['calc'].strip('/'), 'index.html'), encoding='utf-8').read()

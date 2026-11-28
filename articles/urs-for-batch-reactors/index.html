@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-04",
-        "dateModified": "2026-11-06"
+        "dateModified": "2026-11-28"
       },
       {
         "@type": "FAQPage",
@@ -70,7 +70,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -105,10 +105,10 @@ last_modified_at: 2026-11-06
   <h2 id="duty">Heat duty: heating, cooling and exotherm <span class="lvl l2">Working level</span></h2>
   <p>The jacket is the reactor&rsquo;s heat exchanger, and the URS needs the duties it must meet. Three numbers cover most of them: the sensible heat for heating and cooling, the heat released by reaction, and the heat transfer capability of the jacket.</p>
   <div class="formula-box">
-    Q<sub>sensible</sub> = m &times; c<sub>p</sub> &times; &Delta;T &nbsp;&nbsp;(kJ), divide by time in s for kW<br>
-    Q<sub>reaction</sub>(kW) = total heat release (kJ) / dosing time (s)<br>
+    Q<sub>sensible</sub> = m &times; c<sub>p</sub> &times; &Delta;T &nbsp;&nbsp;(kcal), divide by time in h for kcal/h<br>
+    Q<sub>reaction</sub>(kcal/h) = total heat release (kcal) / dosing time (h)<br>
     Q<sub>jacket</sub> = U &times; A &times; (T<sub>batch</sub> &minus; T<sub>jacket mean</sub>)
-    <small>m in kg, c<sub>p</sub> in kJ/kg&middot;K, U in W/m&sup2;&middot;K, A in m&sup2;. The jacket must remove at least the peak reaction heat rate, not the average.</small>
+    <small>m in kg, c<sub>p</sub> in kcal/kg&middot;&deg;C, U in kcal/h&middot;m&sup2;&middot;&deg;C, A in m&sup2;, temperatures in &deg;C. The jacket must remove at least the peak reaction heat rate, not the average.</small>
   </div>
   <p>The overall coefficient U depends on the vessel lining, the wall thickness, the jacket type and the fluid inside, and for glass-lined steel is usually much lower than for stainless. Use the <a href="{{ '/calculators/jacketed-vessel-heat-transfer/' | relative_url }}">jacketed vessel heat transfer calculator</a> for a quick estimate and the <a href="{{ '/calculators/heat-load-calculator/' | relative_url }}">heat load calculator</a> for the sensible heat. For exothermic steps, the dosing rate sets the heat release rate, so read <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">dosing and accumulation in semi-batch reactions</a> before fixing the cooling requirement.</p>
   <p>State these in the URS: the heat-up time and cool-down time the cycle needs, the coolant supply temperature on the hottest day, the highest heat release rate you expect, and whether the jacket also needs to supply low-temperature duty such as chilled water or brine. Ask the vendor to state the jacket area, U value assumed and the resulting capability at stated temperatures, so you can check it.</p>
@@ -117,21 +117,21 @@ last_modified_at: 2026-11-06
   <div class="art-table-wrap"><table class="art-table"><thead><tr><th>Item</th><th>Value used</th></tr></thead><tbody>
     <tr><td>Nominal volume</td><td>6.3 m&sup3;</td></tr>
     <tr><td>Working volume</td><td>4.5 m&sup3; (about 70 % fill)</td></tr>
-    <tr><td>Liquid density, specific heat</td><td>870 kg/m&sup3;, 1.7 kJ/kg&middot;K</td></tr>
+    <tr><td>Liquid density, specific heat</td><td>870 kg/m&sup3;, 0.41 kcal/kg&middot;&deg;C</td></tr>
     <tr><td>Liquid mass</td><td>4.5 &times; 870 = 3,915 kg</td></tr>
     <tr><td>Heat-up</td><td>25 &deg;C to 90 &deg;C in 2 h</td></tr>
-    <tr><td>Reaction heat release</td><td>1,150 MJ over a 4 h dosing period</td></tr>
-    <tr><td>Jacket area, assumed U</td><td>12 m&sup2;, 300 W/m&sup2;&middot;K</td></tr>
+    <tr><td>Reaction heat release</td><td>274,700 kcal over a 4 h dosing period</td></tr>
+    <tr><td>Jacket area, assumed U</td><td>12 m&sup2;, 258 kcal/h&middot;m&sup2;&middot;&deg;C</td></tr>
     <tr><td>Batch temperature during dosing</td><td>80 &deg;C</td></tr>
   </tbody></table></div>
-  <p>Heat-up duty: 3,915 &times; 1.7 &times; 65 = 432,600 kJ. Over 2 h (7,200 s) this is about 60 kW, which the jacket service must supply on top of any heat losses.</p>
-  <p>Reaction duty: 1,150,000 kJ over 14,400 s is about 80 kW. This is the average. If the reaction is faster at the start, the peak is higher, and the URS should say so.</p>
+  <p>Heat-up duty: 3,915 &times; 0.41 &times; 65 &asymp; 104,300 kcal. Over 2 h this is about 52,200 kcal/h, which the jacket service must supply on top of any heat losses.</p>
+  <p>Reaction duty: 274,700 kcal over 4 h is about 68,700 kcal/h. This is the average. If the reaction is faster at the start, the peak is higher, and the URS should say so.</p>
   <div class="formula-box">
-    Required &Delta;T = 80,000 / (300 &times; 12) = 22.2 K<br>
+    Required &Delta;T = 68,700 / (258 &times; 12) &asymp; 22.2 &deg;C<br>
     Jacket mean temperature &le; 80 &minus; 22.2 &asymp; 57.8 &deg;C<br>
-    Capability at &Delta;T = 25 K: 300 &times; 12 &times; 25 = 90 kW (margin about 12 %)
+    Capability at &Delta;T = 25 &deg;C: 258 &times; 12 &times; 25 = 77,400 kcal/h (margin about 13 %)
   </div>
-  <p>So cooling water at 30 to 35 &deg;C gives plenty of driving force for this step at 80 &deg;C. The check that matters is the hottest-day case and any product run at lower batch temperature: at a 50 &deg;C batch temperature with 33 &deg;C supply water (jacket mean about 35 &deg;C), the mean driving force is only about 15 K, so the capability falls to roughly 300 &times; 12 &times; 15 = 54 kW, below the 80 kW needed. The URS should therefore list the low-temperature product as a separate case and require chilled water or a slower dosing rate. The same table feeds the mixing requirement: at an agitator power of 0.5 kW/m&sup3; on 4.5 m&sup3;, the shaft power is about 2.3 kW, a figure to check against the vendor&rsquo;s selection with the <a href="{{ '/calculators/mixing-scale-up-calculator/' | relative_url }}">mixing scale-up calculator</a>.</p>
+  <p>So cooling water at 30 to 35 &deg;C gives plenty of driving force for this step at 80 &deg;C. The check that matters is the hottest-day case and any product run at lower batch temperature: at a 50 &deg;C batch temperature with 33 &deg;C supply water (jacket mean about 35 &deg;C), the mean driving force is only about 15 &deg;C, so the capability falls to roughly 258 &times; 12 &times; 15 &asymp; 46,400 kcal/h, below the 68,700 kcal/h needed. The URS should therefore list the low-temperature product as a separate case and require chilled water or a slower dosing rate. The same table feeds the mixing requirement: at an agitator power of 0.5 kW/m&sup3; on 4.5 m&sup3;, the shaft power is about 2.3 kW, a figure to check against the vendor&rsquo;s selection with the <a href="{{ '/calculators/mixing-scale-up-calculator/' | relative_url }}">mixing scale-up calculator</a>.</p>
   <h2 id="build">Construction, mixing, safety and cleaning <span class="lvl l2">Working level</span></h2>
   <ul>
     <li><strong>Materials and lining:</strong> stainless steel, glass-lined steel, Hastelloy or other alloy, chosen against every reagent, acid and cleaning agent, including temperature. Glass-lined vessels have thermal shock limits on jacket-to-batch temperature difference, which the URS should respect.</li>

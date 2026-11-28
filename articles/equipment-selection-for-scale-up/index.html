@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-05",
-        "dateModified": "2026-11-06"
+        "dateModified": "2026-11-28"
       },
       {
         "@type": "FAQPage",
@@ -78,7 +78,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -117,7 +117,7 @@ last_modified_at: 2026-11-06
   <div class="formula-box">
     Q<sub>avail</sub> = U &times; A<sub>wetted</sub> &times; &Delta;T<sub>jacket</sub><br>
     Q<sub>needed</sub> = (total heat released / dosing time) &times; peak factor
-    <small>U in W/m&sup2;&middot;K, A in m&sup2;, &Delta;T between batch and jacket fluid in K. The peak factor covers the fact that heat release is rarely flat. Plan so that Q<sub>needed</sub> stays below 80 % of Q<sub>avail</sub>, a margin you set yourself.</small>
+    <small>Q in kcal/h, U in kcal/h&middot;m&sup2;&middot;&deg;C, A in m&sup2;, &Delta;T between batch and jacket fluid in &deg;C. The peak factor covers the fact that heat release is rarely flat. Plan so that Q<sub>needed</sub> stays below 80 % of Q<sub>avail</sub>, a margin you set yourself.</small>
   </div>
   <p>If the check fails, the usual answers are a longer dosing time, a lower jacket temperature, a more dilute feed or a smaller batch. See <a href="{{ '/articles/heat-load-calculation/' | relative_url }}">heat load calculation</a> for the total heat.</p>
   <p><strong>Mixing.</strong> Agitator type, diameter, speed, power and baffles decide blend time, solids suspension and gas dispersion. Use the rules in <a href="{{ '/articles/mixing-scale-up/' | relative_url }}">mixing scale-up</a> and the <a href="{{ '/articles/agitator-design/' | relative_url }}">agitator design</a> article, and ask what the lab observed: does the process need a suspension, an emulsion, a fast quench, a clear dissolution?</p>
@@ -147,17 +147,17 @@ last_modified_at: 2026-11-06
     <li><strong>Safety:</strong> relief capacity for the new batch size, scrubber duty for off-gas, and hazards found in a <a href="{{ '/articles/hazop-made-practical/' | relative_url }}">HAZOP</a> of the transferred process.</li>
   </ul>
   <h2 id="example">Worked example: a fit-gap table <span class="lvl l2">Working level</span></h2>
-  <p>A made-up API intermediate is being moved from the lab to a plant. All the numbers below are illustrative, calculated for this article and not from any real product. Process needs: a 4,200 L reaction mass, a 300 MJ exotherm released while a reagent is dosed over 3 hours (with a peak 1.5 times the average), 380 kg of dry solid product, a wet cake at 25 % solvent, and a caustic wash at pH 13 and 55 &deg;C. The receiving equipment is a 6 m&sup3; glass-lined reactor (1.6 m diameter, 2:1 ellipsoidal heads), an agitated Nutsche filter dryer of 1.5 m&sup2; and a 1,000 L rotary vacuum dryer filled to no more than 60 %.</p>
+  <p>A made-up API intermediate is being moved from the lab to a plant. All the numbers below are illustrative, calculated for this article and not from any real product. Process needs: a 4,200 L reaction mass, a 71,700 kcal exotherm released while a reagent is dosed over 3 hours (with a peak 1.5 times the average), 380 kg of dry solid product, a wet cake at 25 % solvent, and a caustic wash at pH 13 and 55 &deg;C. The receiving equipment is a 6 m&sup3; glass-lined reactor (1.6 m diameter, 2:1 ellipsoidal heads), an agitated Nutsche filter dryer of 1.5 m&sup2; and a 1,000 L rotary vacuum dryer filled to no more than 60 %.</p>
   <p>The wetted jacket area at 4,200 L is 11.9 m&sup2;, or 2.8 m&sup2; per m&sup3;. A 1 L flask with 0.0155 m&sup2; of wetted wall has 15.5 m&sup2; per m&sup3;, so the plant has about 5.5 times less area per litre.</p>
 <div class="art-table-wrap"><table class="art-table"><thead><tr><th>Item</th><th>Process needs</th><th>Plant offers</th><th>Result</th></tr></thead><tbody>
 <tr><td>Working volume</td><td>4,200 L</td><td>6,000 L nominal (70 % fill)</td><td>Fit</td></tr>
-<tr><td>Heat removal at 3 h dosing</td><td>Peak 41.7 kW</td><td>44.8 kW (U 250, 11.9 m&sup2;, 15 K): peak is 93 %</td><td>Fit with a change: dose over about 3.5 h or more</td></tr>
+<tr><td>Heat removal at 3 h dosing</td><td>Peak 35,850 kcal/h</td><td>38,400 kcal/h (U 215, 11.9 m&sup2;, 15 &deg;C): peak is 93 %</td><td>Fit with a change: dose over about 3.5 h or more</td></tr>
 <tr><td>Caustic wash, pH 13, 55 &deg;C</td><td>Alkaline wetted material</td><td>Glass-lined reactor</td><td>Gap: move the wash to another vessel or change the wash</td></tr>
 <tr><td>Cake on filter</td><td>0.69 m&sup3; cake, 2.76 m&sup2; needed at 0.25 m cake height</td><td>1.5 m&sup2; (0.46 m cake if one load)</td><td>Fit with a change: two filter loads of 0.23 m each</td></tr>
 <tr><td>Wet cake into dryer</td><td>507 kg, 0.56 m&sup3; at an assumed 900 kg/m&sup3;</td><td>0.60 m&sup3; allowed fill: load is 94 %</td><td>Tight, possible gap: at the in-filter wet density (about 735 kg/m&sup3;) the load is 0.69 m&sup3;, over the allowed fill. Measure bulk density on a real sample</td></tr>
-<tr><td>Drying heat</td><td>127 kg solvent, 50.7 MJ</td><td>16.2 kW jacket: ideal minimum 0.87 h</td><td>Fit: real time is longer, confirm in a trial</td></tr>
+<tr><td>Drying heat</td><td>127 kg solvent, 12,200 kcal</td><td>13,900 kcal/h jacket: ideal minimum 0.88 h</td><td>Fit: real time is longer, confirm in a trial</td></tr>
 </tbody></table></div>
-  <p>Basis: heat release is 300 MJ over 3 h, so 27.8 kW average and 41.7 kW at peak. Available duty is 250 &times; 11.9 &times; 15 = 44.8 kW. To stay under 80 % of that, dosing must take at least 3.5 h. Assumed values: 550 kg dry solid per m&sup3; of cake, a 0.25 m cake height limit from lab tests, a wet cake bulk density of 900 kg/m&sup3;, solvent latent heat of 400 kJ/kg, and a dryer U of 120 W/m&sup2;&middot;K on 4.5 m&sup2; at 30 K.</p>
+  <p>Basis: heat release is 71,700 kcal over 3 h, so 23,900 kcal/h average and 35,850 kcal/h at peak. Available duty is 215 &times; 11.9 &times; 15 &asymp; 38,400 kcal/h. To stay under 80 % of that, dosing must take at least 3.5 h. Assumed values: 550 kg dry solid per m&sup3; of cake, a 0.25 m cake height limit from lab tests, a wet cake bulk density of 900 kg/m&sup3;, solvent latent heat of 96 kcal/kg, and a dryer U of 103 kcal/h&middot;m&sup2;&middot;&deg;C on 4.5 m&sup2; at 30 &deg;C.</p>
   <p>Three lines are not clean fits. The exotherm adds about half an hour to every batch. The caustic wash is a real gap, and the fix goes to change control. The filter works only in two loads, which doubles that step. This is the table you want in front of the team before the first plant batch.</p>
   <h2 id="decide">Existing, modified or new equipment <span class="lvl l3">Going deeper</span></h2>
   <p>Once the gaps are listed, choose how to close each one. Work from cheapest to most expensive:</p>

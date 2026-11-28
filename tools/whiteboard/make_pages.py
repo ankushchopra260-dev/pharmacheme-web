@@ -236,7 +236,7 @@ PAGES = {
         teaches=['Gas absorption', 'Scrubber liquid selection', 'Scrubber safety'],
         image='/assets/img/share/whiteboard-scrubbers.jpg',
         related=[('/calculators/packed-scrubber-calculator/', 'Packed scrubber calculator'),
-                 ('/calculators/scrubber-solution-calculator/', 'Scrubber solution calculator'),
+                 ('/calculators/packed-scrubber-calculator/', 'Scrubber solution calculator'),
                  ('/articles/scrubber-design/', 'Scrubber design')]),
     'effluent-treatment-basics': dict(
         module='effluent_treatment',

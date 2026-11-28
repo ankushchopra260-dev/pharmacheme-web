@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-04",
-        "dateModified": "2026-11-23"
+        "dateModified": "2026-11-28"
       },
       {
         "@type": "FAQPage",
@@ -70,7 +70,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-23
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -137,11 +137,11 @@ last_modified_at: 2026-11-23
   </table></div>
 
   <h2 id="temp">Temperature: faster, but at what price <span class="lvl l2">Working level</span></h2>
-  <p>A common rule of thumb says the reaction rate roughly doubles for every 10 K rise. It comes from the Arrhenius equation, and it is only a guide. For an activation energy of about 50 kJ/mol, going from 50 &deg;C to 60 &deg;C raises the rate by a factor of about 1.75. A reaction with a higher activation energy responds more strongly, and one with a lower one responds less.</p>
+  <p>A common rule of thumb says the reaction rate roughly doubles for every 10 &deg;C rise. It comes from the Arrhenius equation, and it is only a guide. For an activation energy of about 12 kcal/mol, going from 50 &deg;C to 60 &deg;C raises the rate by a factor of about 1.75. A reaction with a higher activation energy responds more strongly, and one with a lower one responds less.</p>
   <div class="formula-box">
     k = A &times; exp(&minus;E<sub>a</sub> / (R &times; T))<br>
     k<sub>2</sub> / k<sub>1</sub> = exp[ (E<sub>a</sub> / R) &times; (1/T<sub>1</sub> &minus; 1/T<sub>2</sub>) ]
-    <small>T in kelvin, R = 8.314 J/mol&middot;K. The rule of thumb is a rough guide for moderate E<sub>a</sub> near room temperature to 100 &deg;C.</small>
+    <small>T is absolute temperature (&deg;C + 273). With E<sub>a</sub> in kcal/mol, R = 0.001987 kcal/mol&middot;K (1.987 cal/mol&middot;K). The rule of thumb is a rough guide for moderate E<sub>a</sub> near room temperature to 100 &deg;C.</small>
   </div>
   <p>The limit of the rule is that <strong>side reactions have activation energies too</strong>. If an impurity-forming reaction has a higher activation energy than the main one, a hotter batch makes proportionally more of it, and selectivity falls. You gain conversion and lose yield. If it has a lower one, heating helps both. You find out by measuring impurity levels at two or three temperatures, not by guessing.</p>
   <p>Temperature has two more traps. For exothermic reversible reactions, a higher temperature <em>lowers</em> the equilibrium conversion. And in exothermic semi-batch reactions, a colder batch can <em>raise</em> accumulation. See <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">Semi-batch dosing and accumulation</a>.</p>

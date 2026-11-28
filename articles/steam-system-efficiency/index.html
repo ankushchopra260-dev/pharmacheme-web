@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-11-23"
+        "dateModified": "2026-11-28"
       },
       {
         "@type": "FAQPage",
@@ -62,7 +62,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-23
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -154,13 +154,13 @@ last_modified_at: 2026-11-23
 
   <h2 id="flash">Flash steam <span class="lvl l3">Going deeper</span></h2>
   <p>Condensate leaving a trap at 8 barg is at about 175 &deg;C. In a return line at 0.5 barg water can only exist up to about 111 &deg;C, so the extra heat boils part of it:</p>
-  <div class="formula-box">Flash fraction = (h<sub>f,high</sub> &minus; h<sub>f,low</sub>) / h<sub>fg,low</sub> = (743 &minus; 467) / 2,226 &asymp; 12 % (enthalpies in kJ/kg, from steam tables)</div>
+  <div class="formula-box">Flash fraction = (h<sub>f,high</sub> &minus; h<sub>f,low</sub>) / h<sub>fg,low</sub> = (177.5 &minus; 111.5) / 531.7 &asymp; 12 % (enthalpies in kcal/kg, from steam tables)</div>
   <p>That flash steam is ordinary low-pressure steam. If a flash vessel sends it to a low-pressure user such as a tank heater, an air heater or a deaerator, it replaces live steam. If not, it plumes from the feed tank vent, which also means the feed tank cannot be held at a high temperature.</p>
 
   <h2 id="condensate">Condensate recovery <span class="lvl l2">Working level</span></h2>
   <p>Returned condensate is hot, already treated water. Each kilogram returned saves:</p>
   <ul>
-    <li>the fuel to heat make-up water from ambient to the condensate temperature: m &times; 4.186 &times; (T<sub>c</sub> &minus; T<sub>makeup</sub>);</li>
+    <li>the fuel to heat make-up water from ambient to the condensate temperature: m &times; 1 &times; (T<sub>c</sub> &minus; T<sub>makeup</sub>) kcal, taking c<sub>p</sub> of water as 1 kcal/kg&middot;&deg;C;</li>
     <li>the treated water itself, and its softener or RO cost;</li>
     <li>chemicals and blowdown, because condensate has almost no dissolved solids.</li>
   </ul>

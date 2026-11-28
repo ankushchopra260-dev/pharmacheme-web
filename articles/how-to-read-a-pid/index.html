@@ -62,7 +62,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -175,8 +175,9 @@ last_modified_at: 2026-11-06
   <p>Instruments are drawn as circles (bubbles). The line through the middle tells you where the instrument is seen:</p>
   <ul>
     <li>No line: mounted in the field, locally.</li>
-    <li>Solid line: in the main control room panel.</li>
-    <li>Dashed line: auxiliary location, for example a local panel. A dotted line means behind the panel.</li>
+    <li>Single solid line: primary location, normally the control room, where the operator can see it.</li>
+    <li>Double solid line: auxiliary location, for example a local panel, also accessible to the operator.</li>
+    <li>Dashed line: not normally accessible to the operator, for example mounted behind a panel.</li>
     <li>A circle inside a square: a function in the DCS or PLC, shown on the operator screen.</li>
   </ul>
   <p>Inside the bubble are letters and a loop number, following ISA-5.1. The <strong>first letter</strong> is what is measured; the <strong>following letters</strong> are what the instrument does.</p>
@@ -211,7 +212,7 @@ last_modified_at: 2026-11-06
   <div class="art-note"><b>On the plant</b><p>New engineers learn a plant fastest by tracing lines with an experienced operator. It is also the cheapest HAZOP preparation there is: most surprises found in a HAZOP are things the drawing didn't show.</p></div>
 
   <h2 id="draw">Draw one yourself</h2>
-  <p>Reading gets easier once you have drawn a few. The free <a href="{{ '/design-tools/pid/' | relative_url }}">P&amp;ID drawing tool</a> has ISA instrument symbols, line numbering and a title block, and downloads PDF or DXF for AutoCAD. This 2-minute video shows the whole workflow.</p>
+  <p>Reading gets easier once you have drawn a few. The free <a href="{{ '/design-tools/pid/' | relative_url }}">P&amp;ID drawing tool</a> has ISA instrument symbols, line numbering and a title block, and downloads PDF or DXF for CAD software. This 2-minute video shows the whole workflow.</p>
   {% include yt-lite.html id="vtnKPdk7CyU" title="How to draw a P&ID with the free PharmaChemE tool" caption="Draw a reactor-to-receiver line with a pump, valve, TI and PSV, then download the drawing." %}
 
   <h2>Mistakes I see most often</h2>

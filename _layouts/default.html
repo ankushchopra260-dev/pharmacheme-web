@@ -77,11 +77,13 @@
 </script>
 </head>
 <body>
-
+<a class="skip-link" href="#main">Skip to content</a>
 {% include nav.html %}
 {% include breadcrumbs.html %}
 
+<main id="main" tabindex="-1">
 {{ content }}
+</main>
 {% include excel-offer.html %}
 {% include go-deeper.html %}
 {% unless page.url == '/' or page.noindex %}<div class="container share-row" aria-label="Share this page"><span>Share this page</span><a class="sh-wa" data-share="wa" href="#" rel="noopener">WhatsApp</a><a class="sh-li" data-share="li" href="#" rel="noopener">LinkedIn</a><button type="button" data-share="copy">Copy link</button><button type="button" data-share="native" hidden>More&hellip;</button></div>{% endunless %}

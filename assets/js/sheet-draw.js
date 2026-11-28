@@ -60,7 +60,7 @@
   <button type="button" id="sd-cad" aria-pressed="false" title="Show the command line, GRID, SNAP, ORTHO and OSNAP">CAD mode (command line)</button>
 </div>
 <div class="sd-menu" id="sd-dlmenu" hidden>
-  <button type="button" data-cmd="PDF">PDF (A3 sheet)</button><button type="button" data-cmd="DXF">DXF for AutoCAD</button><button type="button" id="sd-png">PNG image</button>
+  <button type="button" data-cmd="PDF">PDF (A3 sheet)</button><button type="button" data-cmd="DXF">DXF for CAD software</button><button type="button" id="sd-png">PNG image</button>
 </div>
 <div class="sd-pal" id="sd-pal"><input type="search" id="sd-q" placeholder="Search symbols" aria-label="Search symbols"><div id="sd-list"></div></div>
 <div class="sd-main">
@@ -363,7 +363,7 @@
     PDF: 'PDF', PLOT: 'PDF', PRINT: 'PDF', DXF: 'DXF', DXFOUT: 'DXF', SAVEAS: 'DXF', PNG: 'PNG', EXPORT: 'PNG', JPGOUT: 'PNG', PNGOUT: 'PNG', ALL: 'ALL', SELECTALL: 'ALL', HELP: 'HELP', '?': 'HELP', HOW: 'HOW', GUIDE: 'HOW', TUTORIAL: 'HOW', NEW: 'NEW', QNEW: 'NEW', REGEN: 'REGEN', RE: 'REGEN', FULL: 'FULL', CLEANSCREENON: 'FULL', FS: 'FULL' };
   const HELP = [['L', 'Line between two items (click nozzles with OSNAP on to fix the side)'], ['I name', 'Insert a symbol, e.g. I reactor, I ball, I PT'], ['T', 'Text note'], ['M', 'Move'], ['CO', 'Copy (repeat clicks for several copies, Enter to end)'], ['RO', 'Rotate the layout (equipment stays upright, lines re-route)'], ['MI', 'Mirror'], ['E', 'Erase (or press Delete)'],
     ['U / REDO', 'Undo / redo (Ctrl+Z, Ctrl+Y)'], ['Z', 'Zoom: E extents, W window, I in, O out'], ['P', 'Pan (or drag with the middle or right mouse button)'], ['LA', 'Layers on and off'], ['TB', 'Title block and sheet size'], ['ALL', 'Select everything (Ctrl+A)'],
-    ['PDF', 'Plot the sheet to PDF'], ['DXF', 'Export a DXF that opens in AutoCAD'], ['PNG', 'Export an image'], ['FULL', 'Full screen on and off'], ['HOW', 'Open the how-to-use guide'], ['F3 F7 F8 F9', 'OSNAP, GRID, ORTHO, SNAP on and off'], ['Points', 'Click, or type x,y · @dx,dy · @dist<angle · a distance along the cursor (mm, Y up)'], ['Enter / Space', 'Repeat the last command, or finish selecting']];
+    ['PDF', 'Plot the sheet to PDF'], ['DXF', 'Export a DXF that opens in CAD software'], ['PNG', 'Export an image'], ['FULL', 'Full screen on and off'], ['HOW', 'Open the how-to-use guide'], ['F3 F7 F8 F9', 'OSNAP, GRID, ORTHO, SNAP on and off'], ['Points', 'Click, or type x,y · @dx,dy · @dist<angle · a distance along the cursor (mm, Y up)'], ['Enter / Space', 'Repeat the last command, or finish selecting']];
   function say(t, cls) { hist.push([t, cls || '']); if (hist.length > 40) hist.shift(); const h = $('#sd-hist'); h.innerHTML = hist.slice(-3).map(([t2, c2]) => '<div class="' + c2 + '">' + esc(t2) + '</div>').join(''); }
   function promptT(t) { $('#sd-plabel').textContent = t; }
   function idlePrompt() { promptT(opts.cad ? 'Command:' : 'Next:'); cin.placeholder = tool === 'connect' ? (conn ? 'Click the next item, a line (tee) or empty space (bend). Esc to stop.' : 'Click the item the line starts from') : tool === 'place' ? (place.kind === 'eq' ? 'Click to place. Esc to cancel.' : place.kind === 'item' ? 'Click a line to put it there. Esc to cancel.' : 'Click equipment or a line. Esc to cancel.') : (doc.items.length ? 'Type a command (L, M, CO, RO, MI, E, Z, ?) or pick objects' : 'Pick a symbol on the left, or type I and a name'); }
@@ -455,7 +455,7 @@
     ['Add valves and instruments' + (PFD ? ' (pumps on a PFD)' : ''), 'Pick the valve, pump or instrument on the left, then click the line (or the vessel, for an instrument). Drag a valve along its line to move it.'],
     ['Edit', 'Click anything to change its tag, name or size in the card on the right. Drag to move it. <b>Move</b>, <b>Rotate</b> and <b>Delete</b> are on the toolbar; Copy and Mirror are under <b>More</b>.'],
     ['Zoom', 'Scroll or use <b>− Fit +</b> at the bottom right. Drag with the right or middle mouse button (one finger on a phone) to pan.'],
-    ['Download', 'Fill in <b>More → Title block</b>, then <b>Download</b> a PDF, a DXF for AutoCAD, or an image.'],
+    ['Download', 'Fill in <b>More → Title block</b>, then <b>Download</b> a PDF, a DXF for CAD software, or an image.'],
     ['For CAD users (optional)', 'Turn on <b>More → CAD mode</b> for GRID, SNAP, ORTHO and OSNAP buttons and the command history. Typing commands like <code>L</code>, <code>M</code>, <code>CO</code> or <code>@50,0</code> works in both modes.']];
   function howTo() { const p = $('#sd-howp'); p.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h3>How to use the ' + (PFD ? 'PFD' : 'P&amp;ID') + ' tool</h3><ol>' + HOW.map(([t, d]) => '<li><b>' + t + '.</b> ' + d + '</li>').join('') + '</ol><p class="note">Esc cancels and Ctrl+Z undoes.</p><button type="button" id="how-ok">Got it</button>';
     p.hidden = false; const close = () => { p.hidden = true; try { localStorage.setItem('pcme-cad-howto', '1'); } catch (e) { /* ignore */ } }; p.querySelector('.x').onclick = close; $('#how-ok').onclick = close; }
@@ -545,7 +545,7 @@
     if (!b) { view.x = 400; view.y = 300; view.z = 1; return; } const { x0, y0, x1, y1 } = b;
     const rw = $('#sd-card').hidden || W < 800 ? 0 : 290, Wv = W - rw; view.z = Math.max(.1, Math.min(1.5, Math.min(Wv / (x1 - x0 + 40), H / (y1 - y0 + 40)))); view.x = (x0 + x1) / 2 + rw / 2 / view.z; view.y = (y0 + y1) / 2; }
 
-  /* keyboard: typing goes to the command line, like AutoCAD (only while the pointer is over the drawing or focus is inside it) */
+  /* keyboard: typing goes to the command line, like most CAD programs (only while the pointer is over the drawing or focus is inside it) */
   let hot = false; root.addEventListener('pointerenter', () => { hot = true; }); root.addEventListener('pointerleave', () => { hot = false; });
   document.addEventListener('keydown', e => { if (!root.isConnected) return; const ae = document.activeElement || {}, inCmd = ae === cin, inRoot = root.contains(ae) || (ae === document.body && (hot || root.classList.contains('full'))),
       typing = !inCmd && (ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || (ae.tagName === 'INPUT' && !/checkbox|radio|button/.test(ae.type || '')));
@@ -598,7 +598,7 @@
       const pdf = new lib.jsPDF({ orientation: 'landscape', unit: 'mm', format: [mmW, mmH], compress: true }); pdf.setProperties({ title: doc.name || 'P&ID', creator: 'pharmacheme.in' });
       pdf.addImage(c2.toDataURL('image/png'), 'PNG', 0, 0, mmW, mmH, undefined, 'FAST'); pdf.save(fileName('pdf')); say('PDF saved (' + doc.sheet.size + ', ' + dpi + ' dpi).', 'mute'); }, err => say(err.message, 'err')); }
 
-  /* DXF (AutoCAD R12): draw the sheet through a recording context that turns canvas paths into DXF entities */
+  /* DXF (R12): draw the sheet through a recording context that turns canvas paths into DXF entities */
   function DxfRec(Hd) { this.H = Hd; this.m = [1, 0, 0, 1, 0, 0]; this.stack = []; this.paths = []; this.cur = null; this.ents = []; this.__ly = '0'; this.lineWidth = 1; this.font = '10px sans-serif'; this.textAlign = 'left'; this.textBaseline = 'alphabetic';
     this.fillStyle = '#000'; this.strokeStyle = '#000'; this.globalAlpha = 1; this.lineJoin = 'round'; this.lineCap = 'butt'; this.dash = []; this.mc = document.createElement('canvas').getContext('2d'); }
   DxfRec.prototype = {

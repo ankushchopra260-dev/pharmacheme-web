@@ -307,7 +307,7 @@ module.exports = [
       { cap: 'Product: the β-hydroxy ester, with zinc salts removed in the aqueous wash.', sp: [{ s: 'OC(c1ccccc1)CC(=O)OCC' }, { s: 'O' }], ar: [] }
     ],
     lab: [
-      { cap: 'Activate zinc dust and charge with ethyl bromoacetate in dry THF under nitrogen; the organozinc forms.', level: 0.4, color: '#dfe3df', T: 25, n2: true, stir: true },
+      { cap: 'Activate zinc dust in dry THF under nitrogen, add 5–10 % of the ethyl bromoacetate, and confirm the reaction has started (temperature rise) before dosing the rest under cooling.', level: 0.4, color: '#dfe3df', T: 25, n2: true, stir: true },
       { cap: 'Dose the aldehyde slowly at 0–10 °C.', dose: { color: '#f5f5f5', name: 'Aldehyde' }, T: 8, level: 0.6, cool: true, glow: true },
       { cap: 'Stir until the aldehyde is consumed.', T: 15, cool: true },
       { cap: 'Quench into cold aqueous ammonium chloride (reverse quench); zinc salts form a white solid.', cool: true, dose: { color: '#9a8d79', name: 'Reaction mass' }, T: 15, level: 0.85, solid: '#ffffff' },
@@ -369,8 +369,8 @@ module.exports = [
       ['Alcohol (incomplete reduction)', 'Hydrolysis of the hydrazone back toward the ketone/alcohol pathway under poor conditions. Keep the system properly basic and hot.']
     ],
     moist: { lvl: 'Low', txt: 'Some water is generated and removed during hydrazone formation; the reaction otherwise runs in a high-boiling solvent and is not sensitive to adventitious moisture in the way an organometallic step would be.' },
-    exo: { short: 'Net endothermic (needs sustained heating)', txt: 'The overall sequence requires substantial external heat; it is not a reaction that runs away on its own.' },
-    plant: ['Heat-transfer capacity at 180–200 °C is the usual plant constraint, not reagent addition rate.', 'Hydrazine waste streams need dedicated treatment.', 'Milder variants (Huang-Minlon or catalysed low-temperature versions) exist if the harsh classical conditions are a constraint.'],
+    exo: { short: 'Exothermic overall, with N₂ release at 180–200 °C', txt: 'Forming N₂ makes the overall reaction strongly exothermic (about −46 kcal/mol for acetone to propane), even though the batch needs heating to reach 180–200 °C. Hydrazine can also decompose at these temperatures. Get DSC data on the hydrazone, KOH and glycol mixture, and heat or dose in a controlled way.' },
+    plant: ['Heat-transfer capacity at 180–200 °C is the usual plant constraint, not reagent addition rate.', 'Hydrazine waste streams need dedicated treatment.', 'The Huang-Minlon procedure (diethylene glycol and KOH, distilling off water before heating to about 200 °C) is the usual plant form; lower-temperature variants exist if those conditions are a constraint.'],
     links: [['/molecules/reaction-lab/sodium-borohydride-reduction/', 'Sodium borohydride reduction (a milder carbonyl reduction)'], ['/molecules/reaction-lab/reductive-amination/', 'Reductive amination (also goes through an imine/hydrazone-like intermediate)'], ['/molecules/reaction/', 'Reaction Builder']]
   },
   {
@@ -409,7 +409,7 @@ module.exports = [
     ],
     moist: { lvl: 'High', txt: 'Water destroys the alkoxide before the enolate can form, and can also open the epoxide product on work-up. Use dry solvent and base; keep the final aqueous wash brief and mild.' },
     exo: { short: 'Moderately exothermic', txt: 'Deprotonation and the addition both release moderate heat; the ring-closure step is close to thermoneutral.' },
-    plant: ['Confirm base dryness (assay or fresh material) before each batch.', 'Glycidic esters are useful intermediates toward α,β-unsaturated esters (via decarboxylative ring-opening) in later steps.', 'Filter sodium chloride before concentrating to avoid fouling.'],
+    plant: ['Confirm base dryness (assay or fresh material) before each batch.', 'Saponification and decarboxylation of the glycidic ester give an aldehyde or ketone one carbon longer, which is the main use of the reaction.', 'Filter sodium chloride before concentrating to avoid fouling.'],
     links: [['/molecules/reaction-lab/epoxidation-with-peracid/', 'Epoxidation with a peracid (a different route to the same ring)'], ['/molecules/reaction-lab/williamson-ether-synthesis/', 'Williamson ether synthesis (the same ring-closing SN2)'], ['/molecules/reaction/', 'Reaction Builder']]
   }
 ];

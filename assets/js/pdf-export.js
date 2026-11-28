@@ -318,7 +318,7 @@
     document.querySelectorAll('.xl-bar, .ut-calc:not(.pk-calc) .ut-tools').forEach(bar => {
       if (bar.dataset.meta) return; bar.dataset.meta = 1;
       const d = document.createElement('details'); d.className = 'pce-meta';
-      d.innerHTML = '<summary>Project, tag, engineer on the PDF</summary><span><input data-pm="project" placeholder="Project" maxlength="80"><input data-pm="tag" placeholder="Tag" maxlength="40"><input data-pm="engineer" placeholder="Engineer" maxlength="60"></span>';
+      d.innerHTML = '<summary>Project, tag, engineer on the PDF</summary><span><input data-pm="project" placeholder="Project" aria-label="Project" maxlength="80"><input data-pm="tag" placeholder="Tag" aria-label="Tag" maxlength="40"><input data-pm="engineer" placeholder="Engineer" aria-label="Engineer" maxlength="60"></span>';
       d.querySelectorAll('input').forEach(i => { i.value = window.PCME_META[i.dataset.pm] || ''; i.addEventListener('input', () => { window.PCME_META[i.dataset.pm] = i.value; document.querySelectorAll('.pce-meta input[data-pm="' + i.dataset.pm + '"]').forEach(o => { if (o !== i) o.value = i.value; }); }); });
       bar.appendChild(d);
     });

@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-04",
-        "dateModified": "2026-11-06"
+        "dateModified": "2026-11-28"
       },
       {
         "@type": "FAQPage",
@@ -70,7 +70,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -108,20 +108,20 @@ last_modified_at: 2026-11-06
     Q = m &times; c<sub>p</sub> &times; &Delta;T &nbsp;&nbsp;(or m &times; &lambda; for a condensing vapour)<br>
     LMTD = (&Delta;T<sub>1</sub> &minus; &Delta;T<sub>2</sub>) / ln(&Delta;T<sub>1</sub> / &Delta;T<sub>2</sub>)<br>
     A = Q / (U &times; LMTD)
-    <small>Q in W, m in kg/s, c<sub>p</sub> in J/kg&middot;K, &lambda; latent heat in J/kg, U overall coefficient in W/m&sup2;&middot;K, A in m&sup2;. For multi-pass units, apply a correction factor to the LMTD.</small>
+    <small>Q in kcal/h, m in kg/h, c<sub>p</sub> in kcal/kg&middot;&deg;C, &lambda; latent heat in kcal/kg, U overall coefficient in kcal/h&middot;m&sup2;&middot;&deg;C, A in m&sup2;, temperatures in &deg;C. For multi-pass units, apply a correction factor to the LMTD.</small>
   </div>
   <p>The overall coefficient U depends on the two film coefficients, the wall and the fouling resistances. Typical ranges are published in handbooks such as Perry's and in Sinnott's design volume, and they are only a first estimate. The vendor will calculate U for the real geometry. Your job in the URS is to give honest fouling data, because fouling resistance can cut U sharply and decides how much surplus area is needed.</p>
   <p>You can run a quick area check yourself with the <a href="{{ '/calculators/lmtd-calculator/' | relative_url }}">LMTD calculator</a>. Ask the vendor to state the surplus area over the clean requirement, and agree a sensible figure so the unit can still perform when partly fouled, without being so large that it behaves badly at low load.</p>
   <h2 id="example">Worked example: a solvent condenser <span class="lvl l2">Working level</span></h2>
   <p>A reactor condenser must condense 150 kg/h of toluene vapour at its boiling point and subcool it slightly. All numbers below are illustrative.</p>
-<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Item</th><th>Value used</th></tr></thead><tbody><tr><td>Vapour flow</td><td>150 kg/h (0.0417 kg/s)</td></tr><tr><td>Latent heat of toluene</td><td>About 360 kJ/kg</td></tr><tr><td>Condensing temperature</td><td>110 &deg;C</td></tr><tr><td>Cooling water</td><td>Supply 30 &deg;C, return 38 &deg;C (allowable rise 8 K)</td></tr><tr><td>Assumed U</td><td>About 700 W/m&sup2;&middot;K for a clean condenser with fouled-water allowance</td></tr></tbody></table></div>
-  <p>Duty: Q = 0.0417 &times; 360,000 &asymp; 15 kW. For the 8 K water rise, the water flow is 15,000 / (4,180 &times; 8) &asymp; 0.45 kg/s, which is about 1.6 m&sup3;/h.</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Item</th><th>Value used</th></tr></thead><tbody><tr><td>Vapour flow</td><td>150 kg/h</td></tr><tr><td>Latent heat of toluene</td><td>About 86 kcal/kg</td></tr><tr><td>Condensing temperature</td><td>110 &deg;C</td></tr><tr><td>Cooling water</td><td>Supply 30 &deg;C, return 38 &deg;C (allowable rise 8 &deg;C)</td></tr><tr><td>Assumed U</td><td>About 600 kcal/h&middot;m&sup2;&middot;&deg;C for a clean condenser with fouled-water allowance</td></tr></tbody></table></div>
+  <p>Duty: Q = 150 &times; 86 = 12,900 kcal/h. For the 8 &deg;C water rise, the water flow is 12,900 / (1 &times; 8) &asymp; 1,610 kg/h, which is about 1.6 m&sup3;/h.</p>
   <div class="formula-box">
-    &Delta;T<sub>1</sub> = 110 &minus; 30 = 80 K, &nbsp;&Delta;T<sub>2</sub> = 110 &minus; 38 = 72 K<br>
-    LMTD = (80 &minus; 72) / ln(80/72) = 8 / 0.1054 &asymp; 75.9 K<br>
-    A = 15,000 / (700 &times; 75.9) &asymp; 0.28 m&sup2;
+    &Delta;T<sub>1</sub> = 110 &minus; 30 = 80 &deg;C, &nbsp;&Delta;T<sub>2</sub> = 110 &minus; 38 = 72 &deg;C<br>
+    LMTD = (80 &minus; 72) / ln(80/72) = 8 / 0.1054 &asymp; 75.9 &deg;C<br>
+    A = 12,900 / (600 &times; 75.9) &asymp; 0.28 m&sup2;
   </div>
-  <p>The clean area is tiny, so in practice the vendor will choose a standard small unit. A larger real-world concern is the hottest-day case. With a 35 &deg;C water supply and a 5 K allowed rise, the duty is the same, but the temperature margins and the water flow change. The URS should list both cases. If the vapour carries non-condensables, such as nitrogen purge, the effective coefficient drops sharply, and the vent arrangement becomes part of the requirement.</p>
+  <p>The clean area is tiny, so in practice the vendor will choose a standard small unit. A larger real-world concern is the hottest-day case. With a 35 &deg;C water supply and a 5 &deg;C allowed rise, the duty is the same, but the temperature margins and the water flow change. The URS should list both cases. If the vapour carries non-condensables, such as nitrogen purge, the effective coefficient drops sharply, and the vent arrangement becomes part of the requirement.</p>
   <p>This is also where safety enters. If tubes leak, toluene could enter the cooling water, or water could enter the reactor system. A requirement for the water side to run at a higher pressure than the process side, or for a double tube sheet with a leak detection space, is a URS entry, not a vendor choice. Choose the pressure direction by asking which cross-contamination is worse for the service: higher water pressure keeps solvent out of the water, but pushes water into the process if a tube leaks.</p>
   <h2 id="build">Construction, safety and hygiene requirements <span class="lvl l2">Working level</span></h2>
   <ul>

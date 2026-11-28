@@ -37,7 +37,7 @@ structured_data: |
       "url": "https://www.pharmacheme.in/"
     }
   }
-last_modified_at: 2026-10-21
+last_modified_at: 2026-11-28
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/simple-tools.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -62,11 +62,11 @@ last_modified_at: 2026-10-21
     <li><strong>Edit and arrange.</strong> Click anything to edit it in the card on the right. Drag a window to select several (left to right picks what is fully inside; right to left picks anything it touches), then use Move, Copy, Rotate, Mirror or Erase. Esc cancels, Ctrl+Z undoes.</li>
     <li><strong>Work precisely.</strong> Keep SNAP on for a tidy 2.5 mm grid, ORTHO for straight horizontal or vertical moves, and OSNAP to land on nozzles and bends. When a command asks for a point, type <code>@50,0</code> to go 50 mm right, or just <code>50</code> to go 50 mm the way the cursor points.</li>
     <li><strong>Move around the sheet.</strong> Scroll to zoom, drag with the right or middle mouse button to pan, and double-click empty space to see the whole drawing. The <em>−  Fit  +</em> buttons at the bottom right of the sheet zoom out, fit the drawing and zoom in.</li>
-    <li><strong>Finish and export.</strong> Press <em>Title block</em> (or type <code>TB</code>) to fill in the company, title, drawing number, revision and names, and choose A3, A2 or A1. Then press <em>PDF</em> to plot the sheet, <em>DXF</em> to open it in AutoCAD, or <em>PNG</em> for an image.</li>
+    <li><strong>Finish and export.</strong> Press <em>Title block</em> (or type <code>TB</code>) to fill in the company, title, drawing number, revision and names, and choose A3, A2 or A1. Then press <em>PDF</em> to plot the sheet, <em>DXF</em> to open it in CAD software, or <em>PNG</em> for an image.</li>
   </ol>
   <p><strong>On a phone or tablet:</strong> press <em>Full screen</em> first, tap <em>Symbols</em> to open the panel, tap to place and select, and drag with one finger to pan. Swipe the toolbar sideways to reach more buttons.</p>
   <h2 id="commands">Commands and shortcuts</h2>
-  <p>Type a command anywhere over the drawing and press Enter, as in AutoCAD. Press Enter or Space again to repeat the last command, and Esc to cancel. Right-click works as Enter.</p>
+  <p>Type a command anywhere over the drawing and press Enter, as in most CAD programs. Press Enter or Space again to repeat the last command, and Esc to cancel. Right-click works as Enter.</p>
   <div class="ut-table-wrap"><table class="ut-table">
     <tr><th>Command</th><th>What it does</th></tr>
     <tr><td><b>L</b></td><td>Line between two items. With OSNAP on, click a nozzle (yellow square) to fix the side the line leaves from.</td></tr>
@@ -77,12 +77,12 @@ last_modified_at: 2026-10-21
     <tr><td><b>Z</b></td><td>Zoom: E extents, W window, I in, O out. Double-click empty space for extents.</td></tr>
     <tr><td><b>P</b></td><td>Pan. You can also drag with the middle or right mouse button.</td></tr>
     <tr><td><b>LA</b>, <b>TB</b></td><td>Layers on and off; title block and sheet size (A3, A2, A1).</td></tr>
-    <tr><td><b>PDF</b>, <b>DXF</b>, <b>PNG</b></td><td>Plot the sheet to PDF, export a DXF that opens in AutoCAD, or save an image.</td></tr>
+    <tr><td><b>PDF</b>, <b>DXF</b>, <b>PNG</b></td><td>Plot the sheet to PDF, export a DXF that opens in CAD software, or save an image.</td></tr>
     <tr><td><b>F3 F7 F8 F9</b></td><td>OSNAP, GRID, ORTHO and SNAP on and off. Turn on <em>More → CAD mode</em> to see these as buttons in a status bar, with the command history.</td></tr>
     <tr><td><b>Points</b></td><td>Click, or type <code>x,y</code>, <code>@dx,dy</code>, <code>@distance&lt;angle</code> or just a distance along the cursor. Units are mm on the sheet, Y up.</td></tr>
   </table></div>
   <p><strong>Selecting:</strong> click an object, Shift+click to add or remove, or drag a window. Left to right selects what is fully inside; right to left (green, dashed) also selects what it touches. Ctrl+A selects everything; Ctrl+C and Ctrl+V copy and paste.</p>
-  <p><strong>DXF:</strong> the file is AutoCAD R12 format in millimetres, with layers EQUIPMENT, PROCESS, UTILITY, VALVES, INSTRUMENTS, TEXT and BORDER, so it opens in AutoCAD, DraftSight, LibreCAD and most other CAD programs. Symbols come across as lines and polylines, not blocks.</p>
+  <p><strong>DXF:</strong> the file is DXF R12 format in millimetres, with layers EQUIPMENT, PROCESS, UTILITY, VALVES, INSTRUMENTS, TEXT and BORDER, so it opens in any CAD program that reads DXF. Symbols come across as lines and polylines, not blocks.</p>
   <p>A PFD shows what the process does: the main equipment, the process streams and their flows. The <a href="/design-tools/pid/">P&amp;ID tool</a> adds the valves, instruments and utility lines.</p>
 </div>
 

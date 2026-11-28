@@ -583,7 +583,7 @@
     const v = {}; c.inputs.forEach(i => v[i.k] = i.v); v.__edited = {};
     { const st = pcmeRead('ut'); if (st && st.id === id && st.v) Object.keys(v).forEach(k => { if (st.v[k] !== undefined && st.v[k] !== null) v[k] = st.v[k]; }); if (!v.__edited || typeof v.__edited !== 'object') v.__edited = {}; }
     const autoFill = () => c.inputs.forEach(i => { if (!i.auto || v.__edited[i.k]) return; v[i.k] = i.auto(v); const f = form && form.querySelector(`[data-k="${i.k}"]`); if (f && document.activeElement !== f) f.value = isFinite(v[i.k]) ? v[i.k] : ''; });
-    el.innerHTML = `<div class="ut-card"><div class="ut-hd"><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p></div><div class="ut-body"><form class="ut-in" autocomplete="off"></form><div class="ut-out" aria-live="polite"></div></div><div class="ut-tools"><button type="button" class="ut-xl">Download PDF</button><span>${c.xl ? 'with live formulas' : 'inputs and results'}</span></div></div>`;
+    el.innerHTML = `<div class="ut-card"><div class="ut-hd"><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p></div><div class="ut-body"><form class="ut-in" autocomplete="off"></form><div class="ut-out" aria-live="polite"></div></div><div class="ut-tools"><button type="button" class="ut-xl">Download PDF</button><span>inputs and results</span></div></div>`;
     const form = el.querySelector('.ut-in'), out = el.querySelector('.ut-out'), xb = el.querySelector('.ut-xl');
     xb.addEventListener('click', () => {
       if (!window.PCME_XL) { alert('Download is not available on this page.'); return; }

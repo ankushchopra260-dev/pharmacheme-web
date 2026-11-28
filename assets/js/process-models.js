@@ -291,7 +291,7 @@
     title: 'Reaction kinetics fitting', sub: 'Fit a rate constant and activation energy to your conversion data, then predict the batch time at plant temperature',
     delay: 300,
     groups: [
-      { title: 'Your data', inputs: [{ k: 'data', label: 'One point per line: temperature (°C), time (min), conversion (%). Paste from Excel or HPLC results.', type: 'area', v: SAMPLE, rows: 9 }] },
+      { title: 'Your data', inputs: [{ k: 'data', label: 'One point per line: temperature (°C), time (min), conversion (%). Paste from a spreadsheet or HPLC results.', type: 'area', v: SAMPLE, rows: 9 }] },
       { title: 'Model', inputs: [{ k: 'model', label: 'Rate law to fit', type: 'sel', wide: true, v: '2', opts: [['1', 'First order: A → products'], ['2', 'Second order: A + B → products'], ['n', 'nth order in A (also fits the order n)']] },
         { k: 'CA0', label: 'Starting concentration of A', unit: 'mol/L', v: 1.0, show: v => v.model !== '1' }, { k: 'M', label: 'Ratio B / A at the start', unit: 'mol/mol', v: 1.2, show: v => v.model === '2' }] },
       { title: 'Prediction', inputs: [{ k: 'Tp', label: 'Plant reaction temperature', unit: '°C', v: 45 }, { k: 'Xt', label: 'Target conversion', unit: '%', v: 99 }] }],
@@ -523,7 +523,7 @@
         { k: 'rho', label: 'Solvent density', unit: 'kg/L', v: 0.789, show: v => v.sv === 'other' }] },
       { title: 'Your solubility data', show: v => v.mode === 'fit', inputs: [
         { k: 'u', label: 'Data unit', type: 'sel', wide: true, v: 'g100', opts: [['g100', 'g solute per 100 g solvent'], ['gL', 'g solute per L of solvent'], ['wt', 'wt % solute in the solution'], ['x', 'mole fraction of solute']] },
-        { k: 'data', label: 'One point per line: temperature (°C), solubility. Paste from Excel.', type: 'area', v: SOL_SAMPLE, rows: 7 },
+        { k: 'data', label: 'One point per line: temperature (°C), solubility. Paste from a spreadsheet.', type: 'area', v: SOL_SAMPLE, rows: 7 },
         { k: 'mdl', label: 'Curve to fit', type: 'sel', wide: true, v: 'apel', opts: [['vh', "van't Hoff: ln S = A + B/T"], ['apel', 'Apelblat: ln S = A + B/T + C ln T (4 or more points)'], ['poly', 'Polynomial: S = a + bT + cT²']] }] },
       { title: 'Estimate from melting point (ideal solubility)', show: v => v.mode === 'pred', inputs: [
         { k: 'tm', label: 'Melting point of the solute', unit: '°C', v: 165 },

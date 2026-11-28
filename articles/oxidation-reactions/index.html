@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-04",
-        "dateModified": "2026-11-16"
+        "dateModified": "2026-11-28"
       },
       {
         "@type": "FAQPage",
@@ -70,7 +70,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-16
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -109,14 +109,14 @@ last_modified_at: 2026-11-16
   </ul>
 
   <h2 id="h2o2">Worked example: hydrogen peroxide decomposition <span class="lvl l2">Working level</span></h2>
-  <p>Decomposition of hydrogen peroxide follows 2 H<sub>2</sub>O<sub>2</sub> &rarr; 2 H<sub>2</sub>O + O<sub>2</sub>, releasing roughly 98 kJ per mole of H<sub>2</sub>O<sub>2</sub>. The following numbers are illustrative and use typical values.</p>
+  <p>Decomposition of hydrogen peroxide follows 2 H<sub>2</sub>O<sub>2</sub> &rarr; 2 H<sub>2</sub>O + O<sub>2</sub>, releasing roughly 23.4 kcal per mole of H<sub>2</sub>O<sub>2</sub>. The following numbers are illustrative and use typical values.</p>
   <div class="formula-box">
     1 kg of 30 % H<sub>2</sub>O<sub>2</sub> contains 300 g, about 8.8 mol<br>
-    Heat released &asymp; 8.8 mol &times; 98 kJ/mol &asymp; 860 kJ<br>
+    Heat released &asymp; 8.8 mol &times; 23.4 kcal/mol &asymp; 206 kcal<br>
     Oxygen released &asymp; 4.4 mol &asymp; 108 litres at room conditions
     <small>Illustrative. Real values depend on the solution strength and temperature.</small>
   </div>
-  <p>If this heat stays in the 1 kg of solution (specific heat roughly 3.6 kJ per kg per K), the temperature would rise by well over 200 K in theory. In reality the water boils and absorbs a large part of the heat, which means steam and oxygen leave together. A single 1,000 kg charge of 30 % solution would release more than 100 cubic metres of oxygen. The vent, the headspace oxygen and the nearby solvent must be thought through before the oxidant is charged, not after.</p>
+  <p>If this heat stays in the 1 kg of solution (specific heat roughly 0.86 kcal/kg&middot;&deg;C), the temperature would rise by well over 200 &deg;C in theory. In reality the water boils and absorbs a large part of the heat, which means steam and oxygen leave together. A single 1,000 kg charge of 30 % solution would release more than 100 cubic metres of oxygen. The vent, the headspace oxygen and the nearby solvent must be thought through before the oxidant is charged, not after.</p>
 
   <h2 id="air">Air and oxygen with flammable solvents <span class="lvl l2">Working level</span></h2>
   <p>Liquid-phase oxidation with air is attractive, but vapour above a flammable solvent plus oxygen can burn. Each solvent has a <strong>limiting oxygen concentration</strong> (LOC) below which flame does not propagate. The headspace must be kept below it, with a safety margin, for example by diluting the air with nitrogen and monitoring oxygen in the vent. The numbers and the control philosophy are covered in <a href="{{ '/articles/inerting-and-loc/' | relative_url }}">Inerting and LOC</a>. The point to take away: choose the solvent and the oxygen level together, and do not scale up an air oxidation that was only run in an open flask.</p>
@@ -177,7 +177,7 @@ last_modified_at: 2026-11-16
     <a href="{{ '/articles/inerting-and-loc/' | relative_url }}">Inerting and LOC</a>
     <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">Semi-batch dosing and accumulation</a>
     <a href="{{ '/articles/how-to-read-dsc-arc-rc1-tsu/' | relative_url }}">How to read DSC, ARC and RC1</a>
-    <a href="{{ '/process-safety/chemical-mixing-hazards/' | relative_url }}">Chemical mixing hazards</a>
+    <a href="{{ '/calculators/compatibility/' | relative_url }}?tab=chemical">Chemical mixing hazards</a>
   </div>
 </div>
 <script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
