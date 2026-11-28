@@ -199,7 +199,7 @@
         rows.push(['Cycles needed', F(n, 0), ''], ['Oxygen after these cycles', F(v.c0 * Math.pow(r, n), 2), '%'], ['Nitrogen used', F(nm3, 1), 'Nm³']);
       }
       rows.push(['Nitrogen cost', '₹ ' + F((v.m === 'sweep' ? nm3 * 1.5 : nm3) * v.cost, 0), 'per inerting']);
-      return { rows, notes: [['Confirm the oxygen with an analyser. Most solvent vapours cannot burn below about 10 % O₂; plants commonly aim for 8 % or less.']] };
+      return { rows, notes: [['Confirm the oxygen with an analyser. Most solvent vapours cannot burn below about 10 % O₂ (their limiting oxygen concentration); keep at least 2 percentage points below the LOC, or 60 % of it if oxygen is not measured continuously, which is why plants commonly aim for 8 % or less.'], ['Hydrogen, carbon disulfide and carbon monoxide burn down to about 5 % O₂. For these, aim for 1–2 % O₂.', 'warn']] };
     } };
   C.n2Blanket = { title: 'Nitrogen for blanketing while emptying', sub: 'Gas needed to replace liquid pumped out of a blanketed tank',
     inputs: [{ k: 'L', label: 'Liquid pumped out', unit: 'm³/h', v: 20 }, { k: 'p', label: 'Blanket pressure', unit: 'mbarg', v: 50 }, { k: 't', label: 'Gas temperature', unit: '°C', v: 30 }, { k: 'h', label: 'Pumping hours per day', unit: 'h', v: 4 }],
@@ -395,6 +395,9 @@
       { k: 'acc', label: 'Accumulation at end of dosing (RC1)', unit: '%', v: 15 }, { k: 'Tp', label: 'Reaction temperature', unit: '°C', v: 60 }, { k: 'MTT', label: 'MTT (boiling point or limit)', unit: '°C', v: 111 },
       { k: 'U', label: 'Overall U', unit: 'kcal/h·m²·°C', v: 300 }, { k: 'A', label: 'Wetted jacket area', unit: 'm²', v: 9 }, { k: 'Tj', label: 'Coolant temperature', unit: '°C', v: 30 }, { k: 'use', label: 'Use this much of the cooling', unit: '%', v: 70 }],
     run(v) {
+      if (!(v.m > 0 && v.cp > 0 && v.Hr > 0 && v.U > 0 && v.A > 0 && v.use > 0)) return { rows: [], notes: [['Mass, cp, reaction heat, U, area and the share of cooling used must all be above zero.', 'bad']] };
+      if (!(v.acc >= 0 && v.acc <= 100)) return { rows: [], notes: [['Accumulation must be between 0 and 100 %.', 'bad']] };
+      if (!(v.Tp > v.Tj)) return { rows: [], notes: [['The coolant must be colder than the reaction temperature, or the jacket removes no heat and no dosing time is safe.', 'bad']] };
       const Q = v.m * v.Hr, cool = v.U * v.A * (v.Tp - v.Tj), usable = cool * v.use / 100, td = Q * (1 - v.acc / 100) / usable, dTad = v.Hr / v.cp, mtsr = v.Tp + v.acc / 100 * dTad;
       return { rows: [['Shortest dosing time', F(td, 1), 'h'], ['Cooling capacity', F(cool, 0), 'kcal/h'], ['Heat release at that time', F(usable, 0), 'kcal/h'], ['Adiabatic temperature rise', F(dTad, 0), '°C'], ['MTSR', F(mtsr, 0), '°C']],
         notes: [mtsr >= v.MTT ? ['MTSR is above the MTT: a cooling failure would boil the batch or exceed the limit. Lower the accumulation (dose slower or hotter, if the chemistry allows) and check the relief case.', 'bad'] : ['MTSR stays below the MTT.', 'good'],
@@ -408,7 +411,7 @@
      the orifice is sized at the highest driving head, so the flow at the start is the safe flow and it only falls after that. */
   const DOSE = { grav: 'Gravity from a head tank', n2: 'Nitrogen-pressurised vessel', pump: 'Pump with a restriction orifice' };
   function doseSafe(v) {
-    const Q = v.m * v.Hr, dTad = v.Hr / v.cp, cool = v.U * v.A * (v.Tp - v.Tj) * KJ, usable = cool * v.use / 100;   // kJ, °C, kJ/h
+    const Q = v.m * v.Hr, dTad = v.Hr / v.cp, cool = v.U * v.A * (v.Tp - v.Tj), usable = cool * v.use / 100;   // kcal, °C, kcal/h
     const accMax = Math.max(0, (v.MTT - v.Tp) / dTad * 100), acc = t => Math.min(v.acc, v.acc * v.tRC / t);
     const tM = v.acc <= accMax ? v.tRC : (accMax > 0 ? v.tRC * v.acc / accMax : Infinity);
     let t = Math.max(v.tRC, tM), tC = 0;
@@ -416,10 +419,10 @@
     t = Math.max(v.tRC, tM, tC); const gov = t - tC < 1e-4 ? 'jacket cooling' : t - tM < 1e-4 && tM > v.tRC ? 'MTSR limit' : 'RC tested time';
     return { Q, dTad, cool, usable, accMax, tM, tC, t, gov, accT: acc(t), mtsr: v.Tp + acc(t) / 100 * dTad };
   }
-  function doseOrifice(v, t) {
+  function doseOrifice(v, t, pGas) {
     const g = 9.81, rho = v.rho, Vol = v.md / rho, Qs = Vol / t / 3600, Cd = v.cd;                 // m³, m³/s
     const At = v.mode === 'pump' ? 0 : Math.PI * v.Dt * v.Dt / 4;
-    const dpGas = v.mode === 'n2' ? v.pn2 : 0, dpHead = ((v.mode === 'pump' ? v.dpo : dpGas) - (v.mode === 'pump' ? 0 : v.pr)) * 1e5 / (rho * g);
+    const dpGas = v.mode === 'n2' ? (pGas === undefined ? v.pn2 : pGas) : 0, dpHead = ((v.mode === 'pump' ? v.dpo : dpGas) - (v.mode === 'pump' ? 0 : v.pr)) * 1e5 / (rho * g);
     const H1 = v.mode === 'pump' ? dpHead : v.h1 + dpHead, drop = At > 0 ? Vol / At : 0, H2 = H1 - drop;
     if (!(H1 > 0)) return { err: 'There is no driving head at the start: the liquid cannot flow into the reactor. Raise the head, the nitrogen pressure or the pressure drop.' };
     if (v.mode !== 'pump' && v.h1 - drop < -1e-9) return { err: 'The reagent volume is more than the head tank holds above the orifice. Check the tank diameter and the starting level.' };
@@ -432,8 +435,8 @@
   }
   C.doseOrifice = { title: 'Safe addition time and restriction orifice from RC data', sub: 'Shortest safe dosing time from reaction calorimetry, then the orifice diameter that cannot dose faster',
     inputs: [
-      { k: 'm', label: 'Batch mass at end of dosing', unit: 'kg', v: 3000 }, { k: 'cp', label: 'Batch cp (RC)', unit: 'kJ/kg·°C', v: 1.8 },
-      { k: 'Hr', label: 'Reaction heat (RC), per kg of final mass', unit: 'kJ/kg', v: 260 }, { k: 'acc', label: 'Accumulation at end of dosing (RC)', unit: '%', v: 12 },
+      { k: 'm', label: 'Batch mass at end of dosing', unit: 'kg', v: 3000 }, { k: 'cp', label: 'Batch cp (RC)', unit: 'kcal/kg·°C', v: 0.43 },
+      { k: 'Hr', label: 'Reaction heat (RC), per kg of final mass', unit: 'kcal/kg', v: 62 }, { k: 'acc', label: 'Accumulation at end of dosing (RC)', unit: '%', v: 12 },
       { k: 'tRC', label: 'Dosing time in the RC run', unit: 'h', v: 2 }, { k: 'pk', label: 'Peak ÷ average heat flow (RC curve)', unit: '', v: 1.3 },
       { k: 'Tp', label: 'Process temperature', unit: '°C', v: 40 }, { k: 'MTT', label: 'MTT (boiling point or safe limit)', unit: '°C', v: 64.5 },
       { k: 'U', label: 'Overall U', unit: 'kcal/h·m²·°C', v: 250 }, { k: 'A', label: 'Wetted jacket area', unit: 'm²', v: 9 }, { k: 'Tj', label: 'Coolant temperature', unit: '°C', v: 10 },
@@ -443,15 +446,18 @@
       { k: 'Dt', label: 'Head tank inside diameter', unit: 'm', v: 1.0, show: v => v.mode !== 'pump' },
       { k: 'h1', label: 'Liquid surface above the orifice at start', unit: 'm', v: 1.8, show: v => v.mode !== 'pump' },
       { k: 'pn2', label: 'Nitrogen pad on the dosing vessel', unit: 'bar g', v: 0.5, show: v => v.mode === 'n2' },
+      { k: 'pmax', label: 'Highest pressure the dosing vessel can reach (regulator failure or relief valve set)', unit: 'bar g', v: 1.5, show: v => v.mode === 'n2' },
       { k: 'pr', label: 'Reactor pressure (vacuum as negative)', unit: 'bar g', v: 0, show: v => v.mode !== 'pump' },
-      { k: 'dpo', label: 'Pressure drop available across the orifice', unit: 'bar', v: 2, show: v => v.mode === 'pump' },
+      { k: 'dpo', label: 'Pressure drop across the orifice at pump shut-off (dead-head) pressure', unit: 'bar', v: 2, show: v => v.mode === 'pump' },
       { k: 'tuse', label: 'Addition time to design for (calculated; type to change, clear to reset)', unit: 'h', v: NaN, auto: v => { const t = doseSafe(v).t; return isFinite(t) ? +t.toFixed(2) : NaN; } },
       { k: 'cd', label: 'Discharge coefficient Cd (0.61 sharp-edged)', unit: '', v: 0.61 }],
     run(v) {
+      if (!(v.Tp > v.Tj && v.U > 0 && v.A > 0 && v.use > 0 && v.pk >= 1 && v.acc >= 0 && v.acc <= 100)) return { rows: [], notes: [['Check the inputs: the coolant must be colder than the process, U, area and the cooling share must be above zero, accumulation 0–100 % and peak ÷ average at least 1.', 'bad']] };
+      if (v.mode === 'n2' && !(v.pmax >= v.pn2)) return { rows: [], notes: [['The highest pressure the dosing vessel can reach cannot be below the normal nitrogen pad.', 'bad']] };
       if (!(v.m > 0 && v.cp > 0 && v.Hr > 0 && v.tRC > 0 && v.md > 0 && v.rho > 0 && v.cd > 0)) return { rows: [], notes: [['Masses, cp, reaction heat, RC time, density and Cd must be above zero.', 'bad']] };
       const s = doseSafe(v);
       if (!isFinite(s.t)) return { rows: [], notes: [[v.Tp >= v.MTT ? 'The process temperature is at or above the MTT.' : 'No dosing time is safe with these numbers: the cooling is zero or the MTSR limit cannot be met. Lower the process temperature, raise the cooling, or change the process.', 'bad']] };
-      const ed = !!(v.__edited && v.__edited.tuse) && v.tuse > 0, tD = ed ? v.tuse : s.t, o = doseOrifice(v, tD), notes = [];
+      const ed = !!(v.__edited && v.__edited.tuse) && v.tuse > 0, tD = ed ? v.tuse : s.t, o = doseOrifice(v, tD, v.mode === 'n2' ? v.pmax : undefined), notes = [];
       notes.push([`<b>Safe addition time ${F(s.t, 2)} h</b>, set by the ${s.gov}. Jacket limit ${F(s.tC, 2)} h; MTSR limit ${F(s.tM, 2)} h; RC tested ${F(v.tRC, 2)} h.`, 'lead']);
       if (ed && v.tuse < s.t - 0.005) notes.push([`The ${F(v.tuse, 2)} h you entered is shorter than the safe minimum of ${F(s.t, 2)} h. The orifice below would let the reagent in faster than the jacket or the MTSR allows. Do not use it.`, 'bad']);
       else if (ed && v.tuse > s.t + 0.005) notes.push([`The orifice is sized for your ${F(v.tuse, 2)} h, which is longer than the safe minimum.`, 'good']);
@@ -459,14 +465,15 @@
       if (s.accT > s.accMax) notes.push(['Accumulation is above the MTSR limit.', 'bad']);
       if (o.err) { notes.push([o.err, 'bad']); return { rows: [['Safe addition time', F(s.t, 2), 'h'], ['MTSR at that time', F(s.mtsr, 1), '°C']], notes }; }
       if (o.dr < 1) notes.push(['The orifice comes out below 1 mm: it will block. Dose with a metering pump, or reduce the head and use a larger orifice.', 'warn']);
+      if (v.mode === 'n2') notes.push([`The orifice is sized at ${F(v.pmax, 2)} bar g, the most the dosing vessel can see, so even a failed regulator cannot dose faster than the safe rate. At the normal ${F(v.pn2, 2)} bar g pad the same orifice passes less, and the addition takes longer than the time shown.`]);
       if (v.mode === 'grav' || v.mode === 'n2') notes.push([`The flow falls from ${F(o.q1, 0)} to ${F(o.q2, 0)} L/h as the level drops, so the addition takes ${F(o.tr, 2)} h with the ${F(o.dr, 1)} mm orifice: longer than the safe minimum, never faster. The rate at the start is the one that must be safe.`]);
       else notes.push(['With a pump, the orifice caps the flow if the control valve fails open or the pump runs at full speed. Check the pump curve gives at least this pressure drop at the capped flow.']);
       notes.push(['Accumulation for slower dosing is scaled from the RC run (acc × t<sub>RC</sub>/t), valid when the reaction is fast compared with dosing. Never dose faster than the RC run without a new RC test, and confirm the chosen time with RC before plant use.']);
       notes.push(['Orifice: Q = Cd·A·√(2gH), sharp-edged (Cd ≈ 0.61), line friction ignored, which errs towards a smaller orifice. Drill to the size shown, rounded down, and put a tag on it so it is never drilled out.']);
       return { rows: [['Safe addition time', F(s.t, 2), 'h']].concat(ed ? [['Addition time designed for', F(v.tuse, 2), 'h']] : []).concat([['Orifice diameter (calculated)', F(o.d, 2), 'mm'], ['Drill size (rounded down to 0.1 mm)', F(o.dr, 1), 'mm'], ['Addition time with that orifice', F(o.tr, 2), 'h'],
         ['Flow at start (maximum)', F(o.q1, 0), 'L/h'], ['Flow at end', F(o.q2, 0), 'L/h'], ['Reagent volume', F(o.Vol * 1000, 0), 'L'], ['Driving head at start', F(o.H1, 2), 'm of liquid'],
-        ['Total reaction heat', F(s.Q, 0), 'kJ'], ['Adiabatic temperature rise', F(s.dTad, 1), '°C'], ['Accumulation at that time', F(s.accT, 1), '%'], ['Largest accumulation the MTT allows', F(s.accMax, 1), '%'], ['MTSR', F(s.mtsr, 1), '°C'],
-        ['Jacket cooling capacity', F(s.cool / KJ, 0), 'kcal/h']]), notes };
+        ['Total reaction heat', F(s.Q, 0), 'kcal'], ['Adiabatic temperature rise', F(s.dTad, 1), '°C'], ['Accumulation at that time', F(s.accT, 1), '%'], ['Largest accumulation the MTT allows', F(s.accMax, 1), '%'], ['MTSR', F(s.mtsr, 1), '°C'],
+        ['Jacket cooling capacity', F(s.cool, 0), 'kcal/h']]), notes };
     } };
 
   /* ---------------- Process: agitation, properties, drying, scrubbing ---------------- */
@@ -595,7 +602,10 @@
       autoFill();
       const bad = c.inputs.filter(i => i.type !== 'sel' && !i.auto && (!i.show || i.show(v)) && !isFinite(v[i.k]));
       if (bad.length) { out.innerHTML = '<p class="ut-empty">Fill in every value to see the result.</p>'; return; }
-      const r = c.run(v);
+      const neg = c.inputs.filter(i => i.type !== 'sel' && !i.neg && (!i.show || i.show(v)) && v[i.k] < 0 && !/°C|bar ?g|mbarg/.test(i.unit || ''));
+      if (neg.length) { out.innerHTML = `<p class="ut-note bad">${esc(neg.map(i => i.label).join(', '))}: enter a value of zero or more.</p>`; return; }
+      let r; try { r = c.run(v); } catch (e) { out.innerHTML = '<p class="ut-note bad">These values give no result. Check for a zero or an out-of-range input.</p>'; return; }
+      if ((r.rows || []).some(x => /^–$|NaN|Infinity/.test(String(x[1])))) r.notes = [['Some results cannot be worked out with these values (a dash means no result). Check for a zero where a size, flow, efficiency or rate is needed.', 'bad']].concat(r.notes || []);
       const leadN = (r.notes || []).filter(n => n[1] === 'lead'); r.notes = (r.notes || []).filter(n => n[1] !== 'lead');
       out.innerHTML = leadN.map(n => `<p class="ut-note lead">${n[0]}</p>`).join('') + (r.rows.length ? `<dl class="ut-res">${r.rows.map((x, j) => `<div${j === 0 ? ' class="lead"' : ''}><dt>${esc(x[0])}</dt><dd>${esc(x[1])} <small>${esc(x[2])}</small></dd></div>`).join('')}</dl>` : '') +
         (r.notes || []).map(n => `<p class="ut-note ${n[1] || ''}">${n[0]}</p>`).join('');

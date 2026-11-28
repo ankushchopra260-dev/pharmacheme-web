@@ -99,8 +99,8 @@ function page(name) {
   const SUF = ' | PharmaChemE';
   const plain = name.replace(/\s*\([^)]*\)/g, '').trim();
   let seoTitle = '';
-  for (const n of [name, plain]) for (const mid of [' Compatibility Chart: MOC, Gaskets, Mixing', ' Compatibility Chart: MOC and Mixing', ' Compatibility Chart', ' Compatibility']) {
-    const s = n + mid + SUF; if (s.length <= 62) { seoTitle = s; break; }
+  pick: for (const n of [name, plain]) for (const mid of [' Compatibility Chart: MOC, Gaskets, Mixing', ' Compatibility Chart: MOC and Mixing', ' Compatibility Chart', ' Compatibility']) {
+    const s = n + mid + SUF; if (s.length <= 62) { seoTitle = s; break pick; }
   }
   if (!seoTitle) seoTitle = plain.slice(0, 62 - SUF.length - 14).trim() + ' Compatibility' + SUF;
 
@@ -132,7 +132,7 @@ function page(name) {
   rel = rel.slice(0, 8);
 
   const mixId = TO_CHEM[name], solv = mixId && D.MIX.BY[mixId] && D.MIX.BY[mixId][4];
-  const checker = `/calculators/compatibility/?c=${encodeURIComponent(name)}`;
+  const checker = `/calculators/compatibility/?c=${encodeURIComponent(name).replace(/'/g, '%27')}`;
   const checker2 = mixId ? `/calculators/compatibility/?tab=chemical&c=${encodeURIComponent(mixId)}` : '';
 
   const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${name} compatibility`, description: desc,

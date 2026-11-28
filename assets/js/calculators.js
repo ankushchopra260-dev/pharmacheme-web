@@ -115,15 +115,15 @@ const CHEM_COMPAT = {
   "Xylene":                           ["E","E","E","E","E","E","E","E","E","G","F","N","N","F","G","G","N","F","F","E"],
   "Benzene":                          ["E","E","E","E","E","E","E","E","E","F","F","N","N","F","G","G","N","F","F","E"],
   "Cyclohexane":                      ["E","E","E","E","E","E","E","E","E","G","G","F","F","G","G","G","N","G","G","E"],
-  "Acetone":                          ["E","E","E","E","E","E","E","E","E","N","G","N","N","F","G","N","G","F","F","E"],
+  "Acetone":                          ["E","E","E","E","E","E","E","E","E","N","G","N","N","F","G","N","G","N","N","E"],
   "Methanol":                         ["E","E","G","G","G","E","E","E","G","G","G","F","F","G","G","F","G","G","G","E"],
   "Ethanol":                          ["E","E","G","G","G","E","E","E","G","G","G","F","F","G","G","F","G","G","G","E"],
   "Isopropyl Alcohol":                ["E","E","G","G","G","E","E","E","G","G","G","F","F","G","G","F","G","G","G","E"],
-  "Methylene Chloride":               ["E","E","E","E","F","E","E","E","F","F","N","N","N","N","F","F","N","N","N","E"],
-  "Chloroform":                       ["E","E","E","E","F","E","E","E","F","F","N","N","N","N","F","F","N","N","N","E"],
+  "Methylene Chloride":               ["E","E","E","E","N","E","E","E","F","F","N","N","N","N","F","F","N","N","N","E"],
+  "Chloroform":                       ["E","E","E","E","N","E","E","E","F","F","N","N","N","N","F","F","N","N","N","E"],
   "Ethyl Acetate":                    ["E","E","G","G","G","E","E","E","F","F","G","N","N","F","F","N","G","N","F","E"],
   "Hexane":                           ["E","E","E","E","E","E","E","E","E","G","G","F","F","G","G","G","N","G","G","E"],
-  "Methyl Ethyl Ketone (MEK)":        ["E","E","G","G","G","E","E","E","G","N","F","N","N","F","G","N","G","F","F","E"],
+  "Methyl Ethyl Ketone (MEK)":        ["E","E","G","G","G","E","E","E","G","N","F","N","N","F","G","N","G","N","N","E"],
   "N,N-Dimethylformamide (DMF)":      ["E","E","G","G","F","E","E","E","F","N","F","N","N","F","F","N","F","N","F","E"],
   "Dimethyl Sulfoxide (DMSO)":        ["E","E","G","G","F","E","E","E","G","N","G","N","N","F","F","N","G","F","F","E"],
   "Tetrahydrofuran (THF)":            ["E","E","G","G","F","E","E","E","G","N","F","N","N","F","F","N","F","N","N","E"],
@@ -192,9 +192,9 @@ const CHEM_COMPAT = {
   "Isooctane":                       ["E","E","E","E","E","E","E","E","E","G","G","F","F","G","G","G","N","G","G","E"],
   "Methylcyclohexane":               ["E","E","E","E","E","E","E","E","E","G","G","F","F","G","G","G","N","G","G","E"],
   "Petroleum Ether":                 ["E","E","E","E","E","E","E","E","E","G","G","F","F","G","G","G","N","G","G","E"],
-  "Carbon Tetrachloride":            ["E","E","E","E","F","E","E","E","G","F","N","N","N","N","F","G","N","N","N","E"],
-  "1,2-Dichloroethane (EDC)":        ["E","E","E","E","F","E","E","E","F","F","N","N","N","N","F","F","N","N","N","E"],
-  "Trichloroethylene":               ["E","E","E","E","F","E","E","E","G","F","N","N","N","N","F","G","N","N","N","E"],
+  "Carbon Tetrachloride":            ["E","E","E","E","N","E","E","E","G","F","N","N","N","N","F","G","N","N","N","E"],
+  "1,2-Dichloroethane (EDC)":        ["E","E","E","E","N","E","E","E","F","F","N","N","N","N","F","F","N","N","N","E"],
+  "Trichloroethylene":               ["E","E","E","E","N","E","E","E","G","F","N","N","N","N","F","G","N","N","N","E"],
   "Tetrachloroethylene":             ["E","E","E","E","F","E","E","E","G","F","N","N","N","N","F","G","N","N","N","E"],
   "Epichlorohydrin":                 ["E","E","G","G","F","E","E","E","F","F","F","N","N","F","F","N","G","N","N","E"],
   "N,N-Dimethylacetamide (DMAc)":    ["E","E","G","G","F","E","E","E","F","N","F","N","N","F","F","N","F","N","F","E"],
@@ -220,10 +220,10 @@ const CHEM_COMPAT = {
   // Reagents added Oct 2026: only cells with a published source are filled ("" = no published rating). Sources per chemical in materials-compat.js REAGENT_SRC.
   "Phosphorus Oxychloride (POCl3)":   ["G", "G", "N", "", "N", "", "", "E", "", "G", "", "", "", "", "", "", "", "", "", ""],
   "Phosphorus Trichloride (PCl3)":    ["E", "E", "", "", "N", "", "", "E", "E", "E", "", "N", "", "", "", "E", "E", "N", "", ""],
-  "Thionyl Chloride":                 ["E", "E", "N", "", "", "", "E", "E", "", "G", "", "", "", "", "", "G", "F", "N", "", ""],
+  "Thionyl Chloride":                 ["F", "F", "N", "", "", "", "E", "E", "", "G", "", "", "", "", "", "G", "F", "N", "", ""],
   "Sulfuryl Chloride":                ["", "", "", "", "", "", "", "E", "", "", "", "", "", "", "", "", "", "", "", ""],
   "Oxalyl Chloride":                  ["", "", "", "", "", "", "", "E", "", "", "", "", "", "", "", "", "", "", "", ""],
-  "Acetyl Chloride":                  ["E", "F", "", "", "N", "", "E", "E", "", "G", "N", "F", "", "", "G", "E", "N", "N", "", ""],
+  "Acetyl Chloride":                  ["F", "F", "", "", "N", "", "E", "E", "", "G", "N", "F", "", "", "N", "E", "N", "N", "", ""],
   "Benzoyl Chloride":                 ["", "", "", "", "", "", "", "E", "", "E", "", "", "", "", "", "E", "N", "N", "", ""],
   "Aluminum Chloride (anhydrous)":    ["N", "N", "N", "", "N", "", "E", "E", "E", "E", "E", "E", "", "", "N", "E", "E", "E", "", ""],
   "Titanium Tetrachloride":           ["", "", "", "", "", "", "", "E", "", "E", "", "", "", "", "", "G", "N", "G", "", ""],
@@ -1525,7 +1525,7 @@ function srRenderStructure() {
   cases.forEach((r, i) => {
     html += `<th style="padding:8px 12px; text-align:left; border-bottom:2px solid var(--brass-dim); min-width:200px;">
       <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-        <input data-sr-label="${i}" value="${r.label}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
+        <input data-sr-label="${i}" value="${pcmeEsc(r.label)}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
         ${n > 1 ? `<button data-sr-remove="${i}" style="color:var(--rust); font-size:1rem; line-height:1; background:none; border:none; cursor:pointer;">\u2715</button>` : ""}
       </div>
       ${showBoilingPull ? `<select data-sr-pull-bp="${i}" style="width:100%; padding:4px 6px; font-size:0.7rem; background:var(--panel-raised); color:var(--muted); border:1px solid var(--grid-line); font-family:var(--f-sans); margin-bottom:4px;">${srBoilingOptionsHtml()}</select>` : ""}
@@ -1725,7 +1725,7 @@ function initSolventRecovery() {
   const st = pcmeRead("sr");
   if (st && srCases[st.sub] && Array.isArray(st.d) && st.d.length) {
     const def = { boiling: BP_DEFAULTS, heatload: HL_DEFAULTS, condenser: CD_DEFAULTS, vacuumpump: VP_DEFAULTS }[st.sub];
-    srCases[st.sub] = st.d.map((x) => Object.assign({}, def, x));
+    srCases[st.sub] = st.d.slice(0, 12).map((x) => Object.assign({}, def, pcmeClean(x, def)));
     srSubActive = st.sub;
   }
   renderAndWireSolventRecovery();
@@ -1776,9 +1776,28 @@ const pcmeEnc = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).rep
 const pcmeLink = (o) => location.origin + location.pathname + "#s=" + pcmeEnc(o);
 const pcmeRead = (k) => { try { const m = location.hash.match(/[#&]s=([A-Za-z0-9_-]+)/); if (!m) return null; const o = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, "+").replace(/_/g, "/"))))); return o && o.k === k ? o : null; } catch (e) { return null; } };
 function copyFirst(arr, defaults) { return Object.assign({}, defaults, JSON.parse(JSON.stringify(arr[0] || defaults))); }
+// escape text before it goes into HTML; shared links are untrusted input
+const pcmeEsc = (v) => String(v == null ? "" : v).replace(/[&<>"'`]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" }[c]));
+// keep only the fields the calculator knows, with the same type as its defaults
+function pcmeClean(x, defaults) {
+  const out = {};
+  if (!x || typeof x !== "object") return out;
+  const safeText = (v) => String(v).replace(/[^\w\s.,()%+\-\/#:]/g, "").slice(0, 60);
+  if ("label" in x) out.label = safeText(x.label);
+  for (const key of Object.keys(defaults)) {
+    if (!(key in x) || key === "label") continue;
+    const d = defaults[key], v = x[key];
+    if (typeof d === "number") { const n = Number(v); if (Number.isFinite(n)) out[key] = n; }
+    else if (typeof d === "string") {
+      if (d === "" || /^-?[\d.]+(e-?\d+)?$/i.test(d)) { if (v === "" || Number.isFinite(Number(v))) out[key] = v === "" ? "" : String(Number(v)); }
+      else out[key] = safeText(v);
+    } else if (typeof d === "boolean") out[key] = !!v;
+  }
+  return out;
+}
 function pcmeRestore(k, defaults, fix) {
   const st = pcmeRead(k); if (!st || !Array.isArray(st.d) || !st.d.length) return null;
-  return st.d.map((x) => Object.assign({}, defaults, x, fix ? fix(x) : {}));
+  return st.d.slice(0, 12).map((x) => { const c = pcmeClean(x, defaults); return Object.assign({}, defaults, c, fix ? fix(x || {}) : {}); });
 }
 window.PCME_CALC_LINK = function () {
   const has = (id) => !!document.getElementById(id);
@@ -2115,7 +2134,7 @@ function suRenderStructure() {
   scaleupReactors.forEach((r, i) => {
     html += `<th style="padding:8px 12px; text-align:left; border-bottom:2px solid var(--brass-dim); min-width:200px;">
       <div style="display:flex; align-items:center; gap:8px;">
-        <input data-su-label="${i}" value="${r.label}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
+        <input data-su-label="${i}" value="${pcmeEsc(r.label)}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
         ${n > 1 ? `<button data-su-remove="${i}" style="color:var(--rust); font-size:1rem; line-height:1; background:none; border:none; cursor:pointer;">✕</button>` : ""}
       </div>
     </th>`;
@@ -2528,7 +2547,7 @@ function cpRenderStructure() {
   couponReactors.forEach((r, i) => {
     html += `<th style="padding:8px 12px; text-align:left; border-bottom:2px solid var(--brass-dim); min-width:200px;">
       <div style="display:flex; align-items:center; gap:8px;">
-        <input data-cp-label="${i}" value="${r.label}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
+        <input data-cp-label="${i}" value="${pcmeEsc(r.label)}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
         ${n > 1 ? `<button data-cp-remove="${i}" style="color:var(--rust); font-size:1rem; line-height:1; background:none; border:none; cursor:pointer;">\u2715</button>` : ""}
       </div>
     </th>`;
@@ -2738,7 +2757,7 @@ function ftRenderStructure() {
   filtrationTrials.forEach((r, i) => {
     html += `<th style="padding:8px 12px; text-align:left; border-bottom:2px solid var(--brass-dim); min-width:200px;">
       <div style="display:flex; align-items:center; gap:8px;">
-        <input data-ft-label="${i}" value="${r.label}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
+        <input data-ft-label="${i}" value="${pcmeEsc(r.label)}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
         ${n > 1 ? `<button data-ft-remove="${i}" style="color:var(--rust); font-size:1rem; line-height:1; background:none; border:none; cursor:pointer;">\u2715</button>` : ""}
       </div>
     </th>`;
@@ -2846,7 +2865,7 @@ function ftRenderResults() {
 }
 
 function initFiltrationEvaluation() {
-  { const r = pcmeRestore("ft", FILTRATION_DEFAULTS, (x) => ({ readings: Array.isArray(x.readings) ? x.readings : defaultReadings(false) })); if (r) filtrationTrials = r; }
+  { const r = pcmeRestore("ft", FILTRATION_DEFAULTS, (x) => ({ readings: Array.isArray(x.readings) ? x.readings.slice(0, N_READINGS).map((r) => ({ time: String(Number((r || {}).time) || ""), volume: String(Number((r || {}).volume) || "") })) : defaultReadings(false) })); if (r) filtrationTrials = r; }
   ftRenderStructure();
   ftRenderResults();
   qs("ft-add-trial").addEventListener("click", () => {
@@ -2928,7 +2947,7 @@ function cfRenderStructure() {
   centrifugeCases.forEach((r, i) => {
     html += `<th style="padding:8px 12px; text-align:left; border-bottom:2px solid var(--brass-dim); min-width:200px;">
       <div style="display:flex; align-items:center; gap:8px;">
-        <input data-cf-label="${i}" value="${r.label}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
+        <input data-cf-label="${i}" value="${pcmeEsc(r.label)}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
         ${n > 1 ? `<button data-cf-remove="${i}" style="color:var(--rust); font-size:1rem; line-height:1; background:none; border:none; cursor:pointer;">\u2715</button>` : ""}
       </div>
     </th>`;
@@ -3085,7 +3104,7 @@ function ppRenderStructure() {
   pumpCases.forEach((r, i) => {
     html += `<th style="padding:8px 12px; text-align:left; border-bottom:2px solid var(--brass-dim); min-width:200px;">
       <div style="display:flex; align-items:center; gap:8px;">
-        <input data-pp-label="${i}" value="${r.label}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
+        <input data-pp-label="${i}" value="${pcmeEsc(r.label)}" style="padding:6px 8px; font-size:0.9rem; font-weight:700; background:transparent; color:var(--paper); border:1px solid var(--grid-line); font-family:var(--f-display); width:100%;">
         ${n > 1 ? `<button data-pp-remove="${i}" style="color:var(--rust); font-size:1rem; line-height:1; background:none; border:none; cursor:pointer;">\u2715</button>` : ""}
       </div>
     </th>`;

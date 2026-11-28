@@ -300,7 +300,7 @@
     // equipment and design questions that merely mention water or steam are not solvent questions
     if (/desuperheat|attemperat|relief|\bpsv\b|\bprv\b|safety valve|fire case|hydro ?test|control valve|\bcv\b|npsh|lmtd|cooling tower|boiler|condensate|insulation|knock ?out|separator/.test(low)) return false;
     var all = findAllSolvents(low);
-    if (all.length >= 2 && /\bvs\.?\b|versus|compar|differen|better|\bor\b|\band\b/.test(low)) { compareCard(all.slice(0, 3)); CTX.solvent = all[0]; track('guide_query', { q: q.slice(0, 60), compare: all.map(function (f) { return f.s; }).join(',') }); return true; }
+    if (all.length >= 2 && /\bvs\.?\b|versus|compar|differen|better|\bor\b|\band\b/.test(low)) { compareCard(all.slice(0, 3)); CTX.solvent = all[0]; track('guide_query', { kind: 'compare', compare: all.map(function (f) { return f.s; }).join(',') }); return true; }
     var follow = /^(and|what about|how about|same for)\b/.test(low) || low.split(/\s+/).length <= 3;
     var f = all[0] || null, askProps = PROPS.filter(function (p) { return p[0].test(low); }).map(function (p) { return p[1]; });
     if (!f) { var pm = PATH.match(/^\/solvents\/([a-z0-9-]+)\/$/); if (pm && askProps.length) f = FACTS.filter(function (x) { return x.s === pm[1]; })[0]; }
@@ -320,7 +320,7 @@
     CTX.solvent = f; if (explicit) CTX.props = props;
     var nm = f.a[f.a.length - 1];
     setChips([['Flash point', 'q:flash point of ' + nm], ['Boiling point at 100 mmHg', 'q:' + nm + ' boiling point 100 mmHg'], ['TLV and health', 'q:' + nm + ' tlv health'], ['Compare with toluene', 'q:' + nm + ' vs toluene'], ['Start over', 'restart']]);
-    track('guide_query', { q: q.slice(0, 60), solvent: f.s, props: props.join(',') });
+    track('guide_query', { kind: 'solvent', solvent: f.s, props: props.join(',') });
     return true;
   }
 
@@ -382,7 +382,7 @@
     if (vacuumAnswer(low)) return true;
     // unit conversion
     var cv = convert(low);
-    if (cv) { msg('Quick conversion:'); calcCard('Unit conversion', cv[0] + ' = ' + cv[1], [], null, '', [['Convert 1 bar to psi', 'q:1 bar to psi'], ['100 °C to °F', 'q:100 c to f']]); track('guide_calc', { type: 'convert', q: q.slice(0, 40) }); return true; }
+    if (cv) { msg('Quick conversion:'); calcCard('Unit conversion', cv[0] + ' = ' + cv[1], [], null, '', [['Convert 1 bar to psi', 'q:1 bar to psi'], ['100 °C to °F', 'q:100 c to f']]); track('guide_calc', { type: 'convert' }); return true; }
     // pump power
     if (/pump|motor kw|shaft power/.test(low)) {
       var fl = low.match(new RegExp(NUM + '\\s*(m3\\/h(?:r)?|m3\\/s|lpm|l\\/min|kl\\/h|gpm)')), hd = low.match(new RegExp(NUM + '\\s*m(?:\\s*(?:of\\s*)?(?:head|wc|lc))?(?![a-z0-9/])')) || low.match(new RegExp('head\\s*(?:of\\s*)?' + NUM));
@@ -665,9 +665,9 @@
         var dm = suggest(qq);
         if (dm.length) {
           var fixed = qq.toLowerCase(); dm.forEach(function (p) { fixed = fixed.replace(p[0], p[1]); });
-          msg('I could not find “' + esc(qq) + '”. Did you mean <b>' + esc(fixed) + '</b>?'); track('guide_unanswered', { q: qq.slice(0, 80), suggested: fixed.slice(0, 60) }); setChips([['Yes, search “' + fixed + '”', 'q:' + fixed], ['Start over', 'restart']]);
+          msg('I could not find “' + esc(qq) + '”. Did you mean <b>' + esc(fixed) + '</b>?'); track('guide_unanswered', { suggested: fixed.slice(0, 60) }); setChips([['Yes, search “' + fixed + '”', 'q:' + fixed], ['Start over', 'restart']]);
         } else if (!g.length) {
-          msg('I could not find that on the site. Try fewer or different words, or search the site with Google.'); track('guide_unanswered', { q: qq.slice(0, 80) });
+          msg('I could not find that on the site. Try fewer or different words, or search the site with Google.'); track('guide_unanswered', {});
           recs([{ t: 'Search pharmacheme.in with Google', href: 'https://www.google.com/search?q=' + encodeURIComponent('site:pharmacheme.in ' + qq), k: 'Google', d: qq }, { t: 'Custom tools for your plant', u: '/custom-solutions/', k: 'Service', d: 'Ask for a calculator built for your process' }]);
           setChips(START);
         }
@@ -682,7 +682,7 @@
         setChips(followUps(qq, r[0]));
       }
       lastQ = qq;
-      track('guide_query', { q: qq.slice(0, 60), results: r.length, top: r[0] ? r[0].u : '', def: g[0] || '', answered: r.length || g.length ? 1 : 0 });
+      track('guide_query', { kind: 'search', results: r.length, top: r[0] ? r[0].u : '', def: g[0] || '', answered: r.length || g.length ? 1 : 0 });
     });
   }
   CANNED.restart = ['Sure. What else can I help with?', START_ALL];

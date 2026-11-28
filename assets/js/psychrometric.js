@@ -115,7 +115,7 @@
     '<div class="ps-site ut-in">' + field('alt', 'Altitude above sea level', 'm', 0, 10, ' min="-400" max="5000"') + field('pr', 'Barometric pressure', 'kPa', '101.325', '0.1', ' min="50" max="110"') + '</div>' +
     '<div class="ut-body" id="ps-body"></div>' +
     '<div class="ps-chartwrap"><svg id="ps-chart" viewBox="0 0 900 520" role="img" aria-label="Psychrometric chart with the calculated state points" preserveAspectRatio="xMidYMid meet"></svg>' +
-    '<p class="ps-hint">Click anywhere on the chart to set the first state point (A). Curves are relative humidity 10 to 100 %; sloping lines are enthalpy in kJ/kg dry air.</p></div></div>';
+    '<p class="ps-hint">Click anywhere on the chart to set the first state point (A). Curves are relative humidity 10 to 100 %; sloping lines are enthalpy in kJ/kg dry air (1 kcal/kg = 4.187 kJ/kg).</p></div></div>';
 
   var panels = {
     state: '<div class="ut-in"><label class="ut-f" for="pair">Known properties <i></i><select id="pair">' + pairOpts() + '</select></label>' +
@@ -156,7 +156,7 @@
     var lines = [
       ['Dry bulb, °C', function (s) { return F(s.t, 1); }], ['Relative humidity, %', function (s) { return F(s.rh, 1); }],
       ['Humidity ratio, g/kg', function (s) { return F(s.W * 1000, 2); }], ['Dew point, °C', function (s) { return F(s.td, 1); }],
-      ['Wet bulb, °C', function (s) { return F(s.twb, 1); }], ['Enthalpy, kJ/kg', function (s) { return F(s.h, 1); }],
+      ['Wet bulb, °C', function (s) { return F(s.twb, 1); }], ['Enthalpy, kcal/kg', function (s) { return F(s.h / 4.1868, 2); }],
       ['Specific volume, m³/kg', function (s) { return F(s.v, 3); }]];
     return '<div class="ut-table-wrap"><table class="ut-table ps-table">' + th + lines.map(function (l) {
       return '<tr><td>' + l[0] + '</td>' + rows.map(function (r) { return '<td>' + l[1](r[1]) + '</td>'; }).join('') + '</tr>';
@@ -173,7 +173,7 @@
       if (r.err) html = note('bad', r.err); else {
         A = r.s;
         html = dl([['Relative humidity', F(A.rh, 1), '%'], ['Humidity ratio', F(A.W * 1000, 2), 'g/kg dry air'], ['Dew point', F(A.td, 1), '°C'], ['Wet bulb', F(A.twb, 1), '°C'],
-          ['Enthalpy', F(A.h, 1), 'kJ/kg dry air'], ['Specific volume', F(A.v, 3), 'm³/kg dry air'], ['Moist air density', F(A.rho, 3), 'kg/m³'],
+          ['Enthalpy', F(A.h / 4.1868, 2), 'kcal/kg dry air'], ['Enthalpy', F(A.h, 1), 'kJ/kg dry air'], ['Specific volume', F(A.v, 3), 'm³/kg dry air'], ['Moist air density', F(A.rho, 3), 'kg/m³'],
           ['Vapour pressure', F(A.pw, 3), 'kPa'], ['Saturation pressure at dry bulb', F(A.pws, 3), 'kPa']]);
         if (A.rh > 99.5) html += note('warn', 'The air is saturated. Any cooling will now form fog or condensate.');
       }
@@ -188,7 +188,7 @@
           else {
             B = state(o.t2, A.W, p);
             var md = o.flow / A.v, q = md * (B.h - A.h) / 3600;
-            html = dl([['Heat required', F(q, 1), 'kW'], ['Heat required', F(q * 860.4, 0), 'kcal/h'], ['Dry air mass flow', F(md, 0), 'kg/h'], ['Relative humidity after heating', F(B.rh, 1), '%']]) +
+            html = dl([['Heat required', F(q * 860.4, 0), 'kcal/h'], ['Heat required', F(q, 1), 'kW'], ['Dry air mass flow', F(md, 0), 'kg/h'], ['Relative humidity after heating', F(B.rh, 1), '%']]) +
               stateTable([['A in', A], ['B heated', B]]) +
               note('', 'Heating adds no moisture, so the humidity ratio stays the same and the relative humidity falls. The wet bulb of the heated air (' + F(B.twb, 1) + ' °C) is the temperature a freely evaporating wet surface settles at, so it is a floor for the product surface temperature during constant-rate drying.');
           }
@@ -203,7 +203,7 @@
                 if (qt <= 0 || B.W > A.W + 1e-9 && B.t < A.t) {
                   html = note('bad', qt <= 0 ? 'The leaving air has more enthalpy than the entering air, so this is not a cooling coil. Check state B.' : 'The leaving air holds more moisture than the entering air. A cooling coil cannot add moisture; lower the leaving humidity.');
                 } else {
-                  html = dl([['Total cooling load', F(qt, 1), 'kW'], ['Refrigeration', F(qt / TR, 1), 'TR'], ['Sensible load', F(qs, 1), 'kW'], ['Latent load', F(Math.max(ql, 0), 1), 'kW'],
+                  html = dl([['Total cooling load', F(qt * 860.4, 0), 'kcal/h'], ['Refrigeration', F(qt / TR, 1), 'TR'], ['Total cooling load', F(qt, 1), 'kW'], ['Sensible load', F(qs, 1), 'kW'], ['Latent load', F(Math.max(ql, 0), 1), 'kW'],
                     ['Sensible heat ratio', F(qt > 0 ? qs / qt : NaN, 2), ''], ['Condensate', F(Math.max(cond, 0), 1), 'kg/h'], ['Dry air mass flow', F(m, 0), 'kg/h']]) +
                     stateTable([['A entering', A], ['B leaving', B]]);
                   if (B.W > A.W) html += note('warn', 'No moisture is removed with these states. The coil only cools the air.');
@@ -216,7 +216,7 @@
               else {
                 var m1 = o.flow / A.v, m2 = o.flow2 / B.v;
                 M = mix(A, m1, B, m2, p);
-                html = dl([['Mixed dry bulb', F(M.t, 1), '°C'], ['Mixed relative humidity', F(M.rh, 1), '%'], ['Mixed humidity ratio', F(M.W * 1000, 2), 'g/kg'], ['Mixed enthalpy', F(M.h, 1), 'kJ/kg'],
+                html = dl([['Mixed dry bulb', F(M.t, 1), '°C'], ['Mixed relative humidity', F(M.rh, 1), '%'], ['Mixed humidity ratio', F(M.W * 1000, 2), 'g/kg'], ['Mixed enthalpy', F(M.h / 4.1868, 2), 'kcal/kg'],
                   ['Stream 1 share of dry air', F(100 * m1 / (m1 + m2), 1), '% by mass'], ['Total flow', F(o.flow + o.flow2, 0), 'm³/h (inlet conditions)']]) +
                   stateTable([['A stream 1', A], ['B stream 2', B], ['M mixed', M]]);
                 if (M.W > M.Ws * (1 + 1e-6)) html += note('bad', 'The mixture is supersaturated: it will form fog. The straight mixing line crosses the saturation curve.');

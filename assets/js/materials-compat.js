@@ -82,6 +82,10 @@
       text: "The PEEK chart rates MEK no interaction at 23 °C, slight at 100 °C and severe at 200 °C, and rates THF at 23 °C only. Check the temperature before specifying PEEK." },
     { mats: ["EPDM", "Neoprene", "Nitrile (Buna-N)"], chems: ["Hydrochloric Acid (37%)"], src: "timco",
       text: "Elastomer charts disagree on strong acids: general charts list EPDM as acid resistant, while neoprene and nitrile can degrade in concentrated or strong acids. Not recommended is kept as the cautious rating, so confirm with the seal supplier for your acid strength and temperature." },
+    { mats: ["Aluminum"], chems: ["Methylene Chloride", "Chloroform", "Carbon Tetrachloride", "1,2-Dichloroethane (EDC)", "Trichloroethylene"],
+      text: "Aluminium can react violently with chlorinated solvents, and the reaction can start after an induction period once the oxide film is broken (fine powder, scratches, heat or traces of aluminium chloride). Do not use aluminium vessels, pump parts or fittings in this service." },
+    { mats: ["SS316", "SS304"], chems: ["Acetyl Chloride", "Thionyl Chloride"],
+      text: "Stainless steel holds up only while the liquid is strictly dry. Any moisture hydrolyses it to hydrochloric acid (and SO₂ for thionyl chloride), which pits and cracks stainless steel. Use glass-lined steel, PTFE or Ni-Cr-Mo alloy where moisture can get in." },
   ];
 
   const RATING = {
@@ -190,7 +194,7 @@
     if (ev.missing.length) bits.push(`<span class="mc-why">No data for: ${ev.missing.map(esc).join(", ")}</span>`);
     if (ev.overTemp) bits.push(`<span class="mc-why mc-why-bad">${tempC} °C is above the ${ev.lim.c} °C service limit</span>`);
     const perChem = multi ? `<div class="mc-per">${ev.per.map((p) => `<span class="mc-per-item">${esc(p.chem)}: ${chip(p.code)}</span>`).join("")}</div>` : "";
-    const warns = ev.warns.map((w) => `<div class="mc-warn">⚠ ${esc(w.text)} <span class="mc-src">Source: ${srcLink(w.src)}</span></div>`).join("");
+    const warns = ev.warns.map((w) => `<div class="mc-warn">⚠ ${esc(w.text)} <span class="mc-src">${w.src ? 'Source: ' + srcLink(w.src) : ''}</span></div>`).join("");
     const coupon = ev.verdict === "F" ? `<a class="mc-coupon" href="/calculators/corrosion-coupon-calculator/">Fair: confirm with a coupon test →</a>` : "";
     const limTxt = ev.lim ? `<span class="mc-lim" title="${esc(ev.lim.quote)}">max ${ev.lim.c} °C</span>` : "";
     return `<div class="mc-row mc-v-${ev.verdict || "x"}">
@@ -230,7 +234,7 @@
   function sourcesBlock() {
     return `<details class="mc-sources"><summary>Sources for temperature limits and warnings</summary><ul>
       ${Object.entries(TEMP_LIMITS).map(([m, l]) => `<li><b>${esc(m)}</b>: max ${l.c} °C, “${esc(l.quote)}”${l.note ? ` (${esc(l.note)})` : ""}. Source: ${srcLink(l.src)}</li>`).join("")}
-      ${WARNINGS.map((w) => `<li><b>${esc(w.mats.join(", "))}</b> with ${esc(w.chems.join(", "))}: ${esc(w.text)} Source: ${srcLink(w.src)}</li>`).join("")}
+      ${WARNINGS.map((w) => `<li><b>${esc(w.mats.join(", "))}</b> with ${esc(w.chems.join(", "))}: ${esc(w.text)} ${w.src ? 'Source: ' + srcLink(w.src) : ''}</li>`).join("")}
     </ul></details>`;
   }
 
@@ -243,7 +247,7 @@
     const warns = WARNINGS.filter((w) => w.mats.includes(mat));
     let html = lim ? `<div class="mc-mat-lim">Maximum service temperature: <b>${lim.c} °C</b>, “${esc(lim.quote)}”${lim.note ? ` (${esc(lim.note)})` : ""} (${srcLink(lim.src)})</div>` : "";
     html += ["E", "G", "F", "N"].map((k) => byRating[k].length ? `<div class="mc-mat-block"><div class="mc-mat-head">${chip(k)} <span class="mc-count">${byRating[k].length}</span></div><div class="mc-mat-list">${byRating[k].map((c) => `<span class="mc-mat-chem">${esc(c)}${warns.some((w) => w.chems.includes(c)) ? " ⚠" : ""}</span>`).join("")}</div></div>` : "").join("");
-    if (warns.length) html += `<h3 class="mc-h">Warnings for ${esc(mat)}</h3>` + warns.map((w) => `<div class="mc-warn">⚠ <b>${esc(w.chems.join(", "))}:</b> ${esc(w.text)} <span class="mc-src">Source: ${srcLink(w.src)}</span></div>`).join("");
+    if (warns.length) html += `<h3 class="mc-h">Warnings for ${esc(mat)}</h3>` + warns.map((w) => `<div class="mc-warn">⚠ <b>${esc(w.chems.join(", "))}:</b> ${esc(w.text)} <span class="mc-src">${w.src ? 'Source: ' + srcLink(w.src) : ''}</span></div>`).join("");
     out.innerHTML = html;
   }
 

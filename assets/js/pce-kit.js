@@ -57,6 +57,8 @@
     function calc() {
       const bad = shown().filter(i => i.type !== 'sel' && i.type !== 'head' && i.type !== 'text' && !i.optional && !isFinite(v[i.k]));
       if (bad.length) { out.innerHTML = '<p class="ut-empty">Fill in every value to see the result.</p>'; extra.innerHTML = ''; last = null; return; }
+      const neg = shown().filter(i => i.type !== 'sel' && i.type !== 'head' && i.type !== 'text' && !i.neg && v[i.k] < 0 && !/°C|barg|bar g|kcal\/kmol|1\/°C/.test(i.unit || ''));
+      if (neg.length) { out.innerHTML = `<p class="ut-note bad">${esc(neg.map(i => i.label).join(', '))}: enter a value of zero or more.</p>`; extra.innerHTML = ''; last = null; return; }
       let r;
       try { r = c.run(v); } catch (e) { out.innerHTML = '<p class="ut-note bad">These inputs could not be solved. Check that they are physically possible.</p>'; extra.innerHTML = ''; last = null; return; }
       last = r;

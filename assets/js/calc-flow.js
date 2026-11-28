@@ -85,7 +85,7 @@
         { k: 'rho', label: 'Density', unit: 'kg/m³', v: 998, help: 'Filled from the solvent page (20 °C); correct it for hot liquids' },
         { k: 'pv', label: 'Vapour pressure at this temperature', unit: 'mmHg abs', v: 55, help: 'Filled from the Antoine constants for the chosen liquid' },
         { k: 'p', label: 'Pressure in the suction vessel', v: 0 }, { k: 'u', label: 'Pressure unit', type: 'sel', v: 'barg', opts: K.pOpts(['barg', 'bara', 'kscg', 'mmhga', 'mbara', 'kpaa']) },
-        { k: 'z', label: 'Liquid level above the pump inlet (centre line)', unit: 'm', v: 2, help: 'Use the lowest operating level; negative for a suction lift' },
+        { k: 'z', neg: true, label: 'Liquid level above the pump inlet (centre line)', unit: 'm', v: 2, help: 'Use the lowest operating level; negative for a suction lift' },
         { k: 'hf', label: 'Suction line pressure drop at design flow', unit: 'bar', v: 0.05, help: 'From the pressure drop calculator above' },
         { k: 'npshr', label: 'NPSH required by the pump (from its curve)', unit: 'm', v: 3 }
       ],

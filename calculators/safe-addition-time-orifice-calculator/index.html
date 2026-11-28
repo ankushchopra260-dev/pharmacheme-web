@@ -61,7 +61,7 @@ breadcrumbs:
     url: /calculators/
   - label: "Safe Addition Time and Restriction Orifice"
     url: /calculators/safe-addition-time-orifice-calculator/
-last_modified_at: 2026-11-03
+last_modified_at: 2026-11-28
 ---
 <link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -90,15 +90,15 @@ last_modified_at: 2026-11-03
   <p>where H is the driving head in metres of liquid. The orifice is sized at the <b>highest</b> head, so the fastest the reagent can ever flow is the safe rate:</p>
   <ul>
     <li><b>Gravity from a head tank:</b> H = liquid surface above the orifice, minus the reactor pressure as head (a vacuum adds to it). The head falls as the tank empties, so the flow slows down. The time to empty is t = (A<sub>tank</sub> / C<sub>d</sub>A<sub>orifice</sub>) &times; &radic;(2/g) &times; (&radic;H<sub>1</sub> &minus; &radic;H<sub>2</sub>).</li>
-    <li><b>Nitrogen-pressurised vessel:</b> the nitrogen pad adds a nearly constant head, so the flow falls only a little.</li>
-    <li><b>Pump with a restriction orifice:</b> the pressure drop across the orifice sets the cap on the flow if the control valve fails open or the pump runs at full speed.</li>
+    <li><b>Nitrogen-pressurised vessel:</b> the nitrogen pad adds a nearly constant head, so the flow falls only a little. If the regulator fails, the vessel sees the full nitrogen header pressure, and an orifice sized at the normal pad would pass several times the safe rate. The calculator sizes the orifice at the highest pressure the vessel can reach (header pressure or relief valve set, whichever is lower), so a failed regulator still cannot overdose.</li>
+    <li><b>Pump with a restriction orifice:</b> the pressure drop across the orifice sets the cap on the flow if the control valve fails open or the pump runs at full speed. Enter the drop at the pump&rsquo;s shut-off (dead-head) pressure, not the normal operating drop, so the cap holds in the worst case.</li>
   </ul>
 
   <h2>Worked example</h2>
-  <p>A 3,000 kg batch at c<sub>p</sub> 1.8 kJ/kg&middot;&deg;C, with reaction heat 260 kJ/kg from RC1: 7,80,000 kJ in all and an adiabatic rise of 144 &deg;C. The RC run dosed in 2 h and ended with 12 % accumulation; the heat-flow peak was 1.3 times the average. The process runs at 40 &deg;C in methanol (MTT 64.5 &deg;C), with U = 250, 9 m&sup2; and 10 &deg;C brine, using 70 % of the cooling: 47,250 kcal/h.</p>
+  <p>A 3,000 kg batch at c<sub>p</sub> 0.43 kcal/kg&middot;&deg;C, with reaction heat 62 kcal/kg from the RC run: 1,86,000 kcal in all and an adiabatic rise of 144 &deg;C. The RC run dosed in 2 h and ended with 12 % accumulation; the heat-flow peak was 1.3 times the average. The process runs at 40 &deg;C in methanol (MTT 64.5 &deg;C), with U = 250, 9 m&sup2; and 10 &deg;C brine, using 70 % of the cooling: 47,250 kcal/h.</p>
   <ol>
     <li>MTSR limit: the MTT allows at most (64.5 &minus; 40) &divide; 144 = 17 % accumulation. The RC run gave 12 %, so the 2 h RC time already meets it.</li>
-    <li>Jacket limit: at 4.87 h the accumulation falls to about 4.9 %, and 7,80,000 &times; 0.951 &times; 1.3 &divide; 1,97,800 kJ/h = <b>4.87 h</b>. The jacket governs.</li>
+    <li>Jacket limit: at 4.87 h the accumulation falls to about 4.9 %, and 1,86,000 &times; 0.951 &times; 1.3 &divide; 47,250 kcal/h = <b>4.87 h</b>. The jacket governs.</li>
     <li>600 kg of reagent at 1,100 kg/m&sup3; is 545 L, a safe flow of 112 L/h.</li>
     <li>From a 1.0 m head tank with the surface 1.8 m above the orifice: d = <b>3.3 mm</b>. The flow falls from 112 to 87 L/h as the level drops, and the addition takes about 5.5 h.</li>
   </ol>
