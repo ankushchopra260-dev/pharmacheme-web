@@ -128,6 +128,7 @@
   TEMPLATES.cryst = Object.assign({}, TEMPLATES.reactor, {
     name: 'Cooling crystallisation: dissolve, seed, cool, transfer to filter',
     mimic: 'reactor',
+    vars: TEMPLATES.reactor.vars.map(v => /^Reactor /.test(v.name) ? Object.assign({}, v, { name: v.name.replace('Reactor', 'Vessel') }) : v),
     outs: TEMPLATES.reactor.outs.filter(o => o.id !== 'DOSE').map(o => o.id === 'SOLV' ? Object.assign({}, o, { name: 'Solvent and crude charge valve' }) : o.id === 'BOT' ? Object.assign({}, o, { name: 'Bottom valve and slurry pump' }) : o),
     perm: [{ v: 'ES', op: '=', x: 0 }, { v: 'CW', op: '=', x: 1 }, { v: 'L', op: '<=', x: 5 }, { v: 'P', op: '<=', x: 0.2 }],
     steps: [
@@ -137,17 +138,19 @@
       { name: 'Heat to dissolve', on: ['N2', 'AGIT', 'HEAT'], until: [{ v: 'T', op: '>=', x: 70 }], max: 50 },
       { name: 'Hold until dissolved', on: ['N2', 'AGIT'], tc: 72, time: 20, until: [] },
       { name: 'Cool to seeding temperature', on: ['N2', 'AGIT', 'COOL'], until: [{ v: 'T', op: '<=', x: 55 }], max: 40 },
-      { name: 'Seed', on: ['N2', 'AGIT'], tc: 55, time: 2, until: [], ask: 'Add the seed crystals through the charge hole, then confirm.' },
+      { name: 'Seed', on: ['N2', 'AGIT'], tc: 55, time: 2, until: [], ask: 'Charge the seed through the solids charging port, with the nitrogen purge on and the seed container earthed, then confirm.' },
+      { name: 'Hold the seed bed', on: ['N2', 'AGIT'], tc: 55, time: 30, until: [] },
       { name: 'Cool to isolation temperature', on: ['N2', 'AGIT', 'COOL'], until: [{ v: 'T', op: '<=', x: 20 }], max: 120 },
       { name: 'Age the slurry', on: ['N2', 'AGIT'], tc: 20, time: 30, until: [] },
+      { name: 'Line up the filter', on: ['N2', 'AGIT'], tc: 20, time: 1, until: [], ask: 'Check that the filter is closed, lined up and under nitrogen, then confirm.' },
       { name: 'Transfer slurry to filter', on: ['N2', 'AGIT', 'BOT'], until: [{ v: 'L', op: '<=', x: 2 }], max: 30 }
     ],
     ils: [
       { hint: 'Make the hot water valve pass, then fail the cooling water, during the dissolution hold.', id: 'IL1', name: 'High-high temperature', when: [{ v: 'T', op: '>=', x: 85 }], off: ['HEAT'], on: ['COOL'], latch: true, why: 'Keeps the batch below the temperature at which the product starts to degrade, and below the boiling point of the solvent.' },
       { hint: 'Stick the level transmitter at the start of the charge.', id: 'IL2', name: 'High-high level', when: [{ v: 'LS', op: '=', x: 1 }], off: ['SOLV'], latch: true, why: 'Prevents overfilling into the vent line. It reads a separate level switch.' },
       { hint: 'Lose the nitrogen during cooling and leave it lost.', id: 'IL3', name: 'Oxygen above the safe limit', when: [{ v: 'O2', op: '>', x: 8 }], off: ['SOLV', 'HEAT'], on: ['N2'], onIf: [{ o: 'VENT', c: { v: 'N2S', op: '=', x: 1 } }], latch: true, after: 'Inert the vessel', why: 'Keeps a flammable atmosphere from forming above the solvent. The vent opens to purge only while the nitrogen supply is normal.' },
-      { hint: 'Fail the nitrogen regulator open after inerting.', id: 'IL4', name: 'High-high pressure', when: [{ v: 'P', op: '>=', x: 1.5 }], off: ['HEAT', 'SOLV'], offLive: ['N2'], on: ['COOL'], latch: true, why: 'Cuts the heat input and the feed and gives full cooling before the relief valve has to lift.' },
-      { hint: 'Trip the agitator during the slurry transfer.', id: 'IL5', name: 'No slurry transfer without agitation', when: [{ v: 'AG', op: '=', x: 0 }, { v: 'L', op: '>', x: 8 }], off: ['BOT'], latch: true, step: 'Transfer slurry to filter', why: 'Without agitation the crystals settle and block the bottom valve and the line to the filter.' },
+      { hint: 'Fail the nitrogen regulator open after inerting.', id: 'IL4', name: 'High-high pressure', when: [{ v: 'P', op: '>=', x: 1.5 }], off: ['HEAT', 'SOLV'], offLive: ['N2'], on: ['COOL'], latch: true, why: 'Cuts the heat input and the feed and gives full cooling before the relief valve has to lift. Nitrogen is closed until the pressure is well down, then the blanket comes back; if it stayed closed, the cooling would pull a vacuum and draw in air.' },
+      { hint: 'Trip the agitator during the slurry transfer.', id: 'IL5', name: 'No slurry transfer without agitation', when: [{ v: 'AG', op: '=', x: 0 }, { v: 'L', op: '>', x: 8 }], off: ['BOT'], latch: true, step: 'Transfer slurry to filter', why: 'Without agitation the crystals settle: the slurry going to the filter thickens and blocks the bottom valve and the line. A line left full of standing slurry can block too, so flush it with mother liquor or clean solvent before restarting the transfer.' },
       { hint: 'Run a batch to the end: it acts near the end of the transfer.', id: 'IL6', name: 'Low-low level: agitator off', when: [{ v: 'L', op: '<=', x: 6 }], off: ['AGIT'], latch: false, noHold: true, after: 'Charge solvent and crude', why: 'Stops the agitator running in a near-empty vessel, which damages the seal and the impeller.' },
       { hint: 'Press the emergency stop.', id: 'IL7', name: 'Emergency stop', when: [{ v: 'ES', op: '=', x: 1 }], off: ['SOLV', 'AGIT', 'HEAT', 'BOT'], on: ['COOL'], latch: true, why: 'Puts the feeds, motors and heating in their loss-of-power or loss-of-air state. The nitrogen blanket stays on its regulator.' }
     ],
@@ -167,18 +170,19 @@
       { id: 'LR', name: 'Receiver level', unit: '%', min: 0, max: 100 },
       { id: 'P', name: 'Still pressure', unit: 'bar g', min: -0.2, max: 1 },
       { id: 'CW', name: 'Cooling water available', unit: '', d: true },
+      { id: 'FCW', name: 'Condenser water flow', unit: '', d: true },
       { id: 'LS', name: 'Still high-high level switch (independent)', unit: '', d: true },
       { id: 'LRS', name: 'Receiver high-high level switch (independent)', unit: '', d: true },
       { id: 'ES', name: 'Emergency stop pressed', unit: '', d: true }
     ],
     outs: [
-      { id: 'FEED', name: 'Feed charge valve', role: 'feed' }, { id: 'CDW', name: 'Condenser water valve', role: 'cond' }, { id: 'HEAT', name: 'Reboiler steam valve', role: 'heat' },
+      { id: 'FEED', name: 'Feed charge valve', role: 'feed' }, { id: 'CDW', name: 'Condenser water valve', role: 'cond' }, { id: 'HEAT', name: 'Jacket steam valve', role: 'heat' },
       { id: 'TAKE', name: 'Distillate take-off valve', role: 'take' }, { id: 'COOL', name: 'Jacket cooling valve', role: 'cool' }, { id: 'BOT', name: 'Residue drain valve', role: 'drain' }
     ],
     perm: [{ v: 'ES', op: '=', x: 0 }, { v: 'CW', op: '=', x: 1 }, { v: 'L', op: '<=', x: 5 }, { v: 'LR', op: '<=', x: 50 }],
     steps: [
       { name: 'Charge feed', on: ['FEED'], until: [{ v: 'L', op: '>=', x: 60 }], max: 30 },
-      { name: 'Start condenser water', on: ['CDW'], until: [{ v: 'CW', op: '=', x: 1 }], time: 1, max: 3 },
+      { name: 'Start condenser water', on: ['CDW'], until: [{ v: 'FCW', op: '=', x: 1 }], time: 1, max: 3 },
       { name: 'Heat to boiling', on: ['CDW', 'HEAT'], until: [{ v: 'TH', op: '>=', x: 60 }], max: 60 },
       { name: 'Total reflux', on: ['CDW', 'HEAT'], time: 15, until: [] },
       { name: 'Take off the light cut', on: ['CDW', 'HEAT', 'TAKE'], until: [{ v: 'TH', op: '>=', x: 80 }], max: 90 },
@@ -186,24 +190,25 @@
       { name: 'Drain the residue', on: ['BOT'], until: [{ v: 'L', op: '<=', x: 3 }], max: 30 }
     ],
     ils: [
-      { hint: 'Fail the cooling water while the still is boiling.', id: 'IL1', name: 'Condenser water lost while heating', when: [{ v: 'CW', op: '=', x: 0 }], off: ['HEAT'], latch: true, after: 'Start condenser water', before: 'Cool the still', why: 'Without condenser water the vapour is not condensed: it pressurises the still and goes out of the vent. Steam is shut off at once.' },
-      { hint: 'Bypass IL1, then fail the cooling water while the still is boiling.', id: 'IL2', name: 'High still pressure', when: [{ v: 'P', op: '>=', x: 0.3 }], off: ['HEAT', 'FEED'], on: ['COOL'], latch: true, why: 'A second, independent protection for the same cause: rising pressure means vapour is not being condensed. It stops the heat before the relief valve lifts.' },
-      { hint: 'Stick the head temperature sensor during the take-off: the cut never ends and the still boils down.', id: 'IL3', name: 'Low-low still level while heating', when: [{ v: 'L', op: '<=', x: 12 }], off: ['HEAT'], latch: true, after: 'Charge feed', before: 'Cool the still', why: 'Heating a near-empty still overheats the residue on the hot wall, which can decompose it.' },
-      { hint: 'Bypass IL3 and stick the head temperature sensor during the take-off: the still boils dry.', id: 'IL4', name: 'High-high still temperature', when: [{ v: 'T', op: '>=', x: 130 }], off: ['HEAT'], on: ['COOL'], latch: true, why: 'Keeps the residue below the onset temperature found by DSC. In normal running the still cannot pass the boiling point of the heavy component.' },
-      { hint: 'Fill the receiver part way during the take-off.', id: 'IL5', name: 'High-high receiver level', when: [{ v: 'LRS', op: '=', x: 1 }], off: ['TAKE'], latch: true, why: 'Closes the take-off so the column falls back to total reflux instead of overfilling the receiver into its vent. It uses a separate level switch.' },
+      { hint: 'Fail the cooling water while the still is boiling.', id: 'IL1', name: 'Condenser water flow low while heating', when: [{ v: 'FCW', op: '=', x: 0 }], off: ['HEAT'], latch: true, after: 'Start condenser water', before: 'Cool the still', why: 'Without condenser water the vapour is not condensed: it pressurises the still and goes out of the vent. Steam is shut off at once, but the still keeps boiling for a few minutes on the heat stored in the jacket and the liquid, so the vent and relief path must take that. A flow switch after the condenser water valve also catches the valve failing shut, which a supply signal would not.' },
+      { hint: 'Bypass IL1, then fail the cooling water while the still is boiling.', id: 'IL2', name: 'High still pressure', when: [{ v: 'P', op: '>=', x: 0.3 }], off: ['HEAT', 'FEED'], on: ['CDW'], latch: true, why: 'A second, independent protection for the same cause: rising pressure means vapour is not being condensed, whatever the reason (water lost, condenser valve shut, vent blocked). It cuts the steam and drives the condenser water valve open before the relief valve lifts. If the cooling water itself has failed, only cutting the steam helps.' },
+      { hint: 'Stick the head temperature sensor during the take-off: the cut never ends and the still boils down.', id: 'IL3', name: 'Low-low still level while heating', when: [{ v: 'L', op: '<=', x: 12 }], off: ['HEAT'], latch: true, after: 'Charge feed', before: 'Cool the still', why: 'Keeps the heated surface covered. Boiling a still down onto a hot wall overheats the residue, which can decompose it; set it at the top of the lowest heated jacket zone. It reads the same level transmitter as the sequence, so IL4 on still temperature is the independent back-up if that transmitter sticks.' },
+      { hint: 'Bypass IL3 and stick the head temperature sensor during the take-off: the still boils dry.', id: 'IL4', name: 'High-high still temperature', when: [{ v: 'T', op: '>=', x: 130 }], off: ['HEAT'], on: ['CDW'], latch: true, why: 'Keeps the residue well below the temperature at which it starts to decompose. The setting comes from thermal stability tests (DSC, ARC) with a margin, not from the DSC onset itself. While liquid is boiling the still stays at its boiling point; only as it boils dry can it climb towards the steam temperature, so a steam pressure whose saturation temperature is below the safe limit is the simplest protection of all.' },
+      { hint: 'Fill the receiver part way during the take-off.', id: 'IL5', name: 'High-high receiver level', when: [{ v: 'LRS', op: '=', x: 1 }], off: ['TAKE'], latch: true, why: 'Closes the take-off so the column falls back to total reflux instead of overfilling the receiver into its vent. It uses a separate level switch. The steam stays on, so the batch can carry on once the receiver has been emptied.' },
       { hint: 'Stick the still level transmitter at the start of the charge.', id: 'IL6', name: 'High-high still level', when: [{ v: 'LS', op: '=', x: 1 }], off: ['FEED'], latch: true, why: 'Stops the feed before the still overfills into the column. It reads a separate level switch, not the transmitter the sequence uses.' },
-      { hint: 'Press the emergency stop.', id: 'IL7', name: 'Emergency stop', when: [{ v: 'ES', op: '=', x: 1 }], off: ['FEED', 'HEAT', 'TAKE', 'BOT'], on: ['COOL'], latch: true, why: 'Steam off, feeds and drains closed, jacket cooling open: the same state as on loss of power or air. Condenser water stays on.' }
+      { hint: 'Press the emergency stop.', id: 'IL7', name: 'Emergency stop', when: [{ v: 'ES', op: '=', x: 1 }], off: ['FEED', 'HEAT', 'TAKE', 'BOT'], on: ['CDW'], latch: true, why: 'Steam off, feed, take-off and drain closed, condenser water open: the same state as on loss of power or air. The condenser keeps condensing what the hot still goes on boiling off. Jacket cooling is not opened automatically: cooling water let into a jacket full of steam and condensate causes water hammer, so the jacket is drained first.' }
     ],
-    faults: [{ id: 'cw', name: 'Cooling water fails' }, { id: 'heat', name: 'Steam valve passing' }, { id: 'lt', name: 'Still level transmitter stuck' }, { id: 'tstuck', name: 'Head temperature sensor stuck' }, { id: 'rfull', name: 'Receiver filled part way by another transfer' }, { id: 'es', name: 'Press emergency stop' }],
+    faults: [{ id: 'cw', name: 'Cooling water fails' }, { id: 'cdw', name: 'Condenser water valve fails closed' }, { id: 'heat', name: 'Steam valve passing' }, { id: 'lt', name: 'Still level transmitter stuck' }, { id: 'tstuck', name: 'Head temperature sensor stuck' }, { id: 'rfull', name: 'Receiver filled part way by another transfer' }, { id: 'es', name: 'Press emergency stop' }],
     holdOff: ['FEED', 'TAKE', 'BOT'],
-    safe: 'Every output goes to its safe state on loss of power or air: steam closes, feed, take-off and drain close, jacket cooling and condenser water open.',
-    init: () => ({ L: 0, Ltrue: 0, T: 25, TH: 25, THtrue: 25, LR: 10, P: 0.02, CW: 1, LS: 0, LRS: 0, ES: 0, xl: 0.6 }),
+    safe: 'Every output goes to its safe state on loss of power or air: steam, feed, take-off and drain close, and condenser water opens. Jacket cooling fails closed; the operator brings it in once the jacket has been drained of condensate.',
+    init: () => ({ L: 0, Ltrue: 0, T: 25, TH: 25, THtrue: 25, LR: 10, P: 0.02, CW: 1, FCW: 0, LS: 0, LRS: 0, ES: 0, xl: 0.6 }),
     step(s, o, f) {
       const L0 = s.Ltrue;
       if (o.FEED) { s.Ltrue = Math.min(100, s.Ltrue + 3); s.xl = (s.xl * L0 + 0.6 * (s.Ltrue - L0)) / Math.max(1e-6, s.Ltrue); }
       if (o.BOT) s.Ltrue = Math.max(0, s.Ltrue - 4);
       if (s.Ltrue < 0.5) s.xl = 0.6;
       s.CW = f.cw ? 0 : 1;
+      s.FCW = o.CDW && !f.cw && !f.cdw ? 1 : 0;
       if (f.rfull && !s.rdone) { s.LR = Math.min(100, s.LR + 60); s.rdone = 1; }
       const tb = 65 + 45 * (1 - s.xl);                                  // bubble point falls with the light fraction
       const heat = o.HEAT || f.heat ? (s.Ltrue > 3 ? 1.6 : 4) : 0;
@@ -212,7 +217,7 @@
       let V = 0;
       if (s.Ltrue > 1 && s.T > tb) { V = (s.T - tb) * 0.9; s.T = tb; }
       s.T = Math.min(s.T, 250);
-      const cond = o.CDW && s.CW;
+      const cond = o.CDW && s.CW && !f.cdw;
       if (V > 0) {
         const y = Math.min(1, s.xl * 1.6);
         s.THtrue += (65 + 45 * (1 - y) - s.THtrue) * 0.5;
@@ -347,7 +352,8 @@
       if (il.noHold) L.push('     This is a protective action only; it does not hold the sequence. When it clears, the motor runs again only when a step asks for it.');
       L.push('     Reason: ' + il.why);
     });
-    if (tpl.ils.some(il => il.offLive) && tpl.ils.some(il => il.on && il.on.length)) L.push('   Where two interlocks act on the same output in opposite ways, close or stop wins (for example, IL5 closing the nitrogen overrides IL4 opening it).');
+    const offIL = tpl.ils.find(il => il.offLive && !cfg.disabled[il.id]), onIL = offIL && tpl.ils.find(il => il !== offIL && !cfg.disabled[il.id] && (il.on || []).some(o => offIL.offLive.includes(o)));
+    if (offIL && onIL) L.push('   Where two interlocks act on the same output in opposite ways, close or stop wins (for example, ' + offIL.id + ' closing the ' + outName(tpl, offIL.offLive[0]).toLowerCase() + ' overrides ' + onIL.id + ' opening it).');
     L.push('');
     L.push('4. On any interlock that holds the sequence (all except protective actions), or on a step overrun, the sequence holds in its current step. On hold, ' + (tpl.holdOff || []).map(o => outName(tpl, o)).join(', ') + ' are closed or stopped; the other outputs of the step stay as they are. After the cause is cleared and the interlock reset, the operator resumes the sequence. Resuming restarts the step timer.');
     L.push('5. ' + tpl.safe);
@@ -420,19 +426,21 @@
     const sname = (s, i) => 'Step ' + (i + 1) + ' "' + s.name + '"';
     const tVar = tpl.vars.find(v => v.id === 'T');
     if (!tpl.steps.length) { add('bad', 'The sequence has no steps. Add one.'); return out; }
-    if (!tpl.perm.length) add('warn', 'There are no start permissives. At least check that the emergency stop is healthy and the vessel is in the expected state before starting.');
+    if (!tpl.perm.length) add('warn', 'There are no start permissives. At least check that the emergency stop is reset and the vessel is in the state the first step expects.');
     if (!tpl.ils.some(il => il.when.some(c => c.v === 'ES'))) add('warn', 'No emergency stop interlock. Add one that puts every output in its loss-of-power state.');
-    tpl.ils.forEach(il => { if (cfg.disabled[il.id]) add('warn', il.id + ' ' + il.name + ' is bypassed. On a plant that needs a permit, a time limit and a name in the bypass register.'); });
+    tpl.ils.forEach(il => { if (cfg.disabled[il.id]) add('warn', il.id + ' ' + il.name + ' is bypassed. On a plant, a bypass needs a permit, a time limit and an entry in the bypass register.'); });
     tpl.ils.forEach(il => { if (!(il.off || []).length && !(il.on || []).length && !(il.offLive || []).length && !(il.onIf || []).length) add('bad', il.id + ' ' + il.name + ' has no action: it trips but does nothing. Choose the outputs it closes or opens.'); });
-    tpl.ils.forEach(il => { if (!il.latch && !il.noHold && il.when.some(c => ['T', 'P', 'ES', 'O2'].includes(c.v))) add('warn', il.id + ' ' + il.name + ' does not latch. Trips on temperature, pressure, oxygen and the emergency stop should latch, so someone looks before the batch carries on.'); });
-    tpl.ils.forEach(il => { if (il.step && !tpl.steps.some(s => s.name === il.step)) add('bad', il.id + ' is set to act in step "' + il.step + '", which no longer exists. It will never act.'); });
+    tpl.ils.forEach(il => { if (!il.latch && !il.noHold && il.when.some(c => ['T', 'P', 'ES', 'O2', 'LS', 'LRS'].includes(c.v))) add('warn', il.id + ' ' + il.name + ' does not latch. Trips on temperature, pressure, oxygen, high-high level and the emergency stop should latch, so someone finds the cause before the batch carries on.'); });
+    tpl.ils.forEach(il => ['step', 'after', 'before'].forEach(k => { if (il[k] && !tpl.steps.some(s => s.name === il[k])) add('bad', il.id + ' refers to step "' + il[k] + '", which no longer exists. ' + ({ step: 'It will never act.', after: 'It now acts from the first step.', before: 'It now acts to the end of the sequence.' })[k]); }));
     tpl.steps.forEach((s, i) => {
       const waits = s.until.length > 0;
       if (waits && !s.max) add('warn', sname(s, i) + ' waits for ' + s.until.map(c => condText(tpl, c)).join(' and ') + ' with no time limit. Add an overrun time, so a failed instrument holds the sequence instead of letting the step run for ever.');
       if (!waits && !s.time && !s.ask) add('info', sname(s, i) + ' moves on at once. That is fine for a line-up step; otherwise add a condition or a minimum time.');
       if (!s.on.length && s.tc == null && !s.ask) add('info', sname(s, i) + ' turns nothing on.');
-      if (s.until.some(c => c.v === 'AG' || c.v === 'CW') && !s.time) add('info', sname(s, i) + ' moves on as soon as the run feedback is seen. A minimum time of a minute or so lets the feedback settle.');
-      s.on.forEach(o => {
+      if (s.until.some(c => c.v === 'AG' || c.v === 'CW' || c.v === 'FCW') && !s.time) add('info', sname(s, i) + ' moves on as soon as the signal is seen. A minimum time of a minute or so lets it settle.');
+      const outsOn = s.on.concat(s.tc != null && tpl.outs.some(x => x.id === 'HEAT') && !s.on.includes('HEAT') ? ['HEAT'] : []);
+      if (s.on.some(o => role(o) === 'heat') && s.on.some(o => role(o) === 'cool')) add('bad', sname(s, i) + ' turns on heating and cooling together.');
+      outsOn.forEach(o => {
         const r = role(o), stops = il => (il.off || []).includes(o) && (!il.step || il.step === s.name);
         if (r === 'heat' && tVar && !live.some(il => stops(il) && il.when.some(c => c.v === 'T' && (c.op === '>=' || c.op === '>'))))
           add('bad', sname(s, i) + ' heats with ' + outName(tpl, o) + ', but no interlock closes it on high temperature.');
@@ -468,7 +476,10 @@
         if (!inWin(il, i)) return;
         const hi = c.op === '>=' || c.op === '>';
         const tgt = s.until.filter(u => u.v === c.v).map(u => u.x).concat(c.v === 'T' && s.tc != null ? [s.tc] : []);
-        tgt.forEach(x => { if (hi ? x >= c.x : x <= c.x) add('bad', il.id + ' trips at ' + condText(tpl, c) + ', but ' + sname(s, i) + ' runs to ' + x + ' ' + v.unit + '. It will trip in every batch.'); });
+        tgt.forEach(x => {
+          if (hi ? x >= c.x : x <= c.x) add('bad', il.id + ' trips at ' + condText(tpl, c) + ', but ' + sname(s, i) + ' runs to ' + x + ' ' + v.unit + '. It will trip in every batch.');
+          else if (Math.abs(x - c.x) < 0.03 * (v.max - v.min)) add('warn', il.id + ' trips at ' + condText(tpl, c) + ', only ' + +Math.abs(x - c.x).toFixed(2) + ' ' + v.unit + ' from the ' + x + ' ' + v.unit + ' that ' + sname(s, i) + ' runs to. Normal overshoot may trip it.');
+        });
       });
     }));
     // same transmitter for the sequence and its high-high protection
@@ -672,6 +683,10 @@
   // ---- coach: what to do next, and the logic review ----
   function holders() { return tpl.ils.filter(il => !il.noHold && !cfg.disabled[il.id] && (run.latched[il.id] || (run.liveOn || {})[il.id])); }
   function nextIL() { return tpl.ils.find(il => !cfg.disabled[il.id] && !run.proven[il.id]); }
+  function allProvenText() {
+    const byp = tpl.ils.filter(il => cfg.disabled[il.id] && !run.proven[il.id]);
+    return byp.length ? 'Every interlock in service is proven. ' + byp.map(il => il.id).join(', ') + (byp.length > 1 ? ' are' : ' is') + ' bypassed and not proven: put ' + (byp.length > 1 ? 'them' : 'it') + ' back in service and prove ' + (byp.length > 1 ? 'them' : 'it') + ' before you call the test complete.' : 'Every interlock is proven.';
+  }
   function ilTip(il) { return il.hint || ('Inject a fault that makes ' + il.when.map(c => L.condText(tpl, c)).join(' and ') + ' true, or move its setting so the batch reaches it.'); }
   function coach() {
     const st = run.state, rev = L.review(tpl, cfg), nb = rev.filter(x => x.lvl === 'bad').length, nw = rev.filter(x => x.lvl === 'warn').length;
@@ -680,26 +695,30 @@
     let h = '';
     if (st === 'idle') {
       const bad = L.permOk(run).filter(p => !p.ok);
-      if (bad.length) h = '<p><b>Start is blocked.</b> Not met: ' + esc(bad.map(p => L.condText(tpl, p.c)).join('; ')) + '. ' + (faults.length ? 'Clear the faults first.' : 'Change the permissive in the editor below if your process allows it.') + '</p>';
+      const trip = tpl.ils.filter(il => run.latched[il.id] || (!cfg.disabled[il.id] && !il.step && !il.after && L.all(run.s, il.when)));
+      if (trip.length && !bad.length) h = '<p><b>Start is blocked by ' + esc(trip.map(il => il.id + ' ' + il.name).join(', ')) + '.</b> Its trip condition is true before the batch has begun. Make it act in one step only, or change its setting.</p>';
+      else if (bad.length) h = '<p><b>Start is blocked.</b> Not met: ' + esc(bad.map(p => L.condText(tpl, p.c)).join('; ')) + '. ' + (faults.length ? 'Clear the faults first.' : 'Change the permissive in the editor below if your process allows it.') + '</p>';
       else if (nb) h = '<p><b>The logic review found ' + nb + ' problem' + (nb > 1 ? 's' : '') + '.</b> Open the review below. You can still press Start to see what happens with the logic as it is.</p>';
       else h = '<p><b>Press Start sequence.</b> Watch the active step, the output lamps and the plant. ' + (nx ? 'When you are ready, prove ' + esc(nx.id) + ' ' + esc(nx.name) + ': ' + esc(ilTip(nx)) : '') + '</p>';
     } else if (st === 'running') {
       if (run.waiting) h = '<p><b>The sequence is waiting for you.</b> ' + esc(tpl.steps[run.stepIx].ask) + ' Press <b>Operator: confirm</b>.</p>';
       else if (faults.length) h = '<p><b>Fault in: ' + esc(faults.join(', ')) + '.</b> Watch which interlock acts, or whether the step runs past its time limit. If nothing acts, ask yourself whether it should.</p>';
       else if (nx) h = '<p><b>Next interlock to prove: ' + esc(nx.id) + ' ' + esc(nx.name) + '.</b> ' + esc(ilTip(nx)) + '</p>';
-      else h = '<p><b>Every interlock is proven.</b> Let this batch finish, then take the narrative and the cause and effect matrix, or edit the sequence to match your own process.</p>';
+      else h = '<p><b>' + esc(allProvenText()) + '</b> Let this batch finish, then take the narrative and the cause and effect matrix, or edit the sequence to match your own process.</p>';
     } else if (st === 'held') {
       const hs = holders();
       if (!hs.length) h = '<p><b>Held on a step time limit.</b> Something did not happen: look at the process values for a stuck reading or a value that is not moving. Clear the fault, then press <b>Resume</b>. If the step cannot finish, <b>Abort batch</b>.</p>';
       else h = '<ul>' + hs.map(il => {
         const now = L.all(run.s, il.when);
+        const rcv = il.when.some(c => c.v === 'LRS');
+        if (now && rcv && !faults.length) return '<li><b>' + esc(il.id) + ' ' + esc(il.name) + '</b>: the receiver will not empty by itself. On a plant you would pump it out and resume; this simulator has no receiver pump, so <b>Abort batch</b>.</li>';
         const stuck = il.when.some(c => c.v === 'LS' || c.v === 'LRS' || (c.v === 'L' && (c.op === '<=' || c.op === '<')));
         if (now && faults.length) return '<li><b>' + esc(il.id) + ' ' + esc(il.name) + '</b>: its cause is still there. Press <b>Clear faults</b> first.' + (stuck ? ' The level will not change by itself, so you will then need to <b>Abort batch</b>.' : '') + '</li>';
         if (now) return '<li><b>' + esc(il.id) + ' ' + esc(il.name) + '</b>: ' + esc(il.when.map(c => L.condText(tpl, c)).join(' and ')) + ' is still true. ' + (stuck ? 'The level will not change by itself: <b>Abort batch</b> and deal with the vessel under a procedure.' : 'Wait for it to clear, then reset. If it cannot clear by itself, <b>Abort batch</b>.') + '</li>';
         return '<li><b>' + esc(il.id) + ' ' + esc(il.name) + '</b>: the cause has gone. Press <b>Reset interlocks</b>, then <b>Resume</b>.</li>';
       }).join('') + '</ul>';
     } else if (st === 'done') {
-      h = '<p><b>' + (run.holds ? 'Batch finished after ' + run.holds + ' hold' + (run.holds > 1 ? 's' : '') : 'Clean batch') + ' in ' + run.t + ' min.</b> ' + (nx ? 'Press New batch, then prove ' + esc(nx.id) + ' ' + esc(nx.name) + ': ' + esc(ilTip(nx)) : 'Every interlock is proven. Download the narrative and the matrix, or build your own sequence below.') + '</p>';
+      h = '<p><b>' + (run.holds ? 'Batch finished after ' + run.holds + ' hold' + (run.holds > 1 ? 's' : '') : 'Clean batch') + ' in ' + run.t + ' min.</b> ' + (nx ? 'Press New batch, then prove ' + esc(nx.id) + ' ' + esc(nx.name) + ': ' + esc(ilTip(nx)) : esc(allProvenText()) + ' Download the narrative and the matrix, or build your own sequence below.') + '</p>';
     } else h = '<p><b>Batch aborted.</b> Press New batch to start again. On a plant, the vessel would now be made safe by hand under a written procedure.</p>';
     $('#ls-next').innerHTML = h;
     $('#ls-revs').innerHTML = 'Logic review: ' + (nb ? '<span class="bad">' + nb + ' problem' + (nb > 1 ? 's' : '') + '</span>' : '<span class="ok">no problems</span>') + (nw ? ', <span class="warn">' + nw + ' warning' + (nw > 1 ? 's' : '') + '</span>' : '');
@@ -907,7 +926,7 @@
     }
     if (d.sdel != null) {
       const i = +d.sdel, nm = tpl.steps[i].name; tpl.steps.splice(i, 1); openSteps = {};
-      return edited('Step deleted: ' + nm + (tpl.ils.some(il => il.step === nm) ? '. Check the interlocks that acted in that step.' : ''));
+      return edited('Step deleted: ' + nm + (tpl.ils.some(il => [il.step, il.after, il.before].includes(nm)) ? '. Check the interlocks that referred to it.' : ''));
     }
     if (t.id === 'ls-sadd') { let n = tpl.steps.length + 1, nm = 'New step ' + n; while (tpl.steps.some(x => x.name === nm)) nm = 'New step ' + (++n); tpl.steps.push({ name: nm, on: [], until: [], time: 1 }); openSteps = {}; openSteps[tpl.steps.length - 1] = true; return edited('Step added: ' + nm); }
     if (d.sout) { const [i, o] = d.sout.split('|'), on = tpl.steps[+i].on, k = on.indexOf(o); if (k >= 0) on.splice(k, 1); else on.push(o); return edited(); }

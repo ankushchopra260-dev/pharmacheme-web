@@ -25,7 +25,7 @@ structured_data: |
           {
             "@type": "Question",
             "name": "What is the difference between a permissive and an interlock?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A permissive is checked once, before an action is allowed to start: the sequence will not start unless cooling water is available and the vessel is empty. An interlock is watched all the time and acts on its own when its condition appears: if the temperature reaches 75 °C, dosing and heating stop and cooling opens, whatever step the sequence is in." }
+            "acceptedAnswer": { "@type": "Answer", "text": "A permissive is checked once, before an action is allowed to start: the sequence will not start unless cooling water is available and the vessel is empty. An interlock is watched all the time and acts on its own when its condition appears: in the reactor sequence, if the temperature reaches 75 °C, dosing and heating stop and cooling opens, whatever step the sequence is in." }
           },
           {
             "@type": "Question",
@@ -50,7 +50,7 @@ structured_data: |
           {
             "@type": "Question",
             "name": "What does the logic review check?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Steps that wait with no time limit, heating with no high-temperature trip, feeds with no high-high level trip, dosing with no agitator or cooling interlock, charging before inerting, trip settings inside the normal operating range, an interlock on the same transmitter as the sequence, trips that do not latch, interlocks with no action and bypassed interlocks." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Steps that wait with no time limit, heating with no high-temperature trip, heating and cooling on together, feeds with no high-high level trip, dosing with no agitator or cooling interlock, distillate take-off with no receiver high-high level trip, heating a still without condenser water, charging before inerting, inerting that stops at or above the oxygen trip, trip settings inside or close to the normal operating range, an interlock reading the same level transmitter as the sequence, trips that do not latch, interlocks with no action or referring to a deleted step, no emergency stop interlock, no start permissives, and bypassed interlocks." }
           }
         ]
       }
@@ -238,8 +238,8 @@ last_modified_at: 2026-11-29
     <li><b>Pick a sequence.</b> Four are ready to run:
       <ul>
         <li><b>Reactor batch:</b> inerts the vessel with nitrogen to 5 % oxygen, charges solvent, starts the agitator, heats to 58 &deg;C, doses the reagent at 60 &deg;C, holds, cools and transfers out.</li>
-        <li><b>Cooling crystallisation:</b> dissolves the crude at 70 &deg;C, cools to 55 &deg;C, waits for the operator to add seed, cools to 20 &deg;C, ages the slurry and pumps it to the filter.</li>
-        <li><b>Batch distillation:</b> charges the still, boils up to the condenser, runs at total reflux, takes off the light cut until the head temperature rises to 80 &deg;C, cools and drains the residue.</li>
+        <li><b>Cooling crystallisation:</b> heats to 70 &deg;C and holds at 72 &deg;C to dissolve the crude, cools to 55 &deg;C, waits for the operator to add seed and holds the seed bed for 30 minutes, cools to 20 &deg;C, ages the slurry, waits for the operator to line up the filter and pumps the slurry to it. Here the jacket cools at full rate; a real crystalliser follows a set cooling ramp so that the seed grows instead of fresh nuclei forming.</li>
+        <li><b>Batch distillation:</b> charges the still, boils up to the condenser, runs at total reflux, takes off the light cut until the head temperature rises to 80 &deg;C, cools the still to 40 &deg;C and drains the residue. The still is shown at atmospheric pressure without its nitrogen blanket. A still in flammable solvent service is kept under nitrogen, and it draws in air through its vent as it cools or drains, just as the reactor does.</li>
         <li><b>Tanker unloading:</b> unloads solvent from a road tanker into a storage tank.</li>
       </ul></li>
     <li><b>Read the coach.</b> The box under the status line says what to do next at every moment: what blocks the start, which interlock to prove next and which fault proves it, and how to recover from a hold. Open the logic review to see what it found.</li>
@@ -254,13 +254,13 @@ last_modified_at: 2026-11-29
   <h2>Building the sequence for your own process</h2>
   <p>Pick the ready sequence closest to your process and change it in <b>Build your own sequence</b>, below the plant:</p>
   <ol>
-    <li><b>Steps.</b> Open a step to rename it, choose the valves and motors it turns on, the signal it waits for, a minimum time, a time limit, a temperature control set point, or an operator prompt (the sequence waits until the operator confirms, as for adding seed or taking a sample). Move steps up and down, delete them or add new ones.</li>
+    <li><b>Steps.</b> Open a step to rename it, choose the valves and motors it turns on, the signal it waits for, a minimum time, a time limit, a temperature control set point, or an operator prompt (the sequence waits until the operator confirms, as for adding seed or taking a sample; the prompt appears once the step's other conditions are met). Move steps up and down, delete them or add new ones.</li>
     <li><b>Permissives.</b> Add or remove the conditions that must be true before the start.</li>
     <li><b>Interlocks.</b> Add your own: what trips it, what it closes or stops, what it opens, whether it latches and whether it acts in every step or only one. Trip settings of all interlocks can be changed in the interlock test record.</li>
     <li><b>Check, run and prove.</b> The logic review updates as you edit. Fix what it flags, run a clean batch, then prove every interlock with faults.</li>
     <li><b>Keep it.</b> Save the sequence in this browser, or export it as a file and send it to a colleague, who can import it here and run the same logic.</li>
   </ol>
-  <p>The review checks for the gaps that come up most in real logic reviews: steps that wait with no time limit, heating with no high-temperature trip, feeds with no high-high level trip, dosing with no agitator or cooling interlock, charging before inerting, inerting that stops above the oxygen trip, trip settings inside the normal operating range, an interlock reading the same level transmitter as the sequence, temperature, pressure and oxygen trips that do not latch, interlocks with no action, and bypassed interlocks. It cannot know your chemistry: the numbers still come from your HAZOP, LOPA and reaction safety data.</p>
+  <p>The review checks for the gaps that come up most in real logic reviews: steps that wait with no time limit, heating with no high-temperature trip, heating and cooling on together, feeds with no high-high level trip, dosing with no agitator or cooling interlock, distillate take-off with no receiver high-high level trip, heating a still without condenser water, charging before inerting, inerting that stops at or above the oxygen trip, trip settings inside or close to the normal operating range, an interlock reading the same level transmitter as the sequence, trips that do not latch, interlocks with no action or referring to a deleted step, no emergency stop interlock, no start permissives, and bypassed interlocks. It cannot know your chemistry: the numbers still come from your HAZOP, LOPA and reaction safety data.</p>
 
   <h2>Things worth trying</h2>
   <ul>
@@ -277,13 +277,13 @@ last_modified_at: 2026-11-29
   <p>For the background, read <a href="{{ '/articles/batch-logic-sequences-interlocks/' | relative_url }}">Batch logic sequences and interlocks</a>.</p>
 
   <h2>Frequently asked questions</h2>
-  <h3>What is the difference between a permissive and an interlock?</h3><p>A permissive is checked once, before an action is allowed to start: the sequence will not start unless cooling water is available and the vessel is empty. An interlock is watched all the time and acts on its own when its condition appears: if the temperature reaches 75 &deg;C, dosing and heating stop and cooling opens, whatever step the sequence is in.</p>
+  <h3>What is the difference between a permissive and an interlock?</h3><p>A permissive is checked once, before an action is allowed to start: the sequence will not start unless cooling water is available and the vessel is empty. An interlock is watched all the time and acts on its own when its condition appears: in the reactor sequence, if the temperature reaches 75 &deg;C, dosing and heating stop and cooling opens, whatever step the sequence is in.</p>
   <h3>What does latched mean?</h3><p>A latched interlock stays tripped after its cause has gone. The operator has to find out why it tripped and press reset before the sequence can resume. A non-latched action, such as stopping the agitator at low level, clears by itself when the level comes back, and the motor runs again only when a step asks for it.</p>
   <h3>Why does the high-high level interlock use a separate switch?</h3><p>If the level transmitter sticks, the sequence keeps charging because it never sees the target level. An interlock on the same transmitter would not trip either. A separate high-high level switch is not affected by that failure. Try the stuck level transmitter fault in the tool to see it.</p>
   <h3>Can I use the narrative and cause and effect matrix on my plant?</h3><p>Use them as a starting draft and a training aid. Real trip settings come from the HAZOP, the LOPA and the reaction safety data, and safety instrumented functions must be designed and verified to IEC 61511.</p>
 
   <h3>Can I build a sequence for my own process?</h3><p>Yes. Start from the ready sequence closest to your process and edit it: rename, add, move or delete steps, choose what each step turns on and waits for, add operator prompts, permissives and your own interlocks. Save it in your browser or export it as a file to share.</p>
-  <h3>What does the logic review check?</h3><p>Steps that wait with no time limit, heating with no high-temperature trip, feeds with no high-high level trip, dosing with no agitator or cooling interlock, charging before inerting, trip settings inside the normal operating range, an interlock on the same transmitter as the sequence, trips that do not latch, interlocks with no action and bypassed interlocks.</p>
+  <h3>What does the logic review check?</h3><p>Steps that wait with no time limit, heating with no high-temperature trip, heating and cooling on together, feeds with no high-high level trip, dosing with no agitator or cooling interlock, distillate take-off with no receiver high-high level trip, heating a still without condenser water, charging before inerting, inerting that stops at or above the oxygen trip, trip settings inside or close to the normal operating range, an interlock reading the same level transmitter as the sequence, trips that do not latch, interlocks with no action or referring to a deleted step, no emergency stop interlock, no start permissives, and bypassed interlocks.</p>
 
   <p class="pm-small">The plant model is simple and the numbers are illustrative. Trip settings for a real plant come from its own process safety studies.</p>
   <div class="related-box">
