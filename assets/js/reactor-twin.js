@@ -161,16 +161,18 @@
   let plant, twin, truth, events, timer = null, finished = false;
 
   root.innerHTML =
+    '<div class="tw-mode" role="tablist" aria-label="Mode"><button type="button" role="tab" aria-selected="true" data-mode="guided">Guided scenarios</button><button type="button" role="tab" aria-selected="false" data-mode="mystery">Mystery fault challenge</button></div>' +
     '<div class="tw-bar">' +
-      '<label>Scenario <select id="tw-sc">' + Object.entries(FAULTS).map(([k, v]) => '<option value="' + k + '">' + esc(v.name) + '</option>').join('') + '</select></label>' +
-      '<label>Fault starts at <select id="tw-at"><option value="0.75">0:45</option><option value="1" selected>1:00</option><option value="1.5">1:30</option><option value="2">2:00</option></select></label>' +
+      '<label class="tw-g">Scenario <select id="tw-sc">' + Object.entries(FAULTS).map(([k, v]) => '<option value="' + k + '">' + esc(v.name) + '</option>').join('') + '</select></label>' +
+      '<label class="tw-g">Fault starts at <select id="tw-at"><option value="0.75">0:45</option><option value="1" selected>1:00</option><option value="1.5">1:30</option><option value="2">2:00</option></select></label>' +
       '<label>Speed <select id="tw-sp"><option value="2">2 min per second</option><option value="5" selected>5 min per second</option><option value="12">12 min per second</option></select></label>' +
       '<button type="button" class="btn btn-primary" id="tw-go">Start batch</button>' +
       '<button type="button" class="btn btn-outline" id="tw-dose" disabled>Stop dosing</button>' +
       '<button type="button" class="btn btn-outline" id="tw-reset">Reset</button>' +
     '</div>' +
     '<p class="tw-note" id="tw-note"></p>' +
-    '<div class="tw-kpis" id="tw-kpis"></div>' +
+    '<div class="tw-quiz" id="tw-quiz" hidden></div>' +
+    '<div class="tw-top"><figure class="tw-plant"><svg id="tw-pic" viewBox="0 0 360 300" role="img" aria-label="Reactor drawing with live readings"></svg></figure><div class="tw-kpis" id="tw-kpis"></div></div>' +
     '<div class="tw-charts">' +
       '<figure class="tw-fig"><figcaption>Temperatures, °C</figcaption><svg id="tw-c1" class="tw-svg" role="img" aria-label="Reactor temperature, MTSR and jacket temperatures against time"></svg><div class="tw-leg" id="tw-l1"></div></figure>' +
       '<figure class="tw-fig"><figcaption>Heat, thousand kcal/h</figcaption><svg id="tw-c2" class="tw-svg" role="img" aria-label="Reaction heat measured and expected, and jacket duty against time"></svg><div class="tw-leg" id="tw-l2"></div></figure>' +
@@ -226,14 +228,93 @@
       tile('Predicted end', pr.end ? hm(pr.end) : '–', 'h', '', pr.mtsr ? 'highest MTSR ahead ' + f0(pr.mtsr) + ' °C' : 'after 5 minutes of data');
     $('#tw-log').innerHTML = events.slice().reverse().map(e => '<li class="' + e[1] + '"><time>' + hm(e[0]) + '</time> ' + esc(e[2]) + '</li>').join('') || '<li class="info">Start the batch. The twin needs about 45 minutes of data to learn the clean jacket U.</li>';
     $('#tw-hist').innerHTML = twin.hist.slice(-6).reverse().map(x => '<tr><td>' + hm(x.t) + '</td><td>' + f1(x.Tr) + '</td><td>' + f1(x.Tin) + '</td><td>' + f1(x.Tout) + '</td><td>' + f1(x.F) + '</td><td>' + f0(x.dosedKg) + '</td><td>' + f1(x.kW) + '</td></tr>').join('');
+    picture(twin.last);
+    if (mode === 'mystery') $('#tw-true').disabled = !(quiz && quiz.answered);
     const d = $('#tw-dose'); d.disabled = !timer && !twin.hist.length || plant.dosed >= P.nBtot - 1e-6; d.textContent = plant.dosing ? 'Stop dosing' : 'Resume dosing';
   }
 
+  // ---------- animated reactor drawing ----------
+  $('#tw-pic').innerHTML =
+    '<defs><clipPath id="tw-vclip"><path d="M110 70 h140 v150 a70 32 0 0 1 -140 0 z"/></clipPath></defs>' +
+    '<path d="M98 82 h164 v138 a82 40 0 0 1 -164 0 z" fill="none" stroke-width="10" id="tw-jk"/>' +
+    '<path d="M110 70 h140 v150 a70 32 0 0 1 -140 0 z" fill="#0B1622" stroke="#9FB2C4" stroke-width="2"/>' +
+    '<rect id="tw-liq" x="100" y="200" width="160" height="80" clip-path="url(#tw-vclip)"/>' +
+    '<path d="M100 62 h160" stroke="#9FB2C4" stroke-width="4"/>' +
+    '<line x1="180" y1="20" x2="180" y2="225" stroke="#C9D4DE" stroke-width="4"/><rect x="166" y="8" width="28" height="16" rx="3" fill="#2C4C6C" stroke="#9FB2C4"/>' +
+    '<g id="tw-imp"><rect x="150" y="214" width="60" height="7" rx="3" fill="#C9D4DE"/><rect x="176" y="204" width="8" height="26" rx="3" fill="#C9D4DE"/></g>' +
+    '<path d="M20 40 H130 V64" fill="none" stroke="#5C6F82" stroke-width="7"/><path id="tw-feed" d="M20 40 H130 V64" fill="none" stroke="#E8C468" stroke-width="3" stroke-dasharray="6 8"/>' +
+    '<path d="M262 228 H330" stroke="#5C6F82" stroke-width="6"/><path d="M262 108 H330" stroke="#5C6F82" stroke-width="6"/>' +
+    '<text x="22" y="30" class="tw-pt">Reagent feed</text><text x="22" y="58" class="tw-pv" id="tw-pf">0 kg</text>' +
+    '<text x="276" y="250" class="tw-pt">Jacket in</text><text x="276" y="266" class="tw-pv" id="tw-pji">–</text>' +
+    '<text x="276" y="94" class="tw-pt">Jacket out</text><text x="276" y="128" class="tw-pv" id="tw-pjo">–</text>' +
+    '<text x="200" y="20" class="tw-pt">Agitator</text><text x="200" y="36" class="tw-pv" id="tw-pk">–</text>' +
+    '<rect x="128" y="132" width="104" height="44" rx="6" fill="rgba(11,22,34,.82)" stroke="#2C4C6C"/><text x="180" y="150" text-anchor="middle" class="tw-pt">Reactor</text><text x="180" y="170" text-anchor="middle" class="tw-pbig" id="tw-pt">–</text>' +
+    '<text x="12" y="292" class="tw-pt" id="tw-pflow">Coolant –</text>';
+  const tcol = T => { const f = Math.max(0, Math.min(1, (T - 20) / 80)); const a = [93, 169, 233], b = [242, 153, 74], c = [229, 72, 77]; const m = f < 0.5 ? a.map((v, i) => v + (b[i] - v) * f * 2) : b.map((v, i) => v + (c[i] - v) * (f - 0.5) * 2); return 'rgb(' + m.map(Math.round).join(',') + ')'; };
+  function picture(x) {
+    if (!x) return;
+    const lvl = Math.min(1, (P.mass0 + Math.max(0, x.dosedKg)) / (P.mass0 + P.massB)), top = 205 - 120 * lvl;
+    const liq = $('#tw-liq'); liq.setAttribute('y', top.toFixed(1)); liq.setAttribute('height', (300 - top).toFixed(1)); liq.setAttribute('fill', tcol(x.Tr)); liq.setAttribute('opacity', '0.8');
+    $('#tw-jk').setAttribute('stroke', x.cooling ? (x.F > 1 ? '#3D7CC4' : '#2C4C6C') : '#C4583D');
+    $('#tw-pt').textContent = x.Tr.toFixed(1) + ' °C';
+    $('#tw-pf').textContent = Math.max(0, x.dosedKg).toFixed(0) + ' kg dosed';
+    $('#tw-pji').textContent = x.Tin.toFixed(1) + ' °C'; $('#tw-pjo').textContent = x.Tout.toFixed(1) + ' °C';
+    $('#tw-pk').textContent = x.kW.toFixed(1) + ' kW';
+    $('#tw-pflow').textContent = (x.cooling ? 'Coolant ' : 'Hot water ') + x.F.toFixed(1) + ' m³/h';
+    root.classList.toggle('tw-spin', !!timer && x.kW > 1);
+    root.classList.toggle('tw-feeding', !!timer && x.dosing);
+  }
+
+  // ---------- mystery fault challenge ----------
+  let mode = 'guided', quiz = null;
+  const CHOICES = ['fouling', 'overdose', 'coolant', 'agitator', 'drift'];
+  const bestKey = 'pcme-twin-best';
+  const best = () => { try { return JSON.parse(localStorage.getItem(bestKey) || 'null'); } catch (e) { return null; } };
+  function quizPanel() {
+    const q = $('#tw-quiz');
+    if (mode !== 'mystery') { q.hidden = true; return; }
+    q.hidden = false;
+    const b = best();
+    if (!quiz.answered) {
+      q.innerHTML = '<p><b>Something will go wrong during this batch.</b> Read the twin, decide what it is, and click your diagnosis. Stopping dosing at the right moment earns extra points.' + (b ? ' Your best score: ' + b + ' points.' : '') + '</p><div class="tw-choices">' +
+        CHOICES.map(k => '<button type="button" class="btn btn-outline" data-guess="' + k + '">' + esc(FAULTS[k].name) + '</button>').join('') + '</div>';
+      q.querySelectorAll('[data-guess]').forEach(btn => btn.onclick = () => guess(btn.dataset.guess));
+    }
+  }
+  function guess(k) {
+    if (quiz.answered) return;
+    const t = plant.t, early = t < quiz.at, right = k === quiz.fault && !early;
+    let pts = 0, why = '';
+    if (right) {
+      const mins = Math.round((t - quiz.at) * 60);
+      pts = Math.max(20, 100 - mins);
+      if (quiz.stoppedOk) pts += 30;
+      why = 'Correct: ' + FAULTS[quiz.fault].name + ', diagnosed ' + mins + ' minutes after it started.' + (quiz.stoppedOk ? ' Plus 30 for stopping the dosing when it mattered.' : '');
+    } else why = early ? 'Too early: nothing had gone wrong yet. It was ' + FAULTS[quiz.fault].name.toLowerCase() + ', starting at ' + hm(quiz.at) + ' h.' : 'Not this time. It was ' + FAULTS[quiz.fault].name.toLowerCase() + ', starting at ' + hm(quiz.at) + ' h. ' + FAULTS[quiz.fault].note;
+    quiz.answered = true;
+    let b = best(); if (pts > (b || 0)) { b = pts; try { localStorage.setItem(bestKey, JSON.stringify(pts)); } catch (e) { /* private mode */ } }
+    if (k === '__none') why = 'The batch ended without a diagnosis. It was ' + FAULTS[quiz.fault].name.toLowerCase() + ', starting at ' + hm(quiz.at) + ' h.';
+    log(t, right ? 'ok' : 'warn', (k === '__none' ? '' : 'Diagnosis: ' + FAULTS[k].name + '. ') + why);
+    $('#tw-quiz').innerHTML = '<p class="tw-score ' + (right ? 'ok' : 'bad') + '"><b>' + pts + ' points.</b> ' + esc(why) + (b ? ' Best: ' + b + '.' : '') + '</p><div class="tw-choices"><button type="button" class="btn btn-primary" id="tw-again">Another mystery batch</button></div>';
+    $('#tw-again').onclick = () => { reset(); $('#tw-go').click(); };
+    draw();
+  }
+  root.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+    mode = b.dataset.mode;
+    root.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    root.classList.toggle('tw-myst', mode === 'mystery'); reset();
+  });
+
   function reset() {
     if (timer) { clearInterval(timer); timer = null; }
-    const sc = $('#tw-sc').value;
-    plant = newPlant(sc, +$('#tw-at').value); twin = newTwin(); truth = []; events = []; finished = false;
-    $('#tw-note').textContent = FAULTS[sc].note + (sc === 'none' ? '' : ' The fault starts at ' + hm(+$('#tw-at').value) + ' h. Watch which twin estimate moves first.');
+    let sc = $('#tw-sc').value, at = +$('#tw-at').value;
+    quiz = null;
+    if (mode === 'mystery') { sc = CHOICES[Math.floor(Math.random() * CHOICES.length)]; at = 0.75 + Math.round(Math.random() * 75) / 60; quiz = { fault: sc, at, answered: false, stoppedOk: false }; }
+    plant = newPlant(sc, at); twin = newTwin(); truth = []; events = []; finished = false;
+    $('#tw-note').textContent = mode === 'mystery' ? 'Mystery batch: a fault is hidden somewhere between 0:45 and 2:00 h. Speed is set to 5 min per second; slow it down if you like.' : FAULTS[sc].note + (sc === 'none' ? '' : ' The fault starts at ' + hm(at) + ' h. Watch which twin estimate moves first.');
+    if (mode === 'mystery') $('#tw-sp').value = '5';
+    $('#tw-true').checked = false; $('#tw-true').disabled = mode === 'mystery' && !(quiz && quiz.answered);
+    quizPanel();
     $('#tw-go').textContent = 'Start batch';
     const x = reading(plant); twinStep(twin, x, log); truth.push(plant.T); draw();
   }
@@ -244,7 +325,7 @@
       for (let j = 0; j < 6; j++) plantStep(plant, 1 / 360);
       twinStep(twin, reading(plant), log); truth.push(plant.T);
       const done = plant.dosed >= P.nBtot - 1e-6 && (P.nA0 - plant.nA) / P.nA0 > 0.98;
-      if (done || plant.t >= 8) { finished = true; clearInterval(timer); timer = null; log(plant.t, 'ok', done ? 'Batch complete: 98 % conversion reached at ' + hm(plant.t) + ' h.' : 'Stopped at 8 h without reaching 98 % conversion.'); $('#tw-go').textContent = 'Run again'; break; }
+      if (done || plant.t >= 8) { finished = true; clearInterval(timer); timer = null; log(plant.t, 'ok', done ? 'Batch complete: 98 % conversion reached at ' + hm(plant.t) + ' h.' : 'Stopped at 8 h without reaching 98 % conversion.'); $('#tw-go').textContent = 'Run again'; if (quiz && !quiz.answered && mode === 'mystery') guess('__none'); break; }
     }
     draw();
   }
@@ -255,7 +336,7 @@
     draw();
   };
   $('#tw-reset').onclick = reset; $('#tw-sc').onchange = reset; $('#tw-at').onchange = reset;
-  $('#tw-dose').onclick = () => { plant.dosing = !plant.dosing; log(plant.t, 'info', plant.dosing ? 'Operator resumed dosing.' : 'Operator stopped dosing.'); draw(); };
+  $('#tw-dose').onclick = () => { if (quiz && !quiz.answered && plant.dosing && (twin.alarms.mtsr || twin.alarms.agit || twin.alarms.acc)) quiz.stoppedOk = true; plant.dosing = !plant.dosing; log(plant.t, 'info', plant.dosing ? 'Operator resumed dosing.' : 'Operator stopped dosing.'); draw(); };
   $('#tw-true').onchange = draw;
   $('#tw-csv').onclick = () => {
     const head = 'time_h,reactor_C,jacket_in_C,jacket_out_C,flow_m3h,dosed_kg,agitator_kW,reaction_heat_kcalh,jacket_heat_kcalh,accumulation_pct,MTSR_C,U_pct_clean,conversion_pct\n';

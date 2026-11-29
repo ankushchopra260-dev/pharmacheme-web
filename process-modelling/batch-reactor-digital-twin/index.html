@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Batch Reactor Digital Twin"
-seo_title: "Batch Reactor Digital Twin Simulator | PharmaChemE"
-description: "Free batch reactor digital twin: a live semi-batch reactor feeds historian data to a twin that works out reaction heat, accumulation, MTSR and jacket fouling, and catches six faults."
+seo_title: "Batch Reactor Digital Twin: Live Simulator | PharmaChemE"
+description: "Free batch reactor digital twin: live historian data, heat-balance estimates of accumulation, MTSR and jacket fouling, and a mystery fault challenge."
 structured_data: |
   {
     "@context": "https://schema.org",
@@ -10,7 +10,7 @@ structured_data: |
       {
         "@type": "WebApplication",
         "name": "Batch Reactor Digital Twin",
-        "description": "Free batch reactor digital twin: a live semi-batch reactor feeds historian data to a twin that works out reaction heat, accumulation, MTSR and jacket fouling, and catches six faults.",
+        "description": "Free batch reactor digital twin: live historian data, heat-balance estimates of accumulation, MTSR and jacket fouling, and a mystery fault challenge.",
         "url": "https://www.pharmacheme.in/process-modelling/batch-reactor-digital-twin/",
         "applicationCategory": "EngineeringApplication",
         "operatingSystem": "Any (runs in a web browser)",
@@ -34,6 +34,11 @@ structured_data: |
           },
           {
             "@type": "Question",
+            "name": "How does the mystery fault challenge work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A random fault is hidden somewhere between 0:45 and 2:00 h of the batch. Watch the twin's estimates and messages, then pick your diagnosis. A correct answer scores up to 100 points, less the minutes it took you after the fault began, and stopping the dosing when the MTSR or accumulation warning appears adds 30. Your best score is kept in your browser." }
+          },
+          {
+            "@type": "Question",
             "name": "Can a twin like this replace the interlocks?",
             "acceptedAnswer": { "@type": "Answer", "text": "No. It is advisory. The high-temperature trip, the dosing interlock on agitator stop and the relief system stay independent of any model. The twin helps the operator act earlier and helps engineers spot fouling and drift before they cause trouble." }
           }
@@ -50,6 +55,29 @@ last_modified_at: 2026-11-29
 ---
 <style>
 .tw { margin-top: 8px; }
+.tw-mode { display: inline-flex; gap: 4px; background: var(--bg-deep); border: 1px solid var(--grid-line); border-radius: 8px; padding: 4px; margin-bottom: 10px; flex-wrap: wrap; }
+.tw-mode button { font: 600 15px var(--f-sans); color: var(--muted); background: transparent; border: 0; border-radius: 6px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
+.tw-mode button[aria-selected="true"] { background: var(--brass); color: var(--bg-deep); }
+.tw-mode button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.tw-myst .tw-g { display: none; }
+.tw-quiz { background: #14263A; border: 1px solid var(--brass); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+.tw-quiz p { margin: 0 0 10px; color: #E3EAF1; }
+.tw-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.tw-choices .btn { min-height: 44px; }
+.tw-score.ok b { color: #7FD1AE; } .tw-score.bad b { color: #FF8A8E; }
+.tw-top { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 12px; align-items: start; }
+.tw-plant { margin: 0; background: var(--bg-deep); border: 1px solid var(--grid-line); border-radius: 8px; padding: 6px; }
+.tw-plant svg { width: 100%; height: auto; display: block; }
+.tw-pt { fill: #8FA5BA; font: 12px var(--f-sans); } .tw-pv { fill: #E3EAF1; font: 600 13px var(--f-sans); } .tw-pbig { fill: #FFFFFF; font: 700 17px var(--f-display); }
+#tw-imp { transform-origin: 180px 217px; }
+.tw-spin #tw-imp { animation: tw-rot 0.9s linear infinite; }
+@keyframes tw-rot { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+.tw-feeding #tw-feed { animation: tw-flow 0.8s linear infinite; }
+@keyframes tw-flow { to { stroke-dashoffset: -28; } }
+#tw-feed { opacity: .25; } .tw-feeding #tw-feed { opacity: 1; }
+#tw-liq { transition: y .6s, height .6s, fill .6s; }
+@media (max-width: 720px) { .tw-top { grid-template-columns: 1fr; } .tw-plant { max-width: 420px; } }
+@media (prefers-reduced-motion: reduce) { .tw-spin #tw-imp, .tw-feeding #tw-feed { animation: none; } #tw-liq { transition: none; } }
 .tw-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; background: var(--bg-deep); border: 1px solid var(--grid-line); border-radius: 8px; padding: 12px 14px; }
 .tw-bar label { display: grid; gap: 4px; font-size: .82rem; color: var(--muted); }
 .tw-bar select { font: 500 16px var(--f-sans); color: var(--paper); background: #0E1D2E; border: 1px solid #2C4C6C; border-radius: 6px; padding: 8px 10px; min-height: 44px; }
@@ -86,7 +114,7 @@ last_modified_at: 2026-11-29
 
 <div class="container ut-head">
   <h1>Batch reactor digital twin</h1>
-  <p>A jacketed reactor runs a semi-batch exothermic reaction and logs its readings every minute, as a historian would. Beside it runs a digital twin that sees only those readings. From them it works out what no instrument measures: the reaction heat, the unreacted reagent, the MTSR, the jacket U value and the reaction rate. It also predicts when the batch will finish. Start a normal batch, then inject a fault and see which estimate moves first.</p>
+  <p>A jacketed reactor runs a semi-batch exothermic reaction and logs its readings every minute, as a historian would. Beside it runs a digital twin that sees only those readings. From them it works out what no instrument measures: the reaction heat, the unreacted reagent, the MTSR, the jacket U value and the reaction rate. It also predicts when the batch will finish. Run a guided scenario to see how each fault shows up, or try the mystery fault challenge: a random fault is hidden in the batch, and you diagnose it from the twin before the batch gets away from you.</p>
 </div>
 
 <div class="container">
@@ -118,6 +146,9 @@ last_modified_at: 2026-11-29
   </table>
   <p>Try stopping the dosing when the MTSR warning appears in the agitator-trip case: the accumulation stops growing. With the agitator stopped, though, the reagent already in the vessel reacts only slowly, and restarting the agitator could release it all at once. That is why plants stop dosing on agitator failure and assess the accumulation before restarting.</p>
 
+  <h2>The mystery fault challenge</h2>
+  <p>Switch to <b>Mystery fault challenge</b> and start the batch. One of the five faults starts somewhere between 0:45 and 2:00 h, and the scenario list is hidden. Read the drawing, the numbers and the twin&rsquo;s messages, then click your diagnosis. A correct answer scores 100 points less one point per minute after the fault began (20 at least). Stopping the dosing while the MTSR, accumulation or agitator warning is showing adds 30. A guess before anything has gone wrong scores nothing. It is a good exercise for a shift team: which number would you have trusted first?</p>
+
   <h2>Taking it to a real reactor</h2>
   <ul>
     <li>The inputs are tags most batch plants already log: reactor temperature, jacket inlet and outlet temperatures, coolant flow, the dosing load cell and agitator power. A coolant flow meter on the jacket is the one instrument many plants lack, and the heat balance needs it.</li>
@@ -129,6 +160,7 @@ last_modified_at: 2026-11-29
   <h2>Frequently asked questions</h2>
   <h3>What makes this a digital twin and not just a simulator?</h3><p>The twin never sees the reactor&rsquo;s true state. It reads only what a historian would record every minute and works out what cannot be measured, predicts the end of the batch, and raises a message when the plant moves away from what it expects.</p>
   <h3>How does the twin know the accumulation without a sample?</h3><p>From the heat balance: the reaction heat, added up over time and divided by the heat of reaction, gives the moles reacted. The moles dosed minus the moles reacted is the accumulation.</p>
+  <h3>How does the mystery fault challenge work?</h3><p>A random fault is hidden between 0:45 and 2:00 h. Diagnose it from the twin: up to 100 points for a quick correct answer, and 30 more for stopping the dosing when the warnings call for it. Your best score is kept in your browser.</p>
   <h3>Can a twin like this replace the interlocks?</h3><p>No. It is advisory. Trips, interlocks and relief stay independent of any model.</p>
 
   <p class="pm-small">The plant here is simulated with noise on every reading; the numbers are illustrative. Use the method with your own reaction calorimetry data and a proper process safety review.</p>
