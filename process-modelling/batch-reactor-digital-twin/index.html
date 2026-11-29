@@ -1,0 +1,141 @@
+---
+layout: default
+title: "Batch Reactor Digital Twin"
+seo_title: "Batch Reactor Digital Twin Simulator | PharmaChemE"
+description: "Free batch reactor digital twin: a live semi-batch reactor feeds historian data to a twin that works out reaction heat, accumulation, MTSR and jacket fouling, and catches six faults."
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Batch Reactor Digital Twin",
+        "description": "Free batch reactor digital twin: a live semi-batch reactor feeds historian data to a twin that works out reaction heat, accumulation, MTSR and jacket fouling, and catches six faults.",
+        "url": "https://www.pharmacheme.in/process-modelling/batch-reactor-digital-twin/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "author": { "@type": "Person", "@id": "https://www.pharmacheme.in/about/#ankush-chopra", "name": "Ankush Chopra", "url": "https://www.pharmacheme.in/about/" },
+        "publisher": { "@type": "Organization", "@id": "https://www.pharmacheme.in/#organization", "name": "PharmaChemE", "url": "https://www.pharmacheme.in/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes this a digital twin and not just a simulator?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The twin never sees the reactor's true state. It reads only what a historian would record every minute (temperatures, coolant flow, dosed mass, agitator power) and from those it works out what cannot be measured: reaction heat, unreacted reagent, MTSR, jacket U and the reaction rate. It then predicts the end of the batch and raises a message when the plant moves away from what it expects." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the twin know the accumulation without a sample?",
+            "acceptedAnswer": { "@type": "Answer", "text": "From the heat balance. The reaction heat equals the heat removed by the jacket, plus the heat stored in the batch as its temperature changes, plus the heat that warms the cold feed. Integrating that heat and dividing by the heat of reaction gives the moles reacted. The moles dosed minus the moles reacted is the accumulation." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a twin like this replace the interlocks?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It is advisory. The high-temperature trip, the dosing interlock on agitator stop and the relief system stay independent of any model. The twin helps the operator act earlier and helps engineers spot fouling and drift before they cause trouble." }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Process Modelling"
+    url: /process-modelling/
+  - label: "Batch Reactor Digital Twin"
+    url: /process-modelling/batch-reactor-digital-twin/
+last_modified_at: 2026-11-29
+---
+<style>
+.tw { margin-top: 8px; }
+.tw-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; background: var(--bg-deep); border: 1px solid var(--grid-line); border-radius: 8px; padding: 12px 14px; }
+.tw-bar label { display: grid; gap: 4px; font-size: .82rem; color: var(--muted); }
+.tw-bar select { font: 500 16px var(--f-sans); color: var(--paper); background: #0E1D2E; border: 1px solid #2C4C6C; border-radius: 6px; padding: 8px 10px; min-height: 44px; }
+.tw-bar .btn { min-height: 44px; }
+.tw-note { color: var(--muted); margin: 10px 2px 12px; font-size: .95rem; }
+.tw-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tw-kpi { background: var(--bg-deep); border: 1px solid var(--grid-line); border-left: 4px solid #2C4C6C; border-radius: 6px; padding: 10px 12px; display: grid; gap: 2px; }
+.tw-kpi span { font-size: .8rem; color: var(--muted); }
+.tw-kpi b { font: 700 1.55rem var(--f-display); color: var(--paper); white-space: nowrap; }
+.tw-kpi small { font: 500 .8rem var(--f-sans); color: var(--muted); }
+.tw-kpi em { font-style: normal; font-size: .78rem; color: #8FA5BA; }
+.tw-kpi.warn { border-left-color: #E8C468; } .tw-kpi.warn b { color: #E8C468; }
+.tw-kpi.bad { border-left-color: #E5484D; } .tw-kpi.bad b { color: #FF8A8E; }
+.tw-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; margin-top: 12px; }
+.tw-fig { margin: 0; background: var(--bg-deep); border: 1px solid var(--grid-line); border-radius: 8px; padding: 10px 10px 8px; min-width: 0; }
+.tw-fig figcaption { font: 600 .9rem var(--f-sans); color: var(--paper); margin: 0 0 4px 4px; }
+.tw-svg { width: 100%; height: 220px; display: block; }
+.tw-grid { stroke: #1D3752; stroke-width: 1; } .tw-tk { fill: #8FA5BA; font: 11px var(--f-sans); }
+.tw-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .78rem; color: #B9C8D6; margin: 4px 4px 0; }
+.tw-leg i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.tw-low { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; margin-top: 12px; }
+.tw-low section { background: var(--bg-deep); border: 1px solid var(--grid-line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.tw-low h3 { margin: 0 0 8px; font-size: 1rem; color: var(--paper); }
+.tw-log { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; display: grid; gap: 6px; font-size: .9rem; }
+.tw-log li { border-left: 3px solid #2C4C6C; padding: 4px 8px; color: #D5DEE7; }
+.tw-log li.warn { border-left-color: #E8C468; } .tw-log li.bad { border-left-color: #E5484D; } .tw-log li.ok { border-left-color: #7FD1AE; }
+.tw-log time { color: var(--brass); font-weight: 700; margin-right: 6px; }
+.tw-scroll { overflow-x: auto; }
+.tw-tab { width: 100%; border-collapse: collapse; font-size: .85rem; } .tw-tab th, .tw-tab td { padding: 5px 6px; border-bottom: 1px solid var(--grid-line); text-align: right; white-space: nowrap; } .tw-tab th { color: var(--muted); font-weight: 600; }
+.tw-tab td:first-child, .tw-tab th:first-child { text-align: left; }
+.tw-truth { display: flex; gap: 8px; align-items: center; margin: 10px 0; font-size: .9rem; color: #D5DEE7; min-height: 44px; } .tw-truth input { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .tw-bar .btn { transition: none; } }
+</style>
+
+<div class="container ut-head">
+  <h1>Batch reactor digital twin</h1>
+  <p>A jacketed reactor runs a semi-batch exothermic reaction and logs its readings every minute, as a historian would. Beside it runs a digital twin that sees only those readings. From them it works out what no instrument measures: the reaction heat, the unreacted reagent, the MTSR, the jacket U value and the reaction rate. It also predicts when the batch will finish. Start a normal batch, then inject a fault and see which estimate moves first.</p>
+</div>
+
+<div class="container">
+  <div class="tw" id="twin"><p class="tw-note">Loading the twin…</p></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+  <h2>What the twin does each minute</h2>
+  <ol>
+    <li><b>Reaction heat from the heat balance.</b> Heat removed by the jacket (coolant flow &times; rise in coolant temperature), plus heat stored in the batch as its temperature changes, plus heat spent warming the cold feed.</li>
+    <li><b>Accumulation and MTSR.</b> The reaction heat, added up and divided by the heat of reaction, gives the moles reacted. Moles dosed (from the load cell) minus moles reacted is the unreacted reagent. If cooling failed now, that reagent would heat the batch to the MTSR.</li>
+    <li><b>Jacket U.</b> Jacket duty divided by the wetted area and the log-mean temperature difference. The twin learns the clean value in the first 45 minutes and then reports U as a percentage of it.</li>
+    <li><b>Reaction rate against the lab.</b> The measured reaction heat is compared with the heat the lab kinetics expect at the measured temperature and the estimated concentrations.</li>
+    <li><b>Prediction.</b> Every five minutes the twin runs its own model forward from the present state, with today&rsquo;s U and coolant temperature, to estimate the end of the batch and the highest MTSR still ahead.</li>
+  </ol>
+  <div class="formula-box">Q<sub>reaction</sub> = F<sub>cw</sub> c<sub>p,w</sub> (T<sub>out</sub> &minus; T<sub>in</sub>) + m c<sub>p</sub> dT<sub>r</sub>/dt + &#7745;<sub>feed</sub> c<sub>p</sub> (T<sub>r</sub> &minus; T<sub>feed</sub>)<br>MTSR = T<sub>r</sub> + n<sub>unreacted</sub> (&minus;&Delta;H<sub>r</sub>) / (m c<sub>p</sub>)</div>
+
+  <h2>The six scenarios</h2>
+  <table class="ut-table">
+    <thead><tr><th>Scenario</th><th>What happens in the plant</th><th>What the twin shows first</th></tr></thead>
+    <tbody>
+      <tr><td>Normal batch</td><td>4,000 kg batch at 60 &deg;C, 1,570 kg of reagent dosed over 3 hours</td><td>Accumulation stays below about 20 %, MTSR below 85 &deg;C; end predicted near 4 hours</td></tr>
+      <tr><td>Jacket fouling</td><td>U falls to half over an hour</td><td>Jacket U below 80 % of clean, then the reactor temperature rises as cooling runs out</td></tr>
+      <tr><td>Dosing pump running fast</td><td>2.5 times the set dosing rate</td><td>Temperature above set point, MTSR close to the boiling point</td></tr>
+      <tr><td>Warm coolant</td><td>Coolant inlet rises from 10 to 28 &deg;C</td><td>Coolant alarm, then temperature creeping up at full valve</td></tr>
+      <tr><td>Agitator trip</td><td>Mixing stops while dosing carries on</td><td>Agitator power near zero, reaction rate a fraction of the lab value, accumulation and MTSR climbing</td></tr>
+      <tr><td>Temperature sensor drifting low</td><td>The reading falls about 3 &deg;C an hour; the controller follows the wrong value, so the real batch runs hot</td><td>Jacket U reading above 100 % of clean, which is not physical. Tick &ldquo;Show the true reactor temperature&rdquo; to see the hidden gap.</td></tr>
+    </tbody>
+  </table>
+  <p>Try stopping the dosing when the MTSR warning appears in the agitator-trip case: the accumulation stops growing. With the agitator stopped, though, the reagent already in the vessel reacts only slowly, and restarting the agitator could release it all at once. That is why plants stop dosing on agitator failure and assess the accumulation before restarting.</p>
+
+  <h2>Taking it to a real reactor</h2>
+  <ul>
+    <li>The inputs are tags most batch plants already log: reactor temperature, jacket inlet and outlet temperatures, coolant flow, the dosing load cell and agitator power. A coolant flow meter on the jacket is the one instrument many plants lack, and the heat balance needs it.</li>
+    <li>Heat of reaction and kinetics come from reaction calorimetry; the boiling point and decomposition limits from DSC or ARC. See <a href="{{ '/articles/how-to-read-dsc-arc-rc1-tsu/' | relative_url }}">how to read DSC, ARC and RC data</a>.</li>
+    <li>Start in the historian or a spreadsheet: calculate Q<sub>reaction</sub> and U for past batches and plot them. A twin that only tracks U batch after batch already tells you when to clean the jacket.</li>
+    <li>Keep the twin advisory. The high-temperature trip, the agitator-stop dosing interlock and the relief system must not depend on it.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  <h3>What makes this a digital twin and not just a simulator?</h3><p>The twin never sees the reactor&rsquo;s true state. It reads only what a historian would record every minute and works out what cannot be measured, predicts the end of the batch, and raises a message when the plant moves away from what it expects.</p>
+  <h3>How does the twin know the accumulation without a sample?</h3><p>From the heat balance: the reaction heat, added up over time and divided by the heat of reaction, gives the moles reacted. The moles dosed minus the moles reacted is the accumulation.</p>
+  <h3>Can a twin like this replace the interlocks?</h3><p>No. It is advisory. Trips, interlocks and relief stay independent of any model.</p>
+
+  <p class="pm-small">The plant here is simulated with noise on every reading; the numbers are illustrative. Use the method with your own reaction calorimetry data and a proper process safety review.</p>
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/digital-twins-process-plants/' | relative_url }}">Digital twins in process plants</a><a href="{{ '/process-modelling/semi-batch-dosing-simulator/' | relative_url }}">Semi-batch dosing simulator</a><a href="{{ '/articles/soft-sensors-chemical-plants/' | relative_url }}">Soft sensors</a><a href="{{ '/articles/process-historian-basics/' | relative_url }}">Process historian basics</a><a href="{{ '/process-safety/stoessel-criticality-classes/' | relative_url }}">Stoessel criticality classes</a><a href="{{ '/calculators/safe-addition-time-orifice-calculator/' | relative_url }}">Safe addition time</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/reactor-twin.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

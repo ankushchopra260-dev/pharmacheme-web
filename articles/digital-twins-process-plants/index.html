@@ -63,7 +63,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2026-11-29
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/digital-articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -141,6 +141,8 @@ last_modified_at: 2026-11-06
   </ul>
   <p>All are company-reported and come from programmes with many tools; see the full list in <a href="{{ '/articles/ai-in-chemical-industry/' | relative_url }}">AI in the chemical industry: real plant examples</a>.</p>
 
+  <p class="art-note">See one working: our <a href="{{ '/process-modelling/batch-reactor-digital-twin/' | relative_url }}">batch reactor digital twin</a> reads simulated historian data every minute, works out accumulation, MTSR and jacket U from the heat balance, and catches fouling, an agitator trip and a drifting temperature sensor.</p>
+
   <h2 id="need">What a useful twin needs <span class="lvl l2">Working level</span></h2>
   <ol>
     <li><b>A decision it supports.</b> &ldquo;When to stop dosing&rdquo; or &ldquo;which batch to schedule next&rdquo;, not &ldquo;a twin of the plant&rdquo;.</li>
@@ -179,6 +181,7 @@ last_modified_at: 2026-11-06
   <div class="related-box">
     <h3>Related</h3>
     <a href="{{ '/articles/process-modelling-for-scale-up/' | relative_url }}">Process modelling for scale-up</a>
+    <a href="{{ '/process-modelling/batch-reactor-digital-twin/' | relative_url }}">Batch reactor digital twin</a>
     <a href="{{ '/process-modelling/' | relative_url }}">Process modelling simulators</a>
     <a href="{{ '/articles/soft-sensors-chemical-plants/' | relative_url }}">Soft sensors</a>
     <a href="{{ '/articles/ai-in-chemical-industry/' | relative_url }}">AI in the chemical industry: plant examples</a>
