@@ -74,7 +74,7 @@
         else s.P += (Math.max(vap, n2ok ? 0.15 : (o.COOL || o.BOT ? -0.05 : Math.min(s.P, 0.15))) - s.P) * 0.3;
         s.P = Math.max(-0.2, Math.min(3, s.P));
         if (n2ok && o.VENT) s.O2 = Math.max(0.5, s.O2 * 0.86);
-        else if (o.VENT || (!n2ok && s.P < 0.05)) s.O2 = Math.min(20.9, s.O2 + (o.BOT ? 0.7 : 0.5));
+        else if (o.VENT || (!n2ok && s.P < 0.05 && (o.COOL || o.BOT))) s.O2 = Math.min(20.9, s.O2 + (o.BOT ? 0.7 : 0.5));
         if (f.es) s.ES = 1;
       }
     },
@@ -159,7 +159,7 @@
       if (run.state !== 'running') { (tpl.holdOff || []).forEach(o => { delete want[o]; }); if (st.tc != null && run.s.T > st.tc + 0.5) want.COOL = true; }
     }
     const active = evalInterlocks(run, cfg, logf), forced = {};
-    for (const il of active) { (il.on || []).forEach(o => { forced[o] = 'on'; }); (il.onIf || []).forEach(x => { if (ok(run.s, x.c)) forced[x.o] = 'on'; }); }
+    for (const il of active) { (il.on || []).forEach(o => { forced[o] = 'on'; }); (il.onIf || []).forEach(x => { forced[x.o] = ok(run.s, x.c) ? 'on' : 'off'; }); }
     // offLive outputs: closed while the trip condition is present, and kept closed until the value is back below 60 % of the trip setting
     run.offHold = run.offHold || {};
     for (const il of tpl.ils) {
@@ -230,11 +230,12 @@
       if (offs.filter(mot).length) acts.push('stop ' + offs.filter(mot).map(o => outName(tpl, o)).join(', '));
       if ((il.offLive || []).length) acts.push('close ' + il.offLive.map(o => outName(tpl, o)).join(', ') + ' until ' + varOf(tpl, il.when[0].v).name.toLowerCase() + ' is back below ' + +(il.when[0].x * 0.6).toFixed(2) + ' ' + varOf(tpl, il.when[0].v).unit + ' (this part is not latched)');
       if (ons.length) acts.push('open ' + ons.map(o => outName(tpl, o)).join(', '));
-      (il.onIf || []).forEach(x => acts.push('open ' + outName(tpl, x.o) + ' while ' + condText(tpl, x.c)));
+      (il.onIf || []).forEach(x => acts.push('open ' + outName(tpl, x.o) + ' while ' + condText(tpl, x.c) + ', otherwise close it'));
       L.push('   ' + il.id + ' ' + il.name + ': when ' + il.when.map(c => condText(tpl, c)).join(' AND ') + ', ' + acts.join('; ') + (il.latch ? ' (latched)' : '') + '.' + (il.step ? ' Active in step "' + il.step + '" only.' : '') + (il.after ? ' Active after step "' + il.after + '".' : ''));
       if (il.noHold) L.push('     This is a protective action only; it does not hold the sequence. When it clears, the motor runs again only when a step asks for it.');
       L.push('     Reason: ' + il.why);
     });
+    if (tpl.ils.some(il => il.offLive) && tpl.ils.some(il => il.on && il.on.length)) L.push('   Where two interlocks act on the same output in opposite ways, close or stop wins (for example, IL5 closing the nitrogen overrides IL4 opening it).');
     L.push('');
     L.push('4. On any interlock that holds the sequence (all except protective actions), or on a step overrun, the sequence holds in its current step. On hold, ' + (tpl.holdOff || []).map(o => outName(tpl, o)).join(', ') + ' are closed or stopped; the other outputs of the step stay as they are. After the cause is cleared and the interlock reset, the operator resumes the sequence. Resuming restarts the step timer.');
     L.push('5. ' + tpl.safe);
@@ -453,7 +454,7 @@
       g += '<rect x="122" y="120" width="8" height="120" class="ls-jkt' + (o.HEAT || f.heat ? ' heat' : o.COOL && s.CW ? ' cool' : '') + '"/><rect x="250" y="120" width="8" height="120" class="ls-jkt' + (o.HEAT || f.heat ? ' heat' : o.COOL && s.CW ? ' cool' : '') + '"/>';
       [['N2', 140, 'N₂'], ['VENT', 162, 'Vent'], ['SOLV', 218, 'Solvent'], ['DOSE', 240, 'Reagent']].forEach(([id, x, t], k) => {
         const on = !!o[id];
-        g += line('M' + x + ' ' + (k % 2 ? 22 : 34) + ' V' + vy0, on) + VALVE(x, 56, on, true) + lab(x, k % 2 ? 16 : 28, t, 'middle');
+        g += line('M' + x + ' 34 V' + vy0, on) + VALVE(x, 56, on, true) + lab(x, k % 2 ? 16 : 28, t, 'middle');
       });
       g += '<rect x="178" y="58" width="24" height="16" rx="3" class="ls-mot' + (s.AG ? ' on' : '') + '"/><line x1="190" y1="74" x2="190" y2="222" class="ls-shaft"/>' +
         '<g class="ls-imp' + (s.AG ? ' spin' : '') + '"><rect x="168" y="218" width="44" height="6" rx="2"/></g>' + '<text x="190" y="70" text-anchor="middle" class="ls-mtxt">M</text>' + (f.agit ? '<text x="266" y="200" class="ls-ml ls-mbad">Agitator tripped</text>' : '');
@@ -467,7 +468,7 @@
       g += line('M105 228 H120 V44 H145 V' + vy0, o.PUMP && o.VIN) + '<circle cx="120" cy="150" r="11" class="ls-pump' + (o.PUMP ? ' on' : '') + '"/>' + lab(104, 176, 'Pump', 'middle') + VALVE(145, 62, o.VIN, true) + lab(153, 66, 'Inlet', 'start');
       g += line('M205 ' + vy0 + ' V14 H60 V210', o.VRET && !f.vret) + VALVE(205, 50, o.VRET && !f.vret, true) + lab(66, 30, 'Vapour return' + (f.vret ? ' (blocked)' : ''), 'start');
       g += line('M232 26 V' + vy0, o.N2) + VALVE(232, 56, o.N2, true) + lab(240, 30, 'N₂', 'start');
-      g += lab(262, 120, 'Level ' + lv.toFixed(0) + ' %', 'start') + lab(262, 140, 'P ' + (s.P * 1000).toFixed(1) + ' mbar g', 'start') + lab(262, 160, 'Flow ' + s.FLOW.toFixed(0) + ' m³/h', 'start');
+      g += lab(262, 120, 'Level ' + lv.toFixed(0) + ' %', 'start') + lab(262, 140, 'P ' + s.P.toFixed(1) + ' mbar g', 'start') + lab(262, 160, 'Flow ' + s.FLOW.toFixed(0) + ' m³/h', 'start');
     }
     if (run.state === 'held' || run.state === 'aborted') g += '<text x="190" y="170" text-anchor="middle" class="ls-mheld">' + (run.state === 'held' ? 'HELD' : 'ABORTED') + '</text>';
     $('#ls-mim').innerHTML = g;
