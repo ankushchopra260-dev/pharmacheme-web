@@ -47,7 +47,7 @@ structured_data: |
           {
             "@type": "Question",
             "name": "Should interlocks be in the DCS or in a separate safety system?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Process interlocks that protect product quality or equipment can sit in the DCS or PLC. A function that a HAZOP or LOPA credits as a safety layer, such as high-high temperature on an exothermic reactor, should be a safety instrumented function in a separate safety system, with its own sensor and final element, designed to IEC 61511." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Process interlocks that protect product quality or equipment can sit in the DCS or PLC, and a DCS interlock can be credited as one protection layer with a risk reduction of up to 10 if it is independent of the cause. A function that the LOPA needs to reduce risk by more than 10, or that has a SIL, is a safety instrumented function in a separate safety system designed to IEC 61511." }
           },
           {
             "@type": "Question",
@@ -66,7 +66,7 @@ last_modified_at: 2026-11-29
   <h1>Batch Logic Sequences and Interlocks</h1>
   <p class="article-meta">Plant Engineering &middot; Process Control &middot; <span class="art-updated">November 2026</span></p>
 
-  <p class="art-lede">Most batch incidents I have looked into did not start with a bad reaction. They started with logic: a dosing valve that stayed open after the agitator stopped, a charge that kept running because the level transmitter froze, an interlock bypassed for a calibration and never put back. The logic of a batch plant is written by process engineers, instrument engineers and the system integrator together, and the gaps sit between them. This article covers how to write that logic so the gaps show up on paper, not on the plant.</p>
+  <p class="art-lede">Plenty of batch incidents begin with the logic, not the chemistry: a dosing valve that stayed open after the agitator stopped, a charge that kept running because the level transmitter froze, an interlock bypassed for a calibration and never put back. The logic of a batch plant is written by process engineers, instrument engineers and the system integrator together, and the gaps sit between them. This article covers how to write that logic down so those gaps can be found in a review, before commissioning.</p>
 
   <div class="art-note"><b>Try it while you read</b><p>The <a href="{{ '/design-tools/logic-sequence-builder/' | relative_url }}">logic sequence builder</a> runs the reactor sequence described here. You can inject faults, bypass interlocks and download the control narrative and cause and effect matrix.</p></div>
 
@@ -87,7 +87,7 @@ last_modified_at: 2026-11-29
   <table class="ut-table">
     <thead><tr><th>Step</th><th>Outputs on</th><th>Moves on when</th></tr></thead>
     <tbody>
-      <tr><td>1 Inert</td><td>Nitrogen, vent to scrubber</td><td>Oxygen &le; 8 %</td></tr>
+      <tr><td>1 Inert</td><td>Nitrogen, vent to scrubber</td><td>Oxygen &le; 5 % (the oxygen interlock trips at 8 %, so there is margin)</td></tr>
       <tr><td>2 Charge solvent</td><td>Nitrogen, vent, solvent valve</td><td>Level &ge; 40 %</td></tr>
       <tr><td>3 Start agitator</td><td>Nitrogen, agitator</td><td>Agitator run feedback, 1 min</td></tr>
       <tr><td>4 Heat</td><td>Nitrogen, agitator, hot water</td><td>Temperature &ge; 58 &deg;C</td></tr>
@@ -97,15 +97,15 @@ last_modified_at: 2026-11-29
       <tr><td>8 Transfer</td><td>Nitrogen, agitator, bottom valve, pump</td><td>Level &le; 2 %</td></tr>
     </tbody>
   </table>
-  <p>Note step 3. The transition is the motor&rsquo;s run feedback, not the fact that the start command was sent. A sequence that moves on because it gave an order, without checking the order was carried out, is the most common logic weakness I find.</p>
+  <p>Note step 3. The transition is the motor&rsquo;s run feedback, not the fact that the start command was sent. A sequence that moves on because it gave an order, without checking that the order was carried out, is one of the commonest weaknesses in batch logic.</p>
 
   <h2 id="perm">Permissives, interlocks and trips <span class="lvl l1">Basics</span></h2>
   <ul>
     <li><strong>Permissive:</strong> checked once, before something may start. The batch will not start unless cooling water is available, the vessel is empty and the emergency stop is healthy. The dosing pump will not start unless the agitator is running. Once the action has started, a permissive does nothing more.</li>
     <li><strong>Interlock:</strong> watched all the time, in every step, and acts on its own. If the agitator stops while dosing, the dosing valve closes, whatever the sequence or the operator wants.</li>
-    <li><strong>Trip (safety instrumented function):</strong> an interlock that a HAZOP or LOPA counts as a protection layer. It needs its own sensor and its own final element, sits in a separate safety system, and is designed to IEC 61511 for a target safety integrity level.</li>
+    <li><strong>Trip (safety instrumented function, SIF):</strong> an interlock that the LOPA needs to reduce the risk by more than a factor of 10, or that is given a safety integrity level (SIL). It belongs in a safety instrumented system that is independent of the DCS, is designed to IEC 61511, and normally has its own sensor and its own final element. A DCS interlock can be credited as one protection layer, with a risk reduction of no more than 10, if it is independent of the cause of the event.</li>
   </ul>
-  <p>Agitator stop and dosing is a good example of all three. The agitator run feedback is a <em>permissive</em> for starting the dosing phase, an <em>interlock</em> that closes the dosing valve if the agitator stops, and on a reaction with a high adiabatic temperature rise it may also be a <em>trip</em> with its own speed switch and a second shut-off valve.</p>
+  <p>Agitator stop and dosing is a good example of all three. The agitator run feedback is a <em>permissive</em> for starting the dosing phase, an <em>interlock</em> that closes the dosing valve if the agitator stops, and on a reaction with a high adiabatic temperature rise the LOPA may call for a <em>trip</em> with its own speed switch and a second shut-off valve.</p>
   <p>Decide for each interlock whether it <strong>latches</strong>. A latched interlock stays tripped after its cause has gone, until someone resets it. High-high temperature, high-high pressure and emergency stop should always latch: you want a person to look at why it happened before anything restarts. Some protective actions, such as stopping the agitator when the level falls below the impeller during a transfer, are better left unlatched so the transfer can finish.</p>
 
   <h2 id="nar">Writing the control narrative <span class="lvl l2">Working level</span></h2>
@@ -117,7 +117,7 @@ last_modified_at: 2026-11-29
     <li>Which interlocks apply only in this step (dosing interlock on agitator stop applies while dosing; low-low level stops the agitator only after charging).</li>
     <li>What the operator is asked to confirm, if anything, and what happens if they don&rsquo;t.</li>
   </ol>
-  <p>Then list the interlocks separately, each with its cause, setting, action, whether it latches and the reason for it. The reason matters more than people think. Five years later, when someone wants to bypass IL4 to save half an hour of inerting, the sentence &ldquo;keeps a flammable atmosphere from forming above the solvent&rdquo; is what stops them.</p>
+  <p>Then list the interlocks separately, each with its cause, setting, action, whether it latches and the reason for it. Don&rsquo;t leave out the reason. Five years later, when someone wants to bypass IL4 to save half an hour of inerting, the sentence &ldquo;keeps a flammable atmosphere from forming above the solvent&rdquo; is what stops them.</p>
   <div class="art-note"><b>On the plant</b><p>Write &ldquo;close XV-101&rdquo;, not &ldquo;stop the feed&rdquo;. A feed may pass through three valves and a pump; the narrative should say which ones the logic acts on. If it doesn&rsquo;t, the programmer will choose, and the choice won&rsquo;t be reviewed.</p></div>
 
   <h2 id="ce">The cause and effect matrix <span class="lvl l2">Working level</span></h2>
@@ -129,30 +129,32 @@ last_modified_at: 2026-11-29
       <tr><td>Temperature &ge; 75 &deg;C</td><td></td><td></td><td></td><td></td><td>X</td><td>O</td><td>X</td><td></td><td>Yes</td></tr>
       <tr><td>Agitator stopped while dosing</td><td></td><td></td><td></td><td></td><td></td><td></td><td>X</td><td></td><td>Yes</td></tr>
       <tr><td>High-high level switch</td><td></td><td></td><td>X</td><td></td><td></td><td></td><td>X</td><td></td><td>Yes</td></tr>
-      <tr><td>Oxygen &gt; 8 % after inerting</td><td></td><td></td><td>X</td><td></td><td>X</td><td></td><td>X</td><td></td><td>Yes</td></tr>
+      <tr><td>Oxygen &gt; 8 % after inerting</td><td>O</td><td>O</td><td>X</td><td></td><td>X</td><td></td><td>X</td><td></td><td>Yes</td></tr>
       <tr><td>Pressure &ge; 1.5 bar g</td><td>X</td><td></td><td>X</td><td></td><td>X</td><td>O</td><td>X</td><td></td><td>Yes</td></tr>
       <tr><td>Level &le; 10 % (after charge)</td><td></td><td></td><td></td><td>X</td><td></td><td></td><td></td><td></td><td>No</td></tr>
-      <tr><td>Emergency stop</td><td>X</td><td>X</td><td>X</td><td>X</td><td>X</td><td>O</td><td>X</td><td>X</td><td>Yes</td></tr>
+      <tr><td>Emergency stop</td><td></td><td></td><td>X</td><td>X</td><td>X</td><td>O</td><td>X</td><td>X</td><td>Yes</td></tr>
+      <tr><td>Cooling water lost while dosing</td><td></td><td></td><td></td><td></td><td></td><td></td><td>X</td><td></td><td>Yes</td></tr>
     </tbody>
   </table>
   </div>
-  <p>X means close or stop; O means open or start. Read it both ways. Along a row: does this cause act on everything that feeds the hazard? Down a column: is there any cause that should close this valve but doesn&rsquo;t? In the matrix above, the dosing valve column is full, as it should be on an exothermic reaction. If the pressure row had missed the nitrogen valve, the blanket regulator would keep feeding gas into a vessel that is already over pressure.</p>
-  <p>Notice the cooling column. On high temperature, cooling <em>opens</em>. That has to agree with the valve&rsquo;s fail position: a cooling valve on an exothermic reactor should fail open on loss of air, so the trip and the failure both give full cooling.</p>
+  <p>X means close or stop; O means open or start. Read it both ways. Along a row: does this cause act on everything that feeds the hazard? Down a column: is there any cause that should close this valve but doesn&rsquo;t? In the matrix above, every row except the low-level one closes the dosing valve, as it should on an exothermic reaction. The pressure row closes the nitrogen valve because the blanket regulator is a credible cause of overpressure: if it fails open, it feeds gas into a vessel that is already too high.</p>
+  <p>The oxygen row does two things at once. It stops the feeds and the heating, and it opens the nitrogen and the vent to purge the vessel again. A row that only stops things is not always the safe answer.</p>
+  <p>Notice the cooling column. On high temperature, cooling <em>opens</em>. That has to agree with the valve&rsquo;s fail position: a cooling valve on an exothermic reactor should fail open on loss of air, so the trip and the failure both give full cooling. The last row adds a second protection for the same hazard: when the cooling water fails during dosing, dosing stops at once, before the temperature has started to rise.</p>
 
   <h2 id="fail">Fail-safe states, holds and restarts <span class="lvl l3">Going deeper</span></h2>
-  <p>For every output, decide its safe state and make the hardware match: feed valves fail closed, heating fails closed, cooling fails open, vents to the scrubber usually fail open. Loss of power, loss of instrument air and an emergency stop should all end in the same state.</p>
-  <p>A <strong>hold</strong> is different from a trip. When an interlock trips or a step overruns, the sequence should hold in its step. Define what a hold does: on a reactor it normally stops feeds and heating but keeps the agitator, the nitrogen blanket and temperature control running. Stopping everything on hold sounds safe but isn&rsquo;t. With the agitator off, the batch stratifies, the cooling becomes poor, and any unreacted reagent sits waiting to react.</p>
+  <p>For every output, decide its safe state and make the hardware match: feed valves fail closed, heating fails closed, cooling fails open, and the nitrogen blanket keeps its supply (a flammable headspace is worse than a stopped batch). Vents are decided case by case in the HAZOP. Then make the emergency stop do the same as a loss of power or air. If the E-stop closes a valve that fails open on air loss, one of the two is wrong.</p>
+  <p>A <strong>hold</strong> is different from a trip. When an interlock trips or a step overruns, the sequence should hold in its step. Define what a hold does: on a reactor it normally stops feeds and heating but keeps the agitator, the nitrogen blanket and temperature control running. Stopping everything on hold looks cautious, but with the agitator off the batch stratifies, the cooling becomes poor, and any unreacted reagent sits waiting to react.</p>
   <p><strong>Restart</strong> needs as much thought as the trip. After an agitator trip during dosing, the reagent dosed in the last few minutes is still unreacted. Restarting the agitator mixes it in at once and the heat comes out together. The narrative should say: hold, estimate the accumulation (from the dosed mass and the reaction heat), and restart the agitator only when the batch can absorb that heat. The <a href="{{ '/process-modelling/batch-reactor-digital-twin/' | relative_url }}">batch reactor digital twin</a> shows the heat balance behind that estimate.</p>
   <p>Give every waiting step a <strong>maximum time</strong>. A charge waiting for 40 % on a stuck level transmitter will keep charging until the vessel overflows. A 20-minute overrun limit on a step that normally takes 14 minutes catches it. So does an independent high-high level switch, which is why that interlock should never share a transmitter with the sequence.</p>
-  <div class="art-note"><b>On the plant</b><p>Keep a bypass register. Every interlock bypass gets a permit, a reason, a time limit and a name. Review the register at each shift handover. Most interlocks that fail on demand were found to have been bypassed, not broken.</p></div>
+  <div class="art-note"><b>On the plant</b><p>Keep a bypass register. Every interlock bypass gets a permit, a reason, a time limit and a name. Review the register at each shift handover. Interlocks left in bypass after maintenance or calibration come up again and again in incident investigations.</p></div>
 
   <h2 id="test">Testing: FAT, SAT and proof tests <span class="lvl l3">Going deeper</span></h2>
   <ul>
-    <li><strong>Factory acceptance test (FAT):</strong> the integrator runs the code on a simulator before it reaches site. Test every step transition, every permissive (try to start with each one false) and every row of the C&amp;E matrix. Tick each cell as it is proven.</li>
-    <li><strong>Site acceptance test (SAT):</strong> the same on the real hardware, with water batches. Check valve fail positions by removing air, and check that the run feedback really comes from the motor, not from the starter command.</li>
+    <li><strong>Factory acceptance test (FAT):</strong> the integrator runs the code on the real control system hardware, with the field signals simulated, before it ships to site. Test every step transition, every permissive (try to start with each one false) and every row of the C&amp;E matrix. Tick each cell as it is proven.</li>
+    <li><strong>Site acceptance test (SAT) and commissioning:</strong> the same checks with the field instruments and valves connected, followed by water batches. Check valve fail positions by removing air, and check that the run feedback really comes from the motor, not from the starter command.</li>
     <li><strong>Proof tests:</strong> safety instrumented functions are tested again at the interval set in their design. Test the whole loop: a real high temperature, or an injected signal at the transmitter, and confirm the valve actually closes.</li>
   </ul>
-  <p>The logic sequence builder keeps an <em>interlock test record</em>. Each interlock is marked proven the first time it trips. Getting all seven reactor interlocks proven is a fair rehearsal of a FAT.</p>
+  <p>The logic sequence builder keeps an <em>interlock test record</em>. Each interlock is marked proven the first time it trips, and the record carries over from batch to batch. Getting all eight reactor interlocks proven is a fair rehearsal of the C&amp;E part of a FAT.</p>
 
   <h2>Mistakes I see most often</h2>
   <ul>
@@ -161,19 +163,19 @@ last_modified_at: 2026-11-29
     <li>An interlock on the same transmitter that the sequence uses to move on.</li>
     <li>A hold that stops the agitator and the nitrogen along with the feeds.</li>
     <li>Interlocks that do not latch, so a trip clears and the batch carries on before anyone looks.</li>
-    <li>Valve fail positions chosen by the valve supplier, not by the process.</li>
+    <li>Valve fail positions chosen by the valve supplier, not by the process, and an emergency stop that disagrees with them.</li>
     <li>A narrative written as prose with no tags or numbers, leaving the logic to the programmer.</li>
   </ul>
 
   <h2 id="faq">Questions people ask</h2>
   <h3>What is the difference between a permissive and an interlock?</h3>
-  <p>A permissive is checked before an action starts; an interlock is watched all the time and acts on its own.</p>
+  <p>A permissive is a condition checked before an action may start, such as cooling water available before a batch starts. An interlock is watched continuously and acts on its own when its condition appears, such as stopping dosing when the agitator stops, whatever the sequence is doing.</p>
   <h3>What is a cause and effect matrix?</h3>
-  <p>A table of trip causes against final elements, saying what each cause does to each valve or motor. The FAT and SAT are tested against it.</p>
+  <p>A table with the causes (trip conditions) as rows and the final elements (valves, motors) as columns. Each cell says what that cause does to that element, usually close, stop or open. It is the easiest way to review a set of interlocks and the document the FAT and SAT are tested against.</p>
   <h3>Should interlocks be in the DCS or in a separate safety system?</h3>
-  <p>Process interlocks can sit in the DCS. Anything a HAZOP or LOPA credits as a safety layer belongs in a separate safety system designed to IEC 61511.</p>
+  <p>Process interlocks that protect product quality or equipment can sit in the DCS or PLC, and a DCS interlock can be credited as one protection layer with a risk reduction of up to 10 if it is independent of the cause. A function that the LOPA needs to reduce risk by more than 10, or that has a SIL, is a safety instrumented function in a separate safety system designed to IEC 61511.</p>
   <h3>Why give each step a maximum time?</h3>
-  <p>So a failed instrument holds the sequence instead of letting a step run forever.</p>
+  <p>A step that waits for a condition can wait forever if an instrument fails. A charge waiting for 40 % level on a stuck transmitter keeps charging. A step overrun timer holds the sequence and raises an alarm when the step has taken much longer than it should.</p>
 
   <h2>Sources and further reading</h2>
   <ul class="art-sources">

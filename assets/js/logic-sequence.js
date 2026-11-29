@@ -27,7 +27,7 @@
       ],
       perm: [{ v: 'ES', op: '=', x: 0 }, { v: 'CW', op: '=', x: 1 }, { v: 'L', op: '<=', x: 5 }, { v: 'P', op: '<=', x: 0.2 }],
       steps: [
-        { name: 'Inert the vessel', on: ['N2', 'VENT'], until: [{ v: 'O2', op: '<=', x: 8 }], max: 20 },
+        { name: 'Inert the vessel', on: ['N2', 'VENT'], until: [{ v: 'O2', op: '<=', x: 5 }], max: 20 },
         { name: 'Charge solvent', on: ['N2', 'VENT', 'SOLV'], until: [{ v: 'L', op: '>=', x: 40 }], max: 20 },
         { name: 'Start agitator', on: ['N2', 'AGIT'], until: [{ v: 'AG', op: '=', x: 1 }], time: 1, max: 3 },
         { name: 'Heat to reaction temperature', on: ['N2', 'AGIT', 'HEAT'], until: [{ v: 'T', op: '>=', x: 58 }], max: 40 },
@@ -40,16 +40,18 @@
         { id: 'IL1', name: 'High high temperature', when: [{ v: 'T', op: '>=', x: 75 }], off: ['DOSE', 'HEAT'], on: ['COOL'], latch: true, why: 'Stops the heat input and gives full cooling before the reaction can run away.' },
         { id: 'IL2', name: 'No dosing without agitation', when: [{ v: 'AG', op: '=', x: 0 }], off: ['DOSE'], latch: true, step: 'Dose reagent', why: 'Without mixing, reagent pools unreacted and can react all at once when the agitator restarts.' },
         { id: 'IL3', name: 'High high level', when: [{ v: 'LS', op: '=', x: 1 }], off: ['SOLV', 'DOSE'], latch: true, why: 'Prevents overfilling into the vent line and the condenser. It reads a separate level switch, so a stuck level transmitter cannot defeat it.' },
-        { id: 'IL4', name: 'Oxygen above the safe limit', when: [{ v: 'O2', op: '>', x: 8 }], off: ['SOLV', 'DOSE', 'HEAT'], latch: true, after: 'Inert the vessel', why: 'Keeps a flammable atmosphere from forming above the solvent.' },
-        { id: 'IL5', name: 'High high pressure', when: [{ v: 'P', op: '>=', x: 1.5 }], off: ['HEAT', 'DOSE', 'SOLV', 'N2'], on: ['COOL'], latch: true, why: 'Cuts every source of pressure before the relief valve has to lift.' },
+        { id: 'IL4', name: 'Oxygen above the safe limit', when: [{ v: 'O2', op: '>', x: 8 }], off: ['SOLV', 'DOSE', 'HEAT'], on: ['N2', 'VENT'], latch: true, after: 'Inert the vessel', why: 'Keeps a flammable atmosphere from forming above the solvent: feeds and heating stop and the vessel is purged with nitrogen again.' },
+        { id: 'IL5', name: 'High high pressure', when: [{ v: 'P', op: '>=', x: 1.5 }], off: ['HEAT', 'DOSE', 'SOLV', 'N2'], on: ['COOL'], latch: true, why: 'Cuts the heat input and every gas and liquid feed, and gives full cooling, before the relief valve has to lift.' },
         { id: 'IL6', name: 'Low low level: agitator off', when: [{ v: 'L', op: '<=', x: 10 }], off: ['AGIT'], latch: false, noHold: true, after: 'Charge solvent', why: 'Stops the agitator running in a near-empty vessel, which damages the seal and the impeller.' },
-        { id: 'IL7', name: 'Emergency stop', when: [{ v: 'ES', op: '=', x: 1 }], off: ['N2', 'VENT', 'SOLV', 'AGIT', 'HEAT', 'DOSE', 'BOT'], on: ['COOL'], latch: true, why: 'Puts every valve and motor in its safe state: feeds closed, heating off, cooling open.' }
+        { id: 'IL7', name: 'Emergency stop', when: [{ v: 'ES', op: '=', x: 1 }], off: ['SOLV', 'AGIT', 'HEAT', 'DOSE', 'BOT'], on: ['COOL'], latch: true, why: 'Puts every valve and motor in the same state as on loss of power or air: feeds closed, motors stopped, heating off, cooling open. The nitrogen blanket stays on its regulator.' },
+        { id: 'IL8', name: 'Cooling water lost while dosing', when: [{ v: 'CW', op: '=', x: 0 }], off: ['DOSE'], latch: true, step: 'Dose reagent', why: 'Without cooling, the reaction heat of every further kilogram dosed has nowhere to go. Dosing stops before the temperature starts to rise.' }
       ],
       faults: [
         { id: 'agit', name: 'Agitator trips' }, { id: 'cw', name: 'Cooling water fails' }, { id: 'heat', name: 'Hot water valve passing' },
         { id: 'n2', name: 'Nitrogen supply lost' }, { id: 'lt', name: 'Level transmitter stuck' }, { id: 'es', name: 'Press emergency stop' }
       ],
       holdOff: ['SOLV', 'DOSE', 'HEAT', 'BOT'],
+      safe: 'Every output goes to its safe state on loss of power or air: feed valves close, heating closes, cooling opens, the nitrogen blanket stays on its regulator.',
       init: () => ({ L: 0, T: 30, P: 0, LS: 0, O2: 20.9, AG: 0, CW: 1, ES: 0, acc: 0, Ltrue: 0 }),
       step(s, o, f) {                                   // one minute of plant behaviour
         s.Ltrue = Math.max(0, Math.min(100, s.Ltrue + (o.SOLV ? 3 : 0) + (o.DOSE ? 0.6 : 0) - (o.BOT ? 4 : 0)));
@@ -61,16 +63,14 @@
         if (o.DOSE) s.acc += 1;
         const react = s.acc * (s.AG ? 0.3 : 0.015); s.acc -= react;
         s.T += heat - cool + react * 1.1 - (s.T - 30) * 0.004;
-        // nitrogen through a blanketing regulator set at 0.15 bar g; above about 80 °C the solvent's own vapour pressure takes over
-        const vap = Math.max(0, (s.T - 80) * 0.07);
+        // nitrogen through a blanketing regulator set at 0.15 bar g; above about 80 °C the solvent's own vapour pressure takes over.
+        // With no nitrogen the closed vessel breathes in through its vacuum breaker as it cools or drains, and air gets in.
+        const vap = Math.max(0, (s.T - 80) * 0.07), n2ok = o.N2 && !f.n2;
         if (o.VENT) s.P -= s.P * 0.4;
-        else if (o.N2 && !f.n2 && s.P < 0.15) s.P += Math.min(0.05, 0.15 - s.P);
-        if (!o.VENT && o.BOT && (f.n2 || !o.N2)) s.P -= 0.03;              // draining with no nitrogen pulls a vacuum
-        if (!o.VENT && vap > s.P) s.P += (vap - s.P) * 0.5;
+        else s.P += (Math.max(vap, n2ok ? 0.15 : -0.05) - s.P) * 0.3;
         s.P = Math.max(-0.2, Math.min(3, s.P));
-        if (o.N2 && !f.n2 && o.VENT) s.O2 = Math.max(0.5, s.O2 * 0.86);
-        else if (o.VENT || (o.BOT && (f.n2 || !o.N2))) s.O2 = Math.min(20.9, s.O2 + 0.4);
-        else if (f.n2 && s.P < 0.05) s.O2 = Math.min(20.9, s.O2 + 0.25);
+        if (n2ok && o.VENT) s.O2 = Math.max(0.5, s.O2 * 0.86);
+        else if (o.VENT || (!n2ok && s.P < 0.05)) s.O2 = Math.min(20.9, s.O2 + (o.BOT ? 0.7 : 0.5));
         if (f.es) s.ES = 1;
       }
     },
@@ -78,7 +78,7 @@
       name: 'Solvent tanker unloading into a storage tank',
       vars: [
         { id: 'L', name: 'Storage tank level', unit: '%', min: 0, max: 100 },
-        { id: 'P', name: 'Tank pressure', unit: 'bar g', min: -0.1, max: 0.5 },
+        { id: 'P', name: 'Tank pressure', unit: 'bar g', min: -0.005, max: 0.03 },
         { id: 'EARTH', name: 'Tanker earthing confirmed', unit: '', d: true },
         { id: 'HOSE', name: 'Hose pressure-tested', unit: '', d: true },
         { id: 'LS', name: 'High high level switch (independent)', unit: '', d: true },
@@ -99,20 +99,21 @@
       ils: [
         { id: 'IL1', name: 'Earthing lost', when: [{ v: 'EARTH', op: '=', x: 0 }], off: ['PUMP', 'VIN'], latch: true, why: 'Flowing solvent charges the tanker; without earthing a spark can ignite the vapour.' },
         { id: 'IL2', name: 'High high tank level', when: [{ v: 'LS', op: '=', x: 1 }], off: ['PUMP', 'VIN'], latch: true, why: 'Prevents overfilling the tank, a common cause of tank farm fires. It uses a separate level switch, not the level transmitter that the sequence uses.' },
-        { id: 'IL3', name: 'High tank pressure', when: [{ v: 'P', op: '>=', x: 0.2 }], off: ['PUMP', 'N2'], latch: true, why: 'Stops filling before the breather valve or the tank roof is overloaded.' },
+        { id: 'IL3', name: 'High tank pressure', when: [{ v: 'P', op: '>=', x: 0.02 }], off: ['PUMP', 'N2'], latch: true, why: 'Stops filling before the breather valve lifts and solvent vapour is released, and well before the tank roof is at risk. Atmospheric tanks are designed for only a few tens of millibar.' },
         { id: 'IL4', name: 'Emergency stop', when: [{ v: 'ES', op: '=', x: 1 }], off: ['N2', 'VIN', 'PUMP', 'VRET'], latch: true, why: 'Stops the pump and closes every valve.' }
       ],
       faults: [{ id: 'earth', name: 'Earthing clamp comes off' }, { id: 'lt', name: 'Level transmitter stuck' }, { id: 'vret', name: 'Vapour return blocked' }, { id: 'es', name: 'Press emergency stop' }],
       holdOff: ['PUMP', 'VIN'],
-      init: () => ({ L: 25, Ltrue: 25, LS: 0, P: 0.02, EARTH: 1, HOSE: 1, FLOW: 0, ES: 0 }),
+      safe: 'On loss of power or air the pump stops and the tank inlet valve closes; the nitrogen blanket stays on its regulator.',
+      init: () => ({ L: 25, Ltrue: 25, LS: 0, P: 0.003, EARTH: 1, HOSE: 1, FLOW: 0, ES: 0 }),
       step(s, o, f, st) {
         s.FLOW = o.PUMP && o.VIN ? (st && st.slow ? 8 : 30) : 0;
         s.Ltrue = Math.min(100, s.Ltrue + s.FLOW * 0.06);
         if (!f.lt) s.L = s.Ltrue;
         s.LS = s.Ltrue >= 92 ? 1 : 0;
         const vent = o.VRET && !f.vret;
-        s.P += s.FLOW * (vent ? 0.0002 : 0.004) + (o.N2 ? 0.002 : 0) - (vent ? s.P * 0.3 : 0.004);
-        s.P = Math.max(-0.05, Math.min(0.5, s.P));
+        s.P += s.FLOW * (vent ? 0.00002 : 0.0004) + (o.N2 ? 0.0002 : 0) - (vent ? s.P * 0.3 : 0.0004);
+        s.P = Math.max(-0.005, Math.min(0.03, s.P));
         if (f.earth) s.EARTH = 0;
         if (f.es) s.ES = 1;
       }
@@ -146,19 +147,19 @@
   function tick(run, cfg, logf) {
     const tpl = run.tpl;
     let want = {};
-    if ((run.state === 'running' || run.state === 'held') && run.stepIx >= 0) {
+    if ((run.state === 'running' || run.state === 'held' || run.state === 'aborted') && run.stepIx >= 0) {
       const st = tpl.steps[run.stepIx];
       st.on.forEach(o => { want[o] = true; });
       if (st.tc != null) { if (run.s.T > st.tc + 0.5) want.COOL = true; else if (run.s.T < st.tc - 1.5) want.HEAT = true; }
       // on hold: feeds and heating stop; mixing, blanketing and temperature control carry on
-      if (run.state === 'held') { (tpl.holdOff || []).forEach(o => { delete want[o]; }); if (st.tc != null && run.s.T > st.tc + 0.5) want.COOL = true; }
+      if (run.state !== 'running') { (tpl.holdOff || []).forEach(o => { delete want[o]; }); if (st.tc != null && run.s.T > st.tc + 0.5) want.COOL = true; }
     }
     const active = evalInterlocks(run, cfg, logf), forced = {};
     for (const il of active) { (il.off || []).forEach(o => { forced[o] = 'off'; }); (il.on || []).forEach(o => { forced[o] = 'on'; }); }
     const outs = {};
     tpl.outs.forEach(o => { outs[o.id] = forced[o.id] === 'off' ? false : forced[o.id] === 'on' ? true : !!want[o.id]; });
     const holders = active.filter(i => !i.noHold);
-    if (holders.length && run.state === 'running') { run.state = 'held'; logf('warn', 'Sequence held at step ' + (run.stepIx + 1) + ' by ' + holders.map(i => i.id).join(', ') + '. Clear the cause, reset the interlock, then resume.'); }
+    if (holders.length && run.state === 'running') { run.state = 'held'; run.holds = (run.holds || 0) + 1; logf('warn', 'Sequence held at step ' + (run.stepIx + 1) + ' by ' + holders.map(i => i.id).join(', ') + '. Clear the cause, reset the interlock, then resume.'); }
     run.outs = outs; run.forced = forced;
     tpl.step(run.s, outs, run.faults, run.stepIx >= 0 ? tpl.steps[run.stepIx] : null);
     run.t += 1;
@@ -166,7 +167,7 @@
       run.tStep += 1;
       const st = tpl.steps[run.stepIx];
       if (st.max && run.tStep > st.max && !all(run.s, st.until)) {
-        run.state = 'held'; logf('warn', 'Step ' + (run.stepIx + 1) + ' ' + st.name + ' has run past its ' + st.max + ' min limit. Sequence held: check the instruments and the valves.');
+        run.state = 'held'; run.holds = (run.holds || 0) + 1; logf('warn', 'Step ' + (run.stepIx + 1) + ' ' + st.name + ' has run past its ' + st.max + ' min limit. Sequence held: check the instruments and the valves.');
       } else if (all(run.s, st.until) && run.tStep >= (st.time || 0)) {
         logf('ok', 'Step ' + (run.stepIx + 1) + ' ' + st.name + ' complete after ' + run.tStep + ' min');
         run.stepIx += 1; run.tStep = 0;
@@ -215,13 +216,16 @@
       L.push('     Reason: ' + il.why);
     });
     L.push('');
-    L.push('4. On any interlock or step overrun the sequence holds in its current step. On hold, ' + (tpl.holdOff || []).map(o => outName(tpl, o)).join(', ') + ' are closed or stopped; the other outputs of the step stay as they are. After the cause is cleared and the interlock reset, the operator resumes the sequence.');
-    L.push('5. Every output goes to its safe state on loss of power or air: feed valves close, heating closes, cooling opens.');
+    L.push('4. On any interlock or step overrun the sequence holds in its current step. On hold, ' + (tpl.holdOff || []).map(o => outName(tpl, o)).join(', ') + ' are closed or stopped; the other outputs of the step stay as they are. After the cause is cleared and the interlock reset, the operator resumes the sequence. Resuming restarts the step timer.');
+    L.push('5. ' + tpl.safe);
+    L.push('6. Abort: the operator can abort a held batch. All outputs go to their hold state and the sequence ends; the vessel is then dealt with by hand under a procedure.');
     return L.join('\n');
   }
 
   // ---------------- operator actions ----------------
-  function start(run, logf) {
+  function start(run, logf, cfg) {
+    const lat = run.tpl.ils.filter(il => run.latched[il.id] || (!(cfg && cfg.disabled[il.id]) && !il.step && !il.after && all(run.s, il.when)));
+    if (lat.length) { logf('bad', 'Start refused: ' + lat.map(i => i.id).join(', ') + ' tripped. Clear the cause and reset first.'); return false; }
     const bad = permOk(run).filter(p => !p.ok);
     if (bad.length) { logf('bad', 'Start refused. Permissive not met: ' + bad.map(p => condText(run.tpl, p.c)).join('; ')); return false; }
     run.state = 'running'; run.stepIx = 0; run.tStep = 0;
@@ -241,10 +245,15 @@
   }
   function resume(run, cfg, logf) {
     if (run.state !== 'held') return;
-    const act = run.tpl.ils.filter(il => !il.noHold && !cfg.disabled[il.id] && (run.latched[il.id] || (run.liveOn || {})[il.id]));
+    const act = run.tpl.ils.filter(il => !il.noHold && !cfg.disabled[il.id] && (run.latched[il.id] || (all(run.s, il.when) && (!il.step || run.tpl.steps[run.stepIx].name === il.step))));
     if (act.length) { logf('warn', 'Resume refused: ' + act.map(i => i.id).join(', ') + ' still active'); return; }
-    run.state = 'running'; run.tStep = 0;
+    run.state = 'running'; run.tStep = 0; run.resumed = (run.resumed || 0) + 1;
     logf('info', 'Sequence resumed at step ' + (run.stepIx + 1) + ' ' + run.tpl.steps[run.stepIx].name);
+  }
+  function abort(run, logf) {
+    if (run.state !== 'held' && run.state !== 'running') return;
+    run.state = 'aborted';
+    logf('bad', 'Batch aborted at step ' + (run.stepIx + 1) + '. Outputs left in their hold state. Deal with the vessel by hand, then start a new batch.');
   }
   function clearFaults(run, logf) {
     if (!Object.keys(run.faults).length) return;
@@ -256,7 +265,7 @@
   // editable copy of a template (functions shared, data cloned)
   function copyTpl(t) { return Object.assign({}, t, { perm: JSON.parse(JSON.stringify(t.perm)), steps: JSON.parse(JSON.stringify(t.steps)), ils: JSON.parse(JSON.stringify(t.ils)) }); }
 
-  window.PCE_LOGIC = { TEMPLATES, newRun, tick, permOk, narrative, condText, outName, all, ok, start, resetIL, resume, clearFaults, copyTpl };
+  window.PCE_LOGIC = { TEMPLATES, newRun, tick, permOk, narrative, condText, outName, all, ok, start, resetIL, resume, abort, clearFaults, copyTpl };
 })();
 
 /* ---------------- page ---------------- */
@@ -270,7 +279,33 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const hm = t => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
   const COLS = ['#7FB8E8', '#F2A65A', '#7FD1AE', '#C9A0F0', '#E8C468', '#FF8A8E'];
-  let key = 'reactor', tpl, run, cfg, events, hist, timer = null, speed = 250, tab = 'nar';
+  const OPS = { '>=': '≥', '<=': '≤', '>': '>', '<': '<' };
+  let key = 'reactor', tpl, run, cfg, events, hist, timer = null, speed = 150, tab = 'nar', lastState = '', lastStep = -2;
+  const provenBy = {};
+
+  // ---- challenges: checked after every minute; progress kept in this browser ----
+  const CH = {
+    reactor: [
+      { id: 'clean', t: 'Run a batch from start to finish without a single hold', ok: r => r.state === 'done' && !r.holds },
+      { id: 'il2', t: 'Trip the agitator while dosing and watch IL2 stop the feed', ok: r => r.proven.IL2 },
+      { id: 'il3', t: 'Stick the level transmitter during dosing: the independent switch (IL3) must catch the overfill', ok: r => r.proven.IL3 },
+      { id: 'il4', t: 'Lose the nitrogen after inerting and let IL4 stop the batch', ok: r => r.proven.IL4 },
+      { id: 'rec', t: 'Recover a held batch: clear the fault, reset, resume and finish', ok: r => r.state === 'done' && r.resumed },
+      { id: 'all', t: 'Prove all eight interlocks (bypass the ones in the way, if you have to)', ok: r => tplOf(r).ils.every(i => r.proven[i.id]) }
+    ],
+    tanker: [
+      { id: 'clean', t: 'Unload a tanker from start to finish without a hold', ok: r => r.state === 'done' && !r.holds },
+      { id: 'il1', t: 'Pull the earthing clamp mid-transfer and watch IL1 stop the pump', ok: r => r.proven.IL1 },
+      { id: 'il2', t: 'Stick the level transmitter: the independent high-high switch (IL2) must stop the overfill', ok: r => r.proven.IL2 },
+      { id: 'il3', t: 'Block the vapour return and let IL3 stop the pump before the breather lifts', ok: r => r.proven.IL3 },
+      { id: 'rec', t: 'Recover a held transfer and finish it', ok: r => r.state === 'done' && r.resumed },
+      { id: 'all', t: 'Prove all four interlocks', ok: r => tplOf(r).ils.every(i => r.proven[i.id]) }
+    ]
+  };
+  const tplOf = r => r.tpl;
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem('pcme-logic-ch') || '{}') || {}; } catch (e) { done = {}; }
+  function saveDone() { try { localStorage.setItem('pcme-logic-ch', JSON.stringify(done)); } catch (e) { /* storage off */ } }
 
   root.innerHTML =
     '<div class="ls-bar">' +
@@ -281,39 +316,45 @@
       '<label>Speed<select id="ls-speed"><option value="400">Slow</option><option value="150" selected>Normal</option><option value="40">Fast</option></select></label>' +
       '<button type="button" class="btn btn-outline" id="ls-reset">Reset interlocks</button>' +
       '<button type="button" class="btn btn-outline" id="ls-resume">Resume</button>' +
+      '<button type="button" class="btn btn-outline" id="ls-abort">Abort batch</button>' +
       '<button type="button" class="btn btn-outline" id="ls-new">New batch</button>' +
     '</div>' +
-    '<p class="ls-state" id="ls-state" role="status" aria-live="polite"></p>' +
+    '<p class="ls-state" id="ls-state"></p><p class="ls-sr" id="ls-live" role="status" aria-live="polite"></p>' +
     '<div class="ls-top">' +
       '<section class="ls-box"><h3>Sequence</h3><ol class="ls-sfc" id="ls-sfc"></ol></section>' +
       '<div class="ls-right">' +
+        '<figure class="ls-box ls-mimic"><figcaption>Plant</figcaption><svg id="ls-mim" viewBox="0 0 380 300" role="img" aria-label="Plant mimic showing valves, motors and level"></svg></figure>' +
         '<section class="ls-box"><h3>Start permissives</h3><ul class="ls-perm" id="ls-perm"></ul></section>' +
         '<section class="ls-box"><h3>Process values</h3><div class="ls-vars" id="ls-vars"></div></section>' +
         '<section class="ls-box"><h3>Outputs <small>F = forced by an interlock</small></h3><div class="ls-outs" id="ls-outs"></div></section>' +
       '</div>' +
     '</div>' +
-    '<section class="ls-box ls-faults"><h3>Inject a fault</h3><p class="ls-hint">Each fault should end in an interlock trip or a step overrun hold. Switch an interlock off below and try again to see what it was protecting against.</p><div id="ls-faults" class="ls-chips"></div><button type="button" class="btn btn-outline btn-sm" id="ls-clear">Clear faults</button></section>' +
+    '<section class="ls-box ls-faults"><h3>Inject a fault</h3><p class="ls-hint">Most faults end in an interlock trip or a step overrun hold. Some, such as an agitator trip while cooling, only show up in the values: that is worth noticing too. Switch an interlock off below and try again to see what it was protecting against.</p><div id="ls-faults" class="ls-chips"></div><button type="button" class="btn btn-outline btn-sm" id="ls-clear">Clear faults</button></section>' +
+    '<section class="ls-box ls-ch"><h3>Challenges <span id="ls-chn"></span></h3><ol id="ls-chl"></ol></section>' +
     '<section class="ls-box"><h3>Interlock test record <span id="ls-proven"></span></h3><div class="ls-scroll"><table class="ls-tab" id="ls-ils"></table></div></section>' +
     '<figure class="ls-box ls-fig"><figcaption>Trend (each line as % of its range)</figcaption><svg class="ls-svg" id="ls-chart" role="img" aria-label="Trend of process values"></svg><div class="ls-leg" id="ls-leg"></div></figure>' +
     '<div class="ls-low">' +
       '<section class="ls-box"><h3>Step settings</h3><div class="ls-scroll"><table class="ls-tab" id="ls-steps"></table></div></section>' +
       '<section class="ls-box"><h3>Event log</h3><ul class="ls-log" id="ls-log"></ul></section>' +
     '</div>' +
-    '<section class="ls-box ls-docs"><div class="ls-tabs" role="tablist">' +
-      '<button type="button" role="tab" data-t="nar" aria-selected="true">Control narrative</button>' +
-      '<button type="button" role="tab" data-t="ce" aria-selected="false">Cause and effect matrix</button>' +
-      '<button type="button" role="tab" data-t="sfc" aria-selected="false">Sequence chart (SFC)</button>' +
-    '</div><div id="ls-doc"></div><div class="ls-dl"><button type="button" class="btn btn-outline btn-sm" id="ls-copy">Copy narrative</button><button type="button" class="btn btn-outline btn-sm" id="ls-dlt">Download narrative (.txt)</button><button type="button" class="btn btn-outline btn-sm" id="ls-dlc">Download C&amp;E matrix (.csv)</button></div></section>';
+    '<section class="ls-box ls-docs"><div class="ls-tabs" role="tablist" aria-label="Documents">' +
+      '<button type="button" role="tab" id="ls-tb-nar" data-t="nar" aria-selected="true" aria-controls="ls-doc">Control narrative</button>' +
+      '<button type="button" role="tab" id="ls-tb-ce" data-t="ce" aria-selected="false" aria-controls="ls-doc" tabindex="-1">Cause and effect matrix</button>' +
+      '<button type="button" role="tab" id="ls-tb-sfc" data-t="sfc" aria-selected="false" aria-controls="ls-doc" tabindex="-1">Sequence chart (SFC)</button>' +
+    '</div><div id="ls-doc" role="tabpanel" aria-labelledby="ls-tb-nar"></div><div class="ls-dl"><button type="button" class="btn btn-outline btn-sm" id="ls-copy">Copy narrative</button><button type="button" class="btn btn-outline btn-sm" id="ls-dlt">Download narrative (.txt)</button><button type="button" class="btn btn-outline btn-sm" id="ls-dlc">Download C&amp;E matrix (.csv)</button></div></section>';
 
   function logf(level, msg) { events.push([run.t, level, msg]); }
   function newBatch(keepEdits) {
     stop();
     if (!keepEdits || !tpl) { tpl = L.copyTpl(L.TEMPLATES[key]); cfg = { disabled: {} }; }
-    run = L.newRun(tpl); events = []; hist = [];
+    run = L.newRun(tpl);
+    run.proven = provenBy[key] = provenBy[key] || {};          // the test record carries over from batch to batch
+    events = []; hist = []; lastState = ''; lastStep = -2;
+    $('#ls-faults').innerHTML = tpl.faults.map(f => '<button type="button" class="ls-chip" data-f="' + f.id + '" aria-pressed="false">' + esc(f.name) + '</button>').join('');
     draw(true);
   }
   function stop() { if (timer) clearInterval(timer); timer = null; $('#ls-pause').textContent = 'Run'; }
-  function go() { if (timer) return; timer = setInterval(step1, speed); $('#ls-pause').textContent = 'Pause'; }
+  function go() { if (timer || (run.state !== 'running' && run.state !== 'held')) return; timer = setInterval(step1, speed); $('#ls-pause').textContent = 'Pause'; }
   function step1() {
     L.tick(run, cfg, logf);
     hist.push(Object.assign({ t: run.t }, run.s)); if (hist.length > 400) hist.shift();
@@ -322,13 +363,18 @@
   }
 
   // ---- drawing ----
-  function fmt(v, d) { return d ? (Math.round(v) ? 'Yes' : 'No') : (Math.abs(v) < 10 ? v.toFixed(2) : v.toFixed(1)); }
+  function fmt(v, d) { return d ? (Math.round(v) ? 'Yes' : 'No') : Math.abs(v) < 0.1 && v !== 0 ? v.toFixed(3) : Math.abs(v) < 10 ? v.toFixed(2) : v.toFixed(1); }
   function draw(full) {
-    const st = run.state;
-    const msg = { idle: 'Ready. Check the permissives and press Start sequence.', running: 'Running step ' + (run.stepIx + 1) + ': ' + tpl.steps[run.stepIx < 0 ? 0 : run.stepIx].name + ' (' + run.tStep + ' min in step)', held: 'HELD at step ' + (run.stepIx + 1) + '. Read the log, clear the cause, reset the interlocks, then resume.', done: 'Sequence complete in ' + run.t + ' min.' }[st];
+    const st = run.state, cur = tpl.steps[Math.max(0, run.stepIx)];
+    const msg = { idle: 'Ready. Check the permissives and press Start sequence.', running: 'Running step ' + (run.stepIx + 1) + ': ' + cur.name + ' (' + run.tStep + ' min in step)', held: 'Held at step ' + (run.stepIx + 1) + '. Read the log, clear the cause, reset the interlocks, then resume, or abort the batch.', done: 'Sequence complete in ' + run.t + ' min.', aborted: 'Batch aborted at step ' + (run.stepIx + 1) + '. Press New batch to start again.' }[st];
     $('#ls-state').className = 'ls-state ' + st; $('#ls-state').textContent = 'Time ' + hm(run.t) + '  |  ' + msg;
+    if (st !== lastState || run.stepIx !== lastStep) {                 // announce only real changes, not every minute
+      $('#ls-live').textContent = st === 'running' ? 'Step ' + (run.stepIx + 1) + ': ' + cur.name : msg;
+      if (tab === 'sfc') doc();
+    }
+    lastState = st; lastStep = run.stepIx;
     $('#ls-sfc').innerHTML = '<li class="ls-s0' + (st === 'idle' ? ' on' : '') + '"><b>0</b> Idle: wait for start permissives</li>' + tpl.steps.map((s, i) => {
-      const cls = st === 'idle' ? '' : i < run.stepIx || st === 'done' ? 'done' : i === run.stepIx ? (st === 'held' ? 'held' : 'on') : '';
+      const cls = st === 'idle' ? '' : i < run.stepIx || st === 'done' ? 'done' : i === run.stepIx ? (st === 'held' || st === 'aborted' ? 'held' : 'on') : '';
       const tr = s.until.map(c => L.condText(tpl, c)); if (s.time) tr.push(s.time + ' min');
       return '<li class="' + cls + '"><b>' + (i + 1) + '</b> ' + esc(s.name) + '<span class="ls-tr">' + esc(tr.join(' and ') || 'immediately') + '</span></li>';
     }).join('');
@@ -341,23 +387,66 @@
       return '<div class="ls-v"><span>' + esc(v.name) + '</span><b>' + fmt(x) + ' <small>' + esc(v.unit) + '</small></b><i><em style="width:' + pc.toFixed(1) + '%"></em></i>' + stuck + '</div>';
     }).join('');
     $('#ls-outs').innerHTML = tpl.outs.map(o => '<span class="ls-o ' + (run.outs[o.id] ? 'on' : '') + '">' + (run.forced[o.id] ? '<sup>F</sup>' : '') + esc(o.name) + '</span>').join('');
-    $('#ls-faults').innerHTML = tpl.faults.map(f => '<button type="button" class="ls-chip' + (run.faults[f.id] ? ' on' : '') + '" data-f="' + f.id + '" aria-pressed="' + !!run.faults[f.id] + '">' + esc(f.name) + '</button>').join('');
+    root.querySelectorAll('[data-f]').forEach(b => { const on = !!run.faults[b.dataset.f]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     const n = tpl.ils.length, pv = tpl.ils.filter(i => run.proven[i.id]).length;
     $('#ls-proven').innerHTML = '<span class="ls-pill' + (pv === n ? ' full' : '') + '">' + pv + ' of ' + n + ' proven</span>';
-    if (full) ilTable(); else ilStatus();
-    if (full) stepTable();
+    if (full) { ilTable(); stepTable(); } else ilStatus();
     $('#ls-log').innerHTML = events.slice().reverse().map(e => '<li class="' + e[1] + '"><time>' + hm(e[0]) + '</time> ' + esc(e[2]) + '</li>').join('') || '<li>Nothing yet. Press Start sequence.</li>';
-    chart();
+    mimic(); chart(); challenges();
     if (full) doc();
     $('#ls-start').disabled = st !== 'idle';
     $('#ls-resume').disabled = st !== 'held';
+    $('#ls-abort').disabled = st !== 'held' && st !== 'running';
+    $('#ls-pause').disabled = st !== 'running' && st !== 'held';
+  }
+  function challenges() {
+    const list = CH[key], got = done[key] = done[key] || {};
+    let fresh = false;
+    list.forEach(c => { if (!got[c.id] && c.ok(run)) { got[c.id] = 1; fresh = true; logf('ok', 'Challenge complete: ' + c.t); } });
+    if (fresh) { saveDone(); $('#ls-live').textContent = 'Challenge complete'; }
+    const k = list.filter(c => got[c.id]).length;
+    $('#ls-chn').innerHTML = '<span class="ls-pill' + (k === list.length ? ' full' : '') + '">' + k + ' of ' + list.length + '</span>';
+    $('#ls-chl').innerHTML = list.map(c => '<li class="' + (got[c.id] ? 'ok' : '') + '">' + esc(c.t) + '</li>').join('');
+  }
+  // plant mimic: the valves and motors light up with the outputs, flow lines animate, the level follows the true level
+  const VALVE = (x, y, on, v) => '<g class="ls-vl' + (on ? ' on' : '') + '"' + (v ? ' transform="rotate(90 ' + x + ' ' + y + ')"' : '') + '><polygon points="' + (x - 8) + ',' + (y - 6) + ' ' + (x + 8) + ',' + (y + 6) + ' ' + (x + 8) + ',' + (y - 6) + ' ' + (x - 8) + ',' + (y + 6) + '"/></g>';
+  function line(d, on) { return '<path d="' + d + '" class="ls-pipe' + (on ? ' on' : '') + '"/>'; }
+  function lab(x, y, t, a) { return '<text x="' + x + '" y="' + y + '" class="ls-ml"' + (a ? ' text-anchor="' + a + '"' : '') + '>' + esc(t) + '</text>'; }
+  function mimic() {
+    const o = run.outs, s = run.s, f = run.faults;
+    const lv = Math.max(0, Math.min(100, s.Ltrue)), vy0 = 80, vy1 = 250, ly = vy1 - (vy1 - vy0) * lv / 100;
+    let g = '<rect x="130" y="' + vy0 + '" width="120" height="' + (vy1 - vy0) + '" rx="18" class="ls-ves"/>' +
+      '<clipPath id="ls-clip"><rect x="131" y="' + vy0 + '" width="118" height="' + (vy1 - vy0) + '" rx="17"/></clipPath>' +
+      '<rect x="130" y="' + ly.toFixed(1) + '" width="120" height="' + (vy1 - ly).toFixed(1) + '" class="ls-liq' + (key === 'reactor' && s.T > 70 ? ' hot' : '') + '" clip-path="url(#ls-clip)"/>';
+    if (key === 'reactor') {
+      g += '<rect x="122" y="120" width="8" height="120" class="ls-jkt' + (o.HEAT || f.heat ? ' heat' : o.COOL && s.CW ? ' cool' : '') + '"/><rect x="250" y="120" width="8" height="120" class="ls-jkt' + (o.HEAT || f.heat ? ' heat' : o.COOL && s.CW ? ' cool' : '') + '"/>';
+      [['N2', 140, 'N₂'], ['VENT', 162, 'Vent'], ['SOLV', 218, 'Solvent'], ['DOSE', 240, 'Reagent']].forEach(([id, x, t], k) => {
+        const on = !!o[id];
+        g += line('M' + x + ' ' + (k % 2 ? 22 : 34) + ' V' + vy0, on) + VALVE(x, 56, on, true) + lab(x, k % 2 ? 16 : 28, t, 'middle');
+      });
+      g += '<rect x="178" y="58" width="24" height="16" rx="3" class="ls-mot' + (s.AG ? ' on' : '') + '"/><line x1="190" y1="74" x2="190" y2="222" class="ls-shaft"/>' +
+        '<g class="ls-imp' + (s.AG ? ' spin' : '') + '"><rect x="168" y="218" width="44" height="6" rx="2"/></g>' + '<text x="190" y="70" text-anchor="middle" class="ls-mtxt">M</text>' + (f.agit ? lab(270, 195, 'Agitator tripped', 'start') : '');
+      g += line('M40 150 H122', o.HEAT || f.heat) + VALVE(80, 150, o.HEAT || f.heat) + lab(20, 141, 'Hot water' + (f.heat ? ' (passing)' : ''), 'start');
+      g += line('M40 200 H122', o.COOL && s.CW) + VALVE(80, 200, o.COOL) + lab(20, 191, 'Cooling water' + (s.CW ? '' : ' (lost)'), 'start');
+      g += line('M190 250 V285 H330', o.BOT) + VALVE(190, 268, o.BOT, true) + lab(300, 279, 'Transfer', 'middle');
+      g += lab(270, 110, 'T ' + s.T.toFixed(1) + ' °C', 'start') + lab(270, 130, 'P ' + s.P.toFixed(2) + ' bar g', 'start') + lab(270, 150, 'O₂ ' + s.O2.toFixed(1) + ' %', 'start') + lab(270, 170, 'Level ' + lv.toFixed(0) + ' %', 'start');
+    } else {
+      g += '<rect x="10" y="210" width="95" height="38" rx="8" class="ls-truck"/><circle cx="30" cy="254" r="8" class="ls-wheel"/><circle cx="85" cy="254" r="8" class="ls-wheel"/>' + lab(57, 234, 'Tanker', 'middle');
+      g += (s.EARTH ? '<path d="M20 210 V196" class="ls-earth"/>' : '<path d="M20 210 V203" class="ls-earth off"/>') + lab(10, 190, s.EARTH ? 'Earthed' : 'Earth lost', 'start');
+      g += line('M105 228 H120 V44 H145 V' + vy0, o.PUMP && o.VIN) + '<circle cx="120" cy="150" r="11" class="ls-pump' + (o.PUMP ? ' on' : '') + '"/>' + lab(136, 154, 'Pump', 'start') + VALVE(145, 62, o.VIN, true) + lab(153, 66, 'Inlet', 'start');
+      g += line('M205 ' + vy0 + ' V14 H60 V210', o.VRET && !f.vret) + VALVE(205, 50, o.VRET && !f.vret, true) + lab(66, 30, 'Vapour return' + (f.vret ? ' (blocked)' : ''), 'start');
+      g += line('M232 26 V' + vy0, o.N2) + VALVE(232, 56, o.N2, true) + lab(240, 30, 'N₂', 'start');
+      g += lab(262, 120, 'Level ' + lv.toFixed(0) + ' %', 'start') + lab(262, 140, 'P ' + (s.P * 1000).toFixed(1) + ' mbar g', 'start') + lab(262, 160, 'Flow ' + s.FLOW.toFixed(0) + ' m³/h', 'start');
+    }
+    if (run.state === 'held' || run.state === 'aborted') g += '<text x="190" y="170" text-anchor="middle" class="ls-mheld">' + (run.state === 'held' ? 'HELD' : 'ABORTED') + '</text>';
+    $('#ls-mim').innerHTML = g;
   }
   function ilTable() {
     $('#ls-ils').innerHTML = '<thead><tr><th>On</th><th>Interlock</th><th>Trips when</th><th>Action</th><th>Status</th></tr></thead><tbody>' + tpl.ils.map((il, k) => {
       const c = il.when[0], v = tpl.vars.find(x => x.id === c.v);
-      const cond = v.d ? esc(L.condText(tpl, c)) : esc(v.name) + ' ' + ({ '>=': '≥', '<=': '≤', '>': '>', '<': '<' }[c.op]) + ' <input type="number" step="any" inputmode="decimal" data-il="' + k + '" value="' + c.x + '" aria-label="Trip setting for ' + esc(il.name) + '"> ' + esc(v.unit);
+      const cond = v.d ? esc(L.condText(tpl, c)) : esc(v.name) + ' ' + OPS[c.op] + ' <input type="number" step="any" inputmode="decimal" data-il="' + k + '" value="' + c.x + '" aria-label="Trip setting for ' + esc(il.name) + '"> ' + esc(v.unit);
       const act = [(il.off || []).length ? 'Off: ' + il.off.map(o => L.outName(tpl, o)).join(', ') : '', (il.on || []).length ? 'On: ' + il.on.map(o => L.outName(tpl, o)).join(', ') : ''].filter(Boolean).join('. ');
-      return '<tr><td><input type="checkbox" data-en="' + il.id + '"' + (cfg.disabled[il.id] ? '' : ' checked') + ' aria-label="Enable ' + il.id + '"></td><td><b>' + il.id + '</b> ' + esc(il.name) + (il.latch ? '' : ' <small>(not latched)</small>') + '</td><td>' + cond + '</td><td class="ls-act">' + esc(act) + '</td><td id="ls-st-' + il.id + '"></td></tr>';
+      return '<tr><td><input type="checkbox" data-en="' + esc(il.id) + '"' + (cfg.disabled[il.id] ? '' : ' checked') + ' aria-label="Interlock ' + esc(il.id) + ' in service"></td><td><b>' + esc(il.id) + '</b> ' + esc(il.name) + (il.latch ? '' : ' <small>(not latched)</small>') + (il.step ? ' <small>(in step ' + esc(il.step) + ')</small>' : '') + '</td><td>' + cond + '</td><td class="ls-act">' + esc(act) + '</td><td id="ls-st-' + esc(il.id) + '"></td></tr>';
     }).join('') + '</tbody>';
     ilStatus();
   }
@@ -370,19 +459,19 @@
   }
   function stepTable() {
     $('#ls-steps').innerHTML = '<thead><tr><th>Step</th><th>Moves on when</th><th>Overrun (min)</th></tr></thead><tbody>' + tpl.steps.map((s, i) => {
-      const tr = s.until.map((c, j) => { const v = tpl.vars.find(x => x.id === c.v); return v.d ? esc(L.condText(tpl, c)) : esc(v.name) + ' ' + ({ '>=': '≥', '<=': '≤', '>': '>', '<': '<' }[c.op]) + ' <input type="number" step="any" inputmode="decimal" data-st="' + i + '" data-j="' + j + '" value="' + c.x + '" aria-label="Transition value for step ' + (i + 1) + '"> ' + esc(v.unit); });
+      const tr = s.until.map((c, j) => { const v = tpl.vars.find(x => x.id === c.v); return v.d ? esc(L.condText(tpl, c)) : esc(v.name) + ' ' + OPS[c.op] + ' <input type="number" step="any" inputmode="decimal" data-st="' + i + '" data-j="' + j + '" value="' + c.x + '" aria-label="Transition value for step ' + (i + 1) + '"> ' + esc(v.unit); });
       if (s.time) tr.push('<input type="number" min="0" step="1" data-tm="' + i + '" value="' + s.time + '" aria-label="Minimum time for step ' + (i + 1) + '"> min');
       return '<tr><td>' + (i + 1) + '. ' + esc(s.name) + '</td><td>' + tr.join(' and ') + '</td><td>' + (s.max ? '<input type="number" min="1" step="1" data-mx="' + i + '" value="' + s.max + '" aria-label="Overrun time for step ' + (i + 1) + '">' : '–') + '</td></tr>';
     }).join('') + '</tbody>';
   }
   function chart() {
-    const svg = $('#ls-chart'), W = 720, H = 220, l = 34, r = 10, t = 10, b = 26;
+    const svg = $('#ls-chart'), W = Math.max(320, Math.min(720, Math.round(svg.getBoundingClientRect().width) || 720)), H = 220, l = 34, r = 10, t = 10, b = 26;
     const vs = tpl.vars.filter(v => !v.d), rows = hist;
     const tmax = Math.max(60, rows.length ? rows[rows.length - 1].t : 0), tmin = rows.length ? rows[0].t - 1 : 0;
     const X = x => l + (x - tmin) / (tmax - tmin) * (W - l - r), Y = p => t + (1 - p / 100) * (H - t - b);
     let g = '';
     for (let p = 0; p <= 100; p += 25) g += '<line class="ls-grid" x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(p) + '" y2="' + Y(p) + '"/><text class="ls-tk" x="' + (l - 4) + '" y="' + (Y(p) + 4) + '" text-anchor="end">' + p + '</text>';
-    const stepT = tmax - tmin > 240 ? 60 : 30;
+    const span = tmax - tmin, stepT = span > 240 ? (W < 500 ? 120 : 60) : (W < 500 ? 60 : 30);
     for (let x = Math.ceil(tmin / stepT) * stepT; x <= tmax; x += stepT) g += '<text class="ls-tk" x="' + X(x) + '" y="' + (H - 8) + '" text-anchor="middle">' + hm(x) + '</text>';
     vs.forEach((v, k) => {
       if (rows.length < 2) return;
@@ -398,61 +487,79 @@
   function sfcSvg() {
     const n = tpl.steps.length, H = 84 + n * 74 + 40, W = 780;
     let g = '<rect x="20" y="10" width="240" height="40" rx="3" class="ls-sb"/><rect x="24" y="14" width="232" height="32" rx="2" class="ls-sb2"/><text x="140" y="35" text-anchor="middle" class="ls-st">0 Idle</text>';
-    g += '<line x1="140" y1="50" x2="140" y2="84" class="ls-ln"/><line x1="125" y1="67" x2="155" y2="67" class="ls-tb"/><text x="165" y="71" class="ls-tt">' + esc('Start pressed AND permissives met') + '</text>';
+    g += '<line x1="140" y1="50" x2="140" y2="84" class="ls-ln"/><line x1="125" y1="67" x2="155" y2="67" class="ls-tb"/><text x="165" y="71" class="ls-tt">Start pressed AND permissives met</text>';
     tpl.steps.forEach((s, i) => {
       const y = 84 + i * 74, on = run.state !== 'idle' && i === run.stepIx;
       g += '<rect x="20" y="' + y + '" width="240" height="36" rx="3" class="ls-sb' + (on ? ' act' : '') + '"/><text x="140" y="' + (y + 23) + '" text-anchor="middle" class="ls-st">' + (i + 1) + ' ' + esc(s.name.length > 30 ? s.name.slice(0, 29) + '…' : s.name) + '</text>';
-      g += '<line x1="260" y1="' + (y + 18) + '" x2="290" y2="' + (y + 18) + '" class="ls-ln"/><rect x="290" y="' + (y + 2) + '" width="470" height="32" rx="2" class="ls-ab"/><text x="300" y="' + (y + 23) + '" class="ls-at">' + esc((s.on.map(o => o).join(', ') || 'no outputs') + (s.tc != null ? ', TC ' + s.tc + ' °C' : '')) + '</text>';
+      g += '<line x1="260" y1="' + (y + 18) + '" x2="290" y2="' + (y + 18) + '" class="ls-ln"/><rect x="290" y="' + (y + 2) + '" width="470" height="32" rx="2" class="ls-ab"/><text x="300" y="' + (y + 23) + '" class="ls-at">' + esc((s.on.join(', ') || 'no outputs') + (s.tc != null ? ', TC ' + s.tc + ' °C' : '')) + '</text>';
       const tr = s.until.map(c => L.condText(tpl, c)); if (s.time) tr.push('t ≥ ' + s.time + ' min');
       const ty = y + 36;
       g += '<line x1="140" y1="' + ty + '" x2="140" y2="' + (ty + 38) + '" class="ls-ln"/><line x1="125" y1="' + (ty + 19) + '" x2="155" y2="' + (ty + 19) + '" class="ls-tb"/><text x="165" y="' + (ty + 23) + '" class="ls-tt">' + esc(tr.join(' AND ') || 'immediately') + '</text>';
     });
     g += '<text x="140" y="' + (H - 6) + '" text-anchor="middle" class="ls-tt">back to 0 Idle</text>';
-    return '<div class="ls-scroll"><svg viewBox="0 0 ' + W + ' ' + H + '" class="ls-sfcsvg" role="img" aria-label="Sequential function chart of the sequence">' + g + '</svg></div><p class="ls-hint">Output short names: ' + tpl.outs.map(o => '<b>' + o.id + '</b> ' + esc(o.name)).join('; ') + '.</p>';
+    return '<div class="ls-scroll"><svg viewBox="0 0 ' + W + ' ' + H + '" class="ls-sfcsvg" role="img" aria-label="Sequential function chart of the sequence">' + g + '</svg></div><p class="ls-hint">Output short names: ' + tpl.outs.map(o => '<b>' + esc(o.id) + '</b> ' + esc(o.name)).join('; ') + '.</p>';
   }
   function doc() {
     const d = $('#ls-doc');
+    d.setAttribute('aria-labelledby', 'ls-tb-' + tab);
     if (tab === 'nar') d.innerHTML = '<pre class="ls-pre">' + esc(L.narrative(tpl, cfg)) + '</pre>';
-    else if (tab === 'ce') d.innerHTML = '<div class="ls-scroll"><table class="ls-ce"><thead><tr><th>Cause</th>' + tpl.outs.map(o => '<th><span>' + esc(o.name) + '</span></th>').join('') + '<th>Latched</th></tr></thead><tbody>' + ceRows().map(r => '<tr><td><b>' + r.il.id + '</b> ' + esc(r.il.when.map(c => L.condText(tpl, c)).join(' and ')) + '</td>' + r.cells.map(c => '<td class="' + (c === 'X' ? 'x' : c === 'O' ? 'o' : '') + '">' + c + '</td>').join('') + '<td>' + (r.il.latch ? 'Yes' : 'No') + '</td></tr>').join('') + '</tbody></table></div><p class="ls-hint">X = close or stop, O = open or start. Bypassed interlocks are left out.</p>';
+    else if (tab === 'ce') d.innerHTML = '<div class="ls-scroll"><table class="ls-ce"><thead><tr><th>Cause</th>' + tpl.outs.map(o => '<th><span>' + esc(o.name) + '</span></th>').join('') + '<th>Latched</th></tr></thead><tbody>' + ceRows().map(r => '<tr><td><b>' + esc(r.il.id) + '</b> ' + esc(r.il.when.map(c => L.condText(tpl, c)).join(' and ')) + '</td>' + r.cells.map(c => '<td class="' + (c === 'X' ? 'x' : c === 'O' ? 'o' : '') + '">' + c + '</td>').join('') + '<td>' + (r.il.latch ? 'Yes' : 'No') + '</td></tr>').join('') + '</tbody></table></div><p class="ls-hint">X = close or stop, O = open or start. Bypassed interlocks are left out.</p>';
     else d.innerHTML = sfcSvg();
   }
   function save(name, text, type) {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    const a = document.createElement('a'), u = URL.createObjectURL(new Blob([text], { type })); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+  }
+  function selTab(b) {
+    tab = b.dataset.t;
+    root.querySelectorAll('[data-t]').forEach(x => { x.setAttribute('aria-selected', x === b); x.tabIndex = x === b ? 0 : -1; });
+    doc();
   }
 
   // ---- events ----
   $('#ls-tpl').addEventListener('change', e => { key = e.target.value; newBatch(false); });
-  $('#ls-start').addEventListener('click', () => { if (L.start(run, logf)) go(); draw(); });
-  $('#ls-pause').addEventListener('click', () => { if (timer) stop(); else if (run.state !== 'done') go(); });
-  $('#ls-step').addEventListener('click', () => { stop(); if (run.state !== 'done') step1(); });
+  $('#ls-start').addEventListener('click', () => { if (L.start(run, logf, cfg)) go(); draw(); });
+  $('#ls-pause').addEventListener('click', () => { if (timer) stop(); else go(); });
+  $('#ls-step').addEventListener('click', () => { stop(); if (run.state === 'running' || run.state === 'held') step1(); });
   $('#ls-speed').addEventListener('change', e => { speed = +e.target.value; if (timer) { stop(); go(); } });
   $('#ls-reset').addEventListener('click', () => { L.resetIL(run, cfg, logf); draw(); });
   $('#ls-resume').addEventListener('click', () => { L.resume(run, cfg, logf); if (run.state === 'running') go(); draw(); });
+  $('#ls-abort').addEventListener('click', () => { L.abort(run, logf); stop(); draw(); });
   $('#ls-new').addEventListener('click', () => newBatch(true));
   $('#ls-clear').addEventListener('click', () => { L.clearFaults(run, logf); draw(); });
   root.addEventListener('click', e => {
     const f = e.target.closest('[data-f]');
     if (f) { const id = f.dataset.f; if (run.faults[id]) return; run.faults[id] = 1; logf('warn', 'Fault injected: ' + tpl.faults.find(x => x.id === id).name); draw(); return; }
     const tb = e.target.closest('[data-t]');
-    if (tb) { tab = tb.dataset.t; root.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b === tb)); doc(); }
+    if (tb) selTab(tb);
+  });
+  root.querySelector('.ls-tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const bs = Array.from(root.querySelectorAll('[data-t]')), i = bs.indexOf(document.activeElement); if (i < 0) return;
+    const nb = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; nb.focus(); selTab(nb); e.preventDefault();
   });
   root.addEventListener('change', e => {
     const el = e.target, v = parseFloat(el.value);
-    if (el.dataset.en) { if (el.checked) delete cfg.disabled[el.dataset.en]; else { cfg.disabled[el.dataset.en] = 1; delete run.latched[el.dataset.en]; } logf(el.checked ? 'info' : 'warn', el.dataset.en + (el.checked ? ' back in service' : ' bypassed. Never do this on a live plant without a permit and a risk assessment.')); }
+    if (el.dataset.en) { if (el.checked) delete cfg.disabled[el.dataset.en]; else { cfg.disabled[el.dataset.en] = 1; delete run.latched[el.dataset.en]; } logf(el.checked ? 'info' : 'warn', el.dataset.en + (el.checked ? ' back in service' : ' bypassed. On a real plant a bypass needs a permit, a risk assessment and a time limit.')); }
     else if (!isFinite(v)) return;
     else if (el.dataset.il) tpl.ils[+el.dataset.il].when[0].x = v;
     else if (el.dataset.st) tpl.steps[+el.dataset.st].until[+el.dataset.j].x = v;
     else if (el.dataset.tm) tpl.steps[+el.dataset.tm].time = Math.max(0, Math.round(v));
     else if (el.dataset.mx) tpl.steps[+el.dataset.mx].max = Math.max(1, Math.round(v));
     else return;
-    ilStatus(); doc(); draw();
+    doc(); draw();
   });
-  $('#ls-copy').addEventListener('click', () => { const t = L.narrative(tpl, cfg); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { $('#ls-copy').textContent = 'Copied'; setTimeout(() => { $('#ls-copy').textContent = 'Copy narrative'; }, 1500); }).catch(() => save('control-narrative.txt', t, 'text/plain')); });
+  $('#ls-copy').addEventListener('click', () => {
+    const t = L.narrative(tpl, cfg), b = $('#ls-copy');
+    const done = m => { b.textContent = m; setTimeout(() => { b.textContent = 'Copy narrative'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => done('Copied'), () => { save('control-narrative.txt', t, 'text/plain'); done('Copy blocked: downloaded instead'); });
+    else { save('control-narrative.txt', t, 'text/plain'); done('Downloaded'); }
+  });
   $('#ls-dlt').addEventListener('click', () => save('control-narrative.txt', L.narrative(tpl, cfg), 'text/plain'));
   $('#ls-dlc').addEventListener('click', () => {
     const q = s => '"' + String(s).replace(/"/g, '""') + '"';
     const csv = [['Interlock', 'Cause'].concat(tpl.outs.map(o => o.name), ['Latched']).map(q).join(',')].concat(ceRows().map(r => [r.il.id + ' ' + r.il.name, r.il.when.map(c => L.condText(tpl, c)).join(' and ')].concat(r.cells, [r.il.latch ? 'Yes' : 'No']).map(q).join(','))).join('\r\n');
     save('cause-and-effect-matrix.csv', '﻿' + csv, 'text/csv');
   });
+  window.addEventListener('resize', () => chart());
   newBatch(false);
 })();
