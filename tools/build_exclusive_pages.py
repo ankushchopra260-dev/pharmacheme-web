@@ -1,7 +1,8 @@
 """Make one page per paid item under /exclusive/<slug>/ from _data/exclusive.yml.
 The page shows the public description; the content itself loads from Firestore for buyers (assets/js/exclusive.js).
-Run: python3 tools/build_exclusive_pages.py"""
-import json, os, re
+Run: python3 tools/build_exclusive_pages.py          (creates pages for new items only)
+     python3 tools/build_exclusive_pages.py --force  (rewrites every page; hand edits on existing pages are lost)"""
+import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -18,13 +19,15 @@ def main():
     groups = {g['key']: g for g in data['groups']}
     made = []
     for it in data['items']:
-        d = os.path.join(ROOT, 'exclusive', it['slug']); os.makedirs(d, exist_ok=True)
+        d = os.path.join(ROOT, 'exclusive', it['slug'])
+        if os.path.exists(os.path.join(d, 'index.html')) and '--force' not in sys.argv: continue
+        os.makedirs(d, exist_ok=True)
         g = groups[it['group']]
         kind = {'courses': 'Course', 'books': 'Article', 'articles': 'Article', 'concepts': 'Article', 'calculators': 'SoftwareApplication', 'templates': 'Product', 'excel': 'Product', 'apps': 'Product'}[it['group']]
         sd = {'@context': 'https://schema.org', '@type': kind, 'name': it['title'], 'description': it['short'],
               'url': 'https://www.pharmacheme.in/exclusive/' + it['slug'] + '/', 'isAccessibleForFree': False, 'inLanguage': 'en',
               'author': {'@type': 'Person', '@id': 'https://www.pharmacheme.in/about/#ankush-chopra', 'name': 'Ankush Chopra', 'url': 'https://www.pharmacheme.in/about/'},
-              'offers': {'@type': 'Offer', 'price': str(it['price']), 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'url': 'https://www.pharmacheme.in/exclusive/' + it['slug'] + '/'}}
+              'offers': {'@type': 'Offer', 'price': str(it['price']), 'priceCurrency': 'INR', 'availability': 'https://schema.org/InStock', 'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'IN', 'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted', 'merchantReturnLink': 'https://www.pharmacheme.in/terms/#refunds'}, 'url': 'https://www.pharmacheme.in/exclusive/' + it['slug'] + '/'}}
         if kind == 'Article': sd['headline'] = it['title']; sd['hasPart'] = {'@type': 'WebPageElement', 'isAccessibleForFree': False, 'cssSelector': '.ex-content'}; sd.pop('offers')
         if kind == 'Course':
             sd['provider'] = {'@type': 'Organization', '@id': 'https://www.pharmacheme.in/#organization', 'name': 'PharmaChemE', 'url': 'https://www.pharmacheme.in/'}

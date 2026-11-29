@@ -25,6 +25,7 @@ structured_data: |
     },
     "offers": {
       "@type": "Offer",
+      "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "applicableCountry": "IN", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "merchantReturnLink": "https://www.pharmacheme.in/terms/#refunds" },
       "price": "199",
       "priceCurrency": "INR",
       "category": "Paid",
@@ -42,7 +43,7 @@ breadcrumbs:
     url: /gate/
   - label: "Test series"
     url: /gate/test-series/
-last_modified_at: 2026-10-30
+last_modified_at: 2026-11-29
 ---
 <link rel="stylesheet" href="{{ '/assets/css/gate.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -59,7 +60,7 @@ last_modified_at: 2026-10-30
       <li><b>Exam conditions.</b> 3-hour timer, question palette, mark for review, −1/3 and −2/3 for wrong MCQs, and the on-screen scientific calculator laid out like the one in the exam.</li>
       <li><b>Section-wise score.</b> See where you lost marks, then practise that section.</li>
     </ul>
-    <div class="ts-price"><span class="ts-amt">₹199</span><span>One payment by UPI. Access until 31 March 2027.</span></div>
+    <div class="ts-price"><span class="ts-amt">₹199</span><span>One payment by UPI. Access until {{ site.gate_until | date: '%-d %B %Y' }}.</span></div>
     <p class="ts-mute">Want to see the format first? Try the <a href="{{ '/gate/mock-test/' | relative_url }}">free mock test</a>. It uses the same screen.</p>
   </section>
 
@@ -76,7 +77,7 @@ last_modified_at: 2026-10-30
   <h3>How do I pay?</h3>
   <p>Sign in with Google and tap <b>Buy now</b>. Scan the QR with any UPI app (₹199 fills in by itself), or on a phone tap to open your UPI app. Enter the 12-digit UTR from your UPI app. We check the payment and switch on access for that email address, usually within a few hours, and email you. If we cannot give you access, we refund the full amount.</p>
   <h3>Can I use a different email from the one I paid with?</h3>
-  <p>Access is tied to the Google account you sign in with on this page. If you want it on another address, mention it in your email before we switch it on.</p>
+  <p>Access is tied to the Google account you sign in with on this page. To have it on another Google account, sign in with that account before you buy.</p>
   <h3>Are these past GATE questions?</h3>
   <p>No. All 650 questions are written for this series in the GATE style. They follow the topics and difficulty of recent papers but do not copy them.</p>
   <h3>Can I retake a mock?</h3>

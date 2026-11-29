@@ -18,13 +18,25 @@ const CONTACT = 'pharmacheme.app@gmail.com';
 let user = null, ACC = {}, PROG = {};
 
 function toast(t) { let el = document.getElementById('ex-toast'); if (!el) { el = document.createElement('div'); el.id = 'ex-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.hidden = false; clearTimeout(el._t); el._t = setTimeout(() => { el.hidden = true; }, 7000); }
+/* Google blocks sign-in inside app browsers (WhatsApp, LinkedIn, Instagram, Facebook, Gmail): ask the buyer to open the page in Chrome or Safari. */
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|WhatsApp|Line\/|GSA\/|; wv\)/i.test(navigator.userAgent || '');
+function inAppNotice() {
+  let el = document.getElementById('pcme-inapp');
+  if (!el) { el = document.createElement('div'); el.id = 'pcme-inapp'; el.setAttribute('role', 'alert');
+    el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:950;max-width:560px;margin:0 auto;padding:14px 16px;background:#0B1622;color:#f3f1ea;border:1px solid #C9A227;border-radius:4px;font-size:15px;line-height:1.5';
+    el.innerHTML = '<b>Open this page in Chrome or Safari to sign in.</b> Google does not allow sign-in inside this app&rsquo;s browser. Tap the &#8942; or share menu and choose <i>Open in browser</i>, or copy the link. <div style="margin-top:10px;display:flex;gap:8px"><button type="button" class="ts-btn prim" data-a="copy">Copy link</button><button type="button" class="ts-btn" data-a="x">Close</button></div>';
+    el.addEventListener('click', e => { const a = e.target.getAttribute('data-a'); if (a === 'x') el.remove(); if (a === 'copy') { try { navigator.clipboard.writeText(location.href).then(() => { e.target.textContent = 'Link copied'; }, () => { e.target.textContent = location.href; }); } catch (er) { e.target.textContent = location.href; } } });
+    document.body.appendChild(el); }
+}
 async function signIn() {
+  if (IN_APP) { inAppNotice(); return; }
   const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
   try { await signInWithPopup(auth, p); }
   catch (e) { if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) return signInWithRedirect(auth, p);
     if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') toast('Sign-in did not complete (' + (e.code || e.message) + '). Please try again.'); }
 }
-export function notify(url, data) { if (!url) return; try { fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }).catch(() => {}); } catch (e) { /* ignore */ } }
+/* The mail web app checks the Firebase ID token, so only a signed-in buyer can trigger an alert for their own email. */
+export async function notify(url, data) { if (!url) return; try { const tok = auth.currentUser ? await auth.currentUser.getIdToken() : ''; fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ tok }, data)) }).catch(() => {}); } catch (e) { /* ignore */ } }
 const CFGEL = panel || document.getElementById('ex-hub');
 const UPI = { upi: (CFGEL && CFGEL.dataset.upi) || '', name: (CFGEL && CFGEL.dataset.upiName) || 'PharmaChemE' };
 async function upiBox(o) { await loadScript('/assets/js/upi-pay.js?v=' + V); return window.PCME_UPI.box(Object.assign({}, UPI, o)); }
@@ -93,15 +105,14 @@ async function requestPath(pid, btn) {
   const p = (CAT.paths || []).find(x => x.id === pid); if (!p) return;
   const s = pathState(p); if (!s.missing.length) return;
   btn.disabled = true;
-  const rids = s.missing.map(it => key(user.email) + '__' + it.id);
-  for (const it of s.missing) {
+    for (const it of s.missing) {
     try { await safeSet(doc(db, 'requests', key(user.email) + '__' + it.id), { email: user.email, name: user.displayName || '', at: serverTimestamp(), item: it.id, title: it.title, price: '₹' + it.price, expireAt: keepUntil(KEEP_UNPAID) }); } catch (e) { /* still show payment */ }
   }
   notify(NOTIFY, { email: user.email, name: user.displayName || '', item: 'path-' + pid, title: 'Learning path: ' + p.title + ' (' + s.missing.length + ' items)', price: '₹' + s.total, url: location.href.split('#')[0] });
   const holder = document.createElement('div'); btn.replaceWith(holder);
   holder.appendChild(await upiBox({ amount: s.total, key: 'p' + pid, note: 'PharmaChemE path ' + pid, onPaid: async utr => {
-    notify(NOTIFY, { email: user.email, name: user.displayName || '', item: 'path-' + pid + '|paid', title: 'PAID ₹' + s.total + ', UTR ' + utr + ': learning path ' + p.title, price: '₹' + s.total, url: location.href.split('#')[0] });
-    for (const rid of rids) await safeSet(doc(db, 'requests', rid), { utr, paidAt: serverTimestamp(), expireAt: keepUntil(KEEP_PAID) }, { merge: true });
+    for (const it of s.missing) await safeSet(doc(db, 'requests', key(user.email) + '__' + it.id), { email: user.email, name: user.displayName || '', at: serverTimestamp(), item: it.id, title: it.title, price: '₹' + it.price, utr, paidAt: serverTimestamp(), expireAt: keepUntil(KEEP_PAID) }, { merge: true });
+    notify(NOTIFY, { email: user.email, name: user.displayName || '', item: 'path-' + pid + '|paid', utr, title: 'learning path ' + p.title + ' (' + s.missing.length + ' items)', price: '₹' + s.total, url: location.href.split('#')[0] });
     holder.innerHTML = '<div class="ts-paid"><b>Payment received for checking (UTR ' + esc(utr) + ').</b> We will switch on all ' + s.missing.length + ' items for ' + esc(user.email) + ' and email you, usually within a few hours.</div>';
   } }));
 }
@@ -145,10 +156,6 @@ const ID = page && page.dataset.item, PRICE = panel && panel.dataset.price, TITL
 const view = h => { panel.innerHTML = h; };
 const who = () => '<div class="ts-who">' + (user.photoURL ? '<img src="' + esc(user.photoURL) + '" alt="" referrerpolicy="no-referrer">' : '') + '<span>Signed in as <b>' + esc(user.email) + '</b></span><button type="button" class="ts-link" id="ex-out">Sign out</button></div>';
 const bindWho = () => { const b = document.getElementById('ex-out'); if (b) b.onclick = () => signOut(auth); };
-function mailBody() { return 'Hello,\n\nPlease give me access to this PharmaChemE item:\n' + TITLE + ' (' + PRICE + ')\n' + location.href.split('#')[0] + '\n\nGoogle sign-in email: ' + user.email + '\nName: ' + (user.displayName || '') + '\n\nPlease send me the UPI ID for payment.\n\nThank you.'; }
-const subject = () => 'Access request: ' + TITLE;
-const mailto = () => 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(mailBody());
-const gmail = () => 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT) + '&su=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(mailBody());
 
 async function noAccess() {
   if (ITEM[ID] && ITEM[ID].hidden) { view(who() + '<p class="ts-note">This tool is not open yet.</p>'); bindWho(); return; }
@@ -173,8 +180,8 @@ async function noAccess() {
     view(who() + '<p class="ts-ok"><b>Pay ' + esc(PRICE) + ' for this item.</b></p><div id="ex-pay"></div>');
     bindWho();
     document.getElementById('ex-pay').appendChild(await upiBox({ amount, key: 'i', note: 'PharmaChemE ' + ID, onPaid: async utr => {
-      notify(NOTIFY, { email: user.email, name: user.displayName || '', item: ID + '|paid', title: 'PAID ' + PRICE + ', UTR ' + utr + ': ' + TITLE, price: PRICE, url: location.href.split('#')[0] });
       await safeSet(doc(db, 'requests', rid), { email: user.email, name: user.displayName || '', at: (req && req.at) || serverTimestamp(), item: ID, title: TITLE, price: PRICE, utr, paidAt: serverTimestamp(), expireAt: keepUntil(KEEP_PAID) }, { merge: true });
+      notify(NOTIFY, { email: user.email, name: user.displayName || '', item: ID + '|paid', utr, title: TITLE, price: PRICE, url: location.href.split('#')[0] });
       noAccess();
     } }));
   }
@@ -244,16 +251,29 @@ async function item() {
 /* ---------- certificate page ---------- */
 async function certificate() {
   const box = document.getElementById('ex-cert'); if (!box) return;
-  const pid = new URLSearchParams(location.search).get('path'), p = (CAT.paths || []).find(x => x.id === pid);
-  if (!p) { box.innerHTML = '<p class="ts-note">This learning path was not found. <a href="/exclusive/">See all paths</a>.</p>'; return; }
-  if (!user) { box.innerHTML = '<p>Sign in with the Google account you used for the path.</p><button type="button" class="ts-btn prim" id="ex-cin">Sign in with Google</button><p class="signin-note">By signing in you confirm you are 18 or over, or have a parent&rsquo;s consent. We keep your email and access record only to unlock what you buy. <a href="' + (window.PCE_BASE || '') + '/privacy-policy/#signin">Privacy policy</a></p>'; document.getElementById('ex-cin').onclick = signIn; return; }
+  const qs = new URLSearchParams(location.search), pid = qs.get('path'), p = (CAT.paths || []).find(x => x.id === pid);
+  const ckey = p ? 'path-' + p.id : String(qs.get('for') || '').replace(/[^a-z0-9-]/g, '');
+  if (!ckey) { box.innerHTML = '<p class="ts-note">This learning path was not found. <a href="/exclusive/">See all paths</a>.</p>'; return; }
+  if (!user) { box.innerHTML = '<p>Sign in with the Google account you used for the path or course.</p><button type="button" class="ts-btn prim" id="ex-cin">Sign in with Google</button><p class="signin-note">By signing in you confirm you are 18 or over, or have a parent&rsquo;s consent. We keep your email and access record only to unlock what you buy. <a href="' + (window.PCE_BASE || '') + '/privacy-policy/#signin">Privacy policy</a></p>'; document.getElementById('ex-cin').onclick = signIn; return; }
+  const fmtDate = d => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  const tools = '<p class="cert-tools"><button type="button" class="ts-btn prim" id="cert-print">Print or save as PDF</button> <a class="ts-btn" href="/exclusive/">Back to exclusive content</a></p>';
+  // a certificate issued by PharmaChemE, with an ID anyone can check
+  let cert = null;
+  try { const ix = await getDoc(doc(db, 'certIndex', key(user.email) + '__' + ckey)); if (ix.exists()) { const c = await getDoc(doc(db, 'certs', ix.data().id)); if (c.exists()) cert = Object.assign({ id: c.id }, c.data()); } } catch (e) { /* not issued yet */ }
+  if (cert) {
+    const when = cert.issued && cert.issued.toDate ? fmtDate(cert.issued.toDate()) : '', vurl = location.origin + '/verify/?id=' + encodeURIComponent(cert.id);
+    box.innerHTML = '<div class="cert" id="cert"><div class="cert-in"><p class="cert-brand">PharmaChemE</p><p class="cert-k">Certificate of completion</p><p class="cert-this">This is to certify that</p><p class="cert-name">' + esc(cert.name) + '</p><p class="cert-this">has completed</p><p class="cert-path">' + esc(cert.title) + '</p>' + (p ? '<ul class="cert-items">' + p.steps.filter(x => x.item && ITEM[x.item]).map(x => '<li>' + esc(ITEM[x.item].title) + '</li>').join('') + '</ul>' : '') + '<div class="cert-foot"><span>' + esc(when) + '</span><span>Ankush Chopra, PharmaChemE</span><span>Certificate ID ' + esc(cert.id) + '</span></div><p class="cert-verify">Check this certificate at ' + esc(vurl.replace(/^https?:\/\//, '')) + '</p></div></div>' + tools;
+    document.getElementById('cert-print').onclick = () => window.print(); return;
+  }
+  if (!p) { box.innerHTML = '<p class="ts-note">No certificate has been issued to ' + esc(user.email) + ' for this yet. Pass the final test, then write to ' + esc(CONTACT) + ' and we will issue it with an ID that anyone can check.</p>'; return; }
   const s = pathState(p);
   if (!s.complete) { box.innerHTML = '<p class="ts-note">Not yet: ' + s.done + ' of ' + s.paid.length + ' items of <b>' + esc(p.title) + '</b> are finished for ' + esc(user.email) + '.</p><div id="ex-paths"></div>'; drawPathsFor(p); return; }
-  const when = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  // finished, but not yet issued: a record the buyer can print, and a request for the verified certificate
   const name = (user.displayName || user.email).replace(/\s+/g, ' ');
-  const ref = 'PCME-' + pid.toUpperCase().slice(0, 4) + '-' + Math.abs([...(user.email + pid)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36).toUpperCase();
-  box.innerHTML = '<div class="cert" id="cert"><div class="cert-in"><p class="cert-brand">PharmaChemE</p><p class="cert-k">Certificate of completion</p><p class="cert-this">This is to certify that</p><p class="cert-name">' + esc(name) + '</p><p class="cert-this">has completed the learning path</p><p class="cert-path">' + esc(p.title) + '</p><ul class="cert-items">' + s.paid.map(x => '<li>' + esc(ITEM[x.item].title) + '</li>').join('') + '</ul><div class="cert-foot"><span>' + esc(when) + '</span><span>Ankush Chopra, PharmaChemE</span><span>Ref. ' + esc(ref) + '</span></div></div></div><p class="cert-tools"><button type="button" class="ts-btn prim" id="cert-print">Print or save as PDF</button> <a class="ts-btn" href="/exclusive/">Back to exclusive content</a></p>';
+  box.innerHTML = '<div class="ts-ok"><b>You have finished every item in this path.</b> Ask for your certificate and we will issue it with an ID that employers can check online, usually within two working days. <button type="button" class="ts-btn prim" id="cert-ask">Ask for my certificate</button></div>' +
+    '<div class="cert" id="cert"><div class="cert-in"><p class="cert-brand">PharmaChemE</p><p class="cert-k">Record of completion</p><p class="cert-this">Progress record for</p><p class="cert-name">' + esc(name) + '</p><p class="cert-this">learning path</p><p class="cert-path">' + esc(p.title) + '</p><ul class="cert-items">' + s.paid.map(x => '<li>' + esc(ITEM[x.item].title) + '</li>').join('') + '</ul><div class="cert-foot"><span>' + esc(fmtDate(new Date())) + '</span><span>Self-recorded progress, not a certificate</span></div></div></div>' + tools;
   document.getElementById('cert-print').onclick = () => window.print();
+  document.getElementById('cert-ask').onclick = e => { e.target.disabled = true; notify(NOTIFY, { email: user.email, name: user.displayName || '', item: 'cert-' + p.id, title: 'Certificate request: ' + p.title, price: '', url: location.href.split('#')[0] }); e.target.textContent = 'Request sent'; };
 }
 function drawPathsFor(p) { const b = document.getElementById('ex-paths'); if (b) { b.innerHTML = pathHtml(p, null); b.querySelectorAll('[data-path-req]').forEach(x => { x.onclick = () => requestPath(x.dataset.pathReq, x); }); } }
 

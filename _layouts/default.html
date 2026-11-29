@@ -85,6 +85,7 @@
 
 <main id="main" tabindex="-1">
 {{ content }}
+{% include eng-disclaimer.html %}
 </main>
 {% include excel-offer.html %}
 {% include go-deeper.html %}
@@ -107,5 +108,6 @@
 {% if page.needs_plant_operator %}<script src="{{ '/assets/js/plant-operator.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% if page.calc_init %}<script>{{ page.calc_init }}</script>{% endif %}
 {% include consent.html %}
+<script src="{{ '/assets/js/a11y-labels.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>

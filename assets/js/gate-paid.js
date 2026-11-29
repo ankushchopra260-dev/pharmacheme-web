@@ -28,7 +28,18 @@ let user = null, mocksCache = null;
 function view(html) { panel.innerHTML = html; gateApp.hidden = true; panel.hidden = false; }
 function busy(msg) { view('<p class="ts-busy">' + esc(msg) + '</p>'); }
 
+/* Google blocks sign-in inside app browsers (WhatsApp, LinkedIn, Instagram, Facebook, Gmail): ask the buyer to open the page in Chrome or Safari. */
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|WhatsApp|Line\/|GSA\/|; wv\)/i.test(navigator.userAgent || '');
+function inAppNotice() {
+  let el = document.getElementById('pcme-inapp');
+  if (!el) { el = document.createElement('div'); el.id = 'pcme-inapp'; el.setAttribute('role', 'alert');
+    el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:950;max-width:560px;margin:0 auto;padding:14px 16px;background:#0B1622;color:#f3f1ea;border:1px solid #C9A227;border-radius:4px;font-size:15px;line-height:1.5';
+    el.innerHTML = '<b>Open this page in Chrome or Safari to sign in.</b> Google does not allow sign-in inside this app&rsquo;s browser. Tap the &#8942; or share menu and choose <i>Open in browser</i>, or copy the link. <div style="margin-top:10px;display:flex;gap:8px"><button type="button" class="ts-btn prim" data-a="copy">Copy link</button><button type="button" class="ts-btn" data-a="x">Close</button></div>';
+    el.addEventListener('click', e => { const a = e.target.getAttribute('data-a'); if (a === 'x') el.remove(); if (a === 'copy') { try { navigator.clipboard.writeText(location.href).then(() => { e.target.textContent = 'Link copied'; }, () => { e.target.textContent = location.href; }); } catch (er) { e.target.textContent = location.href; } } });
+    document.body.appendChild(el); }
+}
 async function signIn() {
+  if (IN_APP) { inAppNotice(); return; }
   const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
   try { await signInWithPopup(auth, p); }
   catch (e) { if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) return signInWithRedirect(auth, p);
@@ -48,20 +59,10 @@ function whoHTML() {
 }
 function bindWho() { const b = document.getElementById('ts-out'); if (b) b.onclick = () => signOut(auth); }
 
-function mailtoLink() {
-  const subject = 'GATE CH test series access request';
-  const body = 'Hello,\n\nPlease give me access to the PharmaChemE GATE CH test series (' + PRICE + ').\n\nGoogle sign-in email: ' + user.email + '\nName: ' + (user.displayName || '') + '\n\nPlease send me the UPI ID for payment.\n\nThank you.';
-  return 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-}
-function gmailLink() {
-  const m = mailtoLink(), q = new URLSearchParams(m.split('?')[1]);
-  return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(CONTACT) + '&su=' + encodeURIComponent(q.get('subject')) + '&body=' + encodeURIComponent(q.get('body'));
-}
-
 const UPI = { upi: panel.dataset.upi || '', name: panel.dataset.upiName || 'PharmaChemE' };
 let upiP = null;
 const loadUPI = () => upiP || (upiP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/assets/js/upi-pay.js?v=2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }));
-function alertOwner(item, title) { if (!NOTIFY) return; try { fetch(NOTIFY, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email: user.email, name: user.displayName || '', item, title, price: PRICE, url: location.href.split('#')[0] }) }).catch(() => {}); } catch (e) { /* ignore */ } }
+async function alertOwner(item, title, utr) { if (!NOTIFY) return; try { const tok = user ? await user.getIdToken() : ''; fetch(NOTIFY, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tok, email: user.email, name: user.displayName || '', item, title, utr: utr || '', price: PRICE, url: location.href.split('#')[0] }) }).catch(() => {}); } catch (e) { /* ignore */ } }
 
 async function showNoAccess(expired) {
   let req = null;
@@ -86,8 +87,8 @@ async function showNoAccess(expired) {
     view(head + '<p class="ts-ok"><b>Pay ' + esc(PRICE) + ' for the GATE CH test series.</b></p><div id="ts-pay"></div>'); bindWho();
     try { await loadUPI(); } catch (e) { document.getElementById('ts-pay').innerHTML = '<p class="ts-note">The payment box did not load. Please refresh, or write to ' + esc(CONTACT) + '.</p>'; return; }
     document.getElementById('ts-pay').appendChild(window.PCME_UPI.box(Object.assign({}, UPI, { amount: parseInt(String(PRICE).replace(/\D/g, ''), 10) || 0, key: 'g', note: 'PharmaChemE GATE test series', onPaid: async utr => {
-      alertOwner('gate-test-series|paid', 'PAID ' + PRICE + ', UTR ' + utr + ': GATE CH test series');
       await safeSet(doc(db, 'requests', key(user.email)), { email: user.email, name: user.displayName || '', at: (req && req.at) || serverTimestamp(), utr, paidAt: serverTimestamp(), expireAt: keepUntil(8 * 365) }, { merge: true });
+      alertOwner('gate-test-series|paid', 'GATE CH test series', utr);
       showNoAccess(false);
     } })));
   }

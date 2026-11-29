@@ -1,0 +1,43 @@
+---
+layout: default
+title: "Check a PharmaChemE certificate"
+seo_title: "Check a Certificate | PharmaChemE"
+description: "Check that a PharmaChemE certificate is genuine: enter the certificate ID printed on it."
+noindex: true
+sitemap: false
+breadcrumbs:
+  - label: "Check a certificate"
+    url: /verify/
+last_modified_at: 2026-11-29
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="container article-body" style="padding:32px 20px 64px;max-width:720px;">
+  <h1>Check a certificate</h1>
+  <p class="art-lede">Every certificate PharmaChemE issues has an ID such as PC-7KQ2M9XA. Enter it to see who it was issued to and for what.</p>
+  <form id="vf" class="vf" autocomplete="off">
+    <label for="vid">Certificate ID</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="vid" name="id" type="text" placeholder="PC-XXXXXXXX" maxlength="20" style="font-size:16px;padding:10px;min-width:0;flex:1 1 200px"><button type="submit" class="btn btn-primary">Check</button></div>
+  </form>
+  <div id="vr" aria-live="polite" style="margin-top:20px"></div>
+  <p class="form-note">A certificate shows only the name, the course or learning path and the date. Questions: <a href="mailto:pharmacheme.app@gmail.com">pharmacheme.app@gmail.com</a>.</p>
+</div>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js';
+import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js';
+const app = initializeApp({ apiKey: 'AIzaSyAoko-Lgtl23DrJQ5_Dk3bQpdCHX0NvMCc', authDomain: 'pharmacheme-1f559.firebaseapp.com', projectId: 'pharmacheme-1f559' }, 'verify');
+const db = getFirestore(app), out = document.getElementById('vr'), inp = document.getElementById('vid');
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+async function check(raw) {
+  const id = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!/^PC-[A-Z0-9]{8}$/.test(id)) { out.innerHTML = '<p class="ts-note">Enter the ID as printed, for example PC-7KQ2M9XA.</p>'; return; }
+  out.innerHTML = '<p>Checking…</p>';
+  try {
+    const d = await getDoc(doc(db, 'certs', id));
+    if (!d.exists()) { out.innerHTML = '<p class="ts-note"><b>No certificate with ID ' + esc(id) + '.</b> Check the ID, or write to us.</p>'; return; }
+    const c = d.data(), when = c.issued && c.issued.toDate ? c.issued.toDate().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    out.innerHTML = '<div class="ts-ok" style="padding:14px 16px;border-left:5px solid #2e8b57"><p style="margin:0 0 6px"><b>Genuine certificate: ' + esc(id) + '</b></p><p style="margin:0">Issued to <b>' + esc(c.name) + '</b> for <b>' + esc(c.title) + '</b>' + (when ? ', on ' + esc(when) : '') + '.</p></div>';
+  } catch (e) { out.innerHTML = '<p class="ts-note">Could not check right now (' + esc(e.code || e.message) + '). Please try again.</p>'; }
+}
+document.getElementById('vf').addEventListener('submit', e => { e.preventDefault(); check(inp.value); });
+const q = new URLSearchParams(location.search).get('id'); if (q) { inp.value = q; check(q); }
+</script>
