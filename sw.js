@@ -8,7 +8,7 @@ sitemap: false
 const VERSION = '{{ site.time | date: "%s" }}';
 const PAGES = 'pce-pages-v1', FILES = 'pce-files-v1';
 const OFFLINE = '/offline/';
-const SKIP = [/^\/admin\//, /^\/site-walk\//, /^\/get-test/];
+const SKIP = [/^\/admin\//, /^\/PCCPL-LALRU\//, /^\/get-test/];
 const MAX_PAGES = 80, MAX_FILES = 200;
 
 self.addEventListener('install', e => {

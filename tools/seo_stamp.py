@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.pharmacheme.in'
 PERSON = {'@type': 'Person', '@id': SITE + '/about/#ankush-chopra', 'name': 'Ankush Chopra', 'url': SITE + '/about/'}
 ORG = {'@type': 'Organization', '@id': SITE + '/#organization', 'name': 'PharmaChemE', 'url': SITE + '/'}
-SKIP_DIRS = ('site-walk', 'admin', 'get-test', 'assets', 'tools', '_layouts', '_includes', '_data', 'node_modules', '.git', '.github')
+SKIP_DIRS = ('PCCPL-LALRU', 'admin', 'get-test', 'assets', 'tools', '_layouts', '_includes', '_data', 'node_modules', '.git', '.github')
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date().isoformat()
 
 

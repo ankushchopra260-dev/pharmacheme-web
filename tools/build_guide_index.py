@@ -37,7 +37,7 @@ new = []
 pages = []
 for root, ds, fs in os.walk(R):
     rel = os.path.relpath(root, R)
-    if rel.startswith(('_', '.', 'site-walk', 'admin', 'get-test', 'assets')) or 'index.html' not in fs: continue
+    if rel.startswith(('_', '.', 'PCCPL', 'admin', 'get-test', 'assets')) or 'index.html' not in fs: continue
     s = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
     if not s.startswith('---'): continue
     fm = yaml.safe_load(s.split('---', 2)[1]) or {}
