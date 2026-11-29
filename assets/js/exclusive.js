@@ -111,7 +111,7 @@ async function requestPath(pid, btn) {
   notify(NOTIFY, { email: user.email, name: user.displayName || '', item: 'path-' + pid, title: 'Learning path: ' + p.title + ' (' + s.missing.length + ' items)', price: '₹' + s.total, url: location.href.split('#')[0] });
   const holder = document.createElement('div'); btn.replaceWith(holder);
   holder.appendChild(await upiBox({ amount: s.total, key: 'p' + pid, note: 'PharmaChemE path ' + pid, onPaid: async utr => {
-    for (const it of s.missing) await safeSet(doc(db, 'requests', key(user.email) + '__' + it.id), { email: user.email, name: user.displayName || '', at: serverTimestamp(), item: it.id, title: it.title, price: '₹' + it.price, utr, paidAt: serverTimestamp(), expireAt: keepUntil(KEEP_PAID) }, { merge: true });
+    for (const it of s.missing) try { await safeSet(doc(db, 'requests', key(user.email) + '__' + it.id), { email: user.email, name: user.displayName || '', at: serverTimestamp(), item: it.id, title: it.title, price: '₹' + it.price, utr, paidAt: serverTimestamp(), expireAt: keepUntil(KEEP_PAID) }, { merge: true }); } catch (e) { /* the alert below still reaches the owner */ }
     notify(NOTIFY, { email: user.email, name: user.displayName || '', item: 'path-' + pid + '|paid', utr, title: 'learning path ' + p.title + ' (' + s.missing.length + ' items)', price: '₹' + s.total, url: location.href.split('#')[0] });
     holder.innerHTML = '<div class="ts-paid"><b>Payment received for checking (UTR ' + esc(utr) + ').</b> We will switch on all ' + s.missing.length + ' items for ' + esc(user.email) + ' and email you, usually within a few hours.</div>';
   } }));
@@ -180,7 +180,7 @@ async function noAccess() {
     view(who() + '<p class="ts-ok"><b>Pay ' + esc(PRICE) + ' for this item.</b></p><div id="ex-pay"></div>');
     bindWho();
     document.getElementById('ex-pay').appendChild(await upiBox({ amount, key: 'i', note: 'PharmaChemE ' + ID, onPaid: async utr => {
-      await safeSet(doc(db, 'requests', rid), { email: user.email, name: user.displayName || '', at: (req && req.at) || serverTimestamp(), item: ID, title: TITLE, price: PRICE, utr, paidAt: serverTimestamp(), expireAt: keepUntil(KEEP_PAID) }, { merge: true });
+      try { await safeSet(doc(db, 'requests', rid), { email: user.email, name: user.displayName || '', at: (req && req.at) || serverTimestamp(), item: ID, title: TITLE, price: PRICE, utr, paidAt: serverTimestamp(), expireAt: keepUntil(KEEP_PAID) }, { merge: true }); } catch (e) { /* the alert below still reaches the owner */ }
       notify(NOTIFY, { email: user.email, name: user.displayName || '', item: ID + '|paid', utr, title: TITLE, price: PRICE, url: location.href.split('#')[0] });
       noAccess();
     } }));

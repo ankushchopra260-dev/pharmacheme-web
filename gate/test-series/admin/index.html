@@ -95,22 +95,23 @@ async function load(user) {
     Object.entries(a.items || {}).forEach(([pid, t]) => rows.push({ id: d.id, email: a.email || d.id, name: a.name, pid, until: t.toDate ? t.toDate() : null })); });
   rows.sort((a, b) => a.email.localeCompare(b.email) || a.pid.localeCompare(b.pid));
   const people = new Set(rows.map(r => r.id)).size;
+  const pname = pid => P[pid] ? P[pid].title : pid;
   let CERTS = [];
   try { const [cs, ci] = await Promise.all([getDocs(collection(db, 'certs')), getDocs(collection(db, 'certIndex'))]); const who = {}; ci.docs.forEach(d => { who[d.data().id] = d.id.split('__')[0]; });
     CERTS = cs.docs.map(d => Object.assign({ id: d.id, email: who[d.id] || '' }, d.data())).sort((a, b) => (b.issued?.seconds || 0) - (a.issued?.seconds || 0)); } catch (e) { /* rules not published yet */ }
   /* UTR checks: the buyer types the UTR, so show the total expected for it and flag any UTR used twice or used before. */
-  const USED = {}; acc.docs.filter(d => d.id !== '_config').forEach(d => { const a = d.data(); Object.entries(a.utrs || {}).forEach(([u, pid]) => { (USED[u] = USED[u] || []).push((a.email || d.id) + ' (' + pname(pid) + ')'); }); });
+  const USED = {}; acc.docs.filter(d => d.id !== '_config').forEach(d => { const a = d.data(); Object.entries(a.utrs || {}).forEach(([u, pid]) => { (USED[u] = USED[u] || []).push({ email: a.email || d.id, pid }); }); });
   const rupees = v => parseInt(String(v || '').replace(/[^\d]/g, ''), 10) || 0;
   const UTR = {}; R.forEach(r => { if (!r.utr) return; const u = UTR[r.utr] = UTR[r.utr] || { n: 0, sum: 0, emails: new Set() }; u.n++; u.sum += rupees(P[r.pid] ? P[r.pid].price : r.price); u.emails.add(r.email); });
   const utrInfo = r => { const u = UTR[r.utr]; let h = '<br><span class="utr">UTR entered: ' + esc(r.utr) + '</span> <span class="mute">not yet matched in bank</span>';
     if (u && u.n > 1) h += '<br><span class="mute">Expected payment for this UTR: ₹' + u.sum.toLocaleString('en-IN') + ' (' + u.n + ' requests)</span>';
     if (u && u.emails.size > 1) h += '<br><span class="warn">Same UTR entered by ' + u.emails.size + ' different accounts</span>';
-    if (USED[r.utr]) h += '<br><span class="warn">UTR already used for ' + esc(USED[r.utr].join(', ')) + '</span>';
+    const other = (USED[r.utr] || []).filter(x => key(x.email) !== key(r.email));
+    if (other.length) h += '<br><span class="warn">UTR already used for ' + esc(other.map(x => x.email + ' (' + pname(x.pid) + ')').join(', ')) + '</span>';
     return h; };
   const M = mocks.docs.map(d => d.id).sort(), IT = items.docs.map(d => d.id).sort();
   const cfg = (cfgDoc && cfgDoc.data()) || {}, upi = cfg.upi || ls.get('ts-upi', ''), now = new Date(), MAILED = cfg.mailed || {}; MAILKEY = cfg.mailKey || '';
   const sentNote = rid => { const t = MAILED[rid]; return t && t.toDate ? '<span class="sent">UPI email sent ' + esc(t.toDate().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</span>' : '<span class="mute">UPI email not sent yet</span>'; };
-  const pname = pid => P[pid] ? P[pid].title : pid;
   root.innerHTML =
     '<p class="mute">Signed in as ' + esc(user.email) + ' · <button class="ts-link" id="out">Sign out</button></p>' +
     '<section><h2>Settings</h2><div class="row"><label for="upi">UPI ID</label><input type="text" id="upi" placeholder="yourname@bank" value="' + esc(upi) + '" size="28"><button class="ts-btn" id="upi-save">Save</button></div><div class="row"><label for="mkey">Mail key</label><input type="password" id="mkey" placeholder="from the mail web app" value="' + esc(MAILKEY) + '" size="28" autocomplete="off"><button class="ts-btn" id="mkey-save">Save</button><span class="mute">' + (MAILKEY ? 'Emails go out automatically from pharmacheme.app@gmail.com, with a BCC to your personal Gmail.' : 'Without the key, emails open in Gmail for you to send.') + '</span></div></section>' +
@@ -132,7 +133,7 @@ async function load(user) {
   $('new-p').onchange = e => { $('new-u').value = (P[e.target.value] || {}).until || '2099-12-31'; };
   const grant = async (email, name, pid, untilStr, utr) => {
     const until = new Date(untilStr + 'T23:59:59+05:30'), ref = doc(db, 'access', key(email)), base = { email: key(email), name: name || '', granted: serverTimestamp() };
-    if (utr && /^\d{12}$/.test(utr)) base.utrs = { [utr]: pid };
+    if (utr && /^\d{12}$/.test(utr)) base.utrs = { [utr]: pid };  // merge: one entry per UTR is enough to spot reuse by another account
     if (P[pid] && P[pid].gate) await setDoc(ref, Object.assign(base, { until: Timestamp.fromDate(until) }), { merge: true });
     else await setDoc(ref, Object.assign(base, { items: { [pid]: Timestamp.fromDate(until) } }), { merge: true });
     try { await deleteDoc(doc(db, 'requests', P[pid] && P[pid].gate ? key(email) : key(email) + '__' + pid)); } catch (e) { /* no request */ }

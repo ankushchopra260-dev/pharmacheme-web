@@ -87,7 +87,7 @@ async function showNoAccess(expired) {
     view(head + '<p class="ts-ok"><b>Pay ' + esc(PRICE) + ' for the GATE CH test series.</b></p><div id="ts-pay"></div>'); bindWho();
     try { await loadUPI(); } catch (e) { document.getElementById('ts-pay').innerHTML = '<p class="ts-note">The payment box did not load. Please refresh, or write to ' + esc(CONTACT) + '.</p>'; return; }
     document.getElementById('ts-pay').appendChild(window.PCME_UPI.box(Object.assign({}, UPI, { amount: parseInt(String(PRICE).replace(/\D/g, ''), 10) || 0, key: 'g', note: 'PharmaChemE GATE test series', onPaid: async utr => {
-      await safeSet(doc(db, 'requests', key(user.email)), { email: user.email, name: user.displayName || '', at: (req && req.at) || serverTimestamp(), utr, paidAt: serverTimestamp(), expireAt: keepUntil(8 * 365) }, { merge: true });
+      try { await safeSet(doc(db, 'requests', key(user.email)), { email: user.email, name: user.displayName || '', at: (req && req.at) || serverTimestamp(), utr, paidAt: serverTimestamp(), expireAt: keepUntil(8 * 365) }, { merge: true }); } catch (e) { /* the alert below still reaches the owner */ }
       alertOwner('gate-test-series|paid', 'GATE CH test series', utr);
       showNoAccess(false);
     } })));
