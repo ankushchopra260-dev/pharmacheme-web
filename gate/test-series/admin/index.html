@@ -122,6 +122,7 @@ async function load(user) {
       '<tr><td class="e">' + esc(a.email) + '<br><span class="mute">' + esc(a.name) + '</span></td><td>' + esc(pname(a.pid)) + '</td><td>' + esc(fmt(a.until)) + '</td><td>' + (a.until && a.until > now ? 'Active' : 'Ended') + '</td><td><div class="btns"><input type="date" value="' + (a.until ? a.until.toISOString().slice(0, 10) : '2099-12-31') + '" data-au="' + i + '"><button class="ts-btn" data-ext="' + i + '">Change date</button><button class="ts-btn" data-rev="' + i + '">Revoke</button></div></td></tr>').join('') + '</tbody></table>' : '<p class="mute">Nobody yet.</p>') + '</section>' +
     '<section><h2>Certificates (' + CERTS.length + ')</h2><div class="row"><input type="email" id="c-e" placeholder="student@gmail.com" size="24"><input type="text" id="c-n" placeholder="Name as it should appear" size="24"><select id="c-k">' + CERTFOR.map(c => '<option value="' + esc(c.key) + '">' + esc(c.title) + '</option>').join('') + '</select><button class="ts-btn prim" id="c-go">Issue certificate</button></div><p class="mute">Check their progress or final test first. The certificate gets an ID anyone can check at ' + SITE + '/verify/.</p>' +
       (CERTS.length ? '<table><thead><tr><th>ID</th><th>Name</th><th>For</th><th>Issued</th></tr></thead><tbody>' + CERTS.map(c => '<tr><td><a href="' + SITE + '/verify/?id=' + encodeURIComponent(c.id) + '" target="_blank" rel="noopener">' + esc(c.id) + '</a></td><td>' + esc(c.name) + '<br><span class="mute">' + esc(c.email) + '</span></td><td>' + esc(c.title) + '</td><td>' + esc(c.issued && c.issued.toDate ? fmt(c.issued.toDate()) : '') + '</td></tr>').join('') + '</tbody></table>' : '') + '</section>' +
+    '<section><h2>Expired records</h2><p class="mute">Automatic deletion needs the paid Firebase plan, so clear old records here about once a month. This deletes purchase requests and learning progress whose keep-until date has passed (8 years for paid records, 2 years for progress, as the privacy policy says).</p><div class="row"><button class="ts-btn" id="exp-check">Check for expired records</button><span id="exp-out" class="mute"></span></div></section>' +
     '<section><h2>Content in the database</h2><p class="mute">GATE mocks (' + M.length + '/10): ' + (M.join(', ') || 'none') + '</p><p class="mute">Exclusive items (' + IT.length + '/' + CAT.length + '): ' + (IT.length ? IT.length === CAT.length ? 'all uploaded' : 'missing ' + CAT.filter(c => !IT.includes(c.id)).map(c => c.id).join(', ') : 'none') + '</p>' +
     '<div class="row"><input type="file" id="files" accept=".json,application/json" multiple><button class="ts-btn prim" id="up">Upload</button></div><p class="mute">Choose m01.json … m10.json (private repo, gate/dist) and/or exclusive.json (private repo, exclusive/dist). Uploading again replaces what is there.</p><p class="msg" id="up-msg"></p></section>';
   const $ = id => document.getElementById(id);
@@ -162,6 +163,17 @@ async function load(user) {
       toast(res.ok ? 'Access given and confirmation sent to ' + r.email + '.' : 'Access given. Send the confirmation from the Gmail tab.'); setTimeout(() => load(user), 600); }
     catch (e) { b.disabled = false; toast('Could not grant: ' + (e.code || e.message)); } });
   root.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const r = R[+b.dataset.del]; if (!confirm('Remove the request from ' + r.email + '?')) return; await deleteDoc(doc(db, 'requests', r.id)); load(user); });
+  $('exp-check').onclick = async () => {
+    const out = $('exp-out'), now = Date.now(); out.textContent = 'Checking…';
+    try {
+      const [rq, pg] = await Promise.all([getDocs(collection(db, 'requests')), getDocs(collection(db, 'progress'))]);
+      const old = [].concat(rq.docs.map(d => ['requests', d]), pg.docs.map(d => ['progress', d])).filter(([, d]) => { const e = d.data().expireAt; return e && e.toMillis && e.toMillis() < now; });
+      if (!old.length) { out.textContent = 'Nothing has expired.'; return; }
+      if (!confirm('Delete ' + old.length + ' expired record(s) (' + old.filter(x => x[0] === 'requests').length + ' requests, ' + old.filter(x => x[0] === 'progress').length + ' progress)? This cannot be undone.')) { out.textContent = old.length + ' expired, not deleted.'; return; }
+      let n = 0; for (const [c, d] of old) { try { await deleteDoc(doc(db, c, d.id)); n++; } catch (e) { /* skip */ } }
+      out.textContent = n + ' expired record(s) deleted.'; load(user);
+    } catch (e) { out.textContent = 'Could not check: ' + (e.code || e.message); }
+  };
   $('c-go').onclick = async () => { const e = $('c-e').value.trim().toLowerCase(), n = $('c-n').value.trim().replace(/\s+/g, ' '), c = CERTFOR.find(x => x.key === $('c-k').value);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) || !n || !c) { toast('Enter the email, the name and what it is for.'); return; }
     if (!confirm('Issue a certificate to ' + n + ' (' + e + ') for ' + c.title + '?')) return;
