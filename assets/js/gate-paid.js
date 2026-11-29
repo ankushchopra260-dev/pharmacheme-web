@@ -38,7 +38,7 @@ async function signIn() {
 function signedOutHTML(note) {
   return (note ? '<p class="ts-note">' + note + '</p>' : '') +
     '<p>Sign in with the Google account you will use for the mocks. Access is given to that email address.</p>' +
-    '<button type="button" class="ts-btn prim" id="ts-in">Sign in with Google</button>';
+    '<button type="button" class="ts-btn prim" id="ts-in">Sign in with Google</button>' + '<p class="signin-note">By signing in you confirm you are 18 or over, or have a parent&rsquo;s consent. We keep your email and access record only to unlock what you buy. <a href="' + (window.PCE_BASE || '') + '/privacy-policy/#signin">Privacy policy</a></p>';
 }
 function bindSignedOut() { const b = document.getElementById('ts-in'); if (b) b.onclick = signIn; }
 

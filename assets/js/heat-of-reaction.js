@@ -203,7 +203,7 @@
         return `<div class="hr-ga"><b>${esc(x.label)}</b> <span class="hr-fm">${sub(x.c.formula)}</span><table class="hr-table"><thead><tr><th>Group or correction</th><th>Count</th><th>Each</th><th>Source</th></tr></thead><tbody>${Object.keys(agg).map((k) => `<tr><td>${esc(k)}</td><td>${agg[k].n}</td><td>${f(agg[k].v, 2)}</td><td class="hr-how">${esc(agg[k].src)}</td></tr>`).join("")}<tr class="hr-sum"><td colspan="2">ΔH<sub>f</sub>(gas) by groups</td><td>${f(x.c.ga.value, 2)}</td><td>${meas !== null ? `measured: ${f(meas, 2)} (${sgn(x.c.ga.value - meas, 2)})` : ""}</td></tr></tbody></table>${x.c.ga.notes.length ? `<div class="hr-small">${x.c.ga.notes.map(esc).join(" · ")}</div>` : ""}</div>`;
       }).join("")}</details>`;
     }
-    html += `<div class="hr-next"><b>Next:</b> turn the heat into a temperature rise with the <a href="${(window.PCE_BASE || "")}/articles/thermochemistry-and-heat-of-reaction/#adiabatic">adiabatic temperature rise tool</a>, or into a dosing time with the <a href="${(window.PCE_BASE || "")}/calculators/reagent-addition-time-calculator/">addition time calculator</a>.</div>`;
+    html += `<div class="hr-next"><b>Next:</b> turn the heat into a temperature rise with the <a href="${(window.PCE_BASE || "")}/articles/thermochemistry-and-heat-of-reaction/#adiabatic">adiabatic temperature rise tool</a>, or into a dosing time with the <a href="${(window.PCE_BASE || "")}/calculators/safe-addition-time-orifice-calculator/">addition time calculator</a>.</div>`;
     out.innerHTML = html;
   }
 

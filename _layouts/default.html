@@ -72,6 +72,8 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  var pcmeC = null; try { pcmeC = localStorage.getItem('pcme-consent'); } catch (e) {}
+  gtag('consent', 'default', { analytics_storage: pcmeC === 'granted' ? 'granted' : 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   gtag('js', new Date());
   gtag('config', 'G-Z76ED9VEJR');
 </script>
@@ -104,5 +106,6 @@
 {% if page.needs_calculators %}<script src="{{ '/assets/js/calculators.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script><script src="{{ '/assets/js/xl-specs.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% if page.needs_plant_operator %}<script src="{{ '/assets/js/plant-operator.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% if page.calc_init %}<script>{{ page.calc_init }}</script>{% endif %}
+{% include consent.html %}
 </body>
 </html>

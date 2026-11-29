@@ -234,7 +234,7 @@ async function render(it) {
 }
 
 async function item() {
-  if (!user) { content.hidden = true; content.innerHTML = ''; const demo = document.querySelector('.ex-demo'); if (demo) demo.hidden = false; view('<p>Sign in with the Google account you want this item on. Access is given to that email address.</p><button type="button" class="ts-btn prim" id="ex-in">Sign in with Google</button>'); document.getElementById('ex-in').onclick = signIn; drawPaths(); return; }
+  if (!user) { content.hidden = true; content.innerHTML = ''; const demo = document.querySelector('.ex-demo'); if (demo) demo.hidden = false; view('<p>Sign in with the Google account you want this item on. Access is given to that email address.</p><button type="button" class="ts-btn prim" id="ex-in">Sign in with Google</button><p class="signin-note">By signing in you confirm you are 18 or over, or have a parent&rsquo;s consent. We keep your email and access record only to unlock what you buy. <a href="' + (window.PCE_BASE || '') + '/privacy-policy/#signin">Privacy policy</a></p>'); document.getElementById('ex-in').onclick = signIn; drawPaths(); return; }
   view('<p class="ts-busy">Checking your access…</p>');
   drawPaths();
   try { const s = await getDoc(doc(db, 'items', ID)); if (s.exists()) return render(s.data()); view(who() + '<p class="ts-note">You have access, but this item is being updated. Please check again shortly.</p>'); bindWho(); }
@@ -246,7 +246,7 @@ async function certificate() {
   const box = document.getElementById('ex-cert'); if (!box) return;
   const pid = new URLSearchParams(location.search).get('path'), p = (CAT.paths || []).find(x => x.id === pid);
   if (!p) { box.innerHTML = '<p class="ts-note">This learning path was not found. <a href="/exclusive/">See all paths</a>.</p>'; return; }
-  if (!user) { box.innerHTML = '<p>Sign in with the Google account you used for the path.</p><button type="button" class="ts-btn prim" id="ex-cin">Sign in with Google</button>'; document.getElementById('ex-cin').onclick = signIn; return; }
+  if (!user) { box.innerHTML = '<p>Sign in with the Google account you used for the path.</p><button type="button" class="ts-btn prim" id="ex-cin">Sign in with Google</button><p class="signin-note">By signing in you confirm you are 18 or over, or have a parent&rsquo;s consent. We keep your email and access record only to unlock what you buy. <a href="' + (window.PCE_BASE || '') + '/privacy-policy/#signin">Privacy policy</a></p>'; document.getElementById('ex-cin').onclick = signIn; return; }
   const s = pathState(p);
   if (!s.complete) { box.innerHTML = '<p class="ts-note">Not yet: ' + s.done + ' of ' + s.paid.length + ' items of <b>' + esc(p.title) + '</b> are finished for ' + esc(user.email) + '.</p><div id="ex-paths"></div>'; drawPathsFor(p); return; }
   const when = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });

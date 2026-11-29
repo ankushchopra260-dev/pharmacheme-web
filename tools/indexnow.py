@@ -14,7 +14,7 @@ import json, os, re, subprocess, sys, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOST = 'www.pharmacheme.in'
 ENDPOINT = 'https://api.indexnow.org/indexnow'
-PRIVATE = ('PCCPL-LALRU/', 'admin/', 'get-test/', 'gate/test-series/admin/', 'sales/', 'offline/', 'tools/', 'assets/', 'node_modules/')
+PRIVATE = ('site-walk/', 'admin/', 'get-test/', 'gate/test-series/admin/', 'sales/', 'offline/', 'tools/', 'assets/', 'node_modules/')
 
 
 def key():

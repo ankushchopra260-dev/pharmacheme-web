@@ -29,7 +29,7 @@ GAMES = [
  dict(id='runaway', url='/games/runaway/', file='games/runaway/index.html', icon='&#127777;&#65039;', title='Runaway! Stoessel Challenge', cta='Play',
       blurb='Learn MTSR, MTT and TD24, take the quiz, then design four exothermic reactions so a cooling failure cannot become a thermal runaway.',
       time='20 min', level='Advanced', tags='safety', learn='Adiabatic temperature rise, MTSR, the five criticality classes, safe dosing',
-      read=[('Stoessel criticality classes', '/process-safety/stoessel-criticality-classes/'), ('Cooling failure and runaway', '/process-safety/cooling-failure-and-runaway/'), ('Training deck: runaway reactions and safe dosing', '/training/modules/runaway-reactions-safe-dosing/'), ('Safe addition time calculator', '/calculators/reagent-addition-time-calculator/')],
+      read=[('Stoessel criticality classes', '/process-safety/stoessel-criticality-classes/'), ('Cooling failure and runaway', '/process-safety/cooling-failure-and-runaway/'), ('Training deck: runaway reactions and safe dosing', '/training/modules/runaway-reactions-safe-dosing/'), ('Safe addition time calculator', '/calculators/safe-addition-time-orifice-calculator/')],
       nxt=['hazard', 'operator']),
  dict(id='hazard', url='/games/stop-the-hazard/', file='games/stop-the-hazard/index.html', icon='&#9888;&#65039;', title='Stop the Hazard', cta='Play',
       blurb='Fast process safety rounds. Spot the hazard, read live trends and pick which one to deal with first, before the risk climbs.',

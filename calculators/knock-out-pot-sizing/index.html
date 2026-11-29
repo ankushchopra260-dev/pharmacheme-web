@@ -35,7 +35,7 @@ structured_data: |
             "name": "What K value should I use for a knock-out pot?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GPSA gives K = 0.107 m/s for vertical separators with a horizontal mesh pad up to 7 barg, reduced by 0.003 m/s for every 7 bar above that, and about half of these values without a mesh pad."
+              "text": "GPSA gives K = 0.107 m/s for vertical separators with a horizontal mesh pad up to 7 barg, reduced by 0.003 m/s for every 7 bar above that, and about half of these values without a mesh pad. For most vapours under vacuum GPSA gives a lower K, 0.20 ft/s (0.061 m/s), which the calculator uses below 0.9 bar(a)."
             }
           }
         ]
@@ -47,7 +47,7 @@ breadcrumbs:
     url: /calculators/
   - label: "Knock-out Pot and Vertical Separator Sizing"
     url: /calculators/knock-out-pot-sizing/
-last_modified_at: 2026-10-26
+last_modified_at: 2026-11-29
 ---
 <link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -65,11 +65,11 @@ last_modified_at: 2026-10-26
 <h2 id="how">How a knock-out pot is sized</h2>
   <p>Droplets settle out of the gas if the upward gas velocity is below the Souders&ndash;Brown limit:</p>
   <div class="formula-box">v<sub>max</sub> = K &radic;((&rho;<sub>L</sub> &minus; &rho;<sub>G</sub>) / &rho;<sub>G</sub>), &nbsp; D = &radic;(4 Q<sub>actual</sub> / (&pi; v))</div>
-  <p>The GPSA Engineering Data Book gives K = 0.107 m/s for vertical drums with a horizontal wire-mesh pad up to 7 barg, falling with pressure, and suggests about half for drums without a mesh pad. In pharma plants knock-out pots protect vacuum pumps, scrubbers and vent headers from liquid carry-over; a pot under vacuum handles a large actual gas volume, so check the nozzles as well as the shell.</p>
+  <p>The GPSA Engineering Data Book gives K = 0.107 m/s for vertical drums with a horizontal wire-mesh pad up to 7 barg, falling with pressure, and suggests about half for drums without a mesh pad. For most vapours under vacuum it gives K = 0.20 ft/s (0.061 m/s), about 40 % lower, so a vacuum pot comes out roughly 30 % wider; the calculator uses this value below 0.9 bar(a). In pharma plants knock-out pots protect vacuum pumps, scrubbers and vent headers from liquid carry-over; a pot under vacuum handles a large actual gas volume, so check the nozzles as well as the shell.</p>
 
   <h2 id="faq">Frequently asked questions</h2>
   <h3>What K value should I use for a knock-out pot?</h3>
-  <p>GPSA gives K = 0.107 m/s for vertical separators with a horizontal mesh pad up to 7 barg, reduced by 0.003 m/s for every 7 bar above that, and about half of these values without a mesh pad.</p>
+  <p>GPSA gives K = 0.107 m/s for vertical separators with a horizontal mesh pad up to 7 barg, reduced by 0.003 m/s for every 7 bar above that, and about half of these values without a mesh pad. For most vapours under vacuum GPSA gives a lower K, 0.20 ft/s (0.061 m/s), which the calculator uses below 0.9 bar(a).</p>
 
   <div class="related-box">
     <h3>Related</h3>

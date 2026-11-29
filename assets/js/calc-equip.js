@@ -6,7 +6,8 @@
   var Rg = 8.314462618;
   /* GPSA Engineering Data Book: K for vertical drums with a horizontal mesh pad, by gauge pressure (bar) */
   var KTAB = [[0, 0.107], [7, 0.107], [21, 0.101], [42, 0.092], [63, 0.083], [105, 0.065]];
-  function kGPSA(pg) { pg = Math.max(0, Math.min(105, pg)); var i = 0; while (i < KTAB.length - 2 && pg > KTAB[i + 1][0]) i++; var a = KTAB[i], b = KTAB[i + 1]; return a[1] + (b[1] - a[1]) * (pg - a[0]) / (b[0] - a[0]); }
+  /* GPSA note: for most vapours under vacuum K = 0.20 ft/s (0.061 m/s). Used here below 0.9 bar(a). */
+  function kGPSA(pg) { if (pg + 1.01325 < 0.9) return 0.061; pg = Math.max(0, Math.min(105, pg)); var i = 0; while (i < KTAB.length - 2 && pg > KTAB[i + 1][0]) i++; var a = KTAB[i], b = KTAB[i + 1]; return a[1] + (b[1] - a[1]) * (pg - a[0]) / (b[0] - a[0]); }
   function pvap(s, T) { return Math.pow(10, s.a[0] - s.a[1] / (s.a[2] + T)) * 133.322368; } // Pa
 
   function register() {
@@ -31,7 +32,7 @@
         var Kv = kGPSA(pg) * (v.mesh === 'y' ? 1 : 0.5) * v.kf, vmax = Kv * Math.sqrt((v.rl - rv) / rv), vd = vmax * v.pct / 100;
         var Q = v.W / 3600 / rv, D = Math.sqrt(4 * Q / (Math.PI * vd)), rows = [['Minimum inside diameter', F(D * 1000, 0), 'mm'], ['Maximum allowable gas velocity', F(vmax, 2), 'm/s'], ['K used', F(Kv, 3), 'm/s'], ['Gas density', G(rv, 4), 'kg/m³'], ['Actual gas flow', G(Q * 3600, 4), 'm³/h']];
         if (v.ql > 0 && v.hold > 0) { var vol = v.ql / v.rl * v.hold / 60; rows.push(['Liquid hold-up volume', F(vol * 1000, 0), 'litres'], ['Liquid height for the hold-up (at this diameter)', F(vol / (Math.PI * D * D / 4) * 1000, 0), 'mm']); }
-        return { rows: rows, notes: [['v<sub>max</sub> = K &radic;((&rho;<sub>L</sub> − &rho;<sub>G</sub>)/&rho;<sub>G</sub>), D = &radic;(4Q/(&pi; v)). K from the GPSA table for vertical drums with a mesh pad, reduced above 7 barg.', 'lead'],
+        return { rows: rows, notes: [['v<sub>max</sub> = K &radic;((&rho;<sub>L</sub> − &rho;<sub>G</sub>)/&rho;<sub>G</sub>), D = &radic;(4Q/(&pi; v)). K from the GPSA table for vertical drums with a mesh pad, reduced above 7 barg' + (pg + 1.01325 < 0.9 ? ', and 0.061 m/s for vapours under vacuum (GPSA note).' : '.'), 'lead'],
           ['Round the diameter up to a standard shell size. Allow height above the liquid for the inlet nozzle and for disengagement below the mesh pad, as your design standard requires.'],
           (pg < -0.5 ? ['Under vacuum the gas density is low and the velocity limit high, but the volumetric flow is large: check the inlet nozzle velocity too.', 'warn'] : null)].filter(Boolean) };
       },

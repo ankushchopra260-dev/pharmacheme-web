@@ -61,7 +61,7 @@ breadcrumbs:
     url: /process-modelling/
   - label: "Semi-batch Dosing Simulator"
     url: /process-modelling/semi-batch-dosing-simulator/
-last_modified_at: 2026-10-20
+last_modified_at: 2026-11-29
 ---
 <link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/process-models.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -85,7 +85,7 @@ last_modified_at: 2026-10-20
 <li><b>Stoessel class</b> compares the highest MTSR with the MTT (usually the boiling point) and TD24, the same screening as our <a href="{{ '/process-safety/stoessel-criticality-classes/' | relative_url }}">Stoessel class calculator</a>.</li>
 </ul>
 <h2>Where the numbers come from</h2>
-<p>Fit k and E<sub>a</sub> from lab samples with the <a href="{{ '/process-modelling/reaction-kinetics-fitting/' | relative_url }}">kinetics fitting tool</a>, or from RC1 heat flow. ΔH<sub>r</sub> comes from RC1, and TD24 from DSC or ARC data. If you only have RC1 accumulation at one dosing time, use the <a href="{{ '/calculators/reagent-addition-time-calculator/' | relative_url }}">addition time calculator</a>.</p>
+<p>Fit k and E<sub>a</sub> from lab samples with the <a href="{{ '/process-modelling/reaction-kinetics-fitting/' | relative_url }}">kinetics fitting tool</a>, or from RC1 heat flow. ΔH<sub>r</sub> comes from RC1, and TD24 from DSC or ARC data. If you only have RC1 accumulation at one dosing time, use the <a href="{{ '/calculators/safe-addition-time-orifice-calculator/' | relative_url }}">addition time calculator</a>.</p>
 <h2>Colder is not always safer</h2>
 <p>Lower the reaction temperature in the tool and watch the accumulation rise. A slower reaction lets dosed reagent pile up, so a cooling failure late in the dose can release more heat than at a higher temperature. The right temperature keeps the reaction fast enough to consume the reagent as it is added, while the MTSR stays below the limits.</p>
   <h2>Frequently asked questions</h2>
@@ -93,7 +93,7 @@ last_modified_at: 2026-10-20
   <p class="pm-small">A free screening tool for engineers and students. Results depend on the inputs and the model assumptions shown; confirm critical decisions with lab data and a proper process safety review.</p>
   <div class="related-box">
     <h3>Related</h3>
-    <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">Semi-batch reactions explained</a><a href="{{ '/process-safety/stoessel-criticality-classes/' | relative_url }}">Stoessel criticality classes</a><a href="{{ '/calculators/reagent-addition-time-calculator/' | relative_url }}">Addition time from RC1</a><a href="{{ '/articles/how-to-read-dsc-arc-rc1-tsu/' | relative_url }}">How to read DSC, ARC and RC1</a><a href="{{ '/process-modelling/' | relative_url }}">All process modelling tools</a>
+    <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">Semi-batch reactions explained</a><a href="{{ '/process-safety/stoessel-criticality-classes/' | relative_url }}">Stoessel criticality classes</a><a href="{{ '/calculators/safe-addition-time-orifice-calculator/' | relative_url }}">Addition time from RC1</a><a href="{{ '/articles/how-to-read-dsc-arc-rc1-tsu/' | relative_url }}">How to read DSC, ARC and RC1</a><a href="{{ '/process-modelling/' | relative_url }}">All process modelling tools</a>
   </div>
 </div>
 
