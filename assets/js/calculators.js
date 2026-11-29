@@ -195,7 +195,7 @@ const CHEM_COMPAT = {
   "Carbon Tetrachloride":            ["E","E","E","E","N","E","E","E","G","F","N","N","N","N","F","G","N","N","N","E"],
   "1,2-Dichloroethane (EDC)":        ["E","E","E","E","N","E","E","E","F","F","N","N","N","N","F","F","N","N","N","E"],
   "Trichloroethylene":               ["E","E","E","E","N","E","E","E","G","F","N","N","N","N","F","G","N","N","N","E"],
-  "Tetrachloroethylene":             ["E","E","E","E","F","E","E","E","G","F","N","N","N","N","F","G","N","N","N","E"],
+  "Tetrachloroethylene":             ["E","E","E","E","N","E","E","E","G","F","N","N","N","N","F","G","N","N","N","E"],
   "Epichlorohydrin":                 ["E","E","G","G","F","E","E","E","F","F","F","N","N","F","F","N","G","N","N","E"],
   "N,N-Dimethylacetamide (DMAc)":    ["E","E","G","G","F","E","E","E","F","N","F","N","N","F","F","N","F","N","F","E"],
   "N-Methyl-2-pyrrolidone (NMP)":    ["E","E","G","G","F","E","E","E","F","N","F","N","N","F","F","N","F","N","F","E"],
@@ -1782,7 +1782,7 @@ const pcmeEsc = (v) => String(v == null ? "" : v).replace(/[&<>"'`]/g, (c) => ({
 function pcmeClean(x, defaults) {
   const out = {};
   if (!x || typeof x !== "object") return out;
-  const safeText = (v) => String(v).replace(/[^\w\s.,()%+\-\/#:]/g, "").slice(0, 60);
+  const safeText = (v) => String(v).replace(/[^\w\s.,()%+\-\/#:&]/g, "").slice(0, 60);
   if ("label" in x) out.label = safeText(x.label);
   for (const key of Object.keys(defaults)) {
     if (!(key in x) || key === "label") continue;

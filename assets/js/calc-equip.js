@@ -16,7 +16,7 @@
       sub: 'Diameter from the Souders–Brown velocity and liquid height from the hold-up time: vent knock-out pots, vacuum line catch pots, scrubber inlet drums',
       inputs: [
         { k: 'W', label: 'Vapour or gas flow', unit: 'kg/h', v: 500 }, { k: 'M', label: 'Molecular weight of the gas', unit: 'kg/kmol', v: 28.96 },
-        { k: 'p', label: 'Operating pressure', v: 0.2 }, { k: 'u', label: 'Pressure unit', type: 'sel', v: 'barg', opts: K.pOpts(['barg', 'bara', 'mmhga', 'kpaa']) },
+        { k: 'p', neg: true, label: 'Operating pressure', v: 0.2 }, { k: 'u', label: 'Pressure unit', type: 'sel', v: 'barg', opts: K.pOpts(['barg', 'bara', 'mmhga', 'kpaa']) },
         { k: 't', label: 'Temperature', unit: '°C', v: 40 }, { k: 'Z', label: 'Compressibility Z', v: 1 },
         { k: 'rl', label: 'Liquid density', unit: 'kg/m³', v: 1000 },
         { k: 'mesh', label: 'Mist eliminator', type: 'sel', v: 'y', opts: [['y', 'Horizontal wire-mesh pad'], ['n', 'No mesh pad (half of the GPSA K)']] },

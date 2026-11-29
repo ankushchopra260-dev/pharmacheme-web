@@ -15,7 +15,7 @@
   function shuf(q, seed) { if (!q || !q.o || q.t === 'NAT') return q; let h = seed | 0; for (const ch of String(q.id)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
     const r = rng(h), p = q.o.map((_, i) => i); for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
     const inv = []; p.forEach((orig, pos) => { inv[orig] = pos; });
-    return Object.assign({}, q, { o: p.map(i => q.o[i]), a: q.t === 'MCQ' ? inv[q.a] : q.a.map(i => inv[i]).sort((x, y) => x - y) }); }
+    return Object.assign({}, q, { o: p.map(i => q.o[i]), s: String(q.s || '').replace(/(^|[^A-Za-z])\(([A-D])\)/g, (m, pre, c) => inv[c.charCodeAt(0) - 65] === undefined ? m : pre + '(' + L(inv[c.charCodeAt(0) - 65]) + ')'), a: q.t === 'MCQ' ? inv[q.a] : q.a.map(i => inv[i]).sort((x, y) => x - y) }); }
   const PSEED = Date.now() % 2147483647;
 
   /* ---------- answer checking and marks (GATE rules) ---------- */

@@ -76,7 +76,7 @@
     sub: 'Converts between reference conditions with the ideal gas law (and Z if you have it)',
     inputs: [
       { k: 'x', label: 'Flow', v: 500 }, { k: 'b', label: 'Given as', type: 'sel', v: 'nm3', opts: BASES },
-      { k: 'p', label: 'Actual pressure', v: 5 }, { k: 'u', label: 'Pressure unit', type: 'sel', v: 'barg', opts: K.pOpts(['barg', 'bara', 'kscg', 'kpaa', 'psig', 'mmhga']) },
+      { k: 'p', neg: true, label: 'Actual pressure', v: 5 }, { k: 'u', label: 'Pressure unit', type: 'sel', v: 'barg', opts: K.pOpts(['barg', 'bara', 'kscg', 'kpaa', 'psig', 'mmhga']) },
       { k: 't', label: 'Actual temperature', unit: '°C', v: 30 },
       { k: 'mw', label: 'Molecular weight of the gas', unit: 'kg/kmol', v: 28.01, help: 'Nitrogen 28.01, air 28.96, CO2 44.01, H2 2.016, methane 16.04' },
       { k: 'z', label: 'Compressibility Z at actual conditions', v: 1, help: '1 for most plant gases below about 10 bar' }

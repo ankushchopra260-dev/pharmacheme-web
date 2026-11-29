@@ -82,7 +82,7 @@
       text: "The PEEK chart rates MEK no interaction at 23 °C, slight at 100 °C and severe at 200 °C, and rates THF at 23 °C only. Check the temperature before specifying PEEK." },
     { mats: ["EPDM", "Neoprene", "Nitrile (Buna-N)"], chems: ["Hydrochloric Acid (37%)"], src: "timco",
       text: "Elastomer charts disagree on strong acids: general charts list EPDM as acid resistant, while neoprene and nitrile can degrade in concentrated or strong acids. Not recommended is kept as the cautious rating, so confirm with the seal supplier for your acid strength and temperature." },
-    { mats: ["Aluminum"], chems: ["Methylene Chloride", "Chloroform", "Carbon Tetrachloride", "1,2-Dichloroethane (EDC)", "Trichloroethylene"],
+    { mats: ["Aluminum"], chems: ["Methylene Chloride", "Chloroform", "Carbon Tetrachloride", "1,2-Dichloroethane (EDC)", "Trichloroethylene", "Tetrachloroethylene"],
       text: "Aluminium can react violently with chlorinated solvents, and the reaction can start after an induction period once the oxide film is broken (fine powder, scratches, heat or traces of aluminium chloride). Do not use aluminium vessels, pump parts or fittings in this service." },
     { mats: ["SS316", "SS304"], chems: ["Acetyl Chloride", "Thionyl Chloride"],
       text: "Stainless steel holds up only while the liquid is strictly dry. Any moisture hydrolyses it to hydrochloric acid (and SO₂ for thionyl chloride), which pits and cracks stainless steel. Use glass-lined steel, PTFE or Ni-Cr-Mo alloy where moisture can get in." },
@@ -283,7 +283,8 @@
   Object.assign(MORE_ALIASES, { "Phosphorus Oxychloride (POCl3)": "phosphoryl chloride 10025-87-3", "Phosphorus Trichloride (PCl3)": "7719-12-2", "Thionyl Chloride": "socl2 7719-09-7", "Sulfuryl Chloride": "so2cl2 sulphuryl 7791-25-5", "Oxalyl Chloride": "79-37-8", "Acetyl Chloride": "75-36-5", "Benzoyl Chloride": "98-88-4", "Aluminum Chloride (anhydrous)": "alcl3 aluminium 7446-70-0", "Titanium Tetrachloride": "ticl4 7550-45-0", "Methanesulfonic Acid (MSA)": "msa 75-75-2", "p-Toluenesulfonic Acid (PTSA)": "ptsa pts tosic 104-15-4", "Sodium Methoxide (in methanol)": "naome sodium methylate 124-41-4", "Potassium tert-Butoxide": "kotbu t-buok 865-47-4", "Sodium Hydride": "nah 7646-69-7", "Lithium Aluminum Hydride (LAH)": "lah lialh4 aluminium 16853-85-3", "Sodium Borohydride": "nabh4 16940-66-2", "n-Butyllithium (in hexane)": "nbuli buli butyl lithium 109-72-8", "Sodium Metal": "na 7440-23-5", "Potassium Permanganate": "kmno4 7722-64-7", "Sodium Nitrite": "nano2 7632-00-0", "Sodium Azide": "nan3 26628-22-8", "Sodium Cyanide": "nacn 143-33-9", "Hydrazine Hydrate": "hydrazine n2h4 7803-57-8 302-01-2", "Triphosgene": "btc 32315-10-9", "DIPEA (Hunig's base)": "hunig diisopropylethylamine 7087-68-5" });
   Object.keys(MORE_ALIASES).forEach((k) => { ALIASES[k] = ((ALIASES[k] || "") + " " + MORE_ALIASES[k]).trim(); });
   // Reagents added October 2026: every filled cell comes from one of these sources. Where two sources
-  // disagree, the lower rating is used. Blank cells mean no published rating was found.
+  // disagree, the lower rating is used. Blank cells mean no published rating was found. Stainless steel with acetyl and
+  // thionyl chloride is held at F, and nylon with acetyl chloride at N, because traces of moisture give HCl (see WARNINGS).
   const REAGENT_SRC = {
     "Phosphorus Oxychloride (POCl3)": ["saferack", "ipex", "fluorotherm"],
     "Phosphorus Trichloride (PCl3)": ["cplab", "ipex", "kalrez", "zeus", "fluorotherm"],

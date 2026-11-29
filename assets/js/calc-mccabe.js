@@ -64,7 +64,7 @@
         { k: 'vle', label: 'Equilibrium data from', type: 'sel', v: 'sol', opts: [['sol', 'Two solvents: real mixture (modified UNIFAC)'], ['ideal', 'Two solvents: ideal mixture (Raoult)'], ['alpha', 'Constant relative volatility'], ['data', 'My own x-y data']] },
         { k: 'a', label: 'Light component (more volatile)', type: 'sel', v: 'methanol', opts: opts, show: sol },
         { k: 'b', label: 'Heavy component', type: 'sel', v: 'water', opts: opts, show: sol },
-        { k: 'p', label: 'Column pressure', v: 760, show: sol },
+        { k: 'p', neg: true, label: 'Column pressure', v: 760, show: sol },
         { k: 'u', label: 'Pressure unit', type: 'sel', v: 'mmhga', opts: K.pOpts(['mmhga', 'mbara', 'bara', 'barg', 'kscg']), show: sol },
         { k: 'al', label: 'Relative volatility α (light to heavy)', v: 2.5, show: function (v) { return v.vle === 'alpha'; } },
         { k: 'du', label: 'Equilibrium points entered as', type: 'sel', v: 'f', opts: [['f', 'Mole fraction (0 to 1)'], ['p', 'Mol % (0 to 100)']], show: function (v) { return v.vle === 'data'; } },

@@ -14,7 +14,7 @@
     });
     inp = inp.concat([
       { k: 'h2', type: 'head', label: 'Column and operation' },
-      { k: 'p', label: 'Operating pressure', v: 760 }, { k: 'u', label: 'Pressure unit', type: 'sel', v: 'mmhga', opts: K.pOpts(['mmhga', 'mbara', 'bara', 'barg']) },
+      { k: 'p', neg: true, label: 'Operating pressure', v: 760 }, { k: 'u', label: 'Pressure unit', type: 'sel', v: 'mmhga', opts: K.pOpts(['mmhga', 'mbara', 'bara', 'barg']) },
       { k: 'N', label: 'Theoretical stages in the column (0 = simple pot still)', v: 5, step: 1, help: 'Packing height ÷ HETP; a still with only a vapour line is 0' },
       { k: 'V', label: 'Boil-up rate (vapour)', unit: 'kg/h', v: 300, help: 'Reboiler duty ÷ latent heat; held constant (in kmol/h) during the run' },
       { k: 'hold', label: 'Liquid holdup per stage', unit: '% of charge', v: 0.5 },

@@ -173,7 +173,7 @@
       if (r.err) html = note('bad', r.err); else {
         A = r.s;
         html = dl([['Relative humidity', F(A.rh, 1), '%'], ['Humidity ratio', F(A.W * 1000, 2), 'g/kg dry air'], ['Dew point', F(A.td, 1), '°C'], ['Wet bulb', F(A.twb, 1), '°C'],
-          ['Enthalpy', F(A.h / 4.1868, 2), 'kcal/kg dry air'], ['Enthalpy', F(A.h, 1), 'kJ/kg dry air'], ['Specific volume', F(A.v, 3), 'm³/kg dry air'], ['Moist air density', F(A.rho, 3), 'kg/m³'],
+          ['Enthalpy', F(A.h / 4.1868, 2) + ' (' + F(A.h, 1) + ' kJ/kg)', 'kcal/kg dry air'], ['Specific volume', F(A.v, 3), 'm³/kg dry air'], ['Moist air density', F(A.rho, 3), 'kg/m³'],
           ['Vapour pressure', F(A.pw, 3), 'kPa'], ['Saturation pressure at dry bulb', F(A.pws, 3), 'kPa']]);
         if (A.rh > 99.5) html += note('warn', 'The air is saturated. Any cooling will now form fog or condensate.');
       }

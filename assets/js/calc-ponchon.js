@@ -115,7 +115,7 @@
         { k: 'vle', label: 'Data from', type: 'sel', v: 'sol', opts: [['sol', 'Two solvents: real mixture with heat of mixing (modified UNIFAC)'], ['ideal', 'Two solvents: ideal mixture (Raoult, no heat of mixing)'], ['alpha', 'Constant relative volatility with two latent heats'], ['data', 'My own table: x, y, hL, HV']] },
         { k: 'a', label: 'Light component (more volatile)', type: 'sel', v: 'ethanol', opts: opts, show: sol },
         { k: 'b', label: 'Heavy component', type: 'sel', v: 'water', opts: opts, show: sol },
-        { k: 'p', label: 'Column pressure', v: 760, show: sol },
+        { k: 'p', neg: true, label: 'Column pressure', v: 760, show: sol },
         { k: 'u', label: 'Pressure unit', type: 'sel', v: 'mmhga', opts: K.pOpts(['mmhga', 'mbara', 'bara', 'barg', 'kscg']), show: sol },
         { k: 'al', label: 'Relative volatility α', v: 2.5, show: function (v) { return v.vle === 'alpha'; } },
         { k: 'la', label: 'Latent heat of the light component', unit: 'kcal/kmol', v: 7000, show: function (v) { return v.vle === 'alpha'; } },
