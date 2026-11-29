@@ -81,13 +81,13 @@ last_modified_at: 2026-11-29
   </ol></nav>
 
   <h2 id="seq">What a sequence is made of <span class="lvl l1">Basics</span></h2>
-  <p>A batch sequence is a list of <strong>steps</strong>. In each step a fixed set of <strong>outputs</strong> is on: valves open, motors running, a controller in automatic at a set point. Between two steps sits a <strong>transition</strong>, the condition that must be true before the sequence moves on: level reaches 40 %, temperature reaches 58 &deg;C, 30 minutes have passed. That is all a sequential function chart (SFC, one of the IEC 61131-3 languages) shows: boxes for steps, bars for transitions.</p>
+  <p>A batch sequence is a list of <strong>steps</strong>. In each step a fixed set of <strong>outputs</strong> is on: valves open, motors running, a controller in automatic at a set point. Between two steps sits a <strong>transition</strong>, the condition that must be true before the sequence moves on: level reaches 40 %, temperature reaches 58 &deg;C, 30 minutes have passed. At its simplest, a sequential function chart (SFC, one of the IEC 61131-3 languages) shows just that: boxes for steps, with their actions beside them, and bars for transitions.</p>
   <p>ISA-88 adds a way of organising it. The equipment does <strong>phases</strong>, small reusable actions such as Charge, Heat, Dose, Agitate or Transfer. A <strong>recipe</strong> strings phases together and supplies the numbers: how much, how hot, how long. Keep the two apart. The phase knows how to charge solvent safely; the recipe only says 1,200 kg. When the same Charge phase serves twenty products, a new product needs a new recipe, not new code.</p>
   <p>A typical reactor batch:</p>
   <table class="ut-table">
     <thead><tr><th>Step</th><th>Outputs on</th><th>Moves on when</th></tr></thead>
     <tbody>
-      <tr><td>1 Inert</td><td>Nitrogen, vent to scrubber</td><td>Oxygen &le; 5 % (the oxygen interlock trips at 8 %, so there is margin)</td></tr>
+      <tr><td>1 Inert</td><td>Nitrogen, vent to scrubber</td><td>Oxygen &le; 5 % (illustrative; the oxygen interlock trips at 8 %. Both numbers come from the limiting oxygen concentration (LOC) of the solvent. With continuous oxygen monitoring, NFPA 69 keeps the trip at least 2 percentage points below the LOC, so 8 % only suits solvents with an LOC of 10 % or more)</td></tr>
       <tr><td>2 Charge solvent</td><td>Nitrogen, vent, solvent valve</td><td>Level &ge; 40 %</td></tr>
       <tr><td>3 Start agitator</td><td>Nitrogen, agitator</td><td>Agitator run feedback, 1 min</td></tr>
       <tr><td>4 Heat</td><td>Nitrogen, agitator, hot water</td><td>Temperature &ge; 58 &deg;C</td></tr>
@@ -103,10 +103,10 @@ last_modified_at: 2026-11-29
   <ul>
     <li><strong>Permissive:</strong> checked once, before something may start. The batch will not start unless cooling water is available, the vessel is empty and the emergency stop is healthy. The dosing pump will not start unless the agitator is running. Once the action has started, a permissive does nothing more.</li>
     <li><strong>Interlock:</strong> watched all the time, in every step, and acts on its own. If the agitator stops while dosing, the dosing valve closes, whatever the sequence or the operator wants.</li>
-    <li><strong>Trip (safety instrumented function, SIF):</strong> an interlock that the LOPA needs to reduce the risk by more than a factor of 10, or that is given a safety integrity level (SIL). It belongs in a safety instrumented system that is independent of the DCS, is designed to IEC 61511, and normally has its own sensor and its own final element. A DCS interlock can be credited as one protection layer, with a risk reduction of no more than 10, if it is independent of the cause of the event.</li>
+    <li><strong>Safety instrumented function (SIF, often called a safety trip):</strong> an interlock that the <a href="{{ '/articles/lopa-and-sil-basics/' | relative_url }}">LOPA</a> needs to reduce the risk by more than a factor of 10, or that is given a safety integrity level (SIL). It belongs in a safety instrumented system that is independent of the DCS, is designed to IEC 61511, and normally has its own sensor and its own final element. A DCS interlock can be credited as one protection layer, with a risk reduction of no more than 10, if it is independent of the cause of the event and of the other layers credited in the same scenario (sensor, logic solver and final element).</li>
   </ul>
   <p>Agitator stop and dosing is a good example of all three. The agitator run feedback is a <em>permissive</em> for starting the dosing phase, an <em>interlock</em> that closes the dosing valve if the agitator stops, and on a reaction with a high adiabatic temperature rise the LOPA may call for a <em>trip</em> with its own speed switch and a second shut-off valve.</p>
-  <p>Decide for each interlock whether it <strong>latches</strong>. A latched interlock stays tripped after its cause has gone, until someone resets it. High-high temperature, high-high pressure and emergency stop should always latch: you want a person to look at why it happened before anything restarts. Some protective actions, such as stopping the agitator when the level falls below the impeller during a transfer, are better left unlatched so the transfer can finish.</p>
+  <p>Decide for each interlock whether it <strong>latches</strong>. A latched interlock stays tripped after its cause has gone, until someone resets it. High-high temperature, high-high pressure and emergency stop should always latch: you want a person to look at why it happened before anything restarts. Some protective actions are better left unlatched because they happen in normal operation. The agitator stops every time the level falls below the impeller near the end of a transfer, and an operator reset on every batch only teaches people to reset without looking. Such an action must not restart the motor by itself when it clears; the sequence restarts it when a later step asks for it.</p>
 
   <h2 id="nar">Writing the control narrative <span class="lvl l2">Working level</span></h2>
   <p>The control narrative (also called the functional description or the logic description) is the document the system integrator programs from. If it is vague, the code will be vague in the same places. For each step, write:</p>
@@ -129,17 +129,17 @@ last_modified_at: 2026-11-29
       <tr><td>Temperature &ge; 75 &deg;C</td><td></td><td></td><td></td><td></td><td>X</td><td>O</td><td>X</td><td></td><td>Yes</td></tr>
       <tr><td>Agitator stopped while dosing</td><td></td><td></td><td></td><td></td><td></td><td></td><td>X</td><td></td><td>Yes</td></tr>
       <tr><td>High-high level switch</td><td></td><td></td><td>X</td><td></td><td></td><td></td><td>X</td><td></td><td>Yes</td></tr>
-      <tr><td>Oxygen &gt; 8 % after inerting</td><td>O</td><td>O</td><td>X</td><td></td><td>X</td><td></td><td>X</td><td></td><td>Yes</td></tr>
-      <tr><td>Pressure &ge; 1.5 bar g</td><td>X</td><td></td><td>X</td><td></td><td>X</td><td>O</td><td>X</td><td></td><td>Yes</td></tr>
+      <tr><td>Oxygen &gt; 8 % after inerting</td><td>O</td><td>O*</td><td>X</td><td></td><td>X</td><td></td><td>X</td><td></td><td>Yes</td></tr>
+      <tr><td>Pressure &ge; 1.5 bar g</td><td>X*</td><td></td><td>X</td><td></td><td>X</td><td>O</td><td>X</td><td></td><td>Yes</td></tr>
       <tr><td>Level &le; 10 % (after charge)</td><td></td><td></td><td></td><td>X</td><td></td><td></td><td></td><td></td><td>No</td></tr>
       <tr><td>Emergency stop</td><td></td><td></td><td>X</td><td>X</td><td>X</td><td>O</td><td>X</td><td>X</td><td>Yes</td></tr>
       <tr><td>Cooling water lost while dosing</td><td></td><td></td><td></td><td></td><td></td><td></td><td>X</td><td></td><td>Yes</td></tr>
     </tbody>
   </table>
   </div>
-  <p>X means close or stop; O means open or start. Read it both ways. Along a row: does this cause act on everything that feeds the hazard? Down a column: is there any cause that should close this valve but doesn&rsquo;t? In the matrix above, every row except the low-level one closes the dosing valve, as it should on an exothermic reaction. The pressure row closes the nitrogen valve because the blanket regulator is a credible cause of overpressure: if it fails open, it feeds gas into a vessel that is already too high.</p>
-  <p>The oxygen row does two things at once. It stops the feeds and the heating, and it opens the nitrogen and the vent to purge the vessel again. A row that only stops things is not always the safe answer.</p>
-  <p>Notice the cooling column. On high temperature, cooling <em>opens</em>. That has to agree with the valve&rsquo;s fail position: a cooling valve on an exothermic reactor should fail open on loss of air, so the trip and the failure both give full cooling. The last row adds a second protection for the same hazard: when the cooling water fails during dosing, dosing stops at once, before the temperature has started to rise.</p>
+  <p>X means close or stop; O means open or start. A star marks a conditional action, explained below. Read it both ways. Along a row: does this cause act on everything that feeds the hazard? Down a column: is there any cause that should close this valve but doesn&rsquo;t? In the matrix above, every row except the low-level one closes the dosing valve, as it should on an exothermic reaction. The pressure row closes the nitrogen valve because the blanket regulator is a credible cause of overpressure: if it fails open, it feeds gas into a vessel that is already too high. That closure must not stay latched. Once the pressure has fallen the blanket has to come back, or the full cooling that the same row asks for pulls a vacuum and draws air into the vessel. When two rows act on the same element in opposite ways (the oxygen row opens the nitrogen, the pressure row closes it), the narrative must say which one wins.</p>
+  <p>The oxygen row does two things at once. It stops the feeds and the heating, and it opens the nitrogen and the vent to purge the vessel again. The vent opens only while the nitrogen supply pressure is normal: if the cause is a lost nitrogen supply, an open vent would let more air in. A row that only stops things is not always the safe answer.</p>
+  <p>Notice the cooling column. On high temperature, cooling <em>opens</em>. That has to agree with the valve&rsquo;s fail position: a cooling valve on an exothermic reactor should fail open on loss of air, so the trip and the failure both give full cooling. The last row adds a second protection for the same hazard: when the cooling water fails during dosing, dosing stops at once, and only the reagent already in the vessel can still heat the batch.</p>
 
   <h2 id="fail">Fail-safe states, holds and restarts <span class="lvl l3">Going deeper</span></h2>
   <p>For every output, decide its safe state and make the hardware match: feed valves fail closed, heating fails closed, cooling fails open, and the nitrogen blanket keeps its supply (a flammable headspace is worse than a stopped batch). Vents are decided case by case in the HAZOP. Then make the emergency stop do the same as a loss of power or air. If the E-stop closes a valve that fails open on air loss, one of the two is wrong.</p>
@@ -151,8 +151,8 @@ last_modified_at: 2026-11-29
   <h2 id="test">Testing: FAT, SAT and proof tests <span class="lvl l3">Going deeper</span></h2>
   <ul>
     <li><strong>Factory acceptance test (FAT):</strong> the integrator runs the code on the real control system hardware, with the field signals simulated, before it ships to site. Test every step transition, every permissive (try to start with each one false) and every row of the C&amp;E matrix. Tick each cell as it is proven.</li>
-    <li><strong>Site acceptance test (SAT) and commissioning:</strong> the same checks with the field instruments and valves connected, followed by water batches. Check valve fail positions by removing air, and check that the run feedback really comes from the motor, not from the starter command.</li>
-    <li><strong>Proof tests:</strong> safety instrumented functions are tested again at the interval set in their design. Test the whole loop: a real high temperature, or an injected signal at the transmitter, and confirm the valve actually closes.</li>
+    <li><strong>Site acceptance test (SAT) and commissioning:</strong> the same checks with the field instruments and valves connected, followed by water batches. Check valve fail positions by removing air, and check that the run feedback is a real signal from the starter auxiliary contact or a shaft speed switch, not a copy of the start command.</li>
+    <li><strong>Proof tests:</strong> safety instrumented functions, and any DCS interlock credited in the LOPA, are tested again at the interval set in their design. Test the whole loop, sensor to final element: a real process change, or a test of the sensing element itself, not only a signal injected into the logic. Then confirm that the valve actually closes.</li>
   </ul>
   <p>The logic sequence builder keeps an <em>interlock test record</em>. Each interlock is marked proven the first time it trips, and the record carries over from batch to batch. Getting all eight reactor interlocks proven is a fair rehearsal of the C&amp;E part of a FAT.</p>
 
@@ -192,6 +192,7 @@ last_modified_at: 2026-11-29
     <a href="{{ '/articles/pid-control-tuning/' | relative_url }}">PID control and tuning</a>
     <a href="{{ '/articles/alarm-management-basics-plants/' | relative_url }}">Alarm management</a>
     <a href="{{ '/articles/hazop-made-practical/' | relative_url }}">HAZOP made practical</a>
+    <a href="{{ '/articles/lopa-and-sil-basics/' | relative_url }}">LOPA and SIL basics</a>
     <a href="{{ '/articles/instrumentation-basics/' | relative_url }}">Instrumentation basics</a>
     <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">Semi-batch dosing and accumulation</a>
   </div>

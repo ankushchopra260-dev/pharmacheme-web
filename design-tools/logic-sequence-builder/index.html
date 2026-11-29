@@ -30,12 +30,12 @@ structured_data: |
           {
             "@type": "Question",
             "name": "What does latched mean?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A latched interlock stays tripped after its cause has gone. The operator has to find out why it tripped and press reset before the sequence can resume. A non-latched action, such as stopping the agitator at low level, clears by itself when the level comes back." }
+            "acceptedAnswer": { "@type": "Answer", "text": "A latched interlock stays tripped after its cause has gone. The operator has to find out why it tripped and press reset before the sequence can resume. A non-latched action, such as stopping the agitator at low level, clears by itself when the level comes back, and the motor runs again only when a step asks for it." }
           },
           {
             "@type": "Question",
-            "name": "Why does the high high level interlock use a separate switch?",
-            "acceptedAnswer": { "@type": "Answer", "text": "If the level transmitter sticks, the sequence keeps charging because it never sees the target level. An interlock on the same transmitter would not trip either. A separate high high level switch is not affected by that failure. Try the stuck level transmitter fault in the tool to see it." }
+            "name": "Why does the high-high level interlock use a separate switch?",
+            "acceptedAnswer": { "@type": "Answer", "text": "If the level transmitter sticks, the sequence keeps charging because it never sees the target level. An interlock on the same transmitter would not trip either. A separate high-high level switch is not affected by that failure. Try the stuck level transmitter fault in the tool to see it." }
           },
           {
             "@type": "Question",
@@ -61,13 +61,13 @@ last_modified_at: 2026-11-29
 .ls-bar .btn { min-height: 44px; }
 .ls-bar .btn:disabled { opacity: .45; cursor: not-allowed; }
 .ls-state { margin: 10px 0; padding: 10px 14px; border-radius: 6px; background: #14263A; border-left: 4px solid #2C4C6C; color: #E3EAF1; font-weight: 600; }
-.ls-state.running { border-left-color: #7FB8E8; } .ls-state.held { border-left-color: #E5484D; background: #2A1A1F; } .ls-state.done { border-left-color: #7FD1AE; }
+.ls-state.running { border-left-color: #7FB8E8; } .ls-state.aborted { border-left-color: #E8C468; background: #2A2416; } .ls-state.held { border-left-color: #E5484D; background: #2A1A1F; } .ls-state.done { border-left-color: #7FD1AE; }
 .ls-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px; align-items: start; }
 .ls-right { display: grid; gap: 12px; }
 .ls-box { background: var(--bg-deep); border: 1px solid var(--grid-line); border-radius: 8px; padding: 12px 14px; min-width: 0; margin: 0 0 12px; }
 .ls-top .ls-box, .ls-right .ls-box { margin: 0; }
-.ls-box h3 { margin: 0 0 8px; font-size: 1rem; color: var(--paper); }
-.ls-box h3 small { font-weight: 400; color: var(--muted); font-size: .8rem; margin-left: 6px; }
+.ls-box h2, .ls-box h3 { margin: 0 0 8px; font-size: 1rem; color: var(--paper); font-family: var(--f-sans); }
+.ls-box h2 small, .ls-box h3 small { font-weight: 400; color: var(--muted); font-size: .8rem; margin-left: 6px; }
 .ls-hint { color: var(--muted); font-size: .88rem; margin: 0 0 10px; }
 .ls-sfc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .ls-sfc li { position: relative; padding: 8px 10px 8px 44px; border: 1px solid #2C4C6C; border-radius: 4px; color: #D5DEE7; margin-bottom: 22px; }
@@ -103,13 +103,13 @@ last_modified_at: 2026-11-29
 .ls-shaft { stroke: #8FA5BA; stroke-width: 3; }
 .ls-imp rect { fill: #B9C8D6; } .ls-imp { transform-origin: 190px 221px; } .ls-imp.spin { animation: ls-rot .7s linear infinite; }
 @keyframes ls-rot { 50% { transform: scaleX(-1); } }
-.ls-ml { fill: #B9C8D6; font: 12px var(--f-sans); } .ls-mheld { fill: #FF8A8E; font: 700 22px var(--f-sans); letter-spacing: 2px; }
+.ls-ml { fill: #B9C8D6; font: 13px var(--f-sans); } .ls-mbad { fill: #FF8A8E; } .ls-mheld { fill: #FF8A8E; font: 700 22px var(--f-sans); letter-spacing: 2px; }
 .ls-truck { fill: #1A2A3A; stroke: #8FA5BA; stroke-width: 1.5; } .ls-wheel { fill: #3A4A5A; }
 .ls-pump { fill: #1A2A3A; stroke: #8FA5BA; stroke-width: 1.5; } .ls-pump.on { fill: #7FD1AE; }
 .ls-earth { stroke: #7FD1AE; stroke-width: 3; } .ls-earth.off { stroke: #E5484D; }
 .ls-ch ol { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; color: #D5DEE7; font-size: .92rem; }
 .ls-ch li.ok { color: #7FD1AE; } .ls-ch li.ok::marker { content: '✔  '; }
-.ls-bar .btn:disabled { opacity: .45; cursor: not-allowed; }
+
 .ls-outs { display: flex; flex-wrap: wrap; gap: 6px; }
 .ls-o { position: relative; font-size: .82rem; padding: 6px 10px 6px 24px; border-radius: 14px; border: 1px solid #2C4C6C; color: #8FA5BA; }
 .ls-o::before { content: ''; position: absolute; left: 9px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #3A4A5A; }
@@ -125,8 +125,8 @@ last_modified_at: 2026-11-29
 .ls-tab { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .ls-tab th, .ls-tab td { padding: 6px; border-bottom: 1px solid var(--grid-line); text-align: left; vertical-align: middle; color: #D5DEE7; }
 .ls-tab th { color: var(--muted); font-weight: 600; }
-.ls-tab input[type=number] { width: 5.5em; font: 500 15px var(--f-sans); color: var(--paper); background: #0E1D2E; border: 1px solid #2C4C6C; border-radius: 4px; padding: 6px; min-height: 36px; }
-.ls-tab input[type=checkbox] { width: 20px; height: 20px; }
+.ls-tab input[type=number] { width: 5.5em; font: 500 16px var(--f-sans); color: var(--paper); background: #0E1D2E; border: 1px solid #2C4C6C; border-radius: 4px; padding: 6px; min-height: 44px; }
+.ls-tab input[type=checkbox] { width: 26px; height: 26px; margin: 9px; }
 .ls-act { font-size: .8rem; color: #B9C8D6; min-width: 180px; }
 .ls-sts { font-weight: 600; white-space: nowrap; } .ls-sts.bad { color: #FF8A8E; } .ls-sts.ok { color: #7FD1AE; } .ls-sts.off { color: #E8C468; }
 .ls-fig figcaption { font: 600 .9rem var(--f-sans); color: var(--paper); margin: 0 0 4px; }
@@ -153,6 +153,7 @@ last_modified_at: 2026-11-29
 .ls-sb { fill: #14263A; stroke: #7FB8E8; stroke-width: 1.5; } .ls-sb.act { fill: #1E4A70; stroke: #E8C468; stroke-width: 2.5; } .ls-sb2 { fill: none; stroke: #7FB8E8; }
 .ls-st { fill: #E3EAF1; font: 600 13px var(--f-sans); } .ls-tt { fill: #B9C8D6; font: 12px var(--f-sans); } .ls-at { fill: #9FC7B6; font: 12px var(--f-sans); }
 .ls-ln { stroke: #7FB8E8; stroke-width: 1.5; } .ls-tb { stroke: #E3EAF1; stroke-width: 3; } .ls-ab { fill: #0E1D2E; stroke: #2E5A4A; }
+.ls-faults .btn { min-height: 44px; }
 .ls-dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .ls-dl .btn { min-height: 44px; }
 @media (max-width: 820px) { .ls-top { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .ls-v i em, .ls-liq, .ls-jkt { transition: none; } .ls-pipe.on, .ls-imp.spin { animation: none; } }
@@ -181,10 +182,11 @@ last_modified_at: 2026-11-29
 
   <h2>Things worth trying</h2>
   <ul>
-    <li><b>Fail the cooling water during dosing.</b> IL8 stops the dosing straight away, before the temperature has moved. Now bypass IL8 and IL1 and try again: the reagent keeps going in, the batch climbs towards 100 &deg;C and the sequence only holds when the cooling step runs past its time limit. With IL1 back in service, dosing stops at 75 &deg;C.</li>
+    <li><b>Fail the cooling water during dosing.</b> IL8 stops the dosing straight away; only the reagent already in the vessel still reacts, and the temperature rises by a couple of degrees. Now bypass IL8 and IL1 and try again: the reagent keeps going in, the batch climbs towards 100 &deg;C and the sequence only holds when the cooling step runs past its time limit. With IL1 back in service, dosing stops at 75 &deg;C.</li>
     <li><b>Stick the level transmitter at the start of the charge.</b> The sequence never sees 40 % and keeps charging. The step overrun timer holds it after 20 minutes; the actual level is shown under the frozen reading. Stick it later, during dosing, and the independent high-high level switch (IL3) stops the feed. An interlock that read the same transmitter would never have tripped.</li>
-    <li><b>Lose the nitrogen after inerting.</b> The vessel breathes in air through its vacuum breaker, the oxygen creeps up, and IL4 stops the feeds and the heating and purges the vessel again once nitrogen is back.</li>
-    <li><b>Trip the agitator while cooling.</b> Nothing trips, but the cooling slows down. Not every fault deserves an interlock; some only need an alarm. Decide which you would add.</li>
+    <li><b>Lose the nitrogen after inerting and leave it lost.</b> Each time the batch is cooled or drained, the vessel pulls a slight vacuum and breathes in air through its vacuum breaker. The oxygen creeps up and IL4 stops the feeds and the heating. It opens the vent to purge only once the nitrogen supply pressure is back; with no nitrogen, an open vent would let in more air. On a real reactor in flammable service the vacuum breaker should draw from the nitrogen header where possible, for exactly this reason.</li>
+    <li><b>Fail the nitrogen regulator open.</b> Pressure climbs and IL5 trips at 1.5 bar g. It closes the nitrogen until the pressure is back below 0.9 bar g, then lets the blanket back in: if the nitrogen stayed closed while full cooling ran, the vessel would pull a vacuum and draw in air. With the regulator still failed, watch the pressure cycle, then clear the fault.</li>
+    <li><b>Trip the agitator while cooling.</b> Nothing trips, but the cooling takes more than twice as long. Not every fault deserves an interlock; some only need an alarm. Decide which you would add.</li>
     <li><b>Prove all eight reactor interlocks.</b> In a real factory acceptance test each one is forced from its input, not by running batches, but the record you build here is the same: every cause tested, every action seen.</li>
   </ul>
 
@@ -192,14 +194,14 @@ last_modified_at: 2026-11-29
 
   <h2>Frequently asked questions</h2>
   <h3>What is the difference between a permissive and an interlock?</h3><p>A permissive is checked once, before an action is allowed to start: the sequence will not start unless cooling water is available and the vessel is empty. An interlock is watched all the time and acts on its own when its condition appears: if the temperature reaches 75 &deg;C, dosing and heating stop and cooling opens, whatever step the sequence is in.</p>
-  <h3>What does latched mean?</h3><p>A latched interlock stays tripped after its cause has gone. The operator has to find out why it tripped and press reset before the sequence can resume. A non-latched action, such as stopping the agitator at low level, clears by itself when the level comes back.</p>
-  <h3>Why does the high high level interlock use a separate switch?</h3><p>If the level transmitter sticks, the sequence keeps charging because it never sees the target level. An interlock on the same transmitter would not trip either. A separate high high level switch is not affected by that failure. Try the stuck level transmitter fault in the tool to see it.</p>
+  <h3>What does latched mean?</h3><p>A latched interlock stays tripped after its cause has gone. The operator has to find out why it tripped and press reset before the sequence can resume. A non-latched action, such as stopping the agitator at low level, clears by itself when the level comes back, and the motor runs again only when a step asks for it.</p>
+  <h3>Why does the high-high level interlock use a separate switch?</h3><p>If the level transmitter sticks, the sequence keeps charging because it never sees the target level. An interlock on the same transmitter would not trip either. A separate high-high level switch is not affected by that failure. Try the stuck level transmitter fault in the tool to see it.</p>
   <h3>Can I use the narrative and cause and effect matrix on my plant?</h3><p>Use them as a starting draft and a training aid. Real trip settings come from the HAZOP, the LOPA and the reaction safety data, and safety instrumented functions must be designed and verified to IEC 61511.</p>
 
   <p class="pm-small">The plant model is simple and the numbers are illustrative. Trip settings for a real plant come from its own process safety studies.</p>
   <div class="related-box">
     <h3>Related</h3>
-    <a href="{{ '/articles/batch-logic-sequences-interlocks/' | relative_url }}">Batch logic sequences and interlocks</a><a href="{{ '/articles/pid-control-tuning/' | relative_url }}">Instrumentation and PID control</a><a href="{{ '/articles/alarm-management-basics-plants/' | relative_url }}">Alarm management</a><a href="{{ '/articles/hazop-made-practical/' | relative_url }}">HAZOP made practical</a><a href="{{ '/process-modelling/batch-reactor-digital-twin/' | relative_url }}">Batch reactor digital twin</a><a href="{{ '/design-tools/pid/' | relative_url }}">P&amp;ID drawing tool</a>
+    <a href="{{ '/articles/batch-logic-sequences-interlocks/' | relative_url }}">Batch logic sequences and interlocks</a><a href="{{ '/articles/pid-control-tuning/' | relative_url }}">PID control and tuning</a><a href="{{ '/articles/lopa-and-sil-basics/' | relative_url }}">LOPA and SIL basics</a><a href="{{ '/articles/alarm-management-basics-plants/' | relative_url }}">Alarm management</a><a href="{{ '/articles/hazop-made-practical/' | relative_url }}">HAZOP made practical</a><a href="{{ '/process-modelling/batch-reactor-digital-twin/' | relative_url }}">Batch reactor digital twin</a><a href="{{ '/design-tools/pid/' | relative_url }}">P&amp;ID drawing tool</a>
   </div>
 </div>
 
