@@ -7,6 +7,7 @@
   'use strict';
   const S = window.LNS, L = window.LNE, root = document.getElementById('sd-app'); if (!S || !L || !root) return;
   const PFD = root.dataset.kind === 'pfd', KEY = 'pcme-sheet-' + (PFD ? 'pfd' : 'pid'), OKEY = 'pcme-cad-opts';
+  const TKEY = 'pcme-trace-' + (PFD ? 'pfd' : 'pid'); let trace = null;
   const EQ = S.EQUIP, SVC = S.SERVICES, ITEMS = L.ITEMS;
   const $ = s => root.querySelector(s), $$ = s => Array.from(root.querySelectorAll(s));
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -49,6 +50,7 @@
   <span class="grp"><button type="button" id="sd-undo" title="Undo (Ctrl+Z)">Undo</button><button type="button" id="sd-redo" title="Redo (Ctrl+Y)">Redo</button></span>
   <button type="button" id="sd-more" aria-haspopup="true" aria-expanded="false">More</button>
   <span class="sp"></span>
+  ${PFD ? '' : '<button type="button" id="sd-3d" title="Open this drawing as a live 3D model">View in 3D</button>'}
   <button type="button" id="sd-dl" aria-haspopup="true" aria-expanded="false">Download</button>
   <button type="button" id="sd-how" title="How to use this tool">Help</button>
   <button type="button" id="sd-full" class="sd-fs" title="Full screen (FULL)" aria-pressed="false">Full screen</button>
@@ -57,6 +59,7 @@
   <button type="button" data-cmd="COPY">Copy</button><button type="button" data-cmd="MIRROR">Mirror</button>
   <button type="button" data-cmd="LAYER">Layers</button><button type="button" data-cmd="TB">Title block</button>
   <button type="button" id="sd-tpl">Templates</button><button type="button" id="sd-new">New drawing</button>
+  <button type="button" id="sd-trace">Trace over an image</button>
   <button type="button" id="sd-cad" aria-pressed="false" title="Show the command line, GRID, SNAP, ORTHO and OSNAP">CAD mode (command line)</button>
 </div>
 <div class="sd-menu" id="sd-dlmenu" hidden>
@@ -71,6 +74,7 @@
     <div class="sd-pop sd-tbp" id="sd-tb" hidden></div>
     <div class="sd-pop sd-help" id="sd-help" hidden></div>
     <div class="sd-pop sd-how" id="sd-howp" hidden></div>
+    <div class="sd-pop sd-tracep" id="sd-tracep" hidden></div>
     <div class="sd-start" id="sd-start" hidden></div>
     <div class="sd-zoom"><button type="button" id="sd-zo" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="sd-fit" title="Fit drawing to screen (Z, E)">Fit</button><button type="button" id="sd-zi" aria-label="Zoom in" title="Zoom in">+</button></div>
   </div>
@@ -209,6 +213,7 @@
       [[20, pal.grid], [100, pal.grid2]].forEach(([g, col]) => { if (g * k < 6) return; c.strokeStyle = col; c.lineWidth = 1; c.beginPath();
         for (let x = Math.floor(x0 / g) * g; ; x += g) { const s = tx(x, 0)[0]; if (s > Wd) break; c.moveTo(Math.round(s) + .5, 0); c.lineTo(Math.round(s) + .5, Ht); }
         for (let y = Math.floor(y0 / g) * g; ; y += g) { const s = tx(0, y)[1]; if (s > Ht) break; c.moveTo(0, Math.round(s) + .5); c.lineTo(Wd, Math.round(s) + .5); } c.stroke(); }); }
+    if (live && trace && trace.img && trace.img.complete && trace.show) { const p0 = tx(trace.x, trace.y); c.save(); c.globalAlpha = trace.op; if (trace.inv) c.filter = 'invert(1)'; c.drawImage(trace.img, p0[0], p0[1], trace.w * k, trace.h * k); c.restore(); }
     computeEnds(); const sno = {}; if (PFD) streams().forEach(s => sno[s.l.id] = s.no);
     if (sheetOn && shown('BORDER')) drawSheet(c, tx, k, pal);
     const mask = (t, x, y, font, col, left) => { c.font = font; const w = c.measureText(t).width, h = parseFloat(font.split(' ')[1]), x0 = left ? x : x - w / 2; c.fillStyle = pal.mask; c.fillRect(x0 - 3, y - h * .85, w + 6, h * 1.15); c.fillStyle = col; c.fillText(t, x0, y); };
@@ -446,7 +451,7 @@
   function closeMenus() { ['#sd-moremenu', '#sd-dlmenu'].forEach(s2 => { $(s2).hidden = true; }); ['#sd-more', '#sd-dl'].forEach(s2 => $(s2).setAttribute('aria-expanded', 'false')); }
   function openMenu(btn, menu) { const was = !$(menu).hidden; closeMenus(); if (was) return; hidePops(); const m = $(menu), r = $(btn).getBoundingClientRect(), rr = root.getBoundingClientRect(); m.hidden = false; m.style.top = (r.bottom - rr.top + 4) + 'px'; m.style.left = Math.max(6, Math.min(r.left - rr.left, rr.width - m.offsetWidth - 6)) + 'px'; $(btn).setAttribute('aria-expanded', 'true'); }
   function modeUI() { root.classList.toggle('simple', !opts.cad); root.classList.toggle('pal-hide', !!opts.palhide); $('#sd-cad').setAttribute('aria-pressed', String(!!opts.cad)); $('#sd-palbtn').setAttribute('aria-pressed', String(!opts.palhide)); }
-  function hidePops() { ['#sd-layers', '#sd-tb', '#sd-help', '#sd-howp'].forEach(s => { $(s).hidden = true; }); }
+  function hidePops() { ['#sd-layers', '#sd-tb', '#sd-help', '#sd-howp', '#sd-tracep'].forEach(s => { $(s).hidden = true; }); }
   const HOW = [
     ['Get room', 'Press <b>Full screen</b> (top right) to use the whole screen; Esc leaves it. Press <b>Symbols</b> to hide or show the symbol list.'],
     ['Start', 'Pick a blank sheet or a ready setup. <b>More → Templates</b> or <b>More → New drawing</b> starts again. Your drawing is saved in this browser.'],
@@ -580,6 +585,9 @@
   $('#sd-tpl').onclick = () => startScreen();
   { const hd = document.querySelector('.site-nav'); const setTop = () => root.style.setProperty('--sd-top', ((hd ? hd.offsetHeight : 0) + 12) + 'px'); setTop(); addEventListener('resize', setTop); }
   modeUI();
+  $('#sd-trace').onclick = () => { hidePops(); $('#sd-moremenu').hidden = true; $('#sd-more').setAttribute('aria-expanded', 'false'); tracePanel(); };
+  if ($('#sd-3d')) $('#sd-3d').onclick = open3d;
+  traceLoad();
   $('#sd-png').onclick = () => run('PNG'); $('#sd-how').onclick = () => { hidePops(); howTo(); }; $('#sd-full').onclick = () => run('FULL');
 
   /* ---------- export ---------- */
@@ -735,6 +743,74 @@
 
   /* ---------- refresh ---------- */
   function changed() { save(); refresh(); }
+
+  /* ---------- trace over an image (kept in this browser only) ---------- */
+  function traceLoad() {
+    let t = null; try { t = JSON.parse(localStorage.getItem(TKEY) || 'null'); } catch (e) { t = null; }
+    if (!t || !t.src) return;
+    trace = Object.assign({ op: 0.45, inv: true, show: true }, t); trace.img = new Image(); trace.img.onload = () => paint(); trace.img.src = t.src;
+  }
+  function traceSave() {
+    if (!trace) { try { localStorage.removeItem(TKEY); } catch (e) { /* storage off */ } return true; }
+    try { localStorage.setItem(TKEY, JSON.stringify({ src: trace.src, x: trace.x, y: trace.y, w: trace.w, h: trace.h, op: trace.op, inv: trace.inv, show: trace.show })); return true; } catch (e) { return false; }
+  }
+  function traceFit() {
+    const sb = sheetBox(), iw = trace.img.naturalWidth || 1, ih = trace.img.naturalHeight || 1, sc = Math.min(sb.w / iw, sb.h / ih);
+    trace.w = Math.round(iw * sc); trace.h = Math.round(ih * sc); trace.x = Math.round(sb.x0 + (sb.w - trace.w) / 2); trace.y = Math.round(sb.y0 + (sb.h - trace.h) / 2);
+  }
+  function tracePanel(note) {
+    const p = $('#sd-tracep'), t = trace;
+    p.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h3>Trace over an image</h3>' +
+      '<p class="note">Put a scan or a picture of an existing P&amp;ID behind the sheet and draw over it. The image stays in this browser: it is not uploaded and not exported. For a PDF, save the page as a PNG or JPG first (most PDF viewers can, or take a screenshot).</p>' +
+      '<label class="tr-file">Choose an image<input type="file" id="tr-file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"></label>' +
+      (t ? '<label>Fade<input type="range" id="tr-op" min="0.1" max="1" step="0.05" value="' + t.op + '"></label>' +
+        '<label class="ly"><input type="checkbox" id="tr-inv"' + (t.inv ? ' checked' : '') + '> Invert colours (white paper becomes dark, to suit the dark sheet)</label>' +
+        '<label class="ly"><input type="checkbox" id="tr-show"' + (t.show ? ' checked' : '') + '> Show the image</label>' +
+        '<div class="tr-row"><label>Width<input type="number" id="tr-w" step="10" min="50" value="' + t.w + '"></label><label>Left<input type="number" id="tr-x" step="10" value="' + t.x + '"></label><label>Top<input type="number" id="tr-y" step="10" value="' + t.y + '"></label></div>' +
+        '<div class="tr-row"><button type="button" id="tr-fit">Fit to sheet</button><button type="button" id="tr-del">Remove image</button></div>' : '') +
+      (note ? '<p class="note">' + esc(note) + '</p>' : '');
+    p.hidden = false; p.querySelector('.x').onclick = () => { p.hidden = true; };
+    p.querySelector('#tr-file').onchange = e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      if (!/^image\//.test(f.type)) { tracePanel('That file is not an image. For a PDF, save the page as a PNG or JPG first.'); return; }
+      const rd = new FileReader();
+      rd.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          // keep large scans to a sensible size so the browser can store them
+          const max = 2400, sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          let src = rd.result;
+          if (sc < 1 || src.length > 2.5e6) { const cv2 = document.createElement('canvas'); cv2.width = Math.round(img.naturalWidth * sc); cv2.height = Math.round(img.naturalHeight * sc); cv2.getContext('2d').drawImage(img, 0, 0, cv2.width, cv2.height); src = cv2.toDataURL('image/jpeg', 0.82); }
+          trace = { src, op: 0.45, inv: true, show: true, img: new Image() };
+          trace.img.onload = () => { traceFit(); const ok = traceSave(); paint(); tracePanel(ok ? 'Image placed behind the sheet. Draw over it, then press View in 3D.' : 'Image placed. It is too large to keep in this browser, so it will be gone when you reload the page.'); };
+          trace.img.src = src;
+        };
+        img.onerror = () => tracePanel('That image could not be read.');
+        img.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    };
+    if (!t) return;
+    const upd = () => { traceSave(); paint(); };
+    p.querySelector('#tr-op').oninput = e => { t.op = +e.target.value; upd(); };
+    p.querySelector('#tr-inv').onchange = e => { t.inv = e.target.checked; upd(); };
+    p.querySelector('#tr-show').onchange = e => { t.show = e.target.checked; upd(); };
+    p.querySelector('#tr-w').onchange = e => { const v = +e.target.value; if (v > 0) { t.h = Math.round(t.h * v / t.w); t.w = v; } upd(); };
+    p.querySelector('#tr-x').onchange = e => { if (isFinite(+e.target.value)) t.x = +e.target.value; upd(); };
+    p.querySelector('#tr-y').onchange = e => { if (isFinite(+e.target.value)) t.y = +e.target.value; upd(); };
+    p.querySelector('#tr-fit').onclick = () => { traceFit(); upd(); tracePanel(); };
+    p.querySelector('#tr-del').onclick = () => { trace = null; traceSave(); paint(); tracePanel('Image removed.'); };
+  }
+  /* ---------- hand the drawing to the 3D tool ---------- */
+  function open3d() {
+    if (!doc.items.length) { msg('Draw something first, or start from a template.'); return; }
+    computeEnds();
+    const out = JSON.parse(JSON.stringify(doc));
+    delete out.hide; delete out.tb;
+    out.lines.forEach(l => { const e = ENDS[l.id]; if (e && e.pts) l.pts = e.pts.map(p2 => [Math.round(p2[0] * 10) / 10, Math.round(p2[1] * 10) / 10]); });
+    try { localStorage.setItem('pcme-pid3d', JSON.stringify(out)); } catch (e) { msg('This browser would not hand the drawing over (storage is full or off).'); return; }
+    location.href = (root.dataset.p3d || '/design-tools/pid-3d/') + '?from=pid';
+  }
   function refresh() { $('#sd-name').value = doc.name || ''; card(); if (!cmd) idlePrompt(); paint(); }
   palette(); statusUI();
   try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.items) { doc = norm(s); if (!doc.sheet) ensureSheet(); } } catch (e) { /* ignore */ }
