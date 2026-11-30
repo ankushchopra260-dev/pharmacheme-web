@@ -65,7 +65,7 @@ structured_data: |
             "name": "What is a central composite design?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A two-level factorial with axial (star) points added on each factor axis and several centre points. With five levels per factor it can fit squared terms, so the model can show a maximum or a minimum inside the ranges. The face-centred version keeps axial points at the low and high settings; the rotatable version puts them further out, at ±1.682 for three factors."
+              "text": "A two-level factorial with axial (star) points added on each factor axis and several centre points. With three levels per factor (five in the rotatable version) it can fit squared terms, so the model can show a maximum or a minimum inside the ranges. The face-centred version keeps axial points at the low and high settings; the rotatable version puts them further out, at ±1.682 for three factors."
             }
           }
         ]
@@ -80,6 +80,7 @@ breadcrumbs:
 last_modified_at: 2026-12-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/process-models.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/doe.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container ut-head">
@@ -125,7 +126,7 @@ last_modified_at: 2026-12-01
   <h3>How many experiments does a design of experiments need?</h3><p>It depends on the number of factors and the question. Screening five to seven factors takes 12 to 16 runs (a Plackett–Burman or a resolution IV fraction). Studying three or four factors with their interactions takes 8 to 16 runs plus three or four centre points. Finding an optimum with curvature takes a central composite design: about 17 runs for three factors and 27 for four, including centre points.</p>
   <h3>What is the difference between a full and a fractional factorial design?</h3><p>A full factorial runs every combination of low and high, so 2 to the power k runs for k factors, and estimates every effect on its own. A fractional factorial runs a half, quarter or smaller part of those combinations. It saves runs, but some effects are mixed up (aliased) with others. The resolution tells you how badly: resolution III mixes main effects with two-factor interactions, resolution IV keeps main effects clear, resolution V keeps two-factor interactions clear as well.</p>
   <h3>Why add centre points to a factorial design?</h3><p>Centre points do two jobs. Repeating the same run gives an estimate of the pure experimental error, so the significance test does not depend only on the model. And comparing the centre average with the corner average shows whether the response is curved. If it is, a two-level design cannot locate the optimum and you need axial points: a central composite design.</p>
-  <h3>What is a central composite design?</h3><p>A two-level factorial with axial (star) points added on each factor axis and several centre points. With five levels per factor it can fit squared terms, so the model can show a maximum or a minimum inside the ranges. The face-centred version keeps axial points at the low and high settings; the rotatable version puts them further out, at ±1.682 for three factors.</p>
+  <h3>What is a central composite design?</h3><p>A two-level factorial with axial (star) points added on each factor axis and several centre points. With three levels per factor (five in the rotatable version) it can fit squared terms, so the model can show a maximum or a minimum inside the ranges. The face-centred version keeps axial points at the low and high settings; the rotatable version puts them further out, at ±1.682 for three factors.</p>
   <p class="pm-small">The virtual reaction is a made-up model for practice. Results from your own data depend on how well the experiments were run; confirm critical decisions in the lab and through a proper process safety review.</p>
   <div class="related-box">
     <h3>Related</h3>

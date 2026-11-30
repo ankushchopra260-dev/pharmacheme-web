@@ -86,3 +86,10 @@
 }
 #doe figcaption select { width: auto; max-width: 100%; display: inline-block; margin: 0 2px; }
 .doe-t select { width: 130px; }
+@media (max-width: 560px) { .doe-tk { font-size: 13px; } }
+@media print {
+  #doe h2, #doe h2 small, .doe-hint, .doe-warn, .doe-t th, .doe-t td, .doe-t small, .doe-sum, .doe-story, .doe-stats { color: #000 !important; }
+  .doe-sum, .doe-runs tr td { background: transparent !important; }
+  .doe-t input { background: transparent !important; color: #000 !important; border: 1px solid #999 !important; }
+  .doe-charts figure, .doe-contour { background: #fff; border-color: #999; }
+}

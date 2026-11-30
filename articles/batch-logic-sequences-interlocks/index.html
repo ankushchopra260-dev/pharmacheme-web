@@ -58,7 +58,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -84,7 +84,7 @@ last_modified_at: 2026-11-30
   <p>A batch sequence is a list of <strong>steps</strong>. In each step a fixed set of <strong>outputs</strong> is on: valves open, motors running, a controller in automatic at a set point. Between two steps sits a <strong>transition</strong>, the condition that must be true before the sequence moves on: level reaches 40 %, temperature reaches 58 &deg;C, 30 minutes have passed. At its simplest, a sequential function chart (SFC, one of the IEC 61131-3 languages) shows just that: boxes for steps, with their actions beside them, and bars for transitions.</p>
   <p>ISA-88 adds a way of organising it. The equipment does <strong>phases</strong>, small reusable actions such as Charge, Heat, Dose, Agitate or Transfer. A <strong>recipe</strong> strings phases together and supplies the numbers: how much, how hot, how long. Keep the two apart. The phase knows how to charge solvent safely; the recipe only says 1,200 kg. When the same Charge phase serves twenty products, a new product needs a new recipe, not new code.</p>
   <p>A typical reactor batch:</p>
-  <table class="ut-table">
+  <table class="art-table">
     <thead><tr><th>Step</th><th>Outputs on</th><th>Moves on when</th></tr></thead>
     <tbody>
       <tr><td>1 Inert</td><td>Nitrogen, vent to scrubber</td><td>Oxygen &le; 5 % (illustrative; the oxygen interlock trips at 8 %. Both numbers come from the limiting oxygen concentration (LOC) of the solvent. With continuous oxygen monitoring, NFPA 69 keeps the trip at least 2 percentage points below the LOC, so 8 % only suits solvents with an LOC of 10 % or more)</td></tr>
@@ -123,7 +123,7 @@ last_modified_at: 2026-11-30
   <h2 id="ce">The cause and effect matrix <span class="lvl l2">Working level</span></h2>
   <p>A cause and effect (C&amp;E) matrix lists the trip causes as rows and the final elements as columns. Each cell says what that cause does to that element. For the reactor above:</p>
   <div class="art-scroll" style="overflow-x:auto;">
-  <table class="ut-table">
+  <table class="art-table">
     <thead><tr><th>Cause</th><th>N<sub>2</sub></th><th>Vent</th><th>Solvent</th><th>Agitator</th><th>Hot water</th><th>Cooling</th><th>Dosing</th><th>Bottom</th><th>Latch</th></tr></thead>
     <tbody>
       <tr><td>Temperature &ge; 75 &deg;C</td><td></td><td></td><td></td><td></td><td>X</td><td>O</td><td>X</td><td></td><td>Yes</td></tr>
