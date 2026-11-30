@@ -241,7 +241,7 @@
   const all = (s, cs) => cs.every(c => ok(s, c));
 
   function newRun(tpl) {
-    return { tpl, s: tpl.init(), stepIx: -1, tStep: 0, t: 0, state: 'idle', faults: {}, latched: {}, proven: {}, outs: {}, forced: {}, log: [], done: false };
+    return { tpl, s: tpl.init(), stepIx: -1, tStep: 0, t: 0, state: 'idle', faults: Object.create(null), latched: Object.create(null), proven: Object.create(null), outs: {}, forced: {}, log: [], done: false };
   }
   function permOk(run) { return run.tpl.perm.map(c => ({ c, ok: ok(run.s, c) })); }
   function stepIndex(tpl, name) { return tpl.steps.findIndex(x => x.name === name); }
@@ -287,7 +287,7 @@
     const outs = {};
     tpl.outs.forEach(o => { outs[o.id] = forced[o.id] === 'off' ? false : forced[o.id] === 'on' ? true : !!want[o.id]; });
     const holders = active.filter(i => !i.noHold);
-    if (holders.length && run.state === 'running') { run.state = 'held'; run.holds = (run.holds || 0) + 1; logf('warn', 'Sequence held at step ' + (run.stepIx + 1) + ' by ' + holders.map(i => i.id).join(', ') + '. Clear the cause, reset the interlock, then resume.'); }
+    if (holders.length && run.state === 'running') { run.state = 'held'; run.heldBy = 'il'; run.holds = (run.holds || 0) + 1; logf('warn', 'Sequence held at step ' + (run.stepIx + 1) + ' by ' + holders.map(i => i.id).join(', ') + '. Clear the cause, reset the interlock, then resume.'); }
     run.outs = outs; run.forced = forced;
     tpl.step(run.s, outs, run.faults, run.stepIx >= 0 ? tpl.steps[run.stepIx] : null);
     run.t += 1;
@@ -295,7 +295,7 @@
       run.tStep += 1;
       const st = tpl.steps[run.stepIx];
       if (st.max && run.tStep > st.max && !all(run.s, st.until)) {
-        run.state = 'held'; run.holds = (run.holds || 0) + 1; logf('warn', 'Step ' + (run.stepIx + 1) + ' ' + st.name + ' has run past its ' + st.max + ' min limit. Sequence held: check the instruments and the valves.');
+        run.state = 'held'; run.heldBy = 'max'; run.holds = (run.holds || 0) + 1; logf('warn', 'Step ' + (run.stepIx + 1) + ' ' + st.name + ' has run past its ' + st.max + ' min limit. Sequence held: check the instruments and the valves.');
       } else if (all(run.s, st.until) && run.tStep >= (st.time || 0) && st.ask && !run.ack) {
         if (!run.waiting) { run.waiting = true; logf('warn', 'Step ' + (run.stepIx + 1) + ' waiting for the operator: ' + st.ask); }
       } else if (all(run.s, st.until) && run.tStep >= (st.time || 0)) {
@@ -363,6 +363,7 @@
 
   // ---------------- operator actions ----------------
   function start(run, logf, cfg) {
+    if (!run.tpl.steps.length) { logf('bad', 'Start refused: the sequence has no steps.'); return false; }
     const lat = run.tpl.ils.filter(il => run.latched[il.id] || (!(cfg && cfg.disabled[il.id]) && !il.step && !il.after && all(run.s, il.when)));
     if (lat.length) { logf('bad', 'Start refused: ' + lat.map(i => i.id).join(', ') + ' tripped. Clear the cause and reset first.'); return false; }
     const bad = permOk(run).filter(p => !p.ok);
@@ -391,7 +392,7 @@
   }
   function confirm(run, logf) {
     if (run.state !== 'running' || !run.waiting) return false;
-    run.ack = true; logf('ok', 'Operator confirmed: ' + run.tpl.steps[run.stepIx].ask);
+    run.ack = true; run.waiting = false; logf('ok', 'Operator confirmed: ' + run.tpl.steps[run.stepIx].ask);
     return true;
   }
   function abort(run, logf) {
@@ -408,7 +409,7 @@
   }
   function clearFaults(run, logf) {
     if (!Object.keys(run.faults).length) return;
-    run.faults = {};
+    run.faults = Object.create(null);
     if ('ES' in run.s) run.s.ES = 0;
     if ('EARTH' in run.s) run.s.EARTH = 1;
     if ('CW' in run.s) run.s.CW = 1;
@@ -426,11 +427,12 @@
     const sname = (s, i) => 'Step ' + (i + 1) + ' "' + s.name + '"';
     const tVar = tpl.vars.find(v => v.id === 'T');
     if (!tpl.steps.length) { add('bad', 'The sequence has no steps. Add one.'); return out; }
+    const seen = {}; tpl.steps.forEach(st => { if (seen[st.name]) add('warn', 'Two steps are called "' + st.name + '". Interlocks that refer to a step by name will act in both. Give each step its own name.'); seen[st.name] = 1; });
     if (!tpl.perm.length) add('warn', 'There are no start permissives. At least check that the emergency stop is reset and the vessel is in the state the first step expects.');
     if (!tpl.ils.some(il => il.when.some(c => c.v === 'ES'))) add('warn', 'No emergency stop interlock. Add one that puts every output in its loss-of-power state.');
     tpl.ils.forEach(il => { if (cfg.disabled[il.id]) add('warn', il.id + ' ' + il.name + ' is bypassed. On a plant, a bypass needs a permit, a time limit and an entry in the bypass register.'); });
     tpl.ils.forEach(il => { if (!(il.off || []).length && !(il.on || []).length && !(il.offLive || []).length && !(il.onIf || []).length) add('bad', il.id + ' ' + il.name + ' has no action: it trips but does nothing. Choose the outputs it closes or opens.'); });
-    tpl.ils.forEach(il => { if (!il.latch && !il.noHold && il.when.some(c => ['T', 'P', 'ES', 'O2', 'LS', 'LRS'].includes(c.v))) add('warn', il.id + ' ' + il.name + ' does not latch. Trips on temperature, pressure, oxygen, high-high level and the emergency stop should latch, so someone finds the cause before the batch carries on.'); });
+    tpl.ils.forEach(il => { if (!il.latch && !il.noHold && il.when.some(c => ['T', 'TH', 'P', 'ES', 'O2', 'LS', 'LRS'].includes(c.v) || (tpl.vars.find(v => v.id === c.v) || {}).unit === '°C')) add('warn', il.id + ' ' + il.name + ' does not latch. Trips on temperature, pressure, oxygen, high-high level and the emergency stop should latch, so someone finds the cause before the batch carries on.'); });
     tpl.ils.forEach(il => ['step', 'after', 'before'].forEach(k => { if (il[k] && !tpl.steps.some(s => s.name === il[k])) add('bad', il.id + ' refers to step "' + il[k] + '", which no longer exists. ' + ({ step: 'It will never act.', after: 'It now acts from the first step.', before: 'It now acts to the end of the sequence.' })[k]); }));
     tpl.steps.forEach((s, i) => {
       const waits = s.until.length > 0;
@@ -470,15 +472,22 @@
     // trip settings inside the normal operating range (only in the steps where the interlock is active)
     const idx = n => tpl.steps.findIndex(x => x.name === n);
     const inWin = (il, i) => !(il.step && tpl.steps[i].name !== il.step) && !(il.after && i <= idx(il.after)) && !(il.before && idx(il.before) >= 0 && i >= idx(il.before));
+    const said = {};
     live.filter(il => !il.noHold).forEach(il => il.when.forEach(c => {
       const v = tpl.vars.find(x => x.id === c.v); if (!v || v.d) return;
+      let carried = null;                                   // the value an earlier step left behind, for single-condition trips
       tpl.steps.forEach((s, i) => {
-        if (!inWin(il, i)) return;
+        const own = s.until.filter(u => u.v === c.v).map(u => u.x).concat(c.v === 'T' && s.tc != null ? [s.tc] : []);
+        const fromEarlier = !own.length;
+        const tgt = own.length ? own : (carried != null && il.when.length === 1 ? [carried] : []);
+        if (own.length) carried = own[own.length - 1];
+        if (!inWin(il, i) || said[il.id + c.v] === 2) return;
         const hi = c.op === '>=' || c.op === '>';
-        const tgt = s.until.filter(u => u.v === c.v).map(u => u.x).concat(c.v === 'T' && s.tc != null ? [s.tc] : []);
+        const where = x => fromEarlier ? sname(s, i) + ' starts at about ' + x + ' ' + v.unit + ', where an earlier step left it' : sname(s, i) + ' runs to ' + x + ' ' + v.unit;
         tgt.forEach(x => {
-          if (hi ? x >= c.x : x <= c.x) add('bad', il.id + ' trips at ' + condText(tpl, c) + ', but ' + sname(s, i) + ' runs to ' + x + ' ' + v.unit + '. It will trip in every batch.');
-          else if (Math.abs(x - c.x) < 0.03 * (v.max - v.min)) add('warn', il.id + ' trips at ' + condText(tpl, c) + ', only ' + +Math.abs(x - c.x).toFixed(2) + ' ' + v.unit + ' from the ' + x + ' ' + v.unit + ' that ' + sname(s, i) + ' runs to. Normal overshoot may trip it.');
+          if (said[il.id + c.v] === 2) return;
+          if (hi ? x >= c.x : x <= c.x) { said[il.id + c.v] = 2; add('bad', il.id + ' trips at ' + condText(tpl, c) + ', but ' + where(x) + '. It will trip in every batch.'); }
+          else if (!said[il.id + c.v] && Math.abs(x - c.x) < 0.03 * (v.max - v.min)) { said[il.id + c.v] = 1; add('warn', il.id + ' trips at ' + condText(tpl, c) + ', only ' + +Math.abs(x - c.x).toFixed(2) + ' ' + v.unit + ' away: ' + where(x) + '. Normal overshoot may trip it.'); }
         });
       });
     }));
@@ -508,7 +517,7 @@
   const COLS = ['#7FB8E8', '#F2A65A', '#7FD1AE', '#C9A0F0', '#E8C468', '#FF8A8E'];
   const OPS = { '>=': '≥', '<=': '≤', '>': '>', '<': '<' };
   let key = 'reactor', tpl, run, cfg, events, hist, timer = null, speed = 150, tab = 'nar', lastState = '', lastStep = -2, draftIL = { off: [], on: [] }, delArm = false, openSteps = {};
-  const provenBy = {};
+  const provenBy = Object.create(null);
 
   // ---- challenges: checked after every minute; progress kept in this browser ----
   const CH = {
@@ -552,8 +561,8 @@
   const chKey = () => key.indexOf('my:') === 0 ? 'mine' : key;
   const tplOf = r => r.tpl;
   // ---- saved sequences (this browser only) ----
-  let mine = {};
-  try { mine = JSON.parse(localStorage.getItem('pcme-logic-my') || '{}') || {}; } catch (e) { mine = {}; }
+  let mine = Object.create(null);
+  try { const raw = JSON.parse(localStorage.getItem('pcme-logic-my') || '{}') || {}; Object.keys(raw).forEach(k => { if (raw[k] && typeof raw[k] === 'object') mine[k] = raw[k]; }); } catch (e) { mine = Object.create(null); }
   function saveMine() { try { localStorage.setItem('pcme-logic-my', JSON.stringify(mine)); return true; } catch (e) { return false; } }
   const BASES = { reactor: 'Reactor batch', cryst: 'Cooling crystallisation', distil: 'Batch distillation', tanker: 'Tanker unloading' };
   function loadTpl(k) {
@@ -603,6 +612,7 @@
       '<section class="ls-box ls-ch"><h2>Challenges <span id="ls-chn"></span></h2><ol id="ls-chl"></ol></section>' +
     '</div>' +
     '<section class="ls-box ls-ed" id="ls-ed"><h2>Build your own sequence</h2><p class="ls-hint">Start from the template closest to your process, then change it: rename, add, move or delete steps, choose what each step turns on and what it waits for, and add your own permissives and interlocks. The coach above reviews the logic as you go. Save it in this browser or export it as a file to share. Editing is locked while a batch is running.</p>' +
+      '<p class="ls-hint ls-edmsg" id="ls-edmsg" role="status"></p>' +
       '<fieldset id="ls-edfs"><legend class="ls-sr">Sequence editor</legend>' +
       '<h3>Start permissives</h3><div id="ls-edperm"></div>' +
       '<h3>Steps</h3><div id="ls-edsteps"></div><button type="button" class="btn btn-outline" id="ls-sadd">Add a step</button>' +
@@ -619,7 +629,7 @@
   function logf(level, msg) { events.push([run.t, level, msg]); }
   function newBatch(keepEdits) {
     stop();
-    if (!keepEdits || !tpl) { tpl = loadTpl(key); cfg = { disabled: {} }; draftIL = { off: [], on: [] }; openSteps = {}; $('#ls-myname').value = key.indexOf('my:') === 0 ? key.slice(3) : ''; }
+    if (!keepEdits || !tpl) { tpl = loadTpl(key); cfg = { disabled: Object.create(null) }; draftIL = { off: [], on: [] }; openSteps = {}; $('#ls-myname').value = key.indexOf('my:') === 0 ? key.slice(3) : ''; }
     run = L.newRun(tpl);
     run.proven = provenBy[key] = provenBy[key] || {};          // the test record carries over from batch to batch
     events = []; hist = []; lastState = ''; lastStep = -2;
@@ -639,7 +649,7 @@
   // ---- drawing ----
   function fmt(v, d) { return d ? (Math.round(v) ? 'Yes' : 'No') : Math.abs(v) < 0.1 && v !== 0 ? v.toFixed(3) : Math.abs(v) < 10 ? v.toFixed(2) : v.toFixed(1); }
   function draw(full) {
-    const st = run.state, cur = tpl.steps[Math.max(0, run.stepIx)];
+    const st = run.state, cur = tpl.steps[Math.max(0, run.stepIx)] || { name: '' };
     const msg = { idle: 'Ready. Check the permissives and press Start sequence.', running: 'Running step ' + (run.stepIx + 1) + ': ' + cur.name + ' (' + run.tStep + ' min in step)', held: 'Held at step ' + (run.stepIx + 1) + '. Read the log, clear the cause, reset the interlocks, then resume, or abort the batch.', done: 'Sequence complete in ' + run.t + ' min.', aborted: 'Batch aborted at step ' + (run.stepIx + 1) + '. Press New batch to start again.' }[st];
     $('#ls-state').className = 'ls-state ' + st; $('#ls-state').textContent = 'Time ' + hm(run.t) + '  |  ' + msg;
     if (st !== lastState || run.stepIx !== lastStep) {                 // announce only real changes, not every minute
@@ -670,7 +680,7 @@
     $('#ls-log').innerHTML = events.slice().reverse().map(e => '<li class="' + e[1] + '"><time>' + hm(e[0]) + '</time> ' + esc(e[2]) + '</li>').join('') || '<li>Nothing yet. Press Start sequence.</li>';
     mimic(); chart();
     if (full) doc();
-    $('#ls-start').disabled = st !== 'idle';
+    $('#ls-start').disabled = st !== 'idle' || !tpl.steps.length;
     $('#ls-resume').disabled = st !== 'held';
     $('#ls-abort').disabled = st !== 'held' && st !== 'running';
     $('#ls-pause').disabled = $('#ls-step').disabled = st !== 'running' && st !== 'held';
@@ -681,7 +691,7 @@
   const editable = () => run.state === 'idle' || run.state === 'done' || run.state === 'aborted';
   const vOf = id => tpl.vars.find(v => v.id === id) || { name: id, unit: '' };
   // ---- coach: what to do next, and the logic review ----
-  function holders() { return tpl.ils.filter(il => !il.noHold && !cfg.disabled[il.id] && (run.latched[il.id] || (run.liveOn || {})[il.id])); }
+  function holders() { return tpl.ils.filter(il => !il.noHold && !cfg.disabled[il.id] && (run.latched[il.id] || ((run.liveOn || {})[il.id] && L.all(run.s, il.when)))); }
   function nextIL() { return tpl.ils.find(il => !cfg.disabled[il.id] && !run.proven[il.id]); }
   function allProvenText() {
     const byp = tpl.ils.filter(il => cfg.disabled[il.id] && !run.proven[il.id]);
@@ -707,7 +717,8 @@
       else h = '<p><b>' + esc(allProvenText()) + '</b> Let this batch finish, then take the narrative and the cause and effect matrix, or edit the sequence to match your own process.</p>';
     } else if (st === 'held') {
       const hs = holders();
-      if (!hs.length) h = '<p><b>Held on a step time limit.</b> Something did not happen: look at the process values for a stuck reading or a value that is not moving. Clear the fault, then press <b>Resume</b>. If the step cannot finish, <b>Abort batch</b>.</p>';
+      if (!hs.length && run.heldBy === 'il') h = '<p><b>All interlocks are reset.</b> Press <b>Resume</b> to carry on from step ' + (run.stepIx + 1) + '.</p>';
+      else if (!hs.length) h = '<p><b>Held on a step time limit.</b> Something did not happen: look at the process values for a stuck reading or a value that is not moving. Clear the fault, then press <b>Resume</b>. If the step cannot finish, <b>Abort batch</b>.</p>';
       else h = '<ul>' + hs.map(il => {
         const now = L.all(run.s, il.when);
         const rcv = il.when.some(c => c.v === 'LRS');
@@ -759,10 +770,23 @@
       '<div class="ls-row"><span class="ls-k">Opens or starts</span><div class="ls-chips2">' + chips(draftIL.on, 'data-iaon') + '</div></div>' +
       '<div class="ls-add"><label class="ls-in"><input type="checkbox" id="ls-ilatch" checked> Latched</label><label class="ls-in">Active in ' + scope + '</label><button type="button" class="btn btn-outline" id="ls-iadd">Add interlock</button></div></div>';
   }
-  function edited(msg) {
-    if (msg) logf('info', msg);
-    if (run.state !== 'idle') newBatch(true); else draw(true);
+  function keepFocus(fn) {
+    const a = document.activeElement; let sel = null;
+    if (a && root.contains(a)) {
+      if (a.id) sel = '#' + CSS.escape(a.id);
+      else { const k = Object.keys(a.dataset)[0]; if (k) sel = '[data-' + k.replace(/[A-Z]/g, m => '-' + m.toLowerCase()) + '="' + CSS.escape(a.dataset[k]) + '"]'; }
+    }
+    fn();
+    if (sel) { const n = root.querySelector(sel); if (n && !n.disabled) n.focus(); }
   }
+  function edited(msg) {
+    keepFocus(() => {
+      if (run.state !== 'idle') newBatch(true);
+      if (msg) logf('info', msg);
+      draw(true);
+    });
+  }
+  const edMsg = m => { $('#ls-edmsg').textContent = m; };
   function challenges() {
     const ck = chKey() === 'mine' ? key : chKey(), list = CH[chKey()], got = done[ck] = done[ck] || {};
     let fresh = false;
@@ -815,10 +839,11 @@
       '<rect x="40" y="' + y0 + '" width="120" height="' + (y1 - y0) + '" rx="18" class="ls-ves"/><clipPath id="ls-clip2"><rect x="41" y="' + y0 + '" width="118" height="' + (y1 - y0) + '" rx="17"/></clipPath>' +
       '<rect x="40" y="' + ly.toFixed(1) + '" width="120" height="' + (y1 - ly).toFixed(1) + '" class="ls-liq' + (s.T > 90 ? ' hot' : '') + '" clip-path="url(#ls-clip2)"/>' +
       '<rect x="88" y="44" width="24" height="106" class="ls-col"/>' + [60, 76, 92, 108, 124, 140].map(y => '<line x1="88" x2="112" y1="' + y + '" y2="' + y + '" class="ls-tray"/>').join('');
-    g += line('M100 44 V30 H222', boiling) + '<rect x="222" y="22" width="70" height="20" rx="8" class="ls-cond' + (o.CDW && s.CW ? ' on' : '') + '"/>' + lab(257, 16, 'Condenser', 'middle');
-    g += line('M200 56 H222', o.CDW && s.CW) + VALVE(208, 56, o.CDW) + lab(196, 70, 'Water' + (s.CW ? '' : ' lost'), 'end');
-    g += line('M282 42 V92 H112', boiling && o.CDW && s.CW && !o.TAKE) + lab(196, 86, 'Reflux', 'middle');
-    g += line('M282 92 H320 V' + ry0, o.TAKE && boiling) + VALVE(320, 120, o.TAKE, true) + lab(328, 112, 'Take-off', 'start');
+    const cdw = o.CDW && s.CW && !f.cdw;
+    g += line('M100 44 V30 H222', boiling) + '<rect x="222" y="22" width="70" height="20" rx="8" class="ls-cond' + (cdw ? ' on' : '') + '"/>' + lab(257, 16, 'Condenser', 'middle');
+    g += line('M200 56 H222', cdw) + VALVE(208, 56, o.CDW && !f.cdw) + lab(196, 70, 'Water' + (s.CW ? '' : ' lost') + (f.cdw ? ' valve shut' : ''), 'end');
+    g += line('M282 42 V92 H112', boiling && cdw && !o.TAKE) + lab(196, 86, 'Reflux', 'middle');
+    g += line('M282 92 H320 V' + ry0, o.TAKE && boiling) + VALVE(320, 120, o.TAKE, true) + lab(314, 112, 'Take-off', 'end');
     g += '<rect x="280" y="' + ry0 + '" width="80" height="' + (ry1 - ry0) + '" rx="12" class="ls-ves"/><rect x="280" y="' + lry.toFixed(1) + '" width="80" height="' + (ry1 - lry).toFixed(1) + '" class="ls-liq" rx="6"/>' + lab(320, 270, 'Receiver ' + lr.toFixed(0) + ' %', 'middle');
     g += line('M60 104 V' + y0, o.FEED) + VALVE(60, 124, o.FEED, true) + lab(60, 98, 'Feed', 'middle');
     g += line('M100 260 V288 H200', o.BOT) + VALVE(100, 274, o.BOT, true) + lab(206, 291, 'Residue', 'start');
@@ -833,14 +858,14 @@
       const more = il.when.slice(1).map(x => ' and ' + esc(L.condText(tpl, x))).join('');
       const cond = v.d ? esc(L.condText(tpl, c)) : esc(v.name) + ' ' + OPS[c.op] + ' <input type="number" step="any" inputmode="decimal" data-il="' + k + '" value="' + c.x + '" aria-label="Trip setting for ' + esc(il.name) + '"> ' + esc(v.unit);
       const act = [(il.off || []).length ? 'Off: ' + il.off.map(o => L.outName(tpl, o)).join(', ') : '', (il.offLive || []).length ? 'Off until well below the trip: ' + il.offLive.map(o => L.outName(tpl, o)).join(', ') : '', (il.on || []).length ? 'On: ' + il.on.map(o => L.outName(tpl, o)).join(', ') : '', (il.onIf || []).length ? 'On if nitrogen normal: ' + il.onIf.map(x => L.outName(tpl, x.o)).join(', ') : ''].filter(Boolean).join('. ');
-      return '<tr><td><input type="checkbox" data-en="' + esc(il.id) + '"' + (cfg.disabled[il.id] ? '' : ' checked') + ' aria-label="Interlock ' + esc(il.id) + ' in service"></td><td><b>' + esc(il.id) + '</b> ' + esc(il.name) + (il.latch ? '' : ' <small>(not latched)</small>') + (il.step ? ' <small>(in step ' + esc(il.step) + ')</small>' : '') + '</td><td id="ls-st-' + esc(il.id) + '"></td><td>' + cond + more + '</td><td class="ls-act">' + esc(act) + '</td></tr>';
+      return '<tr><td><label class="ls-cb"><input type="checkbox" data-en="' + esc(il.id) + '"' + (cfg.disabled[il.id] ? '' : ' checked') + ' aria-label="Interlock ' + esc(il.id) + ' in service"></label></td><td><b>' + esc(il.id) + '</b> ' + esc(il.name) + (il.latch ? '' : ' <small>(not latched)</small>') + (il.step ? ' <small>(in step ' + esc(il.step) + ')</small>' : '') + '</td><td id="ls-st-' + esc(il.id) + '"></td><td>' + cond + more + '</td><td class="ls-act">' + esc(act) + '</td></tr>';
     }).join('') + '</tbody>';
     ilStatus();
   }
   function ilStatus() {
     tpl.ils.forEach(il => {
-      const td = root.querySelector('#ls-st-' + il.id); if (!td) return;
-      const s = cfg.disabled[il.id] ? ['off', 'Bypassed'] : run.latched[il.id] ? ['bad', 'Tripped, latched'] : (run.liveOn || {})[il.id] ? ['bad', 'Tripped'] : run.proven[il.id] ? ['ok', 'Healthy, proven'] : ['', 'Healthy'];
+      const td = document.getElementById('ls-st-' + il.id); if (!td) return;
+      const s = cfg.disabled[il.id] ? ['off', 'Bypassed'] : run.latched[il.id] ? ['bad', 'Tripped, latched'] : (run.liveOn || {})[il.id] && L.all(run.s, il.when) ? ['bad', 'Tripped'] : run.proven[il.id] ? ['ok', 'Healthy, proven'] : ['', 'Healthy'];
       td.className = 'ls-sts ' + s[0]; td.textContent = s[1];
     });
   }
@@ -916,7 +941,8 @@
     if (t.id === 'ls-padd') {
       const v = $('#ls-pv').value, dv = vOf(v).d, x = parseFloat($('#ls-px').value);
       if (!isFinite(x)) { $('#ls-px').focus(); return; }
-      tpl.perm.push({ v, op: dv ? '=' : $('#ls-po').value === '=' ? '>=' : $('#ls-po').value, x: dv ? (x ? 1 : 0) : x });
+      if (!dv && $('#ls-po').value === '=') { edMsg('“is” is only for yes/no signals. For ' + vOf(v).name.toLowerCase() + ', choose ≥ or ≤.'); $('#ls-po').focus(); return; }
+      tpl.perm.push({ v, op: dv ? '=' : $('#ls-po').value, x: dv ? (x ? 1 : 0) : x }); edMsg('');
       return edited('Permissive added: ' + L.condText(tpl, tpl.perm[tpl.perm.length - 1]));
     }
     if (d.sup != null || d.sdn != null) {
@@ -941,7 +967,8 @@
       const v = $('#ls-iv').value, dv = vOf(v).d, x = parseFloat($('#ls-ix').value), name = $('#ls-iname').value.trim();
       if (!name) { $('#ls-iname').focus(); return; }
       if (!isFinite(x)) { $('#ls-ix').focus(); return; }
-      let op = $('#ls-io').value; if (dv) op = '='; else if (op === '=') op = '>=';
+      let op = $('#ls-io').value; if (dv) op = '='; else if (op === '=') { edMsg('“is” is only for yes/no signals. For ' + vOf(v).name.toLowerCase() + ', choose ≥, ≤, > or <.'); $('#ls-io').focus(); return; }
+      edMsg('');
       const il = { id: nextId(), name, when: [{ v, op, x: dv ? (x ? 1 : 0) : x }], off: draftIL.off.slice(), on: draftIL.on.slice(), latch: $('#ls-ilatch').checked, why: 'Added by the user.' };
       const sc = $('#ls-iscope').value; if (sc) il.step = sc;
       tpl.ils.push(il); draftIL = { off: [], on: [] };
@@ -950,7 +977,11 @@
   }
   function edChange(el) {
     const d = el.dataset;
-    if (d.sname != null) { const st = tpl.steps[+d.sname], nm = el.value.trim() || st.name; renameRefs(st.name, nm); st.name = nm; return edited(); }
+    if (d.sname != null) {
+      const st = tpl.steps[+d.sname], nm = el.value.trim() || st.name;
+      if (nm !== st.name && tpl.steps.some(x => x !== st && x.name === nm)) { edMsg('Another step is already called "' + nm + '". Step names must be different.'); el.value = st.name; return; }
+      edMsg(''); renameRefs(st.name, nm); st.name = nm; return edited();
+    }
     if (d.scv != null) {
       const st = tpl.steps[+d.scv], v = el.value;
       if (!v) st.until = []; else { const dv = vOf(v).d, vv = tpl.vars.find(x => x.id === v); st.until = [{ v, op: dv ? '=' : '>=', x: dv ? 1 : +(vv.max * 0.5).toFixed(2) }]; }
@@ -980,24 +1011,36 @@
   function clean(m) {                                         // keep only what the engine understands; drop anything unknown
     const base = L.TEMPLATES[m && m.base]; if (!base) throw new Error('unknown base');
     const vars = base.vars.map(v => v.id), outs = base.outs.map(o => o.id), ops = ['>=', '<=', '>', '<', '='];
-    const cond = c => c && vars.includes(c.v) && ops.includes(c.op) && isFinite(+c.x) ? { v: c.v, op: c.op, x: +c.x } : null;
-    const conds = a => (Array.isArray(a) ? a : []).map(cond).filter(Boolean);
-    const olist = a => (Array.isArray(a) ? a : []).filter(o => outs.includes(o));
+    const okx = x => (typeof x === 'number' && isFinite(x)) || (typeof x === 'string' && x.trim() !== '' && isFinite(+x));
+    const cond = c => c && typeof c === 'object' && vars.includes(c.v) && ops.includes(c.op) && okx(c.x) ? { v: c.v, op: c.op, x: +c.x } : null;
+    const conds = a => (Array.isArray(a) ? a : []).slice(0, 50).map(cond).filter(Boolean);
+    const olist = a => [...new Set((Array.isArray(a) ? a : []).slice(0, 50).filter(o => outs.includes(o)))];
     const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
-    const num = x => isFinite(+x) && +x > 0 ? Math.round(+x) : undefined;
-    const steps = (m.steps || []).slice(0, 40).map(st => { const o = { name: str(st.name, 40) || 'Step', on: olist(st.on), until: conds(st.until).slice(0, 1) }; if (num(st.time)) o.time = num(st.time); if (num(st.max)) o.max = num(st.max); if (isFinite(parseFloat(st.tc))) o.tc = +st.tc; if (str(st.ask, 120)) o.ask = str(st.ask, 120); if (st.slow) o.slow = true; return o; });
-    const ils = (m.ils || []).slice(0, 40).map((il, k) => { const o = { id: str(il.id, 8) || 'IL' + (k + 1), name: str(il.name, 60) || 'Interlock', when: conds(il.when), off: olist(il.off), on: olist(il.on), latch: !!il.latch, why: str(il.why, 300), hint: str(il.hint, 200) }; ['step', 'after', 'before'].forEach(f => { if (str(il[f], 40)) o[f] = str(il[f], 40); }); if (il.noHold) o.noHold = true; const ol = olist(il.offLive); if (ol.length) o.offLive = ol; const oi = (il.onIf || []).filter(x => outs.includes(x.o) && cond(x.c)).map(x => ({ o: x.o, c: cond(x.c) })); if (oi.length) o.onIf = oi; return o; }).filter(il => il.when.length);
+    const num = x => okx(x) && +x > 0 ? Math.min(1440, Math.round(+x)) : undefined;
+    const hasTc = base.vars.some(v => v.id === 'T') && outs.includes('HEAT') && outs.includes('COOL');
+    const usedIds = {};
+    const steps = (Array.isArray(m.steps) ? m.steps : []).slice(0, 40).filter(st => st && typeof st === 'object').map(st => { const o = { name: str(st.name, 40) || 'Step', on: olist(st.on), until: conds(st.until).slice(0, 1) }; if (num(st.time)) o.time = num(st.time); if (num(st.max)) o.max = num(st.max); if (hasTc && okx(st.tc)) o.tc = +st.tc; if (str(st.ask, 120)) o.ask = str(st.ask, 120); if (st.slow) o.slow = true; return o; });
+    const ils = (Array.isArray(m.ils) ? m.ils : []).slice(0, 40).filter(il => il && typeof il === 'object').map((il, k) => { let id = /^[A-Za-z][\w-]{0,7}$/.test(il && il.id) && !(il.id in Object.prototype) ? il.id : 'IL' + (k + 1); while (usedIds[id]) id = 'IL' + (++k + 1); usedIds[id] = 1;
+      const o = { id, name: str(il.name, 60) || 'Interlock', when: conds(il.when).slice(0, 4), off: olist(il.off), on: olist(il.on), latch: !!il.latch, why: str(il.why, 300), hint: str(il.hint, 200) }; ['step', 'after', 'before'].forEach(f => { if (str(il[f], 40)) o[f] = str(il[f], 40); }); if (il.noHold) o.noHold = true; const ol = olist(il.offLive); if (ol.length) o.offLive = ol; const oi = (il.onIf || []).filter(x => outs.includes(x.o) && cond(x.c)).map(x => ({ o: x.o, c: cond(x.c) })); if (oi.length) o.onIf = oi; return o; }).filter(il => il.when.length);
     if (!steps.length) throw new Error('no steps');
-    return { format: 'pharmacheme-logic-sequence', version: 1, base: m.base, name: str(m.name, 40) || 'Imported sequence', perm: conds(m.perm), steps, ils };
+    return { format: 'pharmacheme-logic-sequence', version: 1, base: m.base, name: str(m.name, 40) || 'Imported sequence', perm: conds(m.perm).slice(0, 20), steps, ils };
   }
   $('#ls-myimp').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     const rd = new FileReader();
     rd.onload = () => {
       try {
-        const m = clean(JSON.parse(rd.result)); let name = m.name, n = 2; while (mine[name]) name = m.name + ' (' + (n++) + ')';
-        m.name = name; mine[name] = m; saveMine(); key = 'my:' + name; refreshSel(); newBatch(false); myMsg('Imported "' + name + '".');
-      } catch (err) { myMsg('That file is not a sequence exported from this tool.'); }
+        let data; try { data = JSON.parse(rd.result); } catch (x) { throw new Error('json'); }
+        const m = clean(data); let name = m.name, n = 2; while (mine[name]) name = m.name + ' (' + (n++) + ')';
+        m.name = name; mine[name] = m;
+        if (!saveMine()) { delete mine[name]; myMsg('There is not enough browser storage to keep this sequence.'); e.target.value = ''; return; }
+        const prev = key; key = 'my:' + name;
+        try { refreshSel(); newBatch(false); } catch (x) { delete mine[name]; saveMine(); key = prev; refreshSel(); newBatch(false); throw new Error('run'); }
+        myMsg('Imported "' + name + '".');
+      } catch (err) {
+        const why = { json: 'The file is not valid JSON.', 'unknown base': 'The file does not name one of the four base sequences.', 'no steps': 'The file has no usable steps.', run: 'The sequence in the file could not be loaded.' }[err.message];
+        myMsg((why || 'That file is not a sequence exported from this tool.') + ' Export a sequence from this tool to see the expected format.');
+      }
       e.target.value = '';
     };
     rd.readAsText(f);
@@ -1028,10 +1071,12 @@
     if (el.dataset.en) { if (run.liveOn) delete run.liveOn[el.dataset.en]; if (el.checked) delete cfg.disabled[el.dataset.en]; else { cfg.disabled[el.dataset.en] = 1; delete run.latched[el.dataset.en]; } logf(el.checked ? 'info' : 'warn', el.dataset.en + (el.checked ? ' back in service' : ' bypassed. On a real plant a bypass needs a permit, a risk assessment and a time limit.')); }
     else if (el.dataset.il) { const c = tpl.ils[+el.dataset.il].when[0]; if (isFinite(v)) c.x = v; el.value = c.x; }
     else if (el.dataset.st) { const c = tpl.steps[+el.dataset.st].until[+el.dataset.j]; if (isFinite(v)) c.x = v; el.value = c.x; }
-    else if (el.dataset.tm) { const st = tpl.steps[+el.dataset.tm]; if (isFinite(v)) st.time = Math.max(0, Math.round(v)); if (!st.time) delete st.time; el.value = st.time || 0; }
-    else if (el.dataset.mx) { const st = tpl.steps[+el.dataset.mx]; if (isFinite(v)) st.max = Math.max(0, Math.round(v)); if (!st.max) delete st.max; el.value = st.max || 0; }
+    else if (el.dataset.tm) { const st = tpl.steps[+el.dataset.tm]; if (isFinite(v)) st.time = Math.max(0, Math.min(1440, Math.round(v))); if (!st.time) delete st.time; el.value = st.time || 0; }
+    else if (el.dataset.mx) { const st = tpl.steps[+el.dataset.mx]; if (isFinite(v)) st.max = Math.max(0, Math.min(1440, Math.round(v))); if (!st.max) delete st.max; el.value = st.max || 0; }
     else return;
-    doc(); draw();
+    if (el.dataset.il) { doc(); draw(); return; }
+    if (run.state === 'done' || run.state === 'aborted') return edited();
+    keepFocus(() => { doc(); draw(); if (run.state === 'idle') editor(); });
   });
   $('#ls-copy').addEventListener('click', () => {
     const t = L.narrative(tpl, cfg), b = $('#ls-copy');

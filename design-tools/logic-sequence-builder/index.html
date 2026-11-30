@@ -122,7 +122,7 @@ last_modified_at: 2026-11-29
 
 .ls-coach { border-left: 4px solid var(--brass); }
 .ls-coach #ls-next p, .ls-coach #ls-next ul { margin: 0 0 8px; color: #E3EAF1; } .ls-coach #ls-next ul { padding-left: 1.2em; }
-.ls-coach summary { cursor: pointer; color: #B9C8D6; font-weight: 600; min-height: 32px; padding: 6px 0; }
+.ls-coach summary { cursor: pointer; color: #B9C8D6; font-weight: 600; min-height: 44px; padding: 10px 0; }
 .ls-coach summary .bad { color: #FF8A8E; } .ls-coach summary .warn { color: #E8C468; } .ls-coach summary .ok { color: #7FD1AE; }
 .ls-rev { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .9rem; color: #D5DEE7; }
 .ls-rev li.bad::marker { color: #FF8A8E; } .ls-rev li.warn::marker { color: #E8C468; } .ls-rev li.ok::marker { color: #7FD1AE; }
@@ -149,7 +149,11 @@ last_modified_at: 2026-11-29
 .ls-row, .ls-add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ls-add { margin: 8px 0; }
 .ls-k { color: var(--muted); font-size: .85rem; min-width: 7.5em; }
-.ls-in { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: .85rem; }
+.ls-in { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: .85rem; min-height: 44px; }
+.ls-cb { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; }
+.ls-cb input { margin: 0; }
+.ls-edmsg { color: #E8C468; min-height: 0; margin: 0 0 8px; }
+.ls-edmsg:empty { display: none; }
 .ls-in input[type=checkbox] { width: 24px; height: 24px; }
 .ls-wide { flex: 1 1 260px; } .ls-wide input { flex: 1; }
 .ls-eq { color: var(--muted); }
@@ -158,7 +162,7 @@ last_modified_at: 2026-11-29
 .ls-wide input, .ls-sch input[type=text] { min-width: 0; width: 100%; }
 .ls-ed select { min-width: 0; }
 @media (max-width: 520px) { .ls-k { min-width: 100%; } .ls-wide { flex-basis: 100%; } }
-.ls-och { font: 500 .82rem var(--f-sans); color: #8FA5BA; background: transparent; border: 1px solid #2C4C6C; border-radius: 16px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+.ls-och { font: 500 .82rem var(--f-sans); color: #8FA5BA; background: transparent; border: 1px solid #2C4C6C; border-radius: 16px; padding: 8px 12px; min-height: 44px; cursor: pointer; }
 .ls-och.on { color: #0E1D2E; background: #7FD1AE; border-color: #7FD1AE; font-weight: 600; }
 .ls-x { font: 600 .85rem var(--f-sans); color: #D5DEE7; background: #14263A; border: 1px solid #2C4C6C; border-radius: 6px; padding: 8px 12px; min-height: 44px; min-width: 44px; cursor: pointer; }
 .ls-x:disabled { opacity: .35; cursor: default; }
@@ -190,7 +194,7 @@ last_modified_at: 2026-11-29
 .ls-tab th, .ls-tab td { padding: 6px; border-bottom: 1px solid var(--grid-line); text-align: left; vertical-align: middle; color: #D5DEE7; }
 .ls-tab th { color: var(--muted); font-weight: 600; }
 .ls-tab input[type=number] { width: 5.5em; font: 500 16px var(--f-sans); color: var(--paper); background: #0E1D2E; border: 1px solid #2C4C6C; border-radius: 4px; padding: 6px; min-height: 44px; }
-.ls-tab input[type=checkbox] { width: 26px; height: 26px; margin: 9px; }
+.ls-tab input[type=checkbox] { width: 26px; height: 26px; }
 .ls-act { font-size: .8rem; color: #B9C8D6; min-width: 180px; }
 .ls-sts { font-weight: 600; white-space: nowrap; } .ls-sts.bad { color: #FF8A8E; } .ls-sts.ok { color: #7FD1AE; } .ls-sts.off { color: #E8C468; }
 .ls-fig figcaption { font: 600 .9rem var(--f-sans); color: var(--paper); margin: 0 0 4px; }
