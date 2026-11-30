@@ -16,7 +16,14 @@
   const DEF_V = { tank: 10, reactor: 6.3, autoclave: 2, jvessel: 3, cryst: 6.3, vessel: 2, hvessel: 5, sump: 20, decanter: 3, clarifier: 30, aeration: 50, column: 1, packed: 1, anfd: 3, fbd: 1, rcvd: 3 };
   const NAMES = { pump: 'Pump', aodd: 'Diaphragm pump', gear: 'Gear pump', blower: 'Blower', cv: 'Control valve', prv: 'Pressure reducing valve', trap: 'Steam trap', ball: 'Ball valve', gate: 'Gate valve', globe: 'Globe valve', butterfly: 'Butterfly valve', plug: 'Plug valve', diaphragm: 'Diaphragm valve', needle: 'Needle valve', solenoid: 'Solenoid valve', onoff: 'On/off valve', check: 'Check valve', strainer: 'Strainer', fe: 'Flow element', fm: 'Flowmeter', sg: 'Sight glass', filter: 'Filter', rotameter: 'Rotameter', flamearr: 'Flame arrestor', breather: 'Breather valve', hx: 'Heat exchanger' };
   const TB0 = 80;                     // assumed atmospheric boiling point of the process liquid, °C
-  const LATENT = 520;                 // assumed steam latent heat, kcal/kg (about 3 bar g)
+  const LATENT = 510;                 // steam latent heat at 3 bar g, kcal/kg
+  const TSTEAM = 143.6;               // saturation temperature of 3 bar g steam, °C: a steam jacket cannot heat above this
+  const UA_J = 1.2;                   // assumed jacket heat transfer, kcal/s per K (about 5 kW/K)
+  const CP = 0.55;                    // assumed process liquid specific heat, kcal/kg K
+  const DH_R = 4920;                  // assumed heat of vaporisation over R, K: about 25 °C per bar near 1 atm
+  const TUTIL = { cw: 30, chw: 7, brine: -10 }; // assumed utility supply temperatures, °C
+  const THOT = { HWS: 80, TF: 180 };            // assumed hot utility supply temperatures, °C
+  const tbAt = P => 1 / (1 / (TB0 + 273.15) - Math.log(Math.max(0.05, P + 1.01325) / 1.01325) / DH_R) - 273.15;   // boiling point at P bar g (Clausius-Clapeyron)
   const VAP_H = 250;                  // assumed process liquid latent heat, kcal/kg
   const RHO = 900;                    // assumed process liquid density, kg/m³
   const PSV_SET = 3.5, PRV_SET = 0.3; // assumed, bar g
@@ -61,7 +68,7 @@
       const u = sv.u || 'liq';
       const ln = { id: l.id, a: l.a, b: l.b, pa: l.pa || {}, pb: l.pb || {}, svc: l.svc || 'PRC', svcName: sv.n, u, col: sv.col || '#E6C35C', no: l.no || '', pts: Array.isArray(l.pts) && l.pts.length > 1 ? l.pts : [[a.x, a.y], [b.x, b.y]], comps: [], Q: 0, src: {} };
       ln.phase = u === 'steam' ? 'steam' : u === 'cond' ? 'cond' : ['gas', 'n2', 'air'].includes(u) ? 'gas' : 'liq';
-      ln.util = ['cw', 'chw', 'brine'].includes(u) ? 'cool' : u === 'pw' && /^HW/.test(l.svc) ? 'hot' : null;
+      ln.util = ['cw', 'chw', 'brine'].includes(u) ? 'cool' : (u === 'pw' && /^HW/.test(l.svc)) || l.svc === 'TF' ? 'hot' : null;
       ln.Qnom = ln.phase === 'steam' ? 500 : ln.phase === 'gas' ? 20 : ln.util === 'cool' ? 30 : 8; ln.src.Qnom = 'assumed';
       ln.vapour = ln.phase === 'gas' && (ln.svc === 'PV' || /vapour|vapor/i.test(ln.svcName));
       if (ln.vapour) ln.Qnom = 0;
@@ -111,9 +118,9 @@
     const host = q.eq ? m.eq[q.eq] : null, line = q.line ? m.lines.find(l => l.id === q.line) : null;
     const span = { T: 150, L: 100, P: 5, F: 0, A: 14 }[v] || 100;
     L.span = span;
-    if (v === 'T') { L.sp = host && host.outs.some(l => l.vapour) ? TB0 + 10 : 70; L.kc = 4; L.ti = 6; L.unit = '°C'; }
+    if (v === 'T') { L.boil = !!(host && host.outs.some(l => l.vapour)); L.sp = L.boil ? Math.round(tbAt(PRV_SET)) + 5 : 70; L.kc = 4; L.ti = 6; L.unit = '°C'; }
     else if (v === 'L') { L.sp = 50; L.kc = 2; L.ti = 10; L.unit = '%'; }
-    else if (v === 'P') { L.sp = 0.2; L.kc = 2; L.ti = 1; L.unit = 'bar g'; }
+    else if (v === 'P') { L.sp = +(PRV_SET + 0.2).toFixed(2); L.kc = 2; L.ti = 1; L.unit = 'bar g'; }
     else if (v === 'F') { L.kc = 0.6; L.ti = 0.2; }
     else { L.sp = 7; L.kc = 1; L.ti = 5; L.unit = ''; }
     const cvOn = ln => ln && ln.comps.find(c => c.type === 'cv');
@@ -143,6 +150,8 @@
     L.onoff = !!(fe && fe.type !== 'cv');
     if (fe) fe.loop = L.id;
     if (viaLine) viaLine.comps.forEach(c => { if (c.type === 'pump') c.run = true; });
+    if (v === 'L' && host && host.kind === 'vessel' && fe) host.lvl = L.sp / 100;           // start the vessel at its level set point
+    if (L.boil && fe) L.note = 'The set point is above the boiling point, so the valve stays wide open while the batch boils: the steam supply sets the boil-up rate.';
     if (!fe && v !== 'A') L.note = 'No control valve found on a connected line, so this controller only displays its measurement. Add a control valve to the line it should move.';
     return L;
   }
@@ -159,6 +168,8 @@
     }
     return o;
   }
+  // opening of only the valves between two positions on a line (t from 0 at the start to 1 at the end)
+  function openingPart(m, ln, t0, t1) { return opening(m, { comps: ln.comps.filter(c => c.t > t0 && c.t < t1) }); }
   const pumpsOf = ln => ln.comps.filter(c => c.type === 'pump');
   const pumpOn = (m, c) => c.run && m.faults[c.id] !== 'trip';
   function nozzleLevel(side, f) { return side === 'b' ? 0.02 : side === 't' ? 0.97 : Math.max(0.05, Math.min(0.9, 0.5 - (f || 0))); }
@@ -173,12 +184,12 @@
       const qi = m.inst.find(x => x.id === L.id), pv = qi && qi.frozen != null ? qi.frozen : loopPV(m, L); L.pvNow = pv;
       if (pv == null || !L.fe) return;
       const fe = m.comps.find(c => c.id === L.fe); if (!fe) return;
-      if (L.mode === 'man') { applyOut(fe, L.out); L.I = L.out; return; }
       const e = (L.sp - pv) / (L.span || 1) * 100 * L.dir;
+      if (L.mode === 'man') { applyOut(fe, L.out); L.I = L.onoff ? L.out : L.out - L.kc * e; return; }   // integral tracks, so the switch to auto is bumpless
       if (L.onoff) { const band = 2; if (e > band) L.out = 100; else if (e < -band) L.out = 0; applyOut(fe, L.out); return; }
-      L.I = Math.max(0, Math.min(100, L.I + L.kc * e * dt / (L.ti * 60)));
+      const u = L.I + L.kc * e;
+      if (!((u >= 100 && e > 0) || (u <= 0 && e < 0))) L.I += L.kc * e * dt / (L.ti * 60);       // conditional integration: no wind-up
       L.out = Math.max(0, Math.min(100, L.I + L.kc * e));
-      if (L.out >= 100 || L.out <= 0) L.I = Math.max(0, Math.min(100, L.I));
       applyOut(fe, L.out);
     });
     // 2. line flows; junctions pass on what reaches them (a few passes so chains settle)
@@ -212,9 +223,11 @@
         // pump alarms
         pumps.forEach(c => {
           if (!pumpOn(m, c)) return;
+          const up = openingPart(m, ln, -1, c.t), down = openingPart(m, ln, c.t, 2);
           if (ln.dry) raise('dry' + c.id, 'bad', (c.tag || 'Pump') + ' is running dry: ' + (a.tag || a.name) + ' is empty.');
-          else if (o === 0) { c.dh = (c.dh || 0) + dt; if (c.dh > 60) raise('dh' + c.id, 'warn', (c.tag || 'Pump') + ' has been running against a closed valve (dead-headed) for over a minute.'); }
-          if (o > 0) c.dh = 0;
+          else if (up === 0) raise('st' + c.id, 'bad', (c.tag || 'Pump') + ' is starved: a valve on its suction side is shut, so it will cavitate.');
+          else if (down === 0 && pass === 3) { c.dh = (c.dh || 0) + dt; if (c.dh > 60) raise('dh' + c.id, 'warn', (c.tag || 'Pump') + ' has been running against a closed valve (dead-headed) for over a minute.'); }
+          if (down > 0) c.dh = 0;
         });
       });
       Object.keys(inflow).forEach(k => { reach[k] = inflow[k]; });
@@ -234,25 +247,30 @@
         // condensate that cannot drain backs up in the jacket and covers heat transfer area
         j.flood = Math.max(0, Math.min(1, j.flood + dt * ((S / 500) * 0.01 * (1 - drain) - drain * 0.02)));
         const passing = condOut.some(l => l.comps.some(c => c.type === 'trap' && m.faults[c.id] === 'open'));
-        const used = S * (1 - j.flood) * (e.lvl > 0.05 ? 1 : 0.1);
-        heat += used / 3600 * LATENT * (passing ? 0.55 : 1);
-        condOut.forEach(l => { l.Q = used * drain; });
+        const wet = e.lvl > 0.05 ? 1 : 0.1;
+        const qMax = UA_J * Math.max(0, TSTEAM - e.T) * (1 - j.flood) * wet;                 // kcal/s the jacket can pass at this temperature
+        const used = Math.min(S * (1 - j.flood) * wet, qMax * 3600 / LATENT);               // kg/h actually condensing
+        const blow = passing ? 0.3 * S : 0;                                                 // live steam blowing through a failed-open trap
+        heat += used / 3600 * LATENT;
+        steamIn.forEach(l => { l.Q = S > 0 ? l.Q * Math.min(S, used + blow) / S : 0; });
+        condOut.forEach(l => { l.Q = used * drain + blow; });
         if (j.flood > 0.6) raise('fl' + e.id, 'warn', (e.tag || e.name) + ' jacket is waterlogged: condensate is not draining, so heat transfer has dropped.');
-        if (j.flood > 0.5 && S > 50) raise('wh' + e.id, 'bad', 'Water hammer risk at ' + (e.tag || e.name) + ': steam is entering a jacket full of condensate.');
-        if (passing) raise('tp' + e.id, 'warn', 'Steam trap on ' + (e.tag || e.name) + ' is passing live steam: energy is being wasted.');
+        if (j.flood > 0.5 && S > 50) raise('wh' + e.id, 'bad', 'Water hammer risk at ' + (e.tag || e.name) + ': the jacket is full of condensate. Drain it before steam is let in again.');
+        if (passing) raise('tp' + e.id, 'warn', 'Steam flow to ' + (e.tag || e.name) + ' is higher than the condensate it should make: live steam is blowing through to the condensate line.');
       }
-      const cwIn = e.ins.filter(l => l.util === 'cool').reduce((s, l) => s + l.Q, 0);
-      if (cwIn > 0) heat -= cwIn / 30 * 40 * Math.max(0, e.T - 30) / 10;               // jacket cooling, roughly 40 kcal/s per 10 K at 30 m³/h
-      heat -= (e.T - 25) * 0.15;                                                           // losses
+      e.ins.filter(l => l.util === 'cool').forEach(l => { heat -= UA_J * Math.min(1, l.Q / l.Qnom) * Math.max(0, e.T - (TUTIL[l.u] != null ? TUTIL[l.u] : 30)); });   // jacket cooling
+      e.ins.filter(l => l.util === 'hot').forEach(l => { heat += UA_J * Math.min(1, l.Q / l.Qnom) * Math.max(0, (THOT[l.svc] || 80) - e.T); });                     // hot water or thermic fluid
+      ['cool', 'hot'].forEach(u => { const q = e.ins.filter(l => l.util === u).reduce((s2, l) => s2 + l.Q, 0); e.outs.filter(l => l.util === u).forEach(l => { l.Q = q * opening(m, l); l.T = e.T; }); });   // utility returns carry what came in
+      heat -= (e.T - 25) * 0.05;                                                           // losses
       // feeds and outflows
       let qin = 0, qout = 0, hin = 0;
       e.ins.filter(l => l.phase === 'liq' && !l.util).forEach(l => { qin += l.Q; hin += l.Q * (m.eq[l.a].T != null ? m.eq[l.a].T : 25); });
       e.outs.filter(l => l.phase === 'liq' && !l.util).forEach(l => { qout += l.Q; });
       // boiling
-      const Tb = TB0 + 25 * Math.max(0, e.P);
+      const Tb = tbAt(e.P); e.Tb = Tb;
       e.vap = 0;
-      let T = e.T + heat * dt / mass;
-      if (T > Tb && e.lvl > 0.02) { const ex = (T - Tb) * mass; e.vap = ex / VAP_H / dt * 3600; T = Tb; }    // kg/h of vapour
+      let T = e.T + heat * dt / (mass * CP);
+      if (T > Tb && e.lvl > 0.02) { const ex = (T - Tb) * mass * CP; e.vap = ex / VAP_H / dt * 3600; T = Tb; }    // kg/h of vapour
       // mixing with feed
       const dv = (qin - qout) * dt / 3600;
       const mIn = qin * dt / 3600 * RHO;
@@ -276,20 +294,21 @@
       if (!e.open) {
         let dP = (e.vap - condensed) / 3600 * 0.02 * dt;                                    // uncondensed vapour builds pressure
         if (n2.length && e.P < PRV_SET) dP += Math.min(0.01 * dt, PRV_SET - e.P);
-        if (vent) dP -= e.P * 0.05 * dt;
+        const ventOpen = Math.max(0, ...e.outs.filter(l => l.phase === 'gas' && !l.vapour && l.svc !== 'VAC' && m.eq[l.b].kind !== 'vessel').map(l => opening(m, l)));
+        if (ventOpen > 0) dP -= Math.max(0, e.P) * 0.05 * ventOpen * dt;
         const vac = e.outs.some(l => l.svc === 'VAC' && opening(m, l) > 0 && m.eq[l.b].kind !== 'vessel' && m.faults[l.b] !== 'lost');
         if (vac && !n2.length) dP += (-0.85 - e.P) * 0.02 * dt;                               // vacuum system pulls towards about -0.85 bar g
         const anyGas = e.ins.concat(e.outs).some(l => l.phase === 'gas' && !l.vapour);
         if (!anyGas && !e.vap && e.T < 40 && qout > qin) dP -= 0.002 * dt;                   // draining a vessel with no vent or nitrogen pulls a vacuum
-        const vline = e.outs.find(l => l.phase === 'gas' && !l.vapour && m.eq[l.b].kind !== 'vessel');
-        if (vline && !n2.length && !vac && !vent && opening(m, vline) > 0) dP -= e.P * 0.05 * dt;
         e.P = Math.max(-0.9, Math.min(6, e.P + dP));
         const psv = m.inst.find(q => q.eq === e.id && (q.k === 'PSV' || q.k === 'RD'));
         if (e.P >= PSV_SET) {
-          if (psv) { e.P = PSV_SET - 0.2; raise('ps' + e.id, 'bad', (psv.tag || 'Relief valve') + ' on ' + (e.tag || e.name) + ' has lifted at ' + PSV_SET + ' bar g.'); e.relieved = true; }
+          if (psv) { e.P = PSV_SET - 0.05; raise('ps' + e.id, 'bad', (psv.tag || 'Relief valve') + ' on ' + (e.tag || e.name) + ' has lifted at ' + PSV_SET + ' bar g.'); e.relieved = true; }
           else raise('np' + e.id, 'bad', (e.tag || e.name) + ' is over pressure and the drawing shows no relief device.');
         }
       } else e.P = 0;
+      if (e.relieved && e.P < PSV_SET - 0.5) e.relieved = false;                          // the relief valve reseats
+      if (e.relieved) { const psv2 = m.inst.find(q => q.eq === e.id && (q.k === 'PSV' || q.k === 'RD')); raise('ps' + e.id, 'bad', ((psv2 && psv2.tag) || 'Relief valve') + ' on ' + (e.tag || e.name) + ' has lifted at ' + PSV_SET + ' bar g and is relieving.'); }
       const onVac = e.outs.some(l => l.svc === 'VAC');
       if (e.P < -0.05 && !n2.length && !onVac) raise('vac' + e.id, 'warn', (e.tag || e.name) + ' is under vacuum with no nitrogen or vent: air can be drawn in through any leak.');
       e.over = false;
@@ -307,7 +326,8 @@
       const r = reading(m, q);
       if (q.frozen != null) q.val = q.frozen; else q.val = r;
       if (q.fn === 'SH' || q.fn === 'SL') {
-        const lim = { L: q.fn === 'SH' ? 85 : 15, T: q.fn === 'SH' ? 95 : 10, P: q.fn === 'SH' ? 2.5 : -0.5, F: q.fn === 'SH' ? 1e9 : 0.1 }[q.v];
+        const fl = q.line ? m.lines.find(x => x.id === q.line) : null;
+        const lim = { L: q.fn === 'SH' ? 85 : 15, T: q.fn === 'SH' ? 95 : 10, P: q.fn === 'SH' ? 2.5 : -0.5, F: fl ? (q.fn === 'SH' ? 1.2 : 0.1) * fl.Qnom : null }[q.v];
         const hit = lim != null && r != null && (q.fn === 'SH' ? r >= lim : r <= lim);
         q.state = hit; if (hit) raise('sw' + q.id, 'warn', q.tag + ': ' + (q.fn === 'SH' ? 'high' : 'low') + ' ' + ({ L: 'level', T: 'temperature', P: 'pressure', F: 'flow' }[q.v] || '') + ' switch has operated.');
       }
@@ -336,7 +356,7 @@
     const l = m.lines.find(x => x.id === q.line); if (!l) return null;
     if (q.v === 'F') return l.phase === 'gas' && l.Qkg != null ? l.Qkg : l.Q;
     if (q.v === 'T') return l.T != null ? l.T : (m.eq[l.a].T != null ? m.eq[l.a].T : 25);
-    if (q.v === 'P') { const a = m.eq[l.a]; return l.phase === 'steam' ? (l.Q > 0 ? 3 * l.open : 0) : a.kind === 'vessel' ? a.P + (pumpsOf(l).some(c => pumpOn(m, c)) ? 2.5 : 0) : (l.Q > 0 ? 2 : 0); }
+    if (q.v === 'P') { const a = m.eq[l.a]; return l.phase === 'steam' ? (m.faults[l.a] === 'lost' ? 0 : 3 * (l.open != null ? l.open : 1)) : a.kind === 'vessel' ? a.P + (pumpsOf(l).some(c => pumpOn(m, c)) ? 2.5 : 0) : (l.Q > 0 ? 2 : 0); }
     return null;
   }
 
@@ -364,5 +384,5 @@
     if (f) m.faults[id] = f; else delete m.faults[id];
   }
 
-  window.PCE_P3D = { build, step, faultList, setFault, opening, parseVol, reading, NAMES, constants: { TB0, LATENT, VAP_H, RHO, PSV_SET, PRV_SET } };
+  window.PCE_P3D = { build, step, faultList, setFault, opening, parseVol, reading, tbAt, NAMES, constants: { TB0, LATENT, VAP_H, RHO, PSV_SET, PRV_SET, CP, TSTEAM, UA_J } };
 })();

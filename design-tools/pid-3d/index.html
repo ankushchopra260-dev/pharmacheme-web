@@ -2,7 +2,7 @@
 layout: default
 title: "P&ID to Live 3D Model"
 seo_title: "P&ID to Live 3D Model and Simulation | PharmaChemE"
-description: "Turn a P&ID into a live 3D model: valves, pumps and control loops work, levels and temperatures move, and you can inject faults. Free, in your browser."
+description: "Open a P&ID from our drawing tool as a live 3D model: pumps run, control loops act, jackets heat and you can inject faults. Free, in your browser."
 structured_data: |
   {
     "@context": "https://schema.org",
@@ -10,7 +10,7 @@ structured_data: |
       {
         "@type": "WebApplication",
         "name": "P&ID to Live 3D Model",
-        "description": "Turn a P&ID into a live 3D model: valves, pumps and control loops work, levels and temperatures move, and you can inject faults. Free, in your browser.",
+        "description": "Open a P&ID from our drawing tool as a live 3D model: pumps run, control loops act, jackets heat and you can inject faults. Free, in your browser.",
         "url": "https://www.pharmacheme.in/design-tools/pid-3d/",
         "applicationCategory": "EngineeringApplication",
         "operatingSystem": "Any (runs in a web browser with WebGL)",
@@ -25,12 +25,12 @@ structured_data: |
           {
             "@type": "Question",
             "name": "Can I upload any P&ID, such as a PDF or a scan?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Not directly. A scan is only a picture: it does not say which symbol is a pump or which line goes where. Open the P&ID drawing tool, load your scan or PDF page as a background with Trace over an image, draw over it, then press View in 3D. The image never leaves your browser." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Not directly. A scan is only a picture: it does not say which symbol is a pump or which line goes where. Open the P&ID drawing tool, load your scan, or a PDF page saved as an image, as a background with Trace over an image, draw over it, then press View in 3D. The image never leaves your browser." }
           },
           {
             "@type": "Question",
             "name": "Is this CFD?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. It is a dynamic model built from mass and energy balances: levels, flows, temperatures, pressures, steam condensing in jackets and condensate backing up, vapour going to a condenser, and PID controllers. It is meant for training and for checking a control scheme, not for equipment design." }
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It is a dynamic model built from mass and energy balances: levels, flows, temperatures, pressures, steam condensing in jackets and condensate backing up, vapour going to a condenser, and PI controllers. It is meant for training and for checking a control scheme, not for equipment design." }
           },
           {
             "@type": "Question",
@@ -120,35 +120,35 @@ last_modified_at: 2026-11-30
 <div class="container article-body" style="margin-top:28px;">
   <h2>How to use it</h2>
   <ol>
-    <li><b>Start with the demo.</b> A steam-heated reactor with feed flow control, level control, temperature control, an overhead condenser, a receiver and a nitrogen blanket. Press nothing for a few minutes and watch it heat up, boil and fill the receiver.</li>
+    <li><b>Start with the demo.</b> A steam-heated reactor with feed flow control, level control, temperature control, an overhead condenser, a receiver and a nitrogen blanket. Leave it running for a few minutes at 10× and watch it heat up, boil and fill the receiver.</li>
     <li><b>Move around.</b> Drag to turn, scroll or pinch to zoom, right-drag or two fingers to pan. <b>See inside</b> makes the shells transparent so you can watch the liquid and the condensate in the jacket.</li>
     <li><b>Click anything.</b> The side panel shows what the model knows about it and lets you operate it: open or close a valve, start or stop a pump, change a controller's set point, switch it to manual, or change its tuning.</li>
-    <li><b>Break something.</b> Every valve, pump, trap, transmitter and supply has its own fault buttons. Fail the steam trap closed and watch the jacket waterlog and the heating stop. Lose the condenser cooling water and watch the pressure rise.</li>
-    <li><b>Find the fault.</b> Press <b>Find the fault</b>: something fails at a random moment in the next half hour of plant time. Work out what from the alarms and trends, select it and press <b>This is the fault</b>. The faster you find it, the higher the score.</li>
+    <li><b>Break something.</b> Valves, control valves, pumps, traps, strainers, transmitters and supplies have fault buttons. Fail the steam trap closed and watch the jacket waterlog and the heating stop. Once the batch is boiling, lose the condenser cooling water and watch the pressure rise.</li>
+    <li><b>Find the fault.</b> Press <b>Find the fault</b>: something fails at a random moment in the next half hour of plant time. Only faults that show up in an alarm, a reading or a controller output are used. Work out what from the alarms and trends, select it and press <b>This is the fault</b>. The faster you find it, the higher the score.</li>
   </ol>
 
   <h2>Your own P&amp;ID</h2>
   <ol>
     <li>Open the <a href="{{ '/design-tools/pid/' | relative_url }}">P&amp;ID drawing tool</a> and draw your unit, or start from one of its templates.</li>
-    <li>Have a scan or PDF of an existing P&amp;ID? Use <b>More → Trace over an image</b> to put it behind the sheet, then draw over it. The image stays in your browser.</li>
-    <li>Give vessels their capacity (for example <code>6.3 KL</code>), put a control valve on each line a controller should move, and place controllers (TIC, LIC, FIC, PIC) on the vessel or line they control.</li>
+    <li>Have a scan or PDF of an existing P&amp;ID? Use <b>More → Trace over an image</b> to put it behind the sheet (save a PDF page as an image first), then draw over it. The image stays in your browser.</li>
+    <li>Give vessels their capacity (for example <code>6.3 KL</code>) and put a control valve on each line a controller should move. Place a TIC, LIC or PIC on the vessel it controls and an FIC on the line it controls. Temperature control works with steam, hot water, thermic fluid or cooling water in the jacket.</li>
     <li>Press <b>View in 3D</b>. Check <b>What the tool recognised</b> below the model: it lists which valve each controller moves and what was assumed.</li>
   </ol>
 
   <h2>What the model does, and what it does not</h2>
   <p>It is a dynamic model built from mass and energy balances, stepped once per second of plant time:</p>
   <ul>
-    <li><b>Flows</b> run where the valves are open and something drives them: a running pump, a supply, or a vessel draining downhill. A pump with an empty suction vessel runs dry; a pump against a shut valve is dead-headed.</li>
-    <li><b>Vessels</b> fill and empty, mix cold feed, and boil when they pass the boiling point. The boiling point rises with pressure.</li>
-    <li><b>Steam jackets</b> condense steam. If the condensate cannot drain, it backs up in the jacket and covers the heating surface, so the duty falls. A waterlogged jacket with steam coming in raises a water hammer alarm.</li>
-    <li><b>Condensers</b> condense vapour in proportion to their cooling water. Vapour that is not condensed raises the pressure until the relief valve lifts.</li>
-    <li><b>Controllers</b> are PI controllers with bumpless switching from manual to auto. Each one moves the control valve on its own line, or the one on a connected line that makes sense for it (steam for a TIC, the outlet for an LIC).</li>
+    <li><b>Flows</b> run where the valves are open and something drives them: a running pump, a supply, or a vessel draining downhill on the drawing (the line ends lower on the sheet than it starts). A pump with an empty suction vessel runs dry; a pump against a shut valve is dead-headed.</li>
+    <li><b>Vessels</b> fill and empty, mix cold feed, and boil when they pass the boiling point. The boiling point rises with pressure and falls under vacuum.</li>
+    <li><b>Steam jackets</b> condense steam and cannot heat the batch above the steam temperature. If the condensate cannot drain, it backs up in the jacket and covers the heating surface, so the duty falls. A waterlogged jacket with steam coming in raises a water hammer alarm.</li>
+    <li><b>Condensers</b> condense vapour in proportion to their cooling water. Vapour that is not condensed raises the pressure; if heating carries on, the relief valve lifts at 3.5 bar g.</li>
+    <li><b>Controllers</b> are PI controllers with anti-windup and bumpless switching from manual to auto. Each one moves the control valve on its own line, or the one on a connected line that makes sense for it (steam for a TIC, the outlet for an LIC).</li>
   </ul>
-  <p>It is not CFD and it has no chemistry or composition. Design flows, the boiling point, the steam pressure and the tuning are assumed until you change them. Use it to train people and to check that a control scheme and its protections hang together, not to size equipment.</p>
+  <p>It is not CFD and it has no chemistry or composition. Design flows, vessel volumes, set points and tuning are assumed until you change them; the liquid properties, the steam pressure and the boiling point are fixed defaults, listed under the model. Use it to train people and to check that a control scheme and its protections hang together, not to size equipment.</p>
 
   <h2>Frequently asked questions</h2>
-  <h3>Can I upload any P&amp;ID, such as a PDF or a scan?</h3><p>Not directly. A scan is only a picture: it does not say which symbol is a pump or which line goes where. Open the P&amp;ID drawing tool, load your scan or PDF page as a background with Trace over an image, draw over it, then press View in 3D. The image never leaves your browser.</p>
-  <h3>Is this CFD?</h3><p>No. It is a dynamic model built from mass and energy balances: levels, flows, temperatures, pressures, steam condensing in jackets and condensate backing up, vapour going to a condenser, and PID controllers. It is meant for training and for checking a control scheme, not for equipment design.</p>
+  <h3>Can I upload any P&amp;ID, such as a PDF or a scan?</h3><p>Not directly. A scan is only a picture: it does not say which symbol is a pump or which line goes where. Open the P&amp;ID drawing tool, load your scan, or a PDF page saved as an image, as a background with Trace over an image, draw over it, then press View in 3D. The image never leaves your browser.</p>
+  <h3>Is this CFD?</h3><p>No. It is a dynamic model built from mass and energy balances: levels, flows, temperatures, pressures, steam condensing in jackets and condensate backing up, vapour going to a condenser, and PI controllers. It is meant for training and for checking a control scheme, not for equipment design.</p>
   <h3>Where do the numbers come from?</h3><p>Every value is labelled. Doc means it was read from the drawing, such as a tag or a vessel capacity. Calc means the model worked it out. Assumed means a default, such as the design flow of a line or a controller's tuning, which you can change in the side panel.</p>
   <h3>Is my drawing sent anywhere?</h3><p>No. The drawing, the 3D model and the simulation all stay in your browser.</p>
 
@@ -168,6 +168,6 @@ last_modified_at: 2026-11-30
   (function () {
     var c = document.createElement('canvas');
     var ok = !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
-    if (!ok) { var r = document.getElementById('p3d'); if (r) r.innerHTML = '<p class="p3-nogl">This browser cannot show 3D graphics (WebGL is off or not supported). Try a recent Chrome, Edge, Firefox or Safari.</p>'; }
+    if (!ok) { var r = document.getElementById('p3d'); if (r) r.innerHTML = '<p class="p3-nogl">This browser cannot show 3D graphics (WebGL is off or not supported). Try an up-to-date browser with hardware acceleration turned on.</p>'; }
   })();
 </script>

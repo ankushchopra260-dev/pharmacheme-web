@@ -10,7 +10,7 @@
   const hm = t => { const m = Math.floor(t / 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
   const SC = 0.02;                                    // world units per sheet mm
   const EK = 1.7;                                     // equipment drawn larger than its P&ID symbol, so it reads as 3D
-  const SRC = { doc: ['From the drawing', 'doc'], calc: ['Calculated by the model', 'calc'], assumed: ['Assumed default: change it to match your plant', 'assumed'] };
+  const SRC = { doc: ['From the drawing', 'doc'], calc: ['Calculated by the model', 'calc'], assumed: ['Assumed default: change it to match your plant', 'assumed'], user: ['Set by you', 'set by you'] };
   const badge = k => '<abbr class="p3-b p3-' + k + '" title="' + SRC[k][0] + '">' + SRC[k][1] + '</abbr>';
   let model, doc, docSrc = 'demo', running = true, speed = 10, sel = null, labelsOn = true, xray = true;
   let scene, cam, ren, groups = {}, meshes = [], particles, lineGeo = {}, labels = [], hist = [], train = null, lastAlarmKeys = '';
@@ -77,7 +77,7 @@
   // ---------------- three.js scene ----------------
   const cv = $('#p3-cv'), view = $('#p3-view');
   try { ren = new T3.WebGLRenderer({ canvas: cv, antialias: true, alpha: false }); }
-  catch (err) { root.innerHTML = '<p class="p3-nogl">This browser cannot show 3D graphics (WebGL is off or not supported). Try a recent Chrome, Edge, Firefox or Safari.</p>'; return; }
+  catch (err) { root.innerHTML = '<p class="p3-nogl">This browser cannot show 3D graphics (WebGL is off or not supported). Try an up-to-date browser with hardware acceleration turned on.</p>'; return; }
   ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   ren.setClearColor(0x0B1724, 1);
   scene = new T3.Scene();
@@ -476,10 +476,10 @@
         const fe = loop.fe && model.comps.find(c => c.id === loop.fe);
         h += '<dt>Moves</dt><dd>' + (fe ? esc((fe.tag || fe.kindName) + (loop.onoff ? ' (on/off)' : '')) + ' ' + badge('calc') : 'nothing') + '</dd>' +
           (fe ? '<dt>Action</dt><dd>' + (loop.dir > 0 ? 'opens as the measurement falls' : 'opens as the measurement rises') + ' ' + badge('calc') + '</dd>' : '') +
-          '<dt>Set point</dt><dd><input type="number" step="any" data-loop="sp" value="' + loop.sp + '"> ' + esc(loop.unit || '') + ' ' + badge('assumed') + '</dd>' +
+          '<dt>Set point</dt><dd><input type="number" step="any" data-loop="sp" value="' + loop.sp + '"> ' + esc(loop.unit || '') + ' ' + badge(loop.src.sp) + '</dd>' +
           '<dt>Output</dt><dd>' + loop.out.toFixed(0) + ' % ' + badge('calc') + '</dd>' +
-          '<dt>Gain, Kc</dt><dd><input type="number" step="any" min="0" data-loop="kc" value="' + loop.kc + '"> ' + badge('assumed') + '</dd>' +
-          '<dt>Integral time</dt><dd><input type="number" step="any" min="0.05" data-loop="ti" value="' + loop.ti + '"> min ' + badge('assumed') + '</dd></dl>' +
+          '<dt>Gain, Kc</dt><dd><input type="number" step="any" min="0" data-loop="kc" value="' + loop.kc + '"> ' + badge(loop.src.tune) + '</dd>' +
+          '<dt>Integral time</dt><dd><input type="number" step="any" min="0.05" data-loop="ti" value="' + loop.ti + '"> min ' + badge(loop.src.tune) + '</dd></dl>' +
           '<div class="p3-row"><button type="button" class="p3-btn' + (loop.mode === 'auto' ? ' on' : '') + '" data-mode="auto">Auto</button><button type="button" class="p3-btn' + (loop.mode === 'man' ? ' on' : '') + '" data-mode="man">Manual</button></div>' +
           (loop.mode === 'man' ? '<label class="p3-f">Output by hand<input type="range" min="0" max="100" value="' + loop.out.toFixed(0) + '" data-loop="out"></label>' : '') +
           (loop.note ? '<p class="p3-hint">' + esc(loop.note) + '</p>' : '');
@@ -529,7 +529,7 @@
     const loops = model.loops.map(L => '<li><b>' + esc(L.tag) + '</b>: ' + (L.fe ? 'moves ' + esc((model.comps.find(c => c.id === L.fe) || {}).tag || 'a valve') + (L.onoff ? ' (on/off)' : '') : esc(L.note || 'display only')) + '</li>').join('');
     $('#p3-card').innerHTML = '<p>' + cnt('vessel') + ' vessels, ' + cnt('exch') + ' exchangers, ' + cnt('supply') + ' supplies, ' + cnt('sink') + ' destinations, ' + model.lines.length + ' lines, ' + model.comps.filter(c => c.type === 'pump').length + ' pumps, ' + model.comps.filter(c => c.type !== 'pump' && c.type !== 'passive').length + ' valves and traps, ' + model.inst.length + ' instruments.</p>' +
       (loops ? '<ul class="p3-ul">' + loops + '</ul>' : '') +
-      '<p class="p3-hint">Labels: ' + badge('doc') + ' read from the drawing, ' + badge('calc') + ' worked out by the model, ' + badge('assumed') + ' a default you can change. Assumed throughout: process liquid density ' + S.constants.RHO + ' kg/m³ and boiling point ' + S.constants.TB0 + ' °C at atmospheric pressure, steam latent heat ' + S.constants.LATENT + ' kcal/kg, nitrogen blanket ' + S.constants.PRV_SET + ' bar g, relief set ' + S.constants.PSV_SET + ' bar g. Pumps start running only where the line is fed from storage, a supply or a controller.</p>';
+      '<p class="p3-hint">Labels: ' + badge('doc') + ' read from the drawing, ' + badge('calc') + ' worked out by the model, ' + badge('assumed') + ' a default you can change. Assumed throughout: process liquid density ' + S.constants.RHO + ' kg/m³, specific heat ' + S.constants.CP + ' kcal/kg K, boiling point ' + S.constants.TB0 + ' °C at atmospheric pressure (about 25 °C higher per bar), steam at 3 bar g (' + S.constants.TSTEAM + ' °C, ' + S.constants.LATENT + ' kcal/kg), nitrogen blanket ' + S.constants.PRV_SET + ' bar g, relief set ' + S.constants.PSV_SET + ' bar g. Switches: level 85 % and 15 %, temperature 95 °C and 10 °C, pressure 2.5 and −0.5 bar g, flow 120 % and 10 % of the design flow. Pumps start running only where the line is fed from storage, a supply or a controller.</p>';
   }
 
   // ---------------- events ----------------
@@ -541,7 +541,7 @@
     if (d.fault != null) { const [id, f] = d.fault.split('|'); S.setFault(model, id, f || null); return panel(); }
     if (d.pump) { const c = model.comps.find(x => x.id === d.pump); c.run = !c.run; c.src = 'calc'; return panel(); }
     if (d.valve) { const c = model.comps.find(x => x.id === d.valve); c.open = !c.open; return panel(); }
-    if (d.mode) { const L = model.loops.find(x => x.id === sel.id); if (L) { if (d.mode === 'auto' && L.mode === 'man') L.I = L.out; L.mode = d.mode; } return panel(); }
+    if (d.mode) { const L = model.loops.find(x => x.id === sel.id); if (L) L.mode = d.mode; return panel(); }
     if (d.setlvl) { const e2 = model.eq[sel.id], v = prompt2(e2); return v; }
     if (t.id === 'p3-blame') return blame();
   });
@@ -556,10 +556,10 @@
     if (el.id === 'p3-src') { docSrc = el.value; start(); return; }
     if (el.id === 'p3-speed') { speed = +el.value; return; }
     if (!isFinite(v)) return;
-    if (d.set === 'V') { const e2 = model.eq[sel.id]; e2.V = Math.max(0.1, v); e2.src.V = 'calc'; }
-    else if (d.set === 'Qnom') { const l = lineOf(sel.id); l.Qnom = Math.max(0.1, v); l.src.Qnom = 'calc'; }
+    if (d.set === 'V') { const e2 = model.eq[sel.id]; e2.V = Math.max(0.1, v); e2.src.V = 'user'; }
+    else if (d.set === 'Qnom') { const l = lineOf(sel.id); l.Qnom = Math.max(0.1, v); l.src.Qnom = 'user'; }
     else if (d.lvl) { model.eq[d.lvl].lvl = Math.max(0, Math.min(1, v / 100)); }
-    else if (d.loop) { const L = model.loops.find(x => x.id === sel.id); if (d.loop === 'sp') L.sp = v; if (d.loop === 'kc') L.kc = Math.max(0, v); if (d.loop === 'ti') L.ti = Math.max(0.05, v); if (d.loop === 'out') { L.out = Math.max(0, Math.min(100, v)); } }
+    else if (d.loop) { const L = model.loops.find(x => x.id === sel.id); if (d.loop === 'sp') { L.sp = v; L.src.sp = 'user'; } if (d.loop === 'kc') { L.kc = Math.max(0, v); L.src.tune = 'user'; } if (d.loop === 'ti') { L.ti = Math.max(0.05, v); L.src.tune = 'user'; } if (d.loop === 'out') { L.out = Math.max(0, Math.min(100, v)); } }
     else if (d.cvpos) { const c = model.comps.find(x => x.id === d.cvpos); c.pos = Math.max(0, Math.min(100, v)); }
     panel();
   });
@@ -572,20 +572,42 @@
   $('#p3-train').addEventListener('click', () => {
     if (train && !train.found) { train = null; $('#p3-train').textContent = 'Find the fault'; return; }
     start();
-    const F = S.faultList(model).filter(f => f.f !== 'frozen');
+    const at = 60 * (5 + Math.floor(Math.random() * 20));
+    const F = S.faultList(model).filter(f => f.f !== 'frozen' && detectable(f, at));
+    if (!F.length) { note('No fault on this drawing would show up in the alarms or readings, so there is nothing to find. Add transmitters or controllers to the drawing.'); return; }
     const f = F[Math.floor(Math.random() * F.length)];
-    train = { f, at: 60 * (5 + Math.floor(Math.random() * 20)), found: false, armed: false };
+    train = { f, at, found: false, armed: false };
     $('#p3-train').textContent = 'Stop the exercise';
     note('Exercise started. In the next half hour of plant time something will fail. Watch the alarms and the trends, then select the item you think has failed and press "This is the fault".');
   });
+  // a fault only counts for the exercise if it changes an alarm, a reading or a controller output within 20 minutes
+  function detectable(f, at) {
+    const a = S.build(doc, LNS), b = S.build(doc, LNS);
+    for (let t = 0; t < at + 1200; t++) {
+      if (t === at) S.setFault(b, f.id, f.f);
+      S.step(a, 1); S.step(b, 1);
+      if (t < at) continue;
+      if (Object.keys(b.alarms).some(k => !a.alarms[k])) return true;
+      if (b.inst.some((q, i) => q.val != null && a.inst[i].val != null && Math.abs(q.val - a.inst[i].val) > 0.03 * Math.max(1, Math.abs(a.inst[i].val)))) return true;
+      if (b.loops.some((L, i) => Math.abs(L.out - a.loops[i].out) > 5)) return true;
+    }
+    return false;
+  }
+  // items whose failure looks the same: anything on the same line that blocks it
+  function sameEffect(id) {
+    const c = model.comps.find(x => x.id === train.f.id);
+    if (!c || !['closed', 'blocked', 'trip'].includes(train.f.f)) return false;
+    const o = model.comps.find(x => x.id === id);
+    return !!(o && o.line === c.line && o.type !== 'passive');
+  }
   function blame() {
     if (!train || train.found || !sel) return;
     if (!train.armed) { note('Nothing has failed yet. Keep watching.'); return; }
-    if (sel.id === train.f.id) {
+    if (sel.id === train.f.id || sameEffect(sel.id)) {
       const mins = (model.t - train.at) / 60, score = Math.max(20, Math.round(100 - mins * 2));
       train.found = true; S.setFault(model, train.f.id, null);
       let best = 0; try { best = +(localStorage.getItem('pcme-p3d-best') || 0); if (score > best) localStorage.setItem('pcme-p3d-best', score); } catch (e) { /* storage off */ }
-      note('Found it: ' + train.f.txt + '. Found ' + mins.toFixed(0) + ' min of plant time after it happened. Score ' + score + (score > best ? ' (your best)' : '') + '. The fault has been cleared.');
+      note((sel.id === train.f.id ? 'Found it: ' : 'Close enough, it was on the same line: ') + train.f.txt + '. Found ' + mins.toFixed(0) + ' min of plant time after it happened. Score ' + score + (score > best ? ' (your best)' : '') + '. The fault has been cleared.');
       $('#p3-train').textContent = 'Find the fault';
     } else { train.wrong = (train.wrong || 0) + 1; note('Not that one. Look at which alarm came first and what feeds it.'); }
     panel();
