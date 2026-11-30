@@ -48,6 +48,18 @@ structured_data: |
       },
       {
         "@type": "WebApplication",
+        "name": "Design of Experiments (DoE)",
+        "url": "https://www.pharmacheme.in/process-modelling/design-of-experiments/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      },
+      {
+        "@type": "WebApplication",
         "name": "Mixing and Mass Transfer Scale-up",
         "url": "https://www.pharmacheme.in/process-modelling/mixing-mass-transfer-scale-up/",
         "applicationCategory": "EngineeringApplication",
@@ -104,7 +116,7 @@ page_search:
   groups: ''
   heads: ''
   placeholder: "Search modelling tools"
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/process-models.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -140,6 +152,12 @@ last_modified_at: 2026-11-29
         <p>Paste conversion against time, get k and the activation energy, and predict the plant batch time.</p>
         <span class="card-link">Open &rarr;</span>
       </a>
+      <a class="category-card" href="{{ '/process-modelling/design-of-experiments/' | relative_url }}">
+        <span class="icon">&#129514;</span>
+        <h3>Design of Experiments (DoE)</h3>
+        <p>Plan factorial, fractional and central composite designs, find the factors that matter and the best settings. Practise on a virtual reaction.</p>
+        <span class="card-link">Open &rarr;</span>
+      </a>
       <a class="category-card" href="{{ '/process-modelling/mixing-mass-transfer-scale-up/' | relative_url }}">
         <span class="icon">&#127744;</span>
         <h3>Mixing and Mass Transfer Scale-up</h3>
@@ -170,6 +188,7 @@ last_modified_at: 2026-11-29
 <div class="container article-body" style="margin-top:8px;">
   <h2>A typical workflow</h2>
   <ol>
+    <li><b>Find the conditions</b> with a <a href="{{ '/process-modelling/design-of-experiments/' | relative_url }}">designed set of experiments</a>: which factors matter, and where the best settings are.</li>
     <li><b>Fit the kinetics</b> from two or three lab runs at different temperatures.</li>
     <li><b>Simulate the dosing</b> at plant scale with the fitted k and E<sub>a</sub>, the heat of reaction from RC1 and the plant jacket. Check accumulation, MTSR and the cooling margin.</li>
     <li><b>Check the heat-up and cool-down</b> steps so the batch record times are realistic.</li>

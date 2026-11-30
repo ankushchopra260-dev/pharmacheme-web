@@ -1,0 +1,237 @@
+---
+layout: default
+title: "Design of Experiments for Process Development: A Worked Pharma Example"
+seo_title: "Design of Experiments for Process Development | PharmaChemE"
+description: "DoE for chemists and process engineers: factorial, fractional and central composite designs, effects, aliasing and optimisation, worked on a coupling step."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: Design of Experiments for Process Development
+    url: /articles/design-of-experiments-process-development/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Design of Experiments for Process Development: A Worked Pharma Example",
+        "description": "DoE for chemists and process engineers: factorial, fractional and central composite designs, effects, aliasing and optimisation, worked on a coupling step.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-01",
+        "dateModified": "2026-12-01"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is DoE better than changing one factor at a time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually, yes. One factor at a time cannot see interactions, so it can miss the optimum when the best temperature depends on the reagent excess, which in chemistry it often does. A factorial design also uses every run to estimate every effect, so it gets the same precision from fewer runs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I choose the ranges for each factor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Wide enough that the effect is larger than the run-to-run noise, narrow enough that every corner is safe and the chemistry still works. A good start is the range you would be willing to see in the plant, stretched a little. Check the worst corner (hottest, most reagent, longest) for safety and stability before you run anything."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a p-value mean in DoE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the chance of seeing an effect at least this large from noise alone if the factor really had no effect. Below 0.05 is the usual line for calling an effect real. It is not a measure of size: a small effect can be significant with good data, and a large effect can miss the line when the error estimate is inflated, for example by curvature that the model does not include."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many confirmation runs should I do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At least two, three is better, at the predicted best settings. If they agree with the prediction within the model's standard deviation, the model is good enough to use. If they do not, the model has missed something, and the confirmation results tell you where to look."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use DoE with a scale-down reactor or in the plant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Small fractional designs are often run in the plant on non-critical factors, within the validated ranges. In a pharma setting the DoE results feed the design space and the proven acceptable ranges in the filing, so the design, the ranges and the analysis should be documented as carefully as the batch record."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-01
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Design of Experiments for Process Development</h1>
+  <p class="article-meta">Scale-up &middot; Process Development &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Most lab optimisation still runs one factor at a time: fix everything, move the temperature, pick the best, then move the reagent. It feels careful. It is slow, it cannot see interactions, and it often stops short of the real optimum. Design of experiments (DoE) changes several factors together in a planned pattern, so every run tells you something about every factor. This article explains the designs you will actually use and then works through a complete example on a coupling step, from screening five factors to confirmed conditions in 40 runs.</p>
+
+  <div class="art-note"><b>Try it while you read</b><p>The <a href="{{ '/process-modelling/design-of-experiments/' | relative_url }}">DoE tool</a> plans every design described here, makes a randomised run sheet, analyses your results and finds the best settings. It also has the virtual reaction used in the worked example, so you can repeat the study yourself and try to beat 40 runs.</p></div>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#ofat">Why one factor at a time falls short</a><span>Basics</span></li>
+    <li><a href="#words">The words you need</a><span>Basics</span></li>
+    <li><a href="#designs">Choosing a design</a><span>Working level</span></li>
+    <li><a href="#read">Reading the analysis</a><span>Working level</span></li>
+    <li><a href="#example">Worked example: a coupling step</a><span>Working level</span></li>
+    <li><a href="#traps">Traps that waste a study</a><span>Going deeper</span></li>
+    <li><a href="#qbd">DoE in a pharma filing</a><span>Going deeper</span></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="ofat">Why one factor at a time falls short</h2>
+  <p>Suppose yield depends on temperature and on reagent excess, and the best temperature is higher when the excess is lower. Start at 1.3 equiv, scan temperature, and you find the best temperature for 1.3 equiv. Then fix that temperature and scan the excess: you find the best excess at that temperature. You are now on a ridge, but not at its top, and nothing in the data tells you so. That dependence of one factor’s effect on another factor’s setting is an <b>interaction</b>, and in reactions it is the rule rather than the exception: temperature and time, temperature and catalyst, excess and impurity formation.</p>
+  <p>The second problem is efficiency. In a one-factor scan, each run tells you about one factor. In a two-level factorial, every run is used in the estimate of every effect: the temperature effect is the average of all the hot runs minus the average of all the cold runs, whatever the other factors were doing. Eight runs in a 2<sup>3</sup> factorial give each effect the precision of four repeats at each level.</p>
+
+  <h2 id="words">The words you need</h2>
+  <ul>
+    <li><b>Factor</b>: something you set (temperature, equivalents, time, catalyst loading). <b>Response</b>: something you measure (yield, an impurity, filtration time).</li>
+    <li><b>Levels</b>: the settings tested. Two-level designs code them as −1 (low) and +1 (high), with 0 as the centre.</li>
+    <li><b>Main effect</b>: the average change in the response going from low to high.</li>
+    <li><b>Interaction</b> (AB): half the difference between the effect of A at high B and the effect of A at low B. Non-parallel lines on an interaction plot.</li>
+    <li><b>Aliasing</b> (confounding): in a fractional design, two effects that cannot be told apart because they were estimated from the same contrast. The design’s <b>resolution</b> says how serious it is.</li>
+    <li><b>Centre points</b>: repeated runs at the middle of every range. They measure pure error and test for curvature.</li>
+    <li><b>Randomisation</b>: running in a random order, so a drift in something you are not controlling does not look like a factor effect.</li>
+  </ul>
+
+  <h2 id="designs">Choosing a design</h2>
+  <div class="art-scroll" style="overflow-x:auto;">
+  <table class="ut-table">
+    <thead><tr><th>Design</th><th>Runs (without centre points)</th><th>What it can estimate</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td>Full factorial 2<sup>k</sup></td><td>4, 8, 16 for 2, 3, 4 factors</td><td>All main effects and interactions</td><td>2 to 4 factors you already know matter</td></tr>
+      <tr><td>Fractional 2<sup>k−p</sup>, resolution V</td><td>16 for 5 factors</td><td>Main effects and two-factor interactions, all clear</td><td>5 factors when interactions matter</td></tr>
+      <tr><td>Fractional, resolution IV</td><td>8 for 4, 16 for 6 to 8 factors</td><td>Main effects clear; two-factor interactions aliased in pairs</td><td>Screening when interactions are likely</td></tr>
+      <tr><td>Fractional, resolution III</td><td>8 for 5 to 7 factors</td><td>Main effects, each aliased with interactions</td><td>Rough screening only</td></tr>
+      <tr><td>Plackett–Burman</td><td>12 for up to 11 factors</td><td>Main effects, each partly mixed with many interactions</td><td>Ruggedness tests and screening</td></tr>
+      <tr><td>Central composite</td><td>2<sup>k</sup> + 2k (14 for 3, 24 for 4 factors)</td><td>Full quadratic: main, interaction and squared terms</td><td>Finding an optimum on 2 to 4 factors</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Resolution is the length of the shortest word in the defining relation. In the half fraction of five factors, the fifth column is made as E = ABCD, so the defining relation is I = ABCDE: every effect is aliased with its five-letter complement (A with BCDE, AB with CDE). Three-factor interactions are rarely large, so for practical purposes all main effects and two-factor interactions are clear. That is resolution V, and it is why the 16-run half fraction is such a good first design for five factors.</p>
+  <p>A central composite design adds <b>axial points</b> on each axis to a factorial. In the face-centred version they sit at ±1, so every run stays inside your ranges; in the rotatable version they sit further out (±1.682 for three factors, ±2 for four), which gives better predictions at the edges but needs settings beyond your low and high. In process work, where the ranges are often limits of safety or equipment, the face-centred design is the usual choice.</p>
+  <div class="art-note"><b>Do it in stages</b><p>Screening, then a focused study, then optimisation is almost always cheaper than one large design. The first stage tells you which factors to drop and which ranges to move, and the next design is better for it. Keep a few spare days for the confirmation runs.</p></div>
+
+  <h2 id="read">Reading the analysis</h2>
+  <p>Each response is fitted with a model in coded units: <b>y = b<sub>0</sub> + b<sub>A</sub>A + b<sub>B</sub>B + b<sub>AB</sub>AB + … </b> by least squares. In a two-level design the effect is twice the coefficient. Because the factors are coded, coefficients can be compared directly: a coefficient of 10 matters twice as much as one of 5, whatever the units.</p>
+  <ul>
+    <li><b>p-value</b> per term, from the coefficient divided by its standard error. Below 0.05 is the usual line. If there are no runs left over to estimate error (a saturated design), Lenth’s method judges each effect against the spread of the small ones.</li>
+    <li><b>Pareto chart</b> of standardised effects with a line at p = 0.05, and a <b>normal plot</b>: noise falls on a straight line, real effects fall off it.</li>
+    <li><b>Curvature</b>: if the centre points average differs from the average of the corners by more than noise, the response is curved. A two-level design cannot tell which factor causes it; axial points can.</li>
+    <li><b>Lack of fit</b>: compares the misfit of the model with the pure error from repeated runs. Significant lack of fit means a real pattern is missing from the model.</li>
+    <li><b>Residuals</b> against fitted values should look like random scatter. A curve or a funnel is a warning.</li>
+  </ul>
+  <p>To find the best settings for two or more responses at once, each response gets a <b>desirability</b> from 0 (unacceptable) to 1 (as good as you need), and the search looks for the settings with the highest geometric mean. A desirability of 0 for any response makes the whole setting unacceptable, which is what you want for a specification.</p>
+
+  <h2 id="example">Worked example: a coupling step</h2>
+  <p>The reaction is a coupling of A with reagent B under a catalyst. The target is at least 90 % yield with impurity X at or below 0.5 area %. Impurity X comes from over-reaction with excess B, and the product slowly degrades if held hot for long. Five factors are candidates:</p>
+  <div class="art-scroll" style="overflow-x:auto;">
+  <table class="ut-table">
+    <thead><tr><th>Letter</th><th>Factor</th><th>Low</th><th>High</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Temperature</td><td>40 &deg;C</td><td>80 &deg;C</td></tr>
+      <tr><td>B</td><td>Reagent B</td><td>1.0 equiv</td><td>1.6 equiv</td></tr>
+      <tr><td>C</td><td>Time</td><td>2 h</td><td>8 h</td></tr>
+      <tr><td>D</td><td>Catalyst</td><td>0.5 mol%</td><td>3 mol%</td></tr>
+      <tr><td>E</td><td>Solvent</td><td>5 vol</td><td>12 vol</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The numbers below come from the virtual reaction in the <a href="{{ '/process-modelling/design-of-experiments/' | relative_url }}">DoE tool</a>, which has run-to-run noise of about 0.8 % on yield. Your own repeat will give slightly different values.</p>
+
+  <h3>Stage 1: screening, 20 runs</h3>
+  <p>A 2<sup>5−1</sup> half fraction (resolution V, E = ABCD) plus four centre points, run in random order. The significant terms:</p>
+  <div class="art-scroll" style="overflow-x:auto;">
+  <table class="ut-table">
+    <thead><tr><th>Response</th><th>Term</th><th>Effect</th><th>p</th></tr></thead>
+    <tbody>
+      <tr><td>Yield</td><td>A, temperature</td><td>+43.6 %</td><td>0.023</td></tr>
+      <tr><td>Yield</td><td>C, time</td><td>+21.6 %</td><td>0.15</td></tr>
+      <tr><td>Yield</td><td>D, catalyst</td><td>+21.3 %</td><td>0.15</td></tr>
+      <tr><td>Impurity X</td><td>A, temperature</td><td>+0.64 %</td><td>0.002</td></tr>
+      <tr><td>Impurity X</td><td>B, reagent</td><td>+0.51 %</td><td>0.004</td></tr>
+      <tr><td>Impurity X</td><td>AB</td><td>+0.43 %</td><td>0.007</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Two things stand out. First, the centre points averaged 77.8 % yield against 50.7 % at the corners (curvature p &lt; 0.0001). The response is strongly curved, and because the two-level model cannot include that, the curvature ends up in the residual: the yield model’s standard deviation is 24 %, against 0.8 % real noise. That inflated error is why time and catalyst, with effects half the size of temperature’s, show p = 0.15. Dropping them on that p-value would be a mistake. Their effects are large; the error estimate is wrong.</p>
+  <p>Second, the impurity is clear and well fitted (adjusted R² 86 %). It rises with temperature and with reagent excess, and much faster when both are high: the AB interaction is almost as large as either main effect. Solvent volume (E) has small effects on both responses, so it is fixed at 8 vol, which keeps the batch volume down. Reagent B does little for yield (+5 %, not significant) but a lot for impurity, so it is fixed low, at 1.15 equiv, a little above the minimum to cover assay variation in B.</p>
+
+  <h3>Stage 2: optimisation, 17 runs</h3>
+  <p>A face-centred central composite design on temperature (A), time (C) and catalyst (D): 8 corners, 6 face points and 3 centre points. With squared terms in the model the picture becomes clear:</p>
+  <ul>
+    <li>Yield: temperature +23.4, time +13.3 and catalyst +12.8 per coded unit, all with p below 0.005; adjusted R² 86 %.</li>
+    <li>Impurity: temperature +0.116, time +0.063, the temperature × time interaction +0.073, and a squared temperature term +0.082. Catalyst has no effect on the impurity (p 0.90).</li>
+  </ul>
+  <p>That last point is the useful one. Catalyst raises the yield without making impurity X, so the optimiser takes it to the top of its range. Temperature and time both raise yield and impurity, so the best setting is a compromise. With goals of maximum yield (acceptable from 85 %) and minimum impurity (acceptable up to 0.5 %), the optimiser chose <b>73 &deg;C, 6.4 h, 3 mol% catalyst</b>, with 1.15 equiv of B and 8 vol of solvent, and predicted 93.9 % yield and 0.25 % impurity X.</p>
+
+  <h3>Stage 3: confirmation, 3 runs</h3>
+  <p>Three runs at those settings gave 91.6, 92.4 and 93.4 % yield with 0.18, 0.22 and 0.22 % impurity X. All three meet the specification. The yield came in about 1.5 % below the prediction; the yield model still showed lack of fit (p 0.002), because the real kinetics are not quadratic, and the confirmation runs are what tell you whether that matters. Here it does not. Total: 40 experiments.</p>
+  <div class="art-note"><b>What one factor at a time would have done</b><p>On this reaction, five scans of five settings each (25 runs, without noise) also end inside the spec: 70 &deg;C, 1.3 equiv, 8 h, 3 mol%, 5 vol, about 93 % yield and 0.44 % impurity X. But that point sits 0.06 % from the impurity limit, and nothing in the scans tells you so. Run it 3 &deg;C hot and the impurity is 0.52 %; charge 0.1 equiv extra B and it is 0.61 %. The DoE conditions give 0.2 % impurity, and the same 3 &deg;C or 0.1 equiv upset leaves them at 0.25 % and 0.39 %. The model also tells you in advance which parameters to control tightly, which is the part a batch record needs.</p></div>
+
+  <h2 id="traps">Traps that waste a study</h2>
+  <ul>
+    <li><b>Ranges too narrow.</b> If the effect over the range is smaller than the noise, nothing is significant and you learn nothing. Push the ranges as far as safety and chemistry allow.</li>
+    <li><b>An unsafe corner.</b> The hottest, most concentrated, longest run is in every factorial. Check its thermal stability and gas evolution before you start, not when it is in the reactor.</li>
+    <li><b>Not randomising.</b> Running all the hot runs on Monday and the cold ones on Friday turns a change in catalyst lot into a “temperature effect”.</li>
+    <li><b>A factor that is hard to change.</b> If one factor (a jacket temperature, a reactor size) cannot be reset between runs, it needs a split-plot design, not a quietly sorted run order.</li>
+    <li><b>Trusting p-values when the model is wrong.</b> As stage 1 showed, curvature or a missing interaction inflates the error and hides real effects. Look at effect sizes and residuals, not only p.</li>
+    <li><b>Optimising a screening design.</b> A main-effects model always puts the optimum at a corner. Use screening results to choose factors, not settings.</li>
+    <li><b>Skipping confirmation.</b> The model is a fit to the data, not the process. Confirmation runs are what turn a prediction into a result.</li>
+  </ul>
+
+  <h2 id="qbd">DoE in a pharma filing</h2>
+  <p>Under ICH Q8(R2), the results of designed experiments support the <b>design space</b>: the combination of parameter ranges within which quality is assured. Studies typically follow a risk assessment (ICH Q9) that ranks the parameters, screen the ones that might matter, then model the critical ones to set <b>proven acceptable ranges</b> and identify <b>critical process parameters</b>. For a filing the reviewers will want to see the design and why it was chosen, the ranges and their justification, the raw data, the model and its diagnostics, and confirmation at scale. The same discipline makes plant investigations faster later: when a batch drifts, the model already tells you which parameters can move the impurity and by how much.</p>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>Is DoE better than changing one factor at a time?</h3>
+  <p>Usually, yes. One factor at a time cannot see interactions, so it can miss the optimum when the best temperature depends on the reagent excess, which in chemistry it often does. A factorial design also uses every run to estimate every effect, so it gets the same precision from fewer runs.</p>
+  <h3>How do I choose the ranges for each factor?</h3>
+  <p>Wide enough that the effect is larger than the run-to-run noise, narrow enough that every corner is safe and the chemistry still works. A good start is the range you would be willing to see in the plant, stretched a little. Check the worst corner (hottest, most reagent, longest) for safety and stability before you run anything.</p>
+  <h3>What does a p-value mean in DoE?</h3>
+  <p>It is the chance of seeing an effect at least this large from noise alone if the factor really had no effect. Below 0.05 is the usual line for calling an effect real. It is not a measure of size: a small effect can be significant with good data, and a large effect can miss the line when the error estimate is inflated, for example by curvature that the model does not include.</p>
+  <h3>How many confirmation runs should I do?</h3>
+  <p>At least two, three is better, at the predicted best settings. If they agree with the prediction within the model's standard deviation, the model is good enough to use. If they do not, the model has missed something, and the confirmation results tell you where to look.</p>
+  <h3>Can I use DoE with a scale-down reactor or in the plant?</h3>
+  <p>Yes. Small fractional designs are often run in the plant on non-critical factors, within the validated ranges. In a pharma setting the DoE results feed the design space and the proven acceptable ranges in the filing, so the design, the ranges and the analysis should be documented as carefully as the batch record.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>D. C. Montgomery, <i>Design and Analysis of Experiments</i>, 10th ed., Wiley, 2019</li>
+    <li>G. E. P. Box, J. S. Hunter and W. G. Hunter, <i>Statistics for Experimenters</i>, 2nd ed., Wiley, 2005</li>
+    <li>R. V. Lenth, “Quick and easy analysis of unreplicated factorials”, <i>Technometrics</i> 31 (1989) 469–473</li>
+    <li>G. Derringer and R. Suich, “Simultaneous optimization of several response variables”, <i>Journal of Quality Technology</i> 12 (1980) 214–219</li>
+    <li>ICH Q8(R2), <i>Pharmaceutical Development</i>, 2009; ICH Q9(R1), <i>Quality Risk Management</i>, 2023</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/process-modelling/design-of-experiments/' | relative_url }}">Design of experiments tool</a>
+    <a href="{{ '/process-modelling/reaction-kinetics-fitting/' | relative_url }}">Reaction kinetics fitting</a>
+    <a href="{{ '/articles/lab-to-plant-scale-up-checklist/' | relative_url }}">Lab to plant scale-up checklist</a>
+    <a href="{{ '/articles/reactor-selection/' | relative_url }}">Reactor selection</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -1,0 +1,136 @@
+---
+layout: default
+title: "Design of Experiments (DoE) Tool"
+seo_title: "Design of Experiments (DoE) Tool, Free | PharmaChemE"
+description: "Free DoE tool: plan factorial, fractional, Plackett–Burman and central composite designs, analyse effects and optimise, or practise on a virtual reaction."
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Design of Experiments (DoE) Tool",
+        "description": "Free DoE tool: plan factorial, fractional, Plackett–Burman and central composite designs, analyse effects and optimise, or practise on a virtual reaction.",
+        "url": "https://www.pharmacheme.in/process-modelling/design-of-experiments/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many experiments does a design of experiments need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the number of factors and the question. Screening five to seven factors takes 12 to 16 runs (a Plackett–Burman or a resolution IV fraction). Studying three or four factors with their interactions takes 8 to 16 runs plus three or four centre points. Finding an optimum with curvature takes a central composite design: about 17 runs for three factors and 27 for four, including centre points."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a full and a fractional factorial design?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A full factorial runs every combination of low and high, so 2 to the power k runs for k factors, and estimates every effect on its own. A fractional factorial runs a half, quarter or smaller part of those combinations. It saves runs, but some effects are mixed up (aliased) with others. The resolution tells you how badly: resolution III mixes main effects with two-factor interactions, resolution IV keeps main effects clear, resolution V keeps two-factor interactions clear as well."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why add centre points to a factorial design?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Centre points do two jobs. Repeating the same run gives an estimate of the pure experimental error, so the significance test does not depend only on the model. And comparing the centre average with the corner average shows whether the response is curved. If it is, a two-level design cannot locate the optimum and you need axial points: a central composite design."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a central composite design?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A two-level factorial with axial (star) points added on each factor axis and several centre points. With five levels per factor it can fit squared terms, so the model can show a maximum or a minimum inside the ranges. The face-centred version keeps axial points at the low and high settings; the rotatable version puts them further out, at ±1.682 for three factors."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Process Modelling"
+    url: /process-modelling/
+  - label: "Design of Experiments"
+    url: /process-modelling/design-of-experiments/
+last_modified_at: 2026-12-01
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/doe.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Design of experiments (DoE)</h1>
+  <p>Plan a factorial, fractional factorial, Plackett–Burman or central composite design, get a randomised run sheet, type in your results and see which factors matter, how they interact and where the best settings are. Or practise first on a virtual reaction: every run counts, and the goal is to hit the spec in as few runs as you can.</p>
+</div>
+
+<div class="container">
+  <div id="doe"><noscript><p>This tool needs JavaScript.</p></noscript></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+  <h2>Which design to choose</h2>
+  <table>
+    <thead><tr><th>Your question</th><th>Design</th><th>Runs</th></tr></thead>
+    <tbody>
+      <tr><td>Which of 5 to 7 factors matter at all?</td><td>Plackett–Burman, or a resolution IV fraction</td><td>12 to 16</td></tr>
+      <tr><td>How do 2 to 4 factors and their interactions work?</td><td>Full factorial with centre points</td><td>7 to 20</td></tr>
+      <tr><td>5 or 6 factors with interactions, without running them all</td><td>Resolution V fraction (2<sup>5−1</sup>) or resolution IV (2<sup>6−2</sup>)</td><td>16 to 20</td></tr>
+      <tr><td>Where is the best setting, when the response is curved?</td><td>Central composite on the 2 to 4 factors that matter</td><td>13 to 30</td></tr>
+    </tbody>
+  </table>
+  <p>The usual path is in stages: screen many factors, study the few that matter, then optimise. Each stage uses what the last one found, and the total is usually smaller than one large design. The <a href="{{ '/articles/design-of-experiments-process-development/' | relative_url }}">design of experiments for process development</a> article walks through a full example on a coupling step.</p>
+
+  <h2>How the analysis works</h2>
+  <ul>
+    <li>Factors are coded from −1 (low) to +1 (high), so coefficients can be compared with each other. For two-level designs the <b>effect</b> is twice the coefficient: the change from low to high.</li>
+    <li>The model is fitted by least squares. With spare runs, significance comes from a t-test on each term, and centre points or replicates give a <b>lack-of-fit</b> test against pure error.</li>
+    <li>When the design is saturated (no runs left over for error), the tool uses <b>Lenth’s method</b>: it treats the small effects as noise and judges the large ones against them.</li>
+    <li>The <b>curvature</b> check compares the centre points with the factorial corners.</li>
+    <li>The optimiser uses <b>desirability</b>: each response gets a score from 0 to 1 against your goal, and the tool finds the settings inside your ranges with the highest combined score.</li>
+  </ul>
+
+  <h2>Good practice</h2>
+  <ul>
+    <li>Set ranges wide enough to see an effect above the noise, but safe and inside what the plant can do.</li>
+    <li>Run in the random order the run sheet gives you. If something cannot be randomised (a jacket temperature that takes hours to change), say so before you start and plan the blocks.</li>
+    <li>Keep everything you are not studying fixed and written down: raw material lots, the analyst, the HPLC method.</li>
+    <li>Always run confirmation experiments at the predicted best settings before you write them into a batch record.</li>
+  </ul>
+
+  <h2>Frequently asked questions</h2>
+  <h3>How many experiments does a design of experiments need?</h3><p>It depends on the number of factors and the question. Screening five to seven factors takes 12 to 16 runs (a Plackett–Burman or a resolution IV fraction). Studying three or four factors with their interactions takes 8 to 16 runs plus three or four centre points. Finding an optimum with curvature takes a central composite design: about 17 runs for three factors and 27 for four, including centre points.</p>
+  <h3>What is the difference between a full and a fractional factorial design?</h3><p>A full factorial runs every combination of low and high, so 2 to the power k runs for k factors, and estimates every effect on its own. A fractional factorial runs a half, quarter or smaller part of those combinations. It saves runs, but some effects are mixed up (aliased) with others. The resolution tells you how badly: resolution III mixes main effects with two-factor interactions, resolution IV keeps main effects clear, resolution V keeps two-factor interactions clear as well.</p>
+  <h3>Why add centre points to a factorial design?</h3><p>Centre points do two jobs. Repeating the same run gives an estimate of the pure experimental error, so the significance test does not depend only on the model. And comparing the centre average with the corner average shows whether the response is curved. If it is, a two-level design cannot locate the optimum and you need axial points: a central composite design.</p>
+  <h3>What is a central composite design?</h3><p>A two-level factorial with axial (star) points added on each factor axis and several centre points. With five levels per factor it can fit squared terms, so the model can show a maximum or a minimum inside the ranges. The face-centred version keeps axial points at the low and high settings; the rotatable version puts them further out, at ±1.682 for three factors.</p>
+  <p class="pm-small">The virtual reaction is a made-up model for practice. Results from your own data depend on how well the experiments were run; confirm critical decisions in the lab and through a proper process safety review.</p>
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/design-of-experiments-process-development/' | relative_url }}">Design of experiments for process development</a><a href="{{ '/process-modelling/reaction-kinetics-fitting/' | relative_url }}">Reaction kinetics fitting</a><a href="{{ '/articles/lab-to-plant-scale-up-checklist/' | relative_url }}">Lab to plant scale-up checklist</a><a href="{{ '/process-modelling/' | relative_url }}">All process modelling tools</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/doe.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
