@@ -11,7 +11,23 @@
   const SC = 0.02;                                    // world units per sheet mm
   const EK = 1.7;                                     // equipment drawn larger than its P&ID symbol, so it reads as 3D
   const SRC = { doc: ['From the drawing', 'doc'], calc: ['Calculated by the model', 'calc'], assumed: ['Assumed default: change it to match your plant', 'assumed'], user: ['Set by you', 'set by you'] };
-  const badge = k => '<abbr class="p3-b p3-' + k + '" title="' + SRC[k][0] + '">' + SRC[k][1] + '</abbr>';
+  const badge = k => '<abbr class="p3-b p3-' + (k === 'user' ? 'user' : k) + '" tabindex="0" title="' + SRC[k][0] + '" aria-label="' + SRC[k][0] + '">' + SRC[k][1] + '</abbr>';
+  // update an element's children in place when only the values changed, so focus, clicks and drags survive
+  function morph(el, html) {
+    const tmp = document.createElement(el.tagName); tmp.innerHTML = html;
+    const same = (a, b) => a.nodeType === b.nodeType && a.nodeName === b.nodeName && a.childNodes.length === b.childNodes.length && [...a.childNodes].every((c, i) => same(c, b.childNodes[i]));
+    if (!same(el, tmp)) { el.innerHTML = html; return; }
+    (function walk(a, b) {
+      [...a.childNodes].forEach((c, i) => {
+        const d = b.childNodes[i];
+        if (c.nodeType === 3) { if (c.nodeValue !== d.nodeValue) c.nodeValue = d.nodeValue; return; }
+        if (c.nodeType !== 1) return;
+        [...d.attributes].forEach(at => { if (at.name === 'value' && c === document.activeElement) return; if (c.getAttribute(at.name) !== at.value) c.setAttribute(at.name, at.value); });
+        if (c.tagName === 'INPUT' && c !== document.activeElement && d.getAttribute('value') != null && c.value !== d.getAttribute('value')) c.value = d.getAttribute('value');
+        walk(c, d);
+      });
+    })(el, tmp);
+  }
   let model, doc, docSrc = 'demo', running = true, speed = 10, sel = null, labelsOn = true, xray = true;
   let scene, cam, ren, groups = {}, meshes = [], particles, lineGeo = {}, labels = [], hist = [], train = null, lastAlarmKeys = '';
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,7 +44,7 @@
       '<button type="button" class="btn btn-outline" id="p3-xray" aria-pressed="true">See inside</button>' +
       '<button type="button" class="btn btn-outline" id="p3-train">Find the fault</button>' +
     '</div>' +
-    '<p class="p3-state" id="p3-state" role="status"></p>' +
+    '<p class="p3-state" id="p3-state"></p><p class="p3-sr" id="p3-live" role="status" aria-live="polite"></p>' +
     '<div class="p3-main">' +
       '<div class="p3-view" id="p3-view"><canvas id="p3-cv" aria-label="3D model of the P&ID. Drag to turn, scroll or pinch to zoom, right-drag or two fingers to pan, click an item to select it."></canvas><div class="p3-labels" id="p3-labels" aria-hidden="true"></div>' +
         '<div class="p3-help">Drag to turn · scroll or pinch to zoom · right-drag or two fingers to pan · click an item</div></div>' +
@@ -268,7 +284,10 @@
   // floor grid
   let grid = null;
   function buildScene() {
-    while (scene.children.length > 3) scene.remove(scene.children[scene.children.length - 1]);
+    while (scene.children.length > 3) {
+      const o = scene.children[scene.children.length - 1]; scene.remove(o);
+      o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) (Array.isArray(x.material) ? x.material : [x.material]).forEach(mt => mt.dispose()); });
+    }
     groups = {}; lineGeo = {}; labels = [];
     Object.values(model.eq).forEach(buildEq);
     model.lines.forEach(buildLine);
@@ -421,11 +440,13 @@
   });
 
   // ---------------- side panel ----------------
-  function select(p) { sel = p; hist = []; panel(); }
+  function select(p) { sel = p; hist = []; panel(true); }
   function lineOf(id) { return model.lines.find(l => l.id === id); }
-  function panel() {
+  function panel(full) {
     const box = $('#p3-sel');
+    const set = html => { if (full) box.innerHTML = html; else morph(box, html); };
     if (!sel) {
+      if (!full && box.querySelector('#p3-pick')) return;
       box.innerHTML = '<h2>Select an item</h2><p class="p3-hint">Click a vessel, line, valve, pump or instrument in the 3D view, or pick one here.</p><label class="p3-f">Item<select id="p3-pick"><option value="">Choose…</option>' +
         Object.values(model.eq).filter(e => e.kind !== 'junction').map(e => '<option value="eq|' + e.id + '">' + esc((e.tag ? e.tag + ' ' : '') + e.name) + '</option>').join('') +
         model.comps.filter(c => c.type !== 'passive').map(c => '<option value="comp|' + c.id + '">' + esc((c.tag ? c.tag + ' ' : '') + c.kindName + ' on ' + (lineOf(c.line).no || lineOf(c.line).svcName)) + '</option>').join('') +
@@ -462,7 +483,7 @@
     } else if (sel.type === 'comp') {
       const c = model.comps.find(x => x.id === sel.id), l = lineOf(c.line), loop = c.loop && model.loops.find(L => L.id === c.loop);
       h = '<h2>' + esc((c.tag ? c.tag + ' ' : '') + c.kindName) + close + '</h2><p class="p3-hint">On ' + esc(l.no || l.svcName) + ' ' + badge('doc') + '</p><dl class="p3-dl">';
-      if (c.type === 'pump') h += '<dt>State</dt><dd>' + (model.faults[c.id] === 'trip' ? 'tripped' : c.run ? 'running' : 'stopped') + ' ' + badge(c.src === 'assumed' && !loop ? 'assumed' : 'calc') + '</dd></dl><div class="p3-row"><button type="button" class="p3-btn" data-pump="' + c.id + '">' + (c.run ? 'Stop' : 'Start') + '</button></div>';
+      if (c.type === 'pump') h += '<dt>State</dt><dd>' + (model.faults[c.id] === 'trip' ? 'tripped' : c.run ? 'running' : 'stopped') + ' ' + badge(c.src === 'user' ? 'user' : c.src === 'assumed' && !loop ? 'assumed' : 'calc') + '</dd></dl><div class="p3-row"><button type="button" class="p3-btn" data-pump="' + c.id + '">' + (c.run ? 'Stop' : 'Start') + '</button></div>';
       else if (c.type === 'cv') h += '<dt>Position</dt><dd>' + (model.faults[c.id] === 'stuck' ? c.stuckAt : c.pos).toFixed(0) + ' % open ' + badge('calc') + '</dd><dt>Moved by</dt><dd>' + (loop ? esc(loop.tag) : 'nobody: set it by hand') + '</dd></dl>' + (loop ? '' : '<label class="p3-f">Position by hand<input type="range" min="0" max="100" value="' + c.pos + '" data-cvpos="' + c.id + '"></label>');
       else if (c.type === 'valve' || c.type === 'prv') h += '<dt>State</dt><dd>' + (c.open ? 'open' : 'closed') + ' ' + badge('assumed') + '</dd></dl><div class="p3-row"><button type="button" class="p3-btn" data-valve="' + c.id + '">' + (c.open ? 'Close' : 'Open') + '</button></div>';
       else if (c.type === 'trap') h += '<dt>State</dt><dd>' + (model.faults[c.id] === 'closed' ? 'failed closed' : model.faults[c.id] === 'open' ? 'passing steam' : 'draining condensate') + '</dd></dl>';
@@ -471,7 +492,7 @@
       h += fbtn(c.id, fl);
     } else if (sel.type === 'inst') {
       const q = model.inst.find(x => x.id === sel.id), loop = model.loops.find(L => L.id === q.id);
-      h = '<h2>' + esc(q.tag) + close + '</h2><p class="p3-hint">' + esc((LNS && LNS.INST[q.k] && LNS.INST[q.k].n) || q.k) + ' ' + badge('doc') + '</p><dl class="p3-dl"><dt>Reading</dt><dd>' + (fmtVal(q) || '–') + ' ' + badge('calc') + (q.frozen != null ? ' <b class="bad">frozen</b>' : '') + '</dd>';
+      h = '<h2>' + esc(q.tag) + close + '</h2><p class="p3-hint">' + esc((LNS && typeof LNS.INST[q.k] === 'string' ? LNS.INST[q.k] : (LNS && LNS.INST[q.k] && LNS.INST[q.k].n)) || q.k) + ' ' + badge('doc') + '</p><dl class="p3-dl"><dt>Reading</dt><dd>' + (fmtVal(q) || '–') + ' ' + badge('calc') + (q.frozen != null ? ' <b class="bad">frozen</b>' : '') + '</dd>';
       if (loop) {
         const fe = loop.fe && model.comps.find(c => c.id === loop.fe);
         h += '<dt>Moves</dt><dd>' + (fe ? esc((fe.tag || fe.kindName) + (loop.onoff ? ' (on/off)' : '')) + ' ' + badge('calc') : 'nothing') + '</dd>' +
@@ -488,7 +509,8 @@
       h += fbtn(q.id, fl);
     }
     if (train && !train.found) h += '<div class="p3-row"><button type="button" class="btn btn-primary" id="p3-blame">This is the fault</button></div>';
-    box.innerHTML = h;
+    if (box.querySelector('.p3-setl') && !full) return drawTrend();
+    set(h);
     drawTrend();
   }
   function nameOf(id) { const e = model.eq[id]; return e ? (e.tag ? e.tag + ' ' : '') + (e.name || '') : ''; }
@@ -516,12 +538,12 @@
     g.fillStyle = '#8FA5BA'; g.font = '11px sans-serif'; g.fillText(hm(hist[0].t), 36, h - 4); g.fillText(hm(hist[hist.length - 1].t), w - 40, h - 4);
   }
   function loopsPanel() {
-    $('#p3-loops').innerHTML = model.loops.length ? '<table class="p3-tab"><thead><tr><th>Loop</th><th>Measured</th><th>Set point</th><th>Output</th><th>Mode</th></tr></thead><tbody>' + model.loops.map(L => '<tr><td><button type="button" class="p3-link" data-sel="inst|' + L.id + '">' + esc(L.tag) + '</button></td><td>' + (L.pvNow != null ? (+L.pvNow).toFixed(L.var === 'P' ? 2 : 1) : '–') + '</td><td>' + L.sp + ' ' + esc(L.unit || '') + '</td><td>' + (L.fe ? L.out.toFixed(0) + ' %' : '–') + '</td><td>' + (L.fe ? (L.mode === 'auto' ? 'Auto' : 'Manual') : 'display') + '</td></tr>').join('') + '</tbody></table>' : '<p class="p3-hint">No controllers on this drawing. Add a TIC, LIC, FIC or PIC in the P&amp;ID tool, with a control valve on the line it should move.</p>';
+    morph($('#p3-loops'), model.loops.length ? '<table class="p3-tab"><thead><tr><th>Loop</th><th>Measured</th><th>Set point</th><th>Output</th><th>Mode</th></tr></thead><tbody>' + model.loops.map(L => '<tr><td><button type="button" class="p3-link" data-sel="inst|' + L.id + '">' + esc(L.tag) + '</button></td><td>' + (L.pvNow != null ? (+L.pvNow).toFixed(L.var === 'P' ? 2 : 1) : '–') + '</td><td>' + L.sp + ' ' + esc(L.unit || '') + '</td><td>' + (L.fe ? L.out.toFixed(0) + ' %' : '–') + '</td><td>' + (L.fe ? (L.mode === 'auto' ? 'Auto' : 'Manual') : 'display') + '</td></tr>').join('') + '</tbody></table>' : '<p class="p3-hint">No controllers on this drawing. Add a TIC, LIC, FIC or PIC in the P&amp;ID tool, with a control valve on the line it should move.</p>');
   }
   function alarmsPanel() {
     const a = Object.values(model.alarms), key = Object.keys(model.alarms).sort().join();
-    $('#p3-alarms').innerHTML = a.length ? a.map(x => '<li class="' + x.lvl + '">' + esc(x.txt) + '</li>').join('') : '<li class="ok">No alarms.</li>';
-    if (key !== lastAlarmKeys && a.length) $('#p3-state').dataset.flash = '1';
+    morph($('#p3-alarms'), a.length ? a.map(x => '<li class="' + x.lvl + '">' + esc(x.txt) + '</li>').join('') : '<li class="ok">No alarms.</li>');
+    if (key !== lastAlarmKeys) { const fresh = Object.keys(model.alarms).filter(k => lastAlarmKeys.split(',').indexOf(k) < 0); if (fresh.length) $('#p3-live').textContent = 'New alarm: ' + model.alarms[fresh[0]].txt; }
     lastAlarmKeys = key;
   }
   function card() {
@@ -538,10 +560,10 @@
     const d = t.dataset;
     if (t.id === 'p3-unsel') return select(null);
     if (d.sel) { const [type, id] = d.sel.split('|'); return select({ type, id }); }
-    if (d.fault != null) { const [id, f] = d.fault.split('|'); S.setFault(model, id, f || null); return panel(); }
-    if (d.pump) { const c = model.comps.find(x => x.id === d.pump); c.run = !c.run; c.src = 'calc'; return panel(); }
+    if (d.fault != null) { const [id, f] = d.fault.split('|'); S.setFault(model, id, f || null); return panel(true); }
+    if (d.pump) { const c = model.comps.find(x => x.id === d.pump); c.run = !c.run; c.src = 'user'; return panel(); }
     if (d.valve) { const c = model.comps.find(x => x.id === d.valve); c.open = !c.open; return panel(); }
-    if (d.mode) { const L = model.loops.find(x => x.id === sel.id); if (L) L.mode = d.mode; return panel(); }
+    if (d.mode) { const L = model.loops.find(x => x.id === sel.id); if (L) L.mode = d.mode; return panel(true); }
     if (d.setlvl) { const e2 = model.eq[sel.id], v = prompt2(e2); return v; }
     if (t.id === 'p3-blame') return blame();
   });
@@ -563,7 +585,11 @@
     else if (d.cvpos) { const c = model.comps.find(x => x.id === d.cvpos); c.pos = Math.max(0, Math.min(100, v)); }
     panel();
   });
-  root.addEventListener('input', e => { const d = e.target.dataset; if (d.loop === 'out' || d.cvpos) e.target.dispatchEvent(new Event('change', { bubbles: true })); });
+  root.addEventListener('input', e => {
+    const d = e.target.dataset, v = parseFloat(e.target.value); if (!isFinite(v)) return;
+    if (d.loop === 'out') { const L = model.loops.find(x => x.id === sel.id); if (L) L.out = Math.max(0, Math.min(100, v)); }
+    if (d.cvpos) { const c = model.comps.find(x => x.id === d.cvpos); if (c) c.pos = Math.max(0, Math.min(100, v)); }
+  });
   $('#p3-run').addEventListener('click', () => { running = !running; $('#p3-run').textContent = running ? 'Pause' : 'Run'; });
   $('#p3-reset').addEventListener('click', () => start());
   $('#p3-fit').addEventListener('click', fit);
@@ -612,14 +638,15 @@
     } else { train.wrong = (train.wrong || 0) + 1; note('Not that one. Look at which alarm came first and what feeds it.'); }
     panel();
   }
-  function note(t) { $('#p3-state').textContent = t; $('#p3-state').dataset.note = '1'; noteUntil = performance.now() + 12000; }
+  function note(t) { $('#p3-state').textContent = t; $('#p3-live').textContent = t; noteUntil = performance.now() + 12000; }
   let noteUntil = 0;
 
   // ---------------- run ----------------
   function start() {
     doc = pickDoc(docSrc);
     model = S.build(doc, LNS);
-    hist = []; sel = null; train = train && !train.found ? null : train;
+    hist = []; sel = null;
+    if (train && !train.found) { train = null; $('#p3-train').textContent = 'Find the fault'; }
     buildScene(); panel(); card(); loopsPanel(); alarmsPanel(); resize(); fit();
   }
   let last = performance.now(), acc = 0, uiAcc = 0;
@@ -640,7 +667,7 @@
     if (uiAcc > 0.4) {
       uiAcc = 0; labelText(); alarmsPanel(); loopsPanel();
       if (performance.now() > noteUntil) $('#p3-state').textContent = 'Plant time ' + hm(model.t) + (running ? ' · running at ' + speed + '×' : ' · paused') + (train && !train.found ? ' · exercise running' + (train.wrong ? ' (' + train.wrong + ' wrong guesses)' : '') : '') + ' · ' + Object.keys(model.alarms).length + ' alarm' + (Object.keys(model.alarms).length === 1 ? '' : 's');
-      if (sel && !root.querySelector('#p3-sel input:focus, #p3-sel select:focus')) panel();
+      if (sel) panel();
     }
     requestAnimationFrame(frame);
   }

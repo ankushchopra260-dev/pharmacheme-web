@@ -30,9 +30,9 @@
 
   const fnum = (x, d) => { const v = parseFloat(x); return isFinite(v) ? v : d; };
   function parseVol(cap) {
-    const m = String(cap || '').replace(',', '.').match(/([\d.]+)\s*(kl|m3|m³|l\b|litre|liter)/i);
+    const m = String(cap || '').replace(/(\d),(\d{3})(?!\d)/g, '$1$2').replace(',', '.').match(/(-?\d*\.?\d+(?:e[+-]?\d+)?)\s*(kl|m3|m³|l\b|litre|liter)/i);
     if (!m) return null;
-    const v = parseFloat(m[1]); if (!isFinite(v) || v <= 0) return null;
+    const v = parseFloat(m[1]); if (!isFinite(v) || v <= 0 || v > 1e5) return null;
     return /^l/i.test(m[2]) ? v / 1000 : v;
   }
 
@@ -72,7 +72,7 @@
       ln.Qnom = ln.phase === 'steam' ? 500 : ln.phase === 'gas' ? 20 : ln.util === 'cool' ? 30 : 8; ln.src.Qnom = 'assumed';
       ln.vapour = ln.phase === 'gas' && (ln.svc === 'PV' || /vapour|vapor/i.test(ln.svcName));
       if (ln.vapour) ln.Qnom = 0;
-      ln.unit = ln.phase === 'steam' || ln.vapour ? 'kg/h' : ln.phase === 'gas' ? 'Nm³/h' : 'm³/h';
+      ln.unit = ln.phase === 'steam' || ln.phase === 'cond' || ln.vapour ? 'kg/h' : ln.phase === 'gas' ? 'Nm³/h' : 'm³/h';
       ln.T = 25;
       (l.valves || []).forEach(v => {
         const c = { id: v.id, k: v.k, t: fnum(v.t, 0.5), tag: v.tag || '', line: ln.id, kindName: NAMES[v.k] || v.k };
@@ -106,8 +106,10 @@
       const iq = { id: q.id, k, tag: q.tag || k, on: q.on, line: onLine ? onLine.id : null, eq: onEq ? onEq.id : null, t: fnum(q.t, 0.5), dx: fnum(q.dx, 0), dy: fnum(q.dy, -40), frozen: null };
       iq.v = k[0]; iq.fn = k.slice(1);
       m.inst.push(iq);
-      if (/IC$/.test(k)) m.loops.push(makeLoop(m, iq));
     });
+    const ctl = m.inst.filter(q => /IC$/.test(q.k));
+    ctl.filter(q => q.line).concat(ctl.filter(q => !q.line)).forEach(q => m.loops.push(makeLoop(m, q)));
+    m.loops.sort((a, b) => m.inst.findIndex(q => q.id === a.id) - m.inst.findIndex(q => q.id === b.id));
     return m;
   }
 
@@ -123,8 +125,9 @@
     else if (v === 'P') { L.sp = +(PRV_SET + 0.2).toFixed(2); L.kc = 2; L.ti = 1; L.unit = 'bar g'; }
     else if (v === 'F') { L.kc = 0.6; L.ti = 0.2; }
     else { L.sp = 7; L.kc = 1; L.ti = 5; L.unit = ''; }
-    const cvOn = ln => ln && ln.comps.find(c => c.type === 'cv');
-    const onoffOn = ln => ln && (ln.comps.find(c => c.k === 'onoff' || c.k === 'solenoid') || ln.comps.find(c => c.type === 'pump'));
+    const free = c => !c.loop || c.loop === L.id;                                          // never share a valve with another controller
+    const cvOn = ln => ln && ln.comps.find(c => c.type === 'cv' && free(c));
+    const onoffOn = ln => ln && (ln.comps.find(c => (c.k === 'onoff' || c.k === 'solenoid') && free(c)) || ln.comps.find(c => c.type === 'pump' && free(c)));
     let fe = null, dir = 1, viaLine = null;
     const pick = (lines, sign) => { for (const ln of lines) { const c = cvOn(ln); if (c) { fe = c; dir = sign; viaLine = ln; return true; } } return false; };
     const pickOnOff = (lines, sign) => { for (const ln of lines) { const c = onoffOn(ln); if (c) { fe = c; dir = sign; viaLine = ln; return true; } } return false; };
@@ -133,26 +136,30 @@
       if (v === 'F') { L.sp = +(line.Qnom * 0.5).toFixed(1); L.span = line.Qnom * 2; L.unit = line.unit; }
       pick([line], v === 'F' ? 1 : -1) || pickOnOff([line], 1);
     } else if (host) {
-      L.pv = { eq: host.id, what: v === 'T' ? 'T' : v === 'L' ? 'lvl' : v === 'P' ? 'P' : 'T' };
-      const ins = host.ins, outs = host.outs;
+      L.pv = { eq: host.id, what: v === 'T' ? 'T' : v === 'L' ? 'lvl' : v === 'P' && !/^PD/.test(q.k) ? 'P' : null };
+      if (!L.pv.what) { L.pv = null; L.note = 'This controller type has no measurement in the model when it sits on equipment. Place an FIC on the line it measures.'; L.sp = L.sp != null ? L.sp : 0; L.unit = L.unit || ''; L.fe = null; L.dir = 1; L.onoff = false; return L; }
+      // also look one step past a junction (a valve just upstream or downstream of a tee)
+      const hop = (lines, side) => lines.concat(...lines.map(l => { const j = m.eq[side === 'in' ? l.a : l.b]; return j && j.kind === 'junction' ? (side === 'in' ? j.ins : j.outs) : []; }));
+      const ins = hop(host.ins, 'in'), outs = hop(host.outs, 'out');
+      const heatL = l => l.phase === 'steam' || l.util === 'hot', coolL = l => l.util === 'cool', procL = l => l.phase === 'liq' && !l.util;
       if (v === 'T') {
-        pick(ins.filter(l => l.phase === 'steam' || l.util === 'hot'), 1) || pick(ins.filter(l => l.util === 'cool'), -1) ||
-        pickOnOff(ins.filter(l => l.phase === 'steam' || l.util === 'hot'), 1) || pickOnOff(ins.filter(l => l.util === 'cool'), -1);
+        pick(ins.filter(heatL), 1) || pick(ins.filter(coolL), -1) || pick(outs.filter(coolL), -1) || pick(outs.filter(l => l.phase === 'cond'), 1) ||
+        pickOnOff(ins.filter(heatL), 1) || pickOnOff(ins.filter(coolL), -1);
       } else if (v === 'L') {
-        pick(outs.filter(l => l.phase === 'liq'), -1) || pick(ins.filter(l => l.phase === 'liq'), 1) ||
-        pickOnOff(outs.filter(l => l.phase === 'liq'), -1) || pickOnOff(ins.filter(l => l.phase === 'liq'), 1);
+        pick(outs.filter(procL), -1) || pick(ins.filter(procL), 1) ||
+        pickOnOff(outs.filter(procL), -1) || pickOnOff(ins.filter(procL), 1);
       } else if (v === 'P') {
         pick(outs.filter(l => l.phase === 'gas'), -1) || pick(ins.filter(l => l.phase === 'gas'), 1);
       }
     }
-    if (v === 'A') { L.note = 'Analysers are shown but not simulated: the model has no composition.'; fe = null; }
+    if (v === 'A') { L.note = 'Analysers are shown but not simulated: the model has no composition.'; fe = null; L.pv = null; }
     L.fe = fe ? fe.id : null; L.dir = dir; L.via = viaLine ? viaLine.id : null;
     L.onoff = !!(fe && fe.type !== 'cv');
     if (fe) fe.loop = L.id;
     if (viaLine) viaLine.comps.forEach(c => { if (c.type === 'pump') c.run = true; });
     if (v === 'L' && host && host.kind === 'vessel' && fe) host.lvl = L.sp / 100;           // start the vessel at its level set point
     if (L.boil && fe) L.note = 'The set point is above the boiling point, so the valve stays wide open while the batch boils: the steam supply sets the boil-up rate.';
-    if (!fe && v !== 'A') L.note = 'No control valve found on a connected line, so this controller only displays its measurement. Add a control valve to the line it should move.';
+    if (!fe && v !== 'A' && L.pv) L.note = 'No control valve found on a connected line, so this controller only displays its measurement. Add a control valve to the line it should move.';
     return L;
   }
 
@@ -182,9 +189,10 @@
     // 1. controllers act on their valves
     m.loops.forEach(L => {
       const qi = m.inst.find(x => x.id === L.id), pv = qi && qi.frozen != null ? qi.frozen : loopPV(m, L); L.pvNow = pv;
-      if (pv == null || !L.fe) return;
-      const fe = m.comps.find(c => c.id === L.fe); if (!fe) return;
+      const fe = L.fe && m.comps.find(c => c.id === L.fe); if (!fe) return;
+      if (pv == null) { if (L.mode === 'man') applyOut(fe, L.out); return; }
       const e = (L.sp - pv) / (L.span || 1) * 100 * L.dir;
+      if (!L.started) { L.started = true; L.I = L.out - L.kc * e; }                          // start bumplessly from the initial output
       if (L.mode === 'man') { applyOut(fe, L.out); L.I = L.onoff ? L.out : L.out - L.kc * e; return; }   // integral tracks, so the switch to auto is bumpless
       if (L.onoff) { const band = 2; if (e > band) L.out = 100; else if (e < -band) L.out = 0; applyOut(fe, L.out); return; }
       const u = L.I + L.kc * e;
@@ -194,7 +202,8 @@
     });
     // 2. line flows; junctions pass on what reaches them (a few passes so chains settle)
     const reach = {}; eqs.forEach(e => { if (e.kind === 'junction') reach[e.id] = 0; });
-    for (let pass = 0; pass < 4; pass++) {
+    const nJ = Object.keys(reach).length, maxPass = nJ + 2;
+    for (let pass = 0; pass < maxPass; pass++) {
       const inflow = {}; eqs.forEach(e => { if (e.kind === 'junction') inflow[e.id] = 0; });
       m.lines.forEach(ln => {
         const a = m.eq[ln.a], b = m.eq[ln.b];
@@ -202,7 +211,7 @@
         let drive = 0;
         if (ln.vapour) { return; }
         if (a.kind === 'supply') drive = a.lost || m.faults[a.id] === 'lost' ? 0 : 1;
-        else if (a.kind === 'junction') drive = reach[a.id] > 0 ? 1 : 0;
+        else if (a.kind === 'junction') drive = reach[a.id] > 1e-6 ? 1 : 0;
         else if (a.kind === 'vessel') {
           if (ln.phase === 'gas') drive = 0;                                        // vapour is handled in the energy balance
           else { const nz = nozzleLevel(ln.pa.side, ln.pa.f); drive = a.lvl > nz ? 1 : 0; ln.dry = anyPump && a.lvl <= nz; }
@@ -213,25 +222,33 @@
           const down = ln.pts[ln.pts.length - 1][1] >= ln.pts[0][1] - 1;                // drains downhill on the sheet without a pump
           Q = drive && (anyPump ? pumping : down) ? ln.Qnom * (anyPump ? 1 : 0.5) * o : 0;
         } else if (ln.phase === 'liq' && a.kind === 'exch' && !ln.util) Q = a.cond * o;      // condensate leaving a condenser
-        else if (ln.phase === 'cond') Q = 0;                                                   // set from the steam side below
+        else if (ln.phase === 'cond' && a.kind !== 'junction') Q = ln.Q || 0;                   // set from the steam side
+        else if (a.kind === 'junction') { const opn = a.outs.filter(l => opening(m, l) > 0).length || 1; Q = Math.min(ln.Qnom * o * (anyPump ? (pumping ? 1.5 : 0.15) : 1), reach[a.id] / opn * (anyPump && pumping ? 1.5 : 1) * (o > 0 ? 1 : 0)); }
         else if (ln.util && a.kind === 'exch') Q = (a.cwIn || 0) * o;                         // cooling water passes through
         else Q = drive ? ln.Qnom * o * (anyPump ? (pumping ? 1 : 0.15) : 1) : 0;
         if (b.kind === 'vessel' && ln.phase === 'liq' && b.lvl >= 1) b.over = true;
         if (b.kind === 'vessel' && ln.phase === 'gas' && b.P >= (ln.prvSet || PRV_SET) && ln.comps.some(c => c.type === 'prv')) Q = 0;
         ln.Q = Q; ln.open = o;
         if (b.kind === 'junction') inflow[b.id] += Q;
-        // pump alarms
-        pumps.forEach(c => {
-          if (!pumpOn(m, c)) return;
-          const up = openingPart(m, ln, -1, c.t), down = openingPart(m, ln, c.t, 2);
-          if (ln.dry) raise('dry' + c.id, 'bad', (c.tag || 'Pump') + ' is running dry: ' + (a.tag || a.name) + ' is empty.');
-          else if (up === 0) raise('st' + c.id, 'bad', (c.tag || 'Pump') + ' is starved: a valve on its suction side is shut, so it will cavitate.');
-          else if (down === 0 && pass === 3) { c.dh = (c.dh || 0) + dt; if (c.dh > 60) raise('dh' + c.id, 'warn', (c.tag || 'Pump') + ' has been running against a closed valve (dead-headed) for over a minute.'); }
-          if (down > 0) c.dh = 0;
-        });
       });
-      Object.keys(inflow).forEach(k => { reach[k] = inflow[k]; });
+      let same = true; Object.keys(inflow).forEach(k => { if (Math.abs(inflow[k] - reach[k]) > 1e-6) same = false; reach[k] = inflow[k]; });
+      if (same && pass > 0) break;
     }
+    // pump alarms, once per step
+    m.lines.forEach(ln => {
+      const a = m.eq[ln.a];
+      pumpsOf(ln).forEach(c => {
+        if (!pumpOn(m, c)) { c.dh = 0; return; }
+        const up = openingPart(m, ln, -1, c.t), downC = ln.comps.filter(x => x.t > c.t);
+        const down = openingPart(m, ln, c.t, 2);
+        // a control valve held shut by its controller in auto is normal operation, not a fault
+        const ctlShut = downC.some(x => x.type === 'cv' && x.loop && (m.loops.find(L => L.id === x.loop) || {}).mode === 'auto') && downC.filter(x => x.type !== 'cv').every(x => opening(m, { comps: [x] }) > 0);
+        if (ln.dry) raise('dry' + c.id, 'bad', (c.tag || 'Pump') + ' is running dry: ' + (a.tag || a.name) + ' is empty.');
+        else if (up === 0) raise('st' + c.id, 'bad', (c.tag || 'Pump') + ' is starved: a valve on its suction side is shut, so it will cavitate.');
+        else if (down === 0 && !ctlShut) { c.dh = (c.dh || 0) + dt; if (c.dh > 60) raise('dh' + c.id, 'warn', (c.tag || 'Pump') + ' has been running against a closed valve (dead-headed) for over a minute.'); }
+        if (down > 0 || ctlShut) c.dh = 0;
+      });
+    });
     // 3. utilities into exchangers and jackets
     eqs.forEach(e => { if (e.kind === 'exch') { const o = e.outs.filter(l => l.util === 'cool'); e.cwIn = e.ins.filter(l => l.util === 'cool').reduce((s, l) => s + l.Q, 0) * (o.length ? Math.max(...o.map(l => opening(m, l))) : 1); } });
     // 4. vessels: steam heating with jacket flooding, cooling, feeds, boiling, pressure
@@ -265,6 +282,7 @@
       // feeds and outflows
       let qin = 0, qout = 0, hin = 0;
       e.ins.filter(l => l.phase === 'liq' && !l.util).forEach(l => { qin += l.Q; hin += l.Q * (m.eq[l.a].T != null ? m.eq[l.a].T : 25); });
+      e.ins.filter(l => l.phase === 'cond').forEach(l => { const q = l.Q / 1000; qin += q; hin += q * 95; });   // returned condensate, kg/h to m³/h
       e.outs.filter(l => l.phase === 'liq' && !l.util).forEach(l => { qout += l.Q; });
       // boiling
       const Tb = tbAt(e.P); e.Tb = Tb;
@@ -298,7 +316,7 @@
         if (ventOpen > 0) dP -= Math.max(0, e.P) * 0.05 * ventOpen * dt;
         const vac = e.outs.some(l => l.svc === 'VAC' && opening(m, l) > 0 && m.eq[l.b].kind !== 'vessel' && m.faults[l.b] !== 'lost');
         if (vac && !n2.length) dP += (-0.85 - e.P) * 0.02 * dt;                               // vacuum system pulls towards about -0.85 bar g
-        const anyGas = e.ins.concat(e.outs).some(l => l.phase === 'gas' && !l.vapour);
+        const anyGas = e.ins.concat(e.outs).some(l => l.phase === 'gas');
         if (!anyGas && !e.vap && e.T < 40 && qout > qin) dP -= 0.002 * dt;                   // draining a vessel with no vent or nitrogen pulls a vacuum
         e.P = Math.max(-0.9, Math.min(6, e.P + dP));
         const psv = m.inst.find(q => q.eq === e.id && (q.k === 'PSV' || q.k === 'RD'));
@@ -342,21 +360,33 @@
   }
   function loopPV(m, L) {
     if (!L.pv) return null;
-    if (L.pv.eq) { const e = m.eq[L.pv.eq]; if (!e || e.kind !== 'vessel') return null; return L.pv.what === 'lvl' ? e.lvl * 100 : L.pv.what === 'P' ? e.P : e.T; }
+    if (L.pv.eq) {
+      const e = m.eq[L.pv.eq]; if (!e) return null;
+      if (e.kind === 'exch') return L.pv.what === 'T' ? e.Tout : null;
+      if (e.kind !== 'vessel') return null;
+      return L.pv.what === 'lvl' ? e.lvl * 100 : L.pv.what === 'P' ? e.P : e.T;
+    }
     const l = m.lines.find(x => x.id === L.pv.line); if (!l) return null;
-    return L.pv.what === 'Q' ? (l.Qkg != null && l.phase === 'gas' ? l.Qkg : l.Q) : L.pv.what === 'T' ? l.T : 0;
+    if (L.pv.what === 'Q') return l.Qkg != null && l.phase === 'gas' ? l.Qkg : l.Q;
+    const q = m.inst.find(x => x.id === L.id);
+    return q ? lineReading(m, l, L.pv.what) : null;
   }
   function reading(m, q) {
     const loop = m.loops.find(L => L.id === q.id);
     if (loop) { const fr = q.frozen; return fr != null ? fr : loop.pvNow; }
     if (q.eq) {
       const e = m.eq[q.eq]; if (!e || e.kind !== 'vessel') { if (e && e.kind === 'exch') return q.v === 'T' ? e.Tout : null; return null; }
+      if (q.v === 'A' || /^PD/.test(q.k)) return null;
       return { L: e.lvl * 100, T: e.T, P: e.P }[q.v];
     }
     const l = m.lines.find(x => x.id === q.line); if (!l) return null;
-    if (q.v === 'F') return l.phase === 'gas' && l.Qkg != null ? l.Qkg : l.Q;
-    if (q.v === 'T') return l.T != null ? l.T : (m.eq[l.a].T != null ? m.eq[l.a].T : 25);
-    if (q.v === 'P') { const a = m.eq[l.a]; return l.phase === 'steam' ? (m.faults[l.a] === 'lost' ? 0 : 3 * (l.open != null ? l.open : 1)) : a.kind === 'vessel' ? a.P + (pumpsOf(l).some(c => pumpOn(m, c)) ? 2.5 : 0) : (l.Q > 0 ? 2 : 0); }
+    if (q.v === 'A' || /^PD/.test(q.k)) return null;
+    return lineReading(m, l, q.v);
+  }
+  function lineReading(m, l, v) {
+    if (v === 'F' || v === 'Q') return l.phase === 'gas' && l.Qkg != null ? l.Qkg : l.Q;
+    if (v === 'T') return l.util ? l.T : (m.eq[l.a].T != null ? m.eq[l.a].T : l.T);
+    if (v === 'P') { const a = m.eq[l.a]; return l.phase === 'steam' ? (m.faults[l.a] === 'lost' ? 0 : 3 * (l.open != null ? l.open : 1)) : a.kind === 'vessel' ? a.P + (pumpsOf(l).some(c => pumpOn(m, c)) ? 2.5 : 0) : (l.Q > 0 ? 2 : 0); }
     return null;
   }
 

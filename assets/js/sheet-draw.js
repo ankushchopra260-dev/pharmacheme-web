@@ -213,7 +213,7 @@
       [[20, pal.grid], [100, pal.grid2]].forEach(([g, col]) => { if (g * k < 6) return; c.strokeStyle = col; c.lineWidth = 1; c.beginPath();
         for (let x = Math.floor(x0 / g) * g; ; x += g) { const s = tx(x, 0)[0]; if (s > Wd) break; c.moveTo(Math.round(s) + .5, 0); c.lineTo(Math.round(s) + .5, Ht); }
         for (let y = Math.floor(y0 / g) * g; ; y += g) { const s = tx(0, y)[1]; if (s > Ht) break; c.moveTo(0, Math.round(s) + .5); c.lineTo(Wd, Math.round(s) + .5); } c.stroke(); }); }
-    if (live && trace && trace.img && trace.img.complete && trace.show) { const p0 = tx(trace.x, trace.y); c.save(); c.globalAlpha = trace.op; if (trace.inv) c.filter = 'invert(1)'; c.drawImage(trace.img, p0[0], p0[1], trace.w * k, trace.h * k); c.restore(); }
+    if (live && trace && trace.img && trace.img.complete && trace.img.naturalWidth > 0 && trace.show) { const p0 = tx(trace.x, trace.y); c.save(); c.globalAlpha = trace.op; if (trace.inv) c.filter = 'invert(1)'; c.drawImage(trace.img, p0[0], p0[1], trace.w * k, trace.h * k); c.restore(); }
     computeEnds(); const sno = {}; if (PFD) streams().forEach(s => sno[s.l.id] = s.no);
     if (sheetOn && shown('BORDER')) drawSheet(c, tx, k, pal);
     const mask = (t, x, y, font, col, left) => { c.font = font; const w = c.measureText(t).width, h = parseFloat(font.split(' ')[1]), x0 = left ? x : x - w / 2; c.fillStyle = pal.mask; c.fillRect(x0 - 3, y - h * .85, w + 6, h * 1.15); c.fillStyle = col; c.fillText(t, x0, y); };
@@ -761,7 +761,7 @@
   function tracePanel(note) {
     const p = $('#sd-tracep'), t = trace;
     p.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h3>Trace over an image</h3>' +
-      '<p class="note">Put a scan or a picture of an existing P&amp;ID behind the sheet and draw over it. The image stays in this browser: it is not uploaded and not exported. For a PDF, save the page as a PNG or JPG first (most PDF viewers can, or take a screenshot).</p>' +
+      '<p class="note">Put a scan or a picture of an existing ' + (PFD ? 'flow diagram' : 'P&amp;ID') + ' behind the sheet and draw over it. The image stays in this browser: it is not uploaded and not exported. For a PDF, save the page as a PNG or JPG first (most PDF viewers can, or take a screenshot).</p>' +
       '<label class="tr-file">Choose an image<input type="file" id="tr-file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp"></label>' +
       (t ? '<label>Fade<input type="range" id="tr-op" min="0.1" max="1" step="0.05" value="' + t.op + '"></label>' +
         '<label class="ly"><input type="checkbox" id="tr-inv"' + (t.inv ? ' checked' : '') + '> Invert colours (white paper becomes dark, to suit the dark sheet)</label>' +
@@ -782,7 +782,7 @@
           let src = rd.result;
           if (sc < 1 || src.length > 2.5e6) { const cv2 = document.createElement('canvas'); cv2.width = Math.round(img.naturalWidth * sc); cv2.height = Math.round(img.naturalHeight * sc); cv2.getContext('2d').drawImage(img, 0, 0, cv2.width, cv2.height); src = cv2.toDataURL('image/jpeg', 0.82); }
           trace = { src, op: 0.45, inv: true, show: true, img: new Image() };
-          trace.img.onload = () => { traceFit(); const ok = traceSave(); paint(); tracePanel(ok ? 'Image placed behind the sheet. Draw over it, then press View in 3D.' : 'Image placed. It is too large to keep in this browser, so it will be gone when you reload the page.'); };
+          trace.img.onload = () => { traceFit(); const ok = traceSave(); paint(); tracePanel(ok ? 'Image placed behind the sheet. Draw over it' + (PFD ? '.' : ', then press View in 3D.') : 'Image placed. It is too large to keep in this browser, so it will be gone when you reload the page.'); };
           trace.img.src = src;
         };
         img.onerror = () => tracePanel('That image could not be read.');
@@ -795,9 +795,9 @@
     p.querySelector('#tr-op').oninput = e => { t.op = +e.target.value; upd(); };
     p.querySelector('#tr-inv').onchange = e => { t.inv = e.target.checked; upd(); };
     p.querySelector('#tr-show').onchange = e => { t.show = e.target.checked; upd(); };
-    p.querySelector('#tr-w').onchange = e => { const v = +e.target.value; if (v > 0) { t.h = Math.round(t.h * v / t.w); t.w = v; } upd(); };
-    p.querySelector('#tr-x').onchange = e => { if (isFinite(+e.target.value)) t.x = +e.target.value; upd(); };
-    p.querySelector('#tr-y').onchange = e => { if (isFinite(+e.target.value)) t.y = +e.target.value; upd(); };
+    p.querySelector('#tr-w').onchange = e => { const v = +e.target.value; if (e.target.value !== '' && v > 0) { t.h = Math.round(t.h * v / t.w); t.w = v; } else e.target.value = t.w; upd(); };
+    p.querySelector('#tr-x').onchange = e => { if (e.target.value !== '' && isFinite(+e.target.value)) t.x = +e.target.value; else e.target.value = t.x; upd(); };
+    p.querySelector('#tr-y').onchange = e => { if (e.target.value !== '' && isFinite(+e.target.value)) t.y = +e.target.value; else e.target.value = t.y; upd(); };
     p.querySelector('#tr-fit').onclick = () => { traceFit(); upd(); tracePanel(); };
     p.querySelector('#tr-del').onclick = () => { trace = null; traceSave(); paint(); tracePanel('Image removed.'); };
   }
