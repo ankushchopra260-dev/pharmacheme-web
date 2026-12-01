@@ -1,0 +1,36 @@
+/* Free process engineering tools map */
+.ptm-fig { margin: 22px 0 8px; background: var(--panel); border: 1px solid var(--grid-line); border-radius: 10px; padding: 14px 10px 8px; }
+.ptm-svg { display: block; width: 100%; height: auto; }
+.ptm-fig figcaption { color: var(--muted); font-size: .85rem; text-align: center; margin-top: 4px; }
+.ptm-pipe { fill: none; stroke: #4A6178; stroke-width: 5; stroke-linejoin: round; }
+.ptm-in { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 2.5; stroke-linecap: round; }
+.ptm-b1 { fill: #3D6FB0; } .ptm-b2 { fill: #D9773A; } .ptm-b3 { fill: #2F8A6D; } .ptm-b4 { fill: #6A7D92; } .ptm-b5 { fill: #4D5B6B; }
+.ptm-b6 { fill: #E8C468; }
+.ptm-flame { fill: #F2A33A; }
+.ptm-sym { fill: #0B1724; font: 800 24px var(--f-sans, sans-serif); text-anchor: middle; }
+.ptm-sheet { fill: #EEF2F5; }
+.ptm-ink { fill: none; stroke: #23384D; stroke-width: 2.5; stroke-linecap: round; }
+.ptm-ink2 { fill: #9FB7CC; }
+.ptm-trend { fill: none; stroke: #D9773A; stroke-width: 3; stroke-linejoin: round; }
+.ptm-l { fill: var(--paper); font: 600 15px var(--f-sans, sans-serif); text-anchor: middle; }
+.ptm-u { cursor: pointer; }
+.ptm-u g { transition: transform .15s ease, opacity .15s; transform-box: fill-box; transform-origin: center; }
+.ptm-u:hover g, .ptm-u:focus g { transform: translateY(-3px); }
+.ptm-u:hover .ptm-l, .ptm-u:focus .ptm-l { fill: var(--brass); text-decoration: underline; }
+.ptm-u:focus { outline: none; }
+.ptm-u:focus-visible g { outline: 2px solid var(--brass); }
+@media (prefers-reduced-motion: reduce) { .ptm-u g { transition: none; } .ptm-u:hover g, .ptm-u:focus g { transform: none; } }
+.ptm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+.ptm-chips a { font: 600 .85rem var(--f-sans); color: var(--paper); text-decoration: none; border: 1px solid #2C4C6C; border-radius: 16px; padding: 6px 12px; background: var(--bg-deep); }
+.ptm-chips a:hover, .ptm-chips a:focus-visible { border-color: var(--brass); color: var(--brass); }
+.ptm-job { margin: 30px 0 0; padding: 4px 0 0; scroll-margin-top: 80px; }
+.ptm-job:target { padding: 6px 14px 10px; border-left: 3px solid var(--brass); background: rgba(201,162,39,.05); border-radius: 0 8px 8px 0; }
+.ptm-q { font: 600 1.05rem var(--f-sans); color: var(--brass); margin: 2px 0 8px; }
+.ptm-tools { list-style: none; padding: 0; margin: 10px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.ptm-tools li { background: var(--panel); border: 1px solid var(--grid-line); border-radius: 8px; padding: 9px 12px; }
+.ptm-tools a { font-weight: 600; display: block; }
+.ptm-tools span { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px; line-height: 1.4; }
+.ptm-limit { font-size: .92rem; color: #C9D4DE; }
+@media (max-width: 560px) { .ptm-l { font-size: 19px; } }
+.ptm-hit { fill: transparent; }
+.article-body .ptm-tools { padding-left: 0; }
