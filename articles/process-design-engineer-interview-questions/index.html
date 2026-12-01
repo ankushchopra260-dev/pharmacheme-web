@@ -36,42 +36,42 @@ structured_data: |
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is the difference between basic engineering and detailed engineering?",
+            "name": "Is basic engineering the same as FEED?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Basic engineering fixes what the plant is: the process design basis, PFDs, heat and material balance, process datasheets for every item, P&IDs issued for HAZOP, the control philosophy and the relief load summary. Detailed engineering turns that into something that can be bought and built: piping layouts and isometrics, mechanical and instrument datasheets for purchase, vendor document review, cable and loop drawings, and P&IDs revised to as-built."
+              "text": "Often, but not always. FEED is basic engineering carried far enough to give a cost estimate good enough to sanction the project and to tender the EPC contract. Some companies keep “basic engineering” for the licensor’s process package alone and use FEED for the wider package that adds plot plans, equipment lists and the estimate."
             }
           },
           {
             "@type": "Question",
-            "name": "What velocity should I use for line sizing?",
+            "name": "What is the quickest check of a line size in an interview?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "There is no single number; the project's line sizing criteria set both a velocity range and a pressure drop per 100 m. Typical figures are 0.6 to 1.2 m/s for pump suction, 1.5 to 3 m/s for pump discharge, and 15 to 30 m/s for low-pressure steam. Gas and vapour lines are usually sized on pressure drop per 100 m. Solvents that can build static charge are also limited by velocity, and two-phase lines by erosional velocity and flow regime."
+              "text": "Velocity from flow and internal diameter, v = Q / (π D²/4), compared with the project range for that service. For 50 m³/h of water in 6 inch schedule 40 that is 0.74 m/s. Pressure drop per 100 m needs a friction factor, but a velocity check catches most wrong sizes."
             }
           },
           {
             "@type": "Question",
-            "name": "How do you decide the governing case for a relief valve?",
+            "name": "Is the largest relief flow always the governing case?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "List every credible overpressure cause for the protected system: blocked outlet, control valve failure, external fire, cooling or reflux failure, power failure, tube rupture, check valve leakage, thermal expansion, runaway reaction. Calculate the relief load for each, discard those that cannot occur or are covered by design pressure. The case with the largest required orifice area, not always the largest flow, governs, and the valve is sized for it."
+              "text": "No. The governing case is the one that needs the largest orifice area. A smaller flow of light vapour at high temperature, or a two-phase case, can need more area than a larger flow of heavy vapour."
             }
           },
           {
             "@type": "Question",
-            "name": "What goes into a control philosophy document?",
+            "name": "Who writes the control philosophy, process or instrumentation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A description of how the plant is meant to run: operating modes, the purpose and type of every control loop (simple, cascade, ratio, split range, override), set points and ranges, alarms and trips with their actions, the fail position of each valve, start-up and shutdown steps, and which functions are in the basic control system and which in the safety system."
+              "text": "Process writes it, because it describes how the plant must behave. Instrumentation turns it into loop drawings, the control system configuration and, with the safety team, the safety requirements specification. Operations should review it before the HAZOP."
             }
           },
           {
             "@type": "Question",
-            "name": "Which standards should a process design engineer know?",
+            "name": "How many codes should I quote in an interview?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "At minimum: API 520 and 521 for relief and flare systems, API 526 for valve sizes and orifice letters, API 2000 for tank venting, API 650 and 620 for tanks, API 610 for centrifugal pumps, TEMA for shell-and-tube exchangers, ASME Section VIII for pressure vessels, ASME B31.3 for process piping, ASME B16.5 for flanges, ISA 5.1 for P&ID symbols, ISO 5167 for orifice flow meters and IEC 61511 for safety instrumented systems."
+              "text": "Name the right code for each topic and know the handful of numbers used every day: 3 % inlet loss, 10 % built-up back pressure, 10, 16 and 21 % accumulation, and the 1.3 and 1.5 hydrotest factors. Nobody expects clause numbers; they do expect you to know which document to open."
             }
           }
         ]
@@ -106,7 +106,7 @@ last_modified_at: 2026-12-01
 
   <h2 id="deliverables">Deliverables and project stages</h2>
   <h3>What is the difference between basic engineering and detailed engineering?</h3>
-  <p>Basic engineering fixes what the plant is: the process design basis, PFDs, heat and material balance, process datasheets for every item, P&IDs issued for HAZOP, the control philosophy and the relief load summary. Detailed engineering turns that into something that can be bought and built: piping layouts and isometrics, mechanical and instrument datasheets for purchase, vendor document review, cable and loop drawings, and P&IDs revised to as-built.</p>
+  <p>Basic engineering fixes what the plant is: the process design basis, PFDs, heat and material balance, process datasheets for every item, P&amp;IDs issued for HAZOP, the control philosophy and the relief load summary. Detailed engineering turns that into something that can be bought and built: piping layouts and isometrics, mechanical and instrument datasheets for purchase, vendor document review, cable and loop drawings, and P&amp;IDs revised to as-built.</p>
   <p>Between them sits FEED (front-end engineering design), which in many projects is the same as basic engineering with enough cost detail to sanction the project. A good answer names the deliverables and who uses them next: the H&amp;MB feeds the datasheets, the datasheets feed the purchase requisitions, the P&amp;IDs feed piping layout and the instrument index.</p>
 
   <h3>Walk me through the documents a process engineer produces.</h3>
@@ -132,28 +132,28 @@ last_modified_at: 2026-12-01
 
   <h2 id="line-sizing">Line sizing and hydraulics</h2>
   <h3>What velocity and pressure drop do you use?</h3>
-  <p>There is no single number; the project's line sizing criteria set both a velocity range and a pressure drop per 100 m. Typical figures are 0.6 to 1.2 m/s for pump suction, 1.5 to 3 m/s for pump discharge, and 15 to 30 m/s for low-pressure steam. Gas and vapour lines are usually sized on pressure drop per 100 m. Solvents that can build static charge are also limited by velocity, and two-phase lines by erosional velocity and flow regime.</p>
+  <p>There is no single number; the project’s line sizing criteria set both a velocity range and a pressure drop per 100 m. Typical figures are 0.6 to 1.5 m/s for pump suction, 1.5 to 3 m/s for pump discharge, and 15 to 35 m/s for steam. Gas and vapour lines are usually sized on pressure drop per 100 m. Solvents that can build static charge are also limited by velocity, and two-phase lines by erosional velocity and flow regime.</p>
   <div class="art-table-wrap"><table class="art-table">
     <thead><tr><th>Service</th><th>Typical velocity</th><th>Typical pressure drop</th></tr></thead>
     <tbody>
-      <tr><td>Pump suction</td><td>0.6 to 1.2 m/s</td><td>0.05 to 0.2 bar per 100 m</td></tr>
+      <tr><td>Pump suction</td><td>0.6 to 1.5 m/s</td><td>0.05 to 0.2 bar per 100 m</td></tr>
       <tr><td>Pump discharge</td><td>1.5 to 3 m/s</td><td>0.3 to 0.9 bar per 100 m</td></tr>
       <tr><td>Gravity drain</td><td>Self-venting flow (Froude number below about 0.3)</td><td>Set by available head</td></tr>
-      <tr><td>Low-pressure steam</td><td>15 to 30 m/s</td><td>Checked against the end-user pressure</td></tr>
-      <tr><td>Gas, process</td><td>Below about 20 m/s, with a ρv² limit</td><td>0.05 to 0.5 bar per 100 m, rising with pressure</td></tr>
-      <tr><td>Flammable solvent, low conductivity</td><td>1 m/s while the fill pipe outlet is uncovered, about 7 m/s afterwards</td><td>-</td></tr>
+      <tr><td>Steam</td><td>15 to 35 m/s, the low end for low-pressure steam</td><td>Checked against the end-user pressure</td></tr>
+      <tr><td>Gas, process</td><td>10 to 30 m/s, with a ρv² limit</td><td>0.05 to 0.5 bar per 100 m, rising with pressure</td></tr>
+      <tr><td>Flammable solvent, low conductivity</td><td>1 m/s until the fill pipe outlet is submerged, then the v·d limit of IEC TS 60079-32-1, never above 7 m/s; 1 m/s throughout if free water or a second phase is present</td><td>-</td></tr>
     </tbody>
   </table></div>
   <p>These are starting figures. Every project has its own criteria document, and the answer an interviewer wants is “I size to the project criteria and check against the hydraulics”. The <a href="{{ '/articles/line-sizing-and-pressure-drop/' | relative_url }}">line sizing and pressure drop article</a> covers the method in full.</p>
 
   <h3>Size a pump suction line for 50 m³/h of water.</h3>
-  <p>Try 3 inch schedule 40 (internal diameter 77.9 mm): velocity 2.9 m/s and, by Darcy and Colebrook with commercial steel roughness, about 1.0 bar per 100 m. Far too high for suction. Four inch (102.3 mm) gives 1.7 m/s and 0.26 bar per 100 m, which is acceptable for a discharge line but still on the high side for suction. Six inch (154.1 mm) gives 0.74 m/s and 0.03 bar per 100 m. Choose 6 inch for the suction, 4 inch for the discharge, then check NPSH available with the real suction layout. Check your own numbers with the <a href="{{ '/calculators/line-sizing/' | relative_url }}">line sizing</a> and <a href="{{ '/calculators/pipe-pressure-drop/' | relative_url }}">pipe pressure drop</a> calculators.</p>
+  <p>Try 3 inch schedule 40 (internal diameter 77.9 mm): velocity 2.9 m/s and, by Darcy and Colebrook with commercial steel roughness, about 1.0 bar per 100 m. Far too high for suction. Four inch (102.3 mm) gives 1.7 m/s and 0.26 bar per 100 m, which is acceptable for a discharge line but too fast for suction. Six inch (154.1 mm) gives 0.74 m/s and 0.03 bar per 100 m. Choose 6 inch for the suction, 4 inch for the discharge, then check NPSH available with the real suction layout. Check your own numbers with the <a href="{{ '/design-tools/line-sizing/' | relative_url }}">line sizing tool</a> and <a href="{{ '/calculators/pipe-pressure-drop/' | relative_url }}">pipe pressure drop</a> calculators.</p>
 
   <h3>How do you size a two-phase line?</h3>
   <p>First find the flow regime on a flow map such as Baker or Taitel–Dukler: slug flow in a line going into a separator or up a riser causes vibration and level swings, so a size or routing that gives annular or stratified flow is preferred. Then check the erosional velocity. API RP 14E gives V<sub>e</sub> = C / √ρ<sub>m</sub> in US units; in SI that is about 1.22 C / √ρ<sub>m</sub> with ρ<sub>m</sub> in kg/m³. With C = 100 and a mixture density of 50 kg/m³, the limit is about 17 m/s. Pressure drop uses a homogeneous or a separated-flow method (Lockhart–Martinelli, Beggs–Brill) depending on the regime.</p>
 
   <h3>When is control valve pressure drop part of line sizing?</h3>
-  <p>Always for a pumped system. A control valve needs enough pressure drop to control: a common rule is at least a third of the dynamic system loss at design flow, or about 0.7 bar, whichever is larger. Size the valve to be about 60 to 70 % open at normal flow and not more than about 80 to 90 % at maximum. The pump head is then suction pressure to discharge destination, plus line and equipment losses, plus the valve allowance. See the <a href="{{ '/calculators/control-valve-sizing/' | relative_url }}">control valve sizing calculator</a>.</p>
+  <p>Always for a pumped system. A control valve needs enough pressure drop to control: a common rule is at least a third of the dynamic system loss at design flow, or about 0.7 bar, whichever is larger. Size the valve to be about 60 to 70 % open at normal flow and not more than about 80 to 90 % at maximum. The pump differential head is then the destination pressure minus the source pressure, plus the static head difference, plus line and equipment losses, plus the control valve allowance. See the <a href="{{ '/calculators/control-valve-sizing/' | relative_url }}">control valve sizing calculator</a>.</p>
 
   <h2 id="relief">Relief systems</h2>
   <h3>How do you decide the governing case for a relief valve?</h3>
@@ -161,14 +161,14 @@ last_modified_at: 2026-12-01
   <p>API 521 is the reference for the causes and the loads; API 520 Part I for sizing; API 520 Part II for installation. Be ready to say why you ruled a case out: “the upstream pump’s shut-off head is below the design pressure, so blocked outlet is not a relief case” is the kind of sentence the panel wants.</p>
 
   <h3>What are set pressure, overpressure and accumulation?</h3>
-  <p>The valve is normally set at the vessel’s MAWP or design pressure. Accumulation is the rise above MAWP while the valve relieves. For ASME Section VIII Division 1 vessels: 10 % with one valve, 16 % with several valves, 21 % for fire. Overpressure is the rise above set pressure, the same as accumulation when the set pressure equals MAWP. Blowdown is how far the pressure must fall before the valve reseats, typically 7 to 10 % for process valves.</p>
+  <p>The valve is normally set at the vessel’s MAWP or design pressure. Accumulation is the rise above MAWP while the valve relieves. For ASME Section VIII Division 1 vessels: 10 % with one valve, 16 % with several valves (or 0.21 bar and 0.28 bar, whichever is greater, for low-pressure vessels), and 21 % for fire. Overpressure is the rise above set pressure, the same as accumulation when the set pressure equals MAWP. Blowdown is how far the pressure must fall before the valve reseats, typically 7 to 10 % for process valves.</p>
 
   <h3>Work out the fire case for a vertical solvent vessel.</h3>
-  <p>A vertical vessel, 2.0 m diameter, with a 2:1 ellipsoidal bottom head, bottom tangent 1 m above grade, normal high liquid level 3 m above the tangent, containing toluene. The whole wetted surface is within 7.6 m of grade, so it all counts: shell π × 2.0 × 3.0 = 18.8 m² plus bottom head about 1.084 × 2.0² = 4.3 m², total 23.2 m². With adequate drainage and fire-fighting, API 521 gives Q = 43 200 F A<sup>0.82</sup> in W, with F = 1 for a bare vessel: Q = 569 000 W, about 489 000 kcal/h. Divided by a latent heat of about 360 kJ/kg (86 kcal/kg) at relieving conditions, the relief rate is about 5 700 kg/h of vapour. Without adequate drainage the constant is 70 900 instead of 43 200. Insulation that survives a fire lowers F. The <a href="{{ '/articles/relief-valve-sizing/' | relative_url }}">relief valve sizing article</a> and the <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">relief valve calculator</a> take it on to orifice area.</p>
+  <p>A vertical vessel, 2.0 m diameter, with a 2:1 ellipsoidal bottom head, bottom tangent 1 m above grade, normal high liquid level 3 m above the tangent, containing toluene. The whole wetted surface is within 7.6 m of grade, so it all counts: shell π × 2.0 × 3.0 = 18.8 m² plus bottom head about 1.084 × 2.0² = 4.3 m², total 23.2 m². With adequate drainage and fire-fighting, API 521 gives Q = 43 200 F A<sup>0.82</sup> in W, with F = 1 for a bare vessel: Q = 569 000 W, about 489 000 kcal/h. Divided by toluene’s latent heat at its normal boiling point, about 360 kJ/kg (86 kcal/kg), that is roughly 5 700 kg/h of vapour. At the real relieving pressure the latent heat is lower (about 330 kJ/kg at a few bar), so the rate is about 10 % higher: always use the value at relieving conditions. Without adequate drainage the constant is 70 900 instead of 43 200. Insulation that survives a fire lowers F. The <a href="{{ '/articles/relief-valve-sizing/' | relative_url }}">relief valve sizing article</a> and the <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">relief valve calculator</a> take it on to orifice area.</p>
 
   <h3>What limits apply to the inlet and outlet piping?</h3>
   <ul>
-    <li><b>Inlet loss</b>: non-recoverable pressure loss from the vessel to the valve no more than 3 % of set pressure (API 520 Part II), or the valve chatters. Above that you need an engineering analysis or a remote-sensed pilot valve.</li>
+    <li><b>Inlet loss</b>: non-recoverable pressure loss from the vessel to the valve no more than 3 % of set pressure (API 520 Part II), to keep the valve from chattering. Above that you need an engineering analysis or a remote-sensed pilot valve.</li>
     <li><b>Built-up back pressure</b>: about 10 % of set pressure for a conventional valve at 10 % overpressure. Above that, a balanced bellows valve (with the capacity correction from the maker’s curve) or a pilot-operated valve.</li>
     <li><b>Superimposed back pressure</b>: if it varies, a conventional valve’s set pressure shifts with it, so use balanced bellows or pilot.</li>
     <li><b>Outlet and flare header velocity</b>: many projects limit the tailpipe to about Mach 0.7 and the header to about Mach 0.5, and check ρv² for noise and vibration.</li>
@@ -188,7 +188,7 @@ last_modified_at: 2026-12-01
   <ul>
     <li><b>Cascade</b>: the output of a slow master controller is the set point of a fast slave. Reactor temperature (master) sets the jacket temperature (slave); a column tray temperature sets the steam flow. The slave must be at least three to five times faster than the master.</li>
     <li><b>Ratio</b>: one flow follows another in a fixed ratio, such as reagent to feed, or fuel to air with a lead-lag so that air leads on load increase and lags on decrease.</li>
-    <li><b>Split range</b>: one output drives two valves over different parts of its range, such as 0 to 50 % for cooling and 50 to 100 % for heating, with a small dead band.</li>
+    <li><b>Split range</b>: one output drives two valves over different parts of its range: as the output rises from 0 to 50 % the cooling valve closes, and from 50 to 100 % the heating valve opens, with a small dead band at the changeover.</li>
     <li><b>Override</b>: two or more controllers feed a selector and the one that asks for less (or more) wins. A pump’s flow controller and a low-level controller on its suction drum both write to a low selector on one valve, so the level takes over before the pump runs dry.</li>
   </ul>
 
@@ -196,26 +196,26 @@ last_modified_at: 2026-12-01
   <p>Ask what is safe when air or signal is lost. Cooling water to an exothermic reactor fails open; steam to the same jacket fails closed; feed to a reactor fails closed; a compressor anti-surge valve fails open; the fuel gas valve to a heater fails closed. Then check the combined effect: if every valve goes to its fail position at once, is the plant still safe? The <a href="{{ '/articles/batch-logic-sequences-interlocks/' | relative_url }}">batch logic and interlocks article</a> goes through this for batch plants.</p>
 
   <h3>What is the difference between an alarm, a trip and a SIF?</h3>
-  <p>An alarm asks the operator to act. A trip acts automatically, usually from the control system for equipment protection. A safety instrumented function is a trip that reduces a hazard identified in HAZOP or LOPA, has a required SIL, and is built in a separate safety system with its own sensor and final element, proof-tested at a set interval under IEC 61511. Do not put a SIF and the control loop it backs up on the same transmitter.</p>
+  <p>An alarm asks the operator to act. A trip acts automatically, usually from the control system for equipment protection. A safety instrumented function is a trip that reduces a hazard identified in HAZOP or LOPA, has a required SIL, and is implemented in the safety system, independent of the control loop whose failure it protects against, with its own logic solver and sensor, and is proof-tested at a set interval under IEC 61511. A final element can be shared (a control valve with a dedicated safety solenoid, for example) only where the independence analysis allows. Never put a SIF and the control loop it backs up on the same transmitter.</p>
 
   <h2 id="equipment">Equipment specifications</h2>
   <h3>How do you set design pressure and design temperature?</h3>
   <p>From the maximum operating condition plus a margin set in the project design basis. A common rule is design pressure the greater of maximum operating plus 10 % and maximum operating plus about 1.7 bar, and design temperature maximum operating plus 15 to 30 &deg;C. Check the cases the margin does not cover: pump shut-off head, the upstream relief set pressure, steam-out (full vacuum at the steam-out temperature), and cold start-up or depressurisation for the minimum design metal temperature.</p>
 
   <h3>What do you put on a centrifugal pump datasheet?</h3>
-  <p>Fluid and its properties at pumping temperature (density, viscosity, vapour pressure), normal and rated flow (rated usually 110 to 120 % of normal), suction and discharge pressure, differential head, NPSH available with a margin, design pressure and temperature, materials, seal type and flushing plan, driver, and the applicable standard (API 610 for refinery and heavy service, ISO 5199 or ISO 2858 for chemical duty). The rated point should sit in the preferred operating region, ideally 80 to 110 % of the best efficiency flow, and suction pressure plus shut-off head must not exceed the discharge system’s design pressure. Typical project NPSH margin: NPSH available at least NPSH required plus about 1 m, or a ratio of 1.1 to 1.3; Hydraulic Institute guidance asks for more for some services. Use the <a href="{{ '/calculators/npsh-calculator/' | relative_url }}">NPSH calculator</a>.</p>
+  <p>Fluid and its properties at pumping temperature (density, viscosity, vapour pressure), normal and rated flow (rated usually 110 to 120 % of normal), suction and discharge pressure, differential head, NPSH available with a margin, design pressure and temperature, materials, seal type and flushing plan, driver, and the applicable standard (API 610 for refinery and heavy service, ISO 5199 or ISO 2858 for chemical duty). The rated point should sit in the preferred operating region, ideally 80 to 110 % of the best efficiency flow, and the maximum suction pressure plus the shut-off differential pressure at maximum density must not exceed the discharge system’s design pressure (many specifications use the largest impeller and add the head tolerance). Typical project NPSH margin: NPSH available at least NPSH required plus about 1 m, or a ratio of 1.1 to 1.3; Hydraulic Institute guidance asks for more for some services. Use the <a href="{{ '/calculators/npsh-calculator/' | relative_url }}">NPSH calculator</a>.</p>
 
   <h3>What do you fix on a shell-and-tube exchanger datasheet?</h3>
-  <p>Duty with margin, fluid allocation (the fouling, corrosive or high-pressure fluid usually goes tube side; a viscous fluid often goes shell side, where the baffles give turbulence at a lower Reynolds number), TEMA type (BEM, AES, AEU), fouling factors, allowable pressure drop on each side, design conditions, and tube size and length. Explain why you chose a floating head over U-tubes: mechanical cleaning on both sides, or a large temperature difference between shell and tubes. The <a href="{{ '/articles/heat-exchanger-design-basics/' | relative_url }}">heat exchanger design article</a> has a worked example.</p>
+  <p>Duty with margin, fluid allocation (the fouling, corrosive or high-pressure fluid usually goes tube side; a viscous fluid often goes shell side, where the baffles give turbulence at a lower Reynolds number), TEMA type (BEM, AES, AEU), fouling factors, allowable pressure drop on each side, design conditions, and tube size and length. Explain why you chose a floating head over a fixed tubesheet (a large shell–tube temperature difference, or a shell side that must be cleaned) or over U-tubes (mechanical cleaning inside the tubes, replacing single tubes). The <a href="{{ '/articles/heat-exchanger-design-basics/' | relative_url }}">heat exchanger design article</a> has a worked example.</p>
 
   <h3>How do you size a vessel or a storage tank?</h3>
-  <p>A process vessel by residence time between levels (low-low to high-high), plus disengagement space for gas, plus the head for the pump’s NPSH. A separator by the settling velocity of the droplets. A tank by the working volume plus dead stock and outage, built to API 650 (up to about 17 kPa(g)) or API 620 (up to about 103 kPa(g)), with venting to API 2000 for pumping in and out and thermal breathing. See the <a href="{{ '/calculators/tank-vent-sizing/' | relative_url }}">tank vent sizing calculator</a>.</p>
+  <p>A process vessel by residence time between levels (low-low to high-high), plus disengagement space for gas, and the vessel’s elevation is set for the pump’s NPSH. A separator by the settling velocity of the droplets. A tank by the working volume plus dead stock and outage, built to API 650 (up to about 17 kPa(g)) or API 620 (up to about 103 kPa(g)), with venting to API 2000 for pumping in and out and thermal breathing. See the <a href="{{ '/calculators/tank-vent-sizing/' | relative_url }}">tank vent sizing calculator</a>.</p>
 
   <h2 id="layout">Piping layout input</h2>
   <h3>What does process tell the layout engineer?</h3>
   <ul>
     <li>Lines that must slope or have no pockets: gravity flow, two-phase lines into separators, relief lines draining back to the knock-out drum, condensate.</li>
-    <li>Pump suction: short, straight, rising to the pump for vapour-free flow; at least five to ten diameters of straight pipe before the suction flange, with reducers eccentric, flat side up.</li>
+    <li>Pump suction: short and simple, with no high points. With flooded suction, slope down towards the pump so vapour vents back to the vessel; with suction lift, rise continuously to the pump. Typically at least five diameters of straight pipe before the suction flange, more for double-suction pumps, where an elbow must not lie in the plane of the shaft. Reducers eccentric, flat side up.</li>
     <li>Relief valves: close to the protected vessel to keep inlet loss under 3 %, outlet free-draining to the header; no pockets.</li>
     <li>Elevations: a vessel high enough for the pump’s NPSH; a thermosyphon reboiler with the right head; a barometric leg on a vacuum condenser.</li>
     <li>Control valve stations, flow meter straight runs (for orifice plates, ISO 5167 tables), sample points and drains where operators can reach them.</li>
@@ -257,16 +257,16 @@ last_modified_at: 2026-12-01
   <div id="pdq"><noscript><p>The self-test needs JavaScript.</p></noscript></div>
 
   <h2 id="faq">Questions people ask</h2>
-  <h3>What is the difference between basic engineering and detailed engineering?</h3>
-  <p>Basic engineering fixes what the plant is: the process design basis, PFDs, heat and material balance, process datasheets for every item, P&IDs issued for HAZOP, the control philosophy and the relief load summary. Detailed engineering turns that into something that can be bought and built: piping layouts and isometrics, mechanical and instrument datasheets for purchase, vendor document review, cable and loop drawings, and P&IDs revised to as-built.</p>
-  <h3>What velocity should I use for line sizing?</h3>
-  <p>There is no single number; the project's line sizing criteria set both a velocity range and a pressure drop per 100 m. Typical figures are 0.6 to 1.2 m/s for pump suction, 1.5 to 3 m/s for pump discharge, and 15 to 30 m/s for low-pressure steam. Gas and vapour lines are usually sized on pressure drop per 100 m. Solvents that can build static charge are also limited by velocity, and two-phase lines by erosional velocity and flow regime.</p>
-  <h3>How do you decide the governing case for a relief valve?</h3>
-  <p>List every credible overpressure cause for the protected system: blocked outlet, control valve failure, external fire, cooling or reflux failure, power failure, tube rupture, check valve leakage, thermal expansion, runaway reaction. Calculate the relief load for each, discard those that cannot occur or are covered by design pressure. The case with the largest required orifice area, not always the largest flow, governs, and the valve is sized for it.</p>
-  <h3>What goes into a control philosophy document?</h3>
-  <p>A description of how the plant is meant to run: operating modes, the purpose and type of every control loop (simple, cascade, ratio, split range, override), set points and ranges, alarms and trips with their actions, the fail position of each valve, start-up and shutdown steps, and which functions are in the basic control system and which in the safety system.</p>
-  <h3>Which standards should a process design engineer know?</h3>
-  <p>At minimum: API 520 and 521 for relief and flare systems, API 526 for valve sizes and orifice letters, API 2000 for tank venting, API 650 and 620 for tanks, API 610 for centrifugal pumps, TEMA for shell-and-tube exchangers, ASME Section VIII for pressure vessels, ASME B31.3 for process piping, ASME B16.5 for flanges, ISA 5.1 for P&ID symbols, ISO 5167 for orifice flow meters and IEC 61511 for safety instrumented systems.</p>
+  <h3>Is basic engineering the same as FEED?</h3>
+  <p>Often, but not always. FEED is basic engineering carried far enough to give a cost estimate good enough to sanction the project and to tender the EPC contract. Some companies keep “basic engineering” for the licensor’s process package alone and use FEED for the wider package that adds plot plans, equipment lists and the estimate.</p>
+  <h3>What is the quickest check of a line size in an interview?</h3>
+  <p>Velocity from flow and internal diameter, v = Q / (π D²/4), compared with the project range for that service. For 50 m³/h of water in 6 inch schedule 40 that is 0.74 m/s. Pressure drop per 100 m needs a friction factor, but a velocity check catches most wrong sizes.</p>
+  <h3>Is the largest relief flow always the governing case?</h3>
+  <p>No. The governing case is the one that needs the largest orifice area. A smaller flow of light vapour at high temperature, or a two-phase case, can need more area than a larger flow of heavy vapour.</p>
+  <h3>Who writes the control philosophy, process or instrumentation?</h3>
+  <p>Process writes it, because it describes how the plant must behave. Instrumentation turns it into loop drawings, the control system configuration and, with the safety team, the safety requirements specification. Operations should review it before the HAZOP.</p>
+  <h3>How many codes should I quote in an interview?</h3>
+  <p>Name the right code for each topic and know the handful of numbers used every day: 3 % inlet loss, 10 % built-up back pressure, 10, 16 and 21 % accumulation, and the 1.3 and 1.5 hydrotest factors. Nobody expects clause numbers; they do expect you to know which document to open.</p>
 
   <h2>Sources and further reading</h2>
   <ul class="art-sources">
