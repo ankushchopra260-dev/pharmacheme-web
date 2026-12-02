@@ -1,0 +1,208 @@
+---
+layout: default
+title: "Storage Tank Design for Process Engineers: Sizing to API 650"
+seo_title: "Storage Tank Design for Process Engineers | PharmaChemE"
+description: "How a process engineer sizes a storage tank: type, levels, capacity, nozzles, venting and the data sheet, then the API 650 shell, roof and wind checks."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: Storage Tank Design for Process Engineers
+    url: /articles/storage-tank-design-process-engineers/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Storage Tank Design for Process Engineers: Sizing to API 650",
+        "description": "How a process engineer sizes a storage tank: type, levels, capacity, nozzles, venting and the data sheet, then the API 650 shell, roof and wind checks.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between nominal and working capacity of a tank?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nominal capacity is the geometric volume of the shell, π/4 × D² × H. Working capacity is what you can actually use: the volume between the low liquid level, below which the pump would draw vapour or sediment, and the high liquid level, above which there must be time to stop filling before an overflow. Working capacity is typically 80 to 90 % of nominal."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you choose the diameter and height of a storage tank?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start from the working capacity, then pick the height. Taller tanks need a smaller plot and less bottom and roof plate, but a thicker shell and higher ground bearing pressure; the soil often limits the height to about 12 to 20 m for large tanks. Small tanks are usually close to equal height and diameter. Check that the result fits the plot, the dyke volume and the standard plate widths."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a storage tank need a hydrotest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. API 650 tanks are filled with water to the design liquid level (or the top angle for some designs) after construction, which tests the shell and bottom welds and preloads the foundation. Settlement is measured as it fills. The water test is often the governing case for thickness when the product is lighter than water."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should a storage tank be anchored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When the unanchored checks of API 650 5.11 fail under wind, when the design internal pressure lifts the shell (often the case for small tanks with a few kPa of blanket pressure), or when seismic loads in Annex E need it. Anchor bolts and chairs are then designed to 5.12."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is API 650 Annex J?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The annex for shop-assembled tanks up to 6 m diameter that are built in a workshop and shipped whole. It sets its own minimum thicknesses and simplifies the design. Many small pharma and chemical plant tanks fall under it, or under API 620 if they need more pressure."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-02
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Storage Tank Design for Process Engineers</h1>
+  <p class="article-meta">Equipment Design &middot; Storage &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">A storage tank is designed twice. First the process engineer decides what it must hold and how it will be filled, emptied, vented and protected; that goes on the process data sheet. Then the mechanical designer turns it into plates to API 650. This article covers the first job in full and walks through the second far enough that you can check a vendor’s design, using a solvent tank as the example throughout.</p>
+
+  <div class="art-note"><b>Work along with the tool</b><p>The <a href="{{ '/design-tools/storage-tank-design/' | relative_url }}">storage tank design tool</a> does the API 650 checks in this article in your browser: shell courses, bottom and annular plates, roof, wind girders, overturning, weights and a plate list, with a 3D model. The example below is its “Solvent tank, 12 m” starting point.</p></div>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#types">Choosing the type of tank</a><span>Basics</span></li>
+    <li><a href="#sizing">Capacity, levels and dimensions</a><span>Working level</span></li>
+    <li><a href="#datasheet">The process data sheet</a><span>Working level</span></li>
+    <li><a href="#nozzles">Nozzles and fittings</a><span>Working level</span></li>
+    <li><a href="#venting">Venting, blanketing and overpressure</a><span>Working level</span></li>
+    <li><a href="#mechanical">The API 650 design, step by step</a><span>Going deeper</span></li>
+    <li><a href="#build">Foundation, testing and inspection</a><span>Going deeper</span></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="types">Choosing the type of tank</h2>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Type</th><th>Typical use</th><th>Points to watch</th></tr></thead>
+    <tbody>
+      <tr><td>Fixed cone roof, supported</td><td>Water, low-volatility liquids, most tanks above about 15 m diameter</td><td>Columns inside the tank; vapour losses on every fill</td></tr>
+      <tr><td>Fixed cone roof, self-supporting</td><td>Smaller tanks, solvents under nitrogen</td><td>No internal columns; roof plate thickens quickly with diameter</td></tr>
+      <tr><td>Self-supporting dome roof</td><td>Medium tanks with some internal pressure</td><td>More expensive to form; stronger than a cone</td></tr>
+      <tr><td>Internal floating roof</td><td>Volatile products where rain must be kept out</td><td>Floating deck under a fixed roof; seals need inspection</td></tr>
+      <tr><td>External floating roof</td><td>Large tanks of crude oil and volatile products</td><td>Open top needs a wind girder; roof drains; rim seal fires</td></tr>
+      <tr><td>Low-pressure tank (API 620)</td><td>Above about 18 kPa internal pressure, refrigerated storage</td><td>Different code, heavier construction</td></tr>
+      <tr><td>Shop-built tank (API 650 Annex J)</td><td>Up to 6 m diameter, built in a workshop and shipped whole</td><td>Simpler rules; road transport limits the size</td></tr>
+    </tbody>
+  </table></div>
+  <p>The vapour pressure of the product is usually the deciding factor. Volatile liquids in large tanks go under a floating roof to cut vapour losses, and many countries make that a legal requirement above a set vapour pressure and tank size. In pharma and fine chemicals, solvent tanks are usually small fixed-roof tanks under nitrogen, often in stainless steel (Annex S), with vapour returned or treated; see the <a href="{{ '/articles/storage-tank-breathing-losses/' | relative_url }}">solvent storage tanks article</a> for the losses.</p>
+
+  <h2 id="sizing">Capacity, levels and dimensions</h2>
+  <p>Start from how much must be stored: so many days of consumption, a full road tanker plus what is already in the tank, or one campaign’s solvent. Then set the levels, from the bottom up:</p>
+  <ul>
+    <li><b>Low-low level</b>: the pump trips, so it never draws vapour or sediment. It sits above the outlet nozzle by enough to stop a vortex, typically a few hundred millimetres.</li>
+    <li><b>Low level</b>: the alarm; the working volume starts here.</li>
+    <li><b>High level</b>: the alarm; the working volume ends here.</li>
+    <li><b>High-high level</b>: an independent switch stops filling. Leave enough volume between high-high and the overflow or design level for the operator or the trip to act at the maximum filling rate, commonly 10 to 15 minutes.</li>
+    <li><b>Design liquid level</b>: the level used for the shell design and the hydrotest, at or below the overflow.</li>
+  </ul>
+  <p><b>Example.</b> Toluene, about 1 150 m³ working capacity, filled from road tankers at 60 m³/h. Choose 12 m diameter and 12 m shell height; the cross-section is π/4 × 12² = 113.1 m². With the low liquid level at 0.6 m and the design liquid level at 11 m, the working capacity is 113.1 × (11 − 0.6) = 1 176 m³, against a nominal capacity of 1 357 m³. A high-high level 0.3 m below the design level holds 34 m³, which is 34 minutes at the filling rate.</p>
+  <p>For the height-to-diameter ratio, a taller tank uses less bottom and roof plate and less plot area but needs a thicker shell and stronger ground. Large tanks are usually 12 to 20 m high, set by the soil; small tanks are close to square. Use plate widths of 2.4 or 2.5 m so that the shell height is a whole number of courses.</p>
+
+  <h2 id="datasheet">The process data sheet</h2>
+  <p>This is what the mechanical designer needs from you. Missing items turn into assumptions, and assumptions in tank design are usually conservative and expensive.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Item</th><th>Example (toluene tank)</th></tr></thead>
+    <tbody>
+      <tr><td>Product, specific gravity at the lowest storage temperature</td><td>Toluene, 0.87; design the shell for G = 0.87 and check the water test</td></tr>
+      <tr><td>Diameter, shell height, design liquid level, working capacity</td><td>12 m, 12 m, 11 m, 1 176 m³</td></tr>
+      <tr><td>Design pressure and vacuum</td><td>Nitrogen blanket at 0.5 kPa; design 0.75 kPa and 0.25 kPa vacuum</td></tr>
+      <tr><td>Design temperature, minimum design metal temperature</td><td>50 &deg;C, 5 &deg;C (8 &deg;C above the lowest one-day mean ambient)</td></tr>
+      <tr><td>Corrosion allowance: shell, bottom, roof</td><td>1.5, 1.5 and 1 mm</td></tr>
+      <tr><td>Material</td><td>Carbon steel; stainless if product purity needs it</td></tr>
+      <tr><td>Filling and emptying rates</td><td>60 m³/h in, 30 m³/h out, for the vent sizing</td></tr>
+      <tr><td>Site data</td><td>Design wind speed, snow, seismic zone, soil bearing</td></tr>
+      <tr><td>Heating, insulation, coating, earthing</td><td>None, none, internal epoxy, two earthing bosses</td></tr>
+      <tr><td>Nozzle schedule</td><td>See below</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="nozzles">Nozzles and fittings</h2>
+  <ul>
+    <li><b>Inlet</b>: for flammable liquids, a dip pipe to near the bottom, or a bottom inlet, so that the liquid does not free-fall and charge up. Keep the fill velocity at 1 m/s until the pipe outlet is covered.</li>
+    <li><b>Outlet</b>: a little above the bottom, with a vortex breaker; a separate drain at the low point.</li>
+    <li><b>Vents</b>: a pressure and vacuum relief valve (breather valve), an emergency vent or a frangible roof joint, and flame arresters where the vapour can burn.</li>
+    <li><b>Level</b>: a continuous level transmitter (radar is usual) plus an independent high-high switch for overfill protection.</li>
+    <li><b>Others</b>: temperature, sample point, shell and roof manholes, nitrogen supply and blanketing regulator, foam connections for fire fighting on flammable service.</li>
+  </ul>
+
+  <h2 id="venting">Venting, blanketing and overpressure</h2>
+  <p>A fixed-roof tank is a weak pressure vessel: a few kPa of pressure or a fraction of a kPa of vacuum can damage it. The breather valve must pass the out-breathing from filling plus thermal breathing, and the in-breathing from emptying plus a sudden cold rain on a sun-heated roof, before the tank reaches its design pressure or vacuum. The fire case is usually covered by an emergency vent or by a frangible roof-to-shell joint that tears before the shell or bottom fails. Size them with the <a href="{{ '/calculators/tank-vent-sizing/' | relative_url }}">tank vent calculator (API 2000)</a>.</p>
+  <p>Internal pressure also matters to the mechanical design. In the example tank, the unanchored wind check of API 650 5.11.2 passes with no internal pressure and only just passes at 0.75 kPa (1 241 against 1 244 kN·m); at 1 kPa it fails and the tank needs anchors. Small tanks with a few kPa of blanket pressure are often anchored for this reason, not for the wind.</p>
+
+  <h2 id="mechanical">The API 650 design, step by step</h2>
+  <h3>1. Shell</h3>
+  <p>For tanks up to 60 m diameter, the one-foot method designs each course for the liquid head at a point 0.3 m above its bottom edge:</p>
+  <div class="formula-box">t<sub>d</sub> = 4.9 D (H − 0.3) G / S<sub>d</sub> + CA &nbsp;&nbsp;&nbsp; t<sub>t</sub> = 4.9 D (H − 0.3) / S<sub>t</sub><br><small>D in m, H the design liquid level above the bottom of the course in m, t in mm, S<sub>d</sub> and S<sub>t</sub> the allowable product and hydrotest stresses in MPa (Table 5-2a).</small></div>
+  <p>For the example, with A 36 plate (S<sub>d</sub> 160 MPa, S<sub>t</sub> 171 MPa), the bottom course needs t<sub>d</sub> = 4.9 × 12 × 10.7 × 0.87 / 160 + 1.5 = 4.92 mm and t<sub>t</sub> = 4.9 × 12 × 10.7 / 171 = 3.68 mm. Both are below the minimum of 5 mm for a tank under 15 m diameter, so all five courses are 5 mm. On larger tanks the bottom courses are set by the calculation and thin out going up; the 50 m crude tank in the tool goes from 25 mm at the bottom to 8 mm at the top.</p>
+  <h3>2. Bottom and annular plates</h3>
+  <p>Bottom plates must be at least 6 mm after corrosion, so 8 mm with the 1.5 mm allowance (rounded up to a standard plate). Annular plates, a ring of thicker butt-welded plates under the shell, are needed when the bottom course works at more than 160 MPa in product or 171 MPa in the hydrotest. The example’s bottom course reaches 158 MPa in product (on the corroded plate) and 126 MPa in the test, so it does not need them.</p>
+  <h3>3. Roof</h3>
+  <p>A self-supporting cone at 15° needs t = D / (4.8 sin θ) × √(T / 2.2) plus corrosion allowance, where T is the roof design load in kPa. With a 1 kPa live load, 0.25 kPa vacuum and the plate’s own weight, T is about 1.87 kPa and the plate 8.9 mm, so 10 mm with the allowance. API 650 limits a self-supporting roof to 13 mm after corrosion, which is why they stop being practical above about 15 to 18 m diameter. A supported cone roof on rafters needs only 5 mm plus allowance; on the example tank it saves about 4 t of steel, at the cost of rafters and a column inside the tank.</p>
+  <h3>4. Wind</h3>
+  <p>The top of the shell is stiffened by a top angle, 50 × 50 × 6 mm for a 12 m tank. A thin, tall shell may also need intermediate wind girders: API 650 compares the transformed shell height (each course scaled to the thinnest course) with the largest unstiffened height H<sub>1</sub> = 9.47 t √((t/D)³) × (190/V)². For the example at a design wind speed of 160 km/h, H<sub>1</sub> is 18.0 m against a transformed height of 12 m, so no intermediate girder is needed. The overturning check then decides whether the tank must be anchored.</p>
+  <h3>5. Weights and plates</h3>
+  <p>The example tank needs about 34 t of steel: 17.8 t of shell, 7.2 t of bottom and 9.2 t of roof plate, before nozzles, stairs and platforms. The hydrotest fills it with about 1 244 t of water, which is the load the foundation must carry.</p>
+
+  <h2 id="build">Foundation, testing and inspection</h2>
+  <p>Large tanks sit on a compacted earth pad with a concrete ring wall under the shell; small tanks on a concrete slab. The bottom is coned up or down, typically by 1 in 100 to 1 in 120, for drainage. After welding, the bottom is vacuum-box tested, and the tank is filled with water to the design liquid level, with the settlement of the ring wall measured as it fills. In service, tanks are inspected to API 653: external inspections every few years, and internal inspections with bottom thickness scans at intervals set by the corrosion rate.</p>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What is the difference between nominal and working capacity of a tank?</h3>
+  <p>Nominal capacity is the geometric volume of the shell, π/4 × D² × H. Working capacity is what you can actually use: the volume between the low liquid level, below which the pump would draw vapour or sediment, and the high liquid level, above which there must be time to stop filling before an overflow. Working capacity is typically 80 to 90 % of nominal.</p>
+  <h3>How do you choose the diameter and height of a storage tank?</h3>
+  <p>Start from the working capacity, then pick the height. Taller tanks need a smaller plot and less bottom and roof plate, but a thicker shell and higher ground bearing pressure; the soil often limits the height to about 12 to 20 m for large tanks. Small tanks are usually close to equal height and diameter. Check that the result fits the plot, the dyke volume and the standard plate widths.</p>
+  <h3>Does a storage tank need a hydrotest?</h3>
+  <p>Yes. API 650 tanks are filled with water to the design liquid level (or the top angle for some designs) after construction, which tests the shell and bottom welds and preloads the foundation. Settlement is measured as it fills. The water test is often the governing case for thickness when the product is lighter than water.</p>
+  <h3>When should a storage tank be anchored?</h3>
+  <p>When the unanchored checks of API 650 5.11 fail under wind, when the design internal pressure lifts the shell (often the case for small tanks with a few kPa of blanket pressure), or when seismic loads in Annex E need it. Anchor bolts and chairs are then designed to 5.12.</p>
+  <h3>What is API 650 Annex J?</h3>
+  <p>The annex for shop-assembled tanks up to 6 m diameter that are built in a workshop and shipped whole. It sets its own minimum thicknesses and simplifies the design. Many small pharma and chemical plant tanks fall under it, or under API 620 if they need more pressure.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>API Standard 650, <i>Welded Tanks for Oil Storage</i></li>
+    <li>API Standard 2000, <i>Venting Atmospheric and Low-pressure Storage Tanks</i></li>
+    <li>API Standard 653, <i>Tank Inspection, Repair, Alteration, and Reconstruction</i></li>
+    <li>API Standard 620, <i>Design and Construction of Large, Welded, Low-pressure Storage Tanks</i></li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/design-tools/storage-tank-design/' | relative_url }}">Storage tank design tool (API 650)</a>
+    <a href="{{ '/calculators/tank-vent-sizing/' | relative_url }}">Tank vent sizing (API 2000)</a>
+    <a href="{{ '/articles/storage-tank-breathing-losses/' | relative_url }}">Solvent storage tanks and breathing losses</a>
+    <a href="{{ '/articles/static-electricity-solvent-fires/' | relative_url }}">Static electricity and solvent fires</a>
+    <a href="{{ '/articles/process-design-engineer-interview-questions/' | relative_url }}">Process design engineer interview questions</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -1,0 +1,51 @@
+/* Storage tank design tool */
+#tank { color: var(--paper); }
+.tk-pre { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.tk-pre > span { color: var(--muted); font-size: .9rem; margin-right: 4px; }
+.tk-chip { font: 600 .86rem var(--f-sans); color: #B9C8D6; background: var(--bg-deep); border: 1px solid #2C4C6C; border-radius: 16px; padding: 7px 13px; cursor: pointer; min-height: 38px; }
+.tk-chip[aria-pressed="true"] { background: var(--brass); color: var(--bg-deep); border-color: var(--brass); }
+.tk-grid { display: grid; grid-template-columns: minmax(280px, 340px) 1fr; gap: 16px; align-items: start; }
+.tk-in { background: var(--panel); border: 1px solid var(--grid-line); border-radius: 10px; padding: 6px 14px 14px; }
+.tk-in fieldset { border: 0; border-top: 1px solid var(--grid-line); margin: 10px 0 0; padding: 8px 0 0; }
+.tk-in fieldset:first-child { border-top: 0; margin-top: 0; }
+.tk-in legend { font: 700 .95rem var(--f-display); color: var(--brass); padding: 0; margin-bottom: 4px; }
+.tk-f { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; padding: 4px 0; font-size: .86rem; color: #C9D4DE; }
+.tk-f small { color: var(--muted); }
+.tk-f input, .tk-f select { font: 500 .9rem var(--f-sans); color: var(--paper); background: var(--bg-deep); border: 1px solid #2C4C6C; border-radius: 6px; padding: 7px 8px; min-height: 38px; width: 100%; box-sizing: border-box; }
+.tk-f:has(select) { grid-template-columns: 1fr; }
+.tk-err { color: #FFB38A; font-size: .9rem; }
+.tk-out { min-width: 0; }
+.tk-3d { position: relative; background: radial-gradient(ellipse at 50% 30%, #1d3247 0%, #0e1a26 75%); border: 1px solid var(--grid-line); border-radius: 10px; overflow: hidden; }
+.tk-3d canvas { display: block; width: 100%; height: 360px; touch-action: none; cursor: grab; }
+.tk-3d canvas:active { cursor: grabbing; }
+.tk-leg { position: absolute; left: 10px; top: 8px; font-size: .78rem; color: #C9D4DE; background: rgba(11,23,36,.7); padding: 4px 8px; border-radius: 6px; max-width: calc(100% - 20px); }
+.tk-leg span { color: var(--muted); margin-right: 6px; }
+.tk-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 3px 0 6px; vertical-align: -1px; }
+.tk-3dh { position: absolute; right: 10px; bottom: 6px; margin: 0; font-size: .75rem; color: var(--muted); }
+.tk-sum dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 12px 0 6px; }
+.tk-sum dl div { background: var(--panel); border: 1px solid var(--grid-line); border-radius: 8px; padding: 8px 12px; }
+.tk-sum dt { font-size: .78rem; color: var(--muted); }
+.tk-sum dd { margin: 2px 0 0; font: 700 1.05rem var(--f-sans); color: var(--paper); font-variant-numeric: tabular-nums; }
+.tk-warn { margin: 8px 0; padding: 10px 14px 10px 30px; border: 1px solid #7A4A2C; border-radius: 8px; background: rgba(183,64,47,.12); color: #FFD2B8; font-size: .9rem; }
+.tk-ok { color: #7FD1AE; font-size: .9rem; margin: 6px 0; }
+.tk-tabs { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--grid-line); margin-top: 12px; }
+.tk-tabs button { font: 600 .9rem var(--f-sans); color: #B9C8D6; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px; padding: 9px 12px; cursor: pointer; min-height: 44px; }
+.tk-tabs button[aria-selected="true"] { color: var(--paper); border-bottom-color: var(--brass); }
+#tank button:focus-visible, #tank input:focus-visible, #tank select:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.tk-panel { padding: 8px 2px; font-size: .92rem; line-height: 1.55; color: #DCE3EA; }
+.tk-panel h3 { font: 700 1rem var(--f-display); color: var(--paper); margin: 14px 0 4px; }
+.tk-h { color: #9FB2C4; font-size: .86rem; line-height: 1.5; }
+.tk-scroll { overflow-x: auto; }
+.tk-t { border-collapse: collapse; width: 100%; font-size: .88rem; }
+.tk-t th { text-align: left; font: 600 .8rem var(--f-sans); color: #9FB2C4; padding: 6px 8px; border-bottom: 1px solid #2C4C6C; vertical-align: bottom; }
+.tk-t td { padding: 5px 8px; border-bottom: 1px solid var(--grid-line); font-variant-numeric: tabular-nums; }
+.tk-tot td { font-weight: 700; }
+.tk-bad { color: #FF9A6B; }
+.tk-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+@media (max-width: 860px) { .tk-grid { grid-template-columns: 1fr; } .tk-3d canvas { height: 300px; } }
+@media print {
+  .tk-pre, .tk-act, .tk-tabs, .tk-3dh, header, footer, nav { display: none !important; }
+  #tank, .tk-panel, .tk-t td, .tk-t th, .tk-h, .tk-sum dd, .tk-sum dt, .tk-in legend, .tk-f { color: #000 !important; }
+  .tk-in, .tk-sum dl div, .tk-3d { background: #fff !important; border-color: #999 !important; }
+  .tk-f input, .tk-f select { color: #000 !important; background: #fff !important; }
+}

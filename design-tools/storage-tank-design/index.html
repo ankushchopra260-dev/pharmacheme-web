@@ -1,0 +1,120 @@
+---
+layout: default
+title: "Storage Tank Design Calculator (API 650)"
+seo_title: "Storage Tank Design Calculator, API 650 | PharmaChemE"
+description: "Free API 650 storage tank design: shell courses by the one-foot method, bottom and annular plates, roof, wind girders, overturning, weights and 3D."
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Storage Tank Design (API 650)",
+        "description": "Free API 650 storage tank design: shell courses by the one-foot method, bottom and annular plates, roof, wind girders, overturning, weights and 3D.",
+        "url": "https://www.pharmacheme.in/design-tools/storage-tank-design/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate storage tank shell thickness to API 650?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With the one-foot method for tanks up to 60 m diameter: each course is designed for the liquid head at a point 0.3 m above its bottom edge. The design thickness is 4.9 D (H − 0.3) G / Sd plus corrosion allowance, the hydrotest thickness 4.9 D (H − 0.3) / St, and the plate is the larger of the two, but not less than the minimum for the diameter: 5 mm below 15 m, 6 mm to 36 m, 8 mm to 60 m and 10 mm above."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does an API 650 tank need annular bottom plates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When the bottom shell course has a product design stress above 160 MPa or a hydrostatic test stress above 171 MPa. The annular plate thickness then comes from Table 5-1a, based on the first course thickness and stress, and the ring must extend at least 600 mm inside the shell."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a supported and a self-supporting cone roof?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A supported cone roof sits on rafters, and on larger tanks on columns, so the roof plate can stay at the 5 mm minimum and the slope can be as flat as 1 in 16. A self-supporting cone roof carries its load to the shell by itself, so it must be steeper (9.5° to 37°) and its thickness grows with diameter; above about 15 to 18 m it usually gets too thick and a supported or dome roof is used."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does a storage tank need wind girders?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A thin, tall shell can buckle under wind or a small vacuum when the tank is empty. A top angle or top wind girder stiffens the top edge, and intermediate girders are added when the transformed shell height is greater than the maximum unstiffened height H1, which depends on the thinnest course, the diameter and the design wind speed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Design Tools"
+    url: /design-tools/
+  - label: "Storage Tank Design"
+    url: /design-tools/storage-tank-design/
+last_modified_at: 2026-12-02
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/tank-design.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Storage tank design (API 650)</h1>
+  <p>Enter the diameter, height, liquid and plate material of a vertical storage tank and see the shell course thicknesses by the one-foot method, the bottom and annular plates, the roof plate, wind girders, the wind overturning check, steel weights and a plate list, with a 3D model that updates as you change the design.</p>
+</div>
+
+<div class="container">
+  <div id="tank" data-three="{{ '/assets/vendor/three-r128.min.js' | relative_url }}"><noscript><p>This tool needs JavaScript.</p></noscript></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+  <h2>What the tool checks</h2>
+  <table>
+    <thead><tr><th>Part</th><th>Rule (API 650)</th><th>Not covered</th></tr></thead>
+    <tbody>
+      <tr><td>Shell</td><td>One-foot method (5.6.3), minimum thickness by diameter (5.6.1.1), plate up to 45 mm</td><td>Variable-design-point method for tanks over 60 m; shell openings and reinforcement</td></tr>
+      <tr><td>Bottom</td><td>6 mm after corrosion (5.4.1); annular plates when the first-course stress is above 160 MPa product or 171 MPa test (5.5, Table 5-1a)</td><td>Bottom slope, sumps, settlement</td></tr>
+      <tr><td>Roof</td><td>Supported cone 5 mm minimum; self-supporting cone and dome thickness from the roof load (5.10.5, 5.10.6)</td><td>Rafters, columns, roof-to-shell compression area, frangible joint</td></tr>
+      <tr><td>Wind</td><td>Top angle (5.1.5.9) or top girder Z (5.9.6), intermediate girders by the transformed shell (5.9.7), unanchored overturning (5.11.2)</td><td>Vacuum effect on girders (Annex V), anchorage design (5.12), sliding</td></tr>
+      <tr><td>Other</td><td>Capacities, steel weights, plate list, ring-wall load</td><td>Seismic (Annex E), elevated temperature (Annex M), stainless (Annex S), nozzles</td></tr>
+    </tbody>
+  </table>
+  <p>Units are SI: diameter and heights in m, thickness in mm, stresses in MPa, loads in kPa and kN. The diameter is the centreline diameter of the bottom course, as in API 650. Read the <a href="{{ '/articles/storage-tank-design-process-engineers/' | relative_url }}">storage tank design article</a> for how a process engineer sizes the tank before this step: working capacity, levels, venting and the data sheet.</p>
+
+  <h2>Frequently asked questions</h2>
+  <h3>How do you calculate storage tank shell thickness to API 650?</h3><p>With the one-foot method for tanks up to 60 m diameter: each course is designed for the liquid head at a point 0.3 m above its bottom edge. The design thickness is 4.9 D (H − 0.3) G / Sd plus corrosion allowance, the hydrotest thickness 4.9 D (H − 0.3) / St, and the plate is the larger of the two, but not less than the minimum for the diameter: 5 mm below 15 m, 6 mm to 36 m, 8 mm to 60 m and 10 mm above.</p>
+  <h3>When does an API 650 tank need annular bottom plates?</h3><p>When the bottom shell course has a product design stress above 160 MPa or a hydrostatic test stress above 171 MPa. The annular plate thickness then comes from Table 5-1a, based on the first course thickness and stress, and the ring must extend at least 600 mm inside the shell.</p>
+  <h3>What is the difference between a supported and a self-supporting cone roof?</h3><p>A supported cone roof sits on rafters, and on larger tanks on columns, so the roof plate can stay at the 5 mm minimum and the slope can be as flat as 1 in 16. A self-supporting cone roof carries its load to the shell by itself, so it must be steeper (9.5° to 37°) and its thickness grows with diameter; above about 15 to 18 m it usually gets too thick and a supported or dome roof is used.</p>
+  <h3>Why does a storage tank need wind girders?</h3><p>A thin, tall shell can buckle under wind or a small vacuum when the tank is empty. A top angle or top wind girder stiffens the top edge, and intermediate girders are added when the transformed shell height is greater than the maximum unstiffened height H1, which depends on the thinnest course, the diameter and the design wind speed.</p>
+  <p class="tk-h">A first design for estimates, studies and checking a vendor’s figures. The final design, fabrication and testing of a storage tank must be done to the current edition of API 650 by a competent tank designer.</p>
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/storage-tank-design-process-engineers/' | relative_url }}">Storage tank design for process engineers</a><a href="{{ '/calculators/tank-vent-sizing/' | relative_url }}">Tank vent sizing (API 2000)</a><a href="{{ '/calculators/tank-breathing-losses/' | relative_url }}">Tank breathing losses</a><a href="{{ '/calculators/vessel-volume-calculator/' | relative_url }}">Vessel volume and level</a><a href="{{ '/design-tools/' | relative_url }}">All design tools</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/tank-design.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
