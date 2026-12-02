@@ -190,7 +190,7 @@
   }
 
   // ---------------- process side ----------------
-  const NPS = [[25, 26.6], [40, 40.9], [50, 52.5], [80, 77.9], [100, 102.3], [150, 154.1], [200, 202.7], [250, 254.5], [300, 303.2], [350, 333.4], [400, 381], [450, 428.7], [500, 477.8], [600, 574.6]];
+  const NPS = [[25, 26.6], [40, 40.9], [50, 52.5], [80, 77.9], [100, 102.3], [150, 154.1], [200, 202.7], [250, 254.5], [300, 303.2], [350, 333.4], [400, 381], [450, 428.7], [500, 477.8], [600, 574.6], [750, 736.6], [900, 889]];
   const pickDN = (Q, vmax) => { const q = Q / 3600; for (const [dn, d] of NPS) { const v = q / (Math.PI / 4 * Math.pow(d / 1000, 2)); if (v <= vmax + 1e-9) return { dn, d, v }; } const d = NPS[NPS.length - 1]; return { dn: d[0], d: d[1], v: q / (Math.PI / 4 * Math.pow(d[1] / 1000, 2)), over: true }; };
   const pvap = (a, T) => Math.pow(10, a[0] - a[1] / (a[2] + T)) * 0.133322368;          // kPa, Antoine in mmHg and °C
   const HEXANE = [6.9895, 1216.92, 227.451];
@@ -199,7 +199,7 @@
     const num = (v, d) => (v === undefined || v === null || v === '' || !isFinite(+v)) ? d : +v;
     const D = r.input.D, H = r.input.H, HL = r.input.HL, A = Math.PI * D * D / 4, warn = [], notes = [];
     const fill = num(I.fill, 0), empty = num(I.empty, 0), tr = num(I.tresp, 10), Ts = num(I.Ts, 35), use = num(I.use, 0);
-    const zc = num(I.zOut, 0.3), hb = num(I.hBund, 1.5), fb = num(I.bundF, 1.1), Fe = num(I.fireF, 1), Lw = num(I.LL, 0);
+    const zc = Math.max(0.1, num(I.zOut, 0.3)), hb = num(I.hBund, 1.5), fb = num(I.bundF, 1.1), Fe = num(I.fireF, 1), Lw = num(I.LL, 0);
     if ([fill, empty, tr, zc, hb, fb, Fe, use].some(v => !(v >= 0))) return { error: 'Process data cannot be negative.' };
     const prod = I.prod || null;                                                         // { n, a, mw, bp, lh, rho } or manual
     const Pv = prod && prod.a ? pvap(prod.a, Ts) : num(I.Pv, null);
@@ -209,33 +209,41 @@
     const HH = HL - dz(fill), Hh = HH - dz(fill), LLt = Lw - dz(empty);
     const out = pickDN(empty || 1, 1.2), din = pickDN(fill || 1, I.static === 'yes' ? 1.0 : 3.0);
     const dOut = out.d / 1000, vOut = (empty / 3600) / (Math.PI / 4 * dOut * dOut), Fr = vOut / Math.sqrt(9.81 * dOut), Sub = dOut * (1 + 2.3 * Fr);
-    const levels = { design: HL, HH, H: Hh, L: Lw, LL: LLt, minLL: zc + Sub, sub: Sub };
-    if (out.over) warn.push('The emptying rate needs more than one DN 600 outlet at pump-suction velocity: use two outlets or a larger nozzle.');
-    if (din.over) warn.push('The filling rate needs more than one DN 600 inlet at the velocity limit: use two inlets.');
-    if (Hh <= Lw) warn.push('At these filling and emptying rates and response time there is no room between the high and low levels. Lower the response time, raise the shell or widen the tank.');
-    if (LLt < zc + Sub) warn.push('The low-low level (' + LLt.toFixed(2) + ' m) is below the level needed to keep a vortex out of the outlet (about ' + (zc + Sub).toFixed(2) + ' m). Raise the low level or fit a vortex breaker.');
+    const levels = { design: HL, HH, H: Hh, L: Lw, LL: LLt, minLL: zc + (empty > 0 ? Sub : 0), sub: empty > 0 ? Sub : 0 };
+    if (out.over) warn.push('The emptying rate needs more than one DN 900 outlet at pump-suction velocity: use two outlets or a larger nozzle.');
+    if (din.over) warn.push('The filling rate needs more than one DN 900 inlet at the velocity limit: use two inlets.');
+    if (Pv != null && (Pv > 101.3 || (bp != null && Ts >= bp))) warn.push('The liquid boils at the storage temperature: this is not atmospheric storage, and the venting results do not apply.');
+    if (LLt < 0 || HH < 0) warn.push('The response time at these rates uses more height than the tank has. Shorten the response time or lower the rates.');
+    else if (Hh <= Lw) warn.push('At these filling and emptying rates and response time there is no room between the high and low levels. Lower the response time, raise the shell or widen the tank.');
+    if (empty > 0 && LLt >= 0 && LLt < zc + Sub) warn.push('The low-low level (' + LLt.toFixed(2) + ' m) is below the level needed to keep a vortex out of the outlet (about ' + (zc + Sub).toFixed(2) + ' m). Raise the low level or fit a vortex breaker.');
     const cap = { working: A * Math.max(0, Hh - Lw), usable: A * Math.max(0, HL - Lw), dead: A * Lw, days: use > 0 ? A * Math.max(0, Hh - Lw) / use : null, fillTime: fill > 0 ? A * Math.max(0, Hh - Lw) / fill : null, emptyTime: empty > 0 ? A * Math.max(0, Hh - Lw) / empty : null };
     // normal venting, API 2000 general method, latitude below 42°
     const Vt = A * H, Y = 0.32, Ri = 1;
     const volat = Pv == null ? true : Pv > 5, hexLike = Pv == null ? false : Pv <= pvap(HEXANE, Ts) * 1.05, warm = Ts >= 25;
     const C = !hexLike ? 6.5 : warm ? 6.5 : 4;
+    if (Pv == null) notes.push('Vapour pressure unknown: treated as volatile, with C = 6.5 (conservative).');
+    if (Vt > 30000 && r.roof.type !== 'open') warn.push('The API 2000 general method covers tanks up to 30 000 m³; use a detailed calculation for this tank.');
     const vent = { Pv, volat, C, out: (volat ? 2 : 1) * fill + Y * Math.pow(Vt, 0.9) * Ri, inb: empty + C * Math.pow(Vt, 0.7) * Ri, outTh: Y * Math.pow(Vt, 0.9) * Ri, inTh: C * Math.pow(Vt, 0.7) * Ri };
     // emergency venting (fire)
+    const open = r.roof.type === 'open';
     const Aw = Math.PI * D * Math.min(H, 9.14), pd = r.input.Pi > 7;
     let Q = Aw < 18.6 ? 63150 * Aw : Aw < 93 ? 224200 * Math.pow(Aw, 0.566) : Aw < 260 ? 630400 * Math.pow(Aw, 0.338) : pd ? 43200 * Math.pow(Aw, 0.82) : 4129700;
-    if (lh > 0 && mw > 0 && bp != null) {
+    if (open) { /* API 2000 does not apply to external floating-roof tanks */ }
+    else if (lh > 0 && mw > 0 && bp != null) {
       const L = lh * 4186.8, T = bp + 273.15;
       vent.fire = { Aw, Q, q: 906.6 * Q * Fe / L * Math.sqrt(T / mw), W: Q * Fe / L * 3600, F: Fe };
     } else notes.push('Choose the product (or enter its latent heat, molecular weight and boiling point) for the emergency venting.');
     // first estimate of vent opening at the design pressure and vacuum
     const area = (qN, dpkPa) => { if (!(dpkPa > 0)) return null; const dP = dpkPa * 1000, rho = (101325 + dP / 2) * 28.96 / (8314.5 * (Ts + 273.15)); const Qa = qN * 1.2922 / 3600 / rho; const Ar = Qa / (0.6 * Math.sqrt(2 * dP / rho)); return { A: Ar, d: Math.sqrt(4 * Ar / Math.PI) * 1000 }; };
     vent.outA = area(vent.out, r.input.Pi); vent.inA = area(vent.inb, r.input.Pe);
-    if (!(r.input.Pi > 0) || !(r.input.Pe > 0)) notes.push('Enter the design pressure and vacuum to size the breather valve openings.');
-    const frangible = r.roof.type !== 'open';
+    if (!open && (!(r.input.Pi > 0) || !(r.input.Pe > 0))) notes.push('Enter the design pressure and vacuum to size the breather valve openings.');
+    // API 650 5.10.2.6: a frangible joint needs a roof slope at the joint of 2:12 (9.46°) or less
+    const frangible = open ? 'open' : (r.roof.type === 'cone-supported' && r.roof.slope <= 2 / 12 + 1e-9) ? 'possible' : 'no';
+    if (open) vent.na = true;
     // nozzles
     const nozzles = [
-      { n: 'Inlet (filling)', dn: din.dn, v: (fill / 3600) / (Math.PI / 4 * Math.pow(din.d / 1000, 2)), why: I.static === 'yes' ? '1 m/s at the start of filling (static: low-conductivity flammable liquid); bottom entry or dip pipe' : 'up to about 3 m/s' },
-      { n: 'Outlet (to pump)', dn: out.dn, v: vOut, why: 'up to about 1.2 m/s for pump suction, with a vortex breaker' },
+      { n: 'Inlet (filling)', dn: fill > 0 ? din.dn : null, v: fill > 0 ? (fill / 3600) / (Math.PI / 4 * Math.pow(din.d / 1000, 2)) : null, why: I.static === 'yes' ? '1 m/s until the pipe outlet is covered by two pipe diameters (static: low-conductivity flammable liquid), or start filling at a reduced rate; bottom entry or dip pipe' : 'up to about 3 m/s' },
+      { n: 'Outlet (to pump)', dn: empty > 0 ? out.dn : null, v: empty > 0 ? vOut : null, why: 'up to about 1.2 m/s for pump suction, with a vortex breaker' },
       { n: 'Drain', dn: D > 15 ? 100 : 50, v: null, why: 'at the low point or sump' },
       { n: 'Shell manhole', dn: 600, v: null, why: 'one at least; two on larger tanks' },
       { n: 'Roof manhole', dn: 600, v: null, why: r.roof.type === 'open' ? 'on the floating roof' : 'near the edge, for inspection and ventilation' },
@@ -284,11 +292,12 @@
     '<div class="tk-panel" id="tk-panel" role="tabpanel" aria-labelledby="tk-tab-process"></div>' +
     '<div class="tk-act"><button type="button" class="btn btn-outline" id="tk-ds">Download process data sheet (.csv)</button><button type="button" class="btn btn-outline" id="tk-csv">Download plate list (.csv)</button><button type="button" class="btn btn-outline" id="tk-print">Print</button></div></div></div>';
 
+  const pid = () => SOL.some(x => x.s === I.prodId) ? I.prodId : 'other';
   function form() {
     $('#tk-in').innerHTML = FIELDS.map(([grp, fs]) => '<fieldset><legend>' + grp + '</legend>' + fs.map(([k, lab, unit, min, step, only]) => {
-      if (only === 'other') { if (I.prodId !== 'other') return ''; } else if (only && I.roof !== only) return '';
-      if (unit === 'prod') return '<label class="tk-f"><span>' + lab + '</span><select data-k="' + k + '">' + SOL.map(x => '<option value="' + x.s + '"' + (x.s === I.prodId ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '<option value="other"' + (I.prodId === 'other' || !SOL.length ? ' selected' : '') + '>Other: enter the properties</option></select></label>';
-      if (unit === 'yn') return '<label class="tk-f"><span>' + lab + '</span><select data-k="' + k + '"><option value="yes"' + (I.static === 'yes' ? ' selected' : '') + '>Yes: hydrocarbon or solvent below 50 pS/m</option><option value="no"' + (I.static !== 'yes' ? ' selected' : '') + '>No</option></select></label>';
+      if (only === 'other') { if (pid() !== 'other') return ''; } else if (only && I.roof !== only) return '';
+      if (unit === 'prod') return '<label class="tk-f"><span>' + lab + '</span><select data-k="' + k + '">' + SOL.map(x => '<option value="' + x.s + '"' + (x.s === pid() ? ' selected' : '') + '>' + esc(x.n) + '</option>').join('') + '<option value="other"' + (pid() === 'other' ? ' selected' : '') + '>Other: enter the properties</option></select></label>';
+      if (unit === 'yn') return '<label class="tk-f"><span>' + lab + '</span><select data-k="' + k + '"><option value="yes"' + (I.static === 'yes' ? ' selected' : '') + '>Yes (below 50 pS/m)</option><option value="no"' + (I.static !== 'yes' ? ' selected' : '') + '>No</option></select></label>';
       if (unit === 'fire') return '<label class="tk-f"><span>' + lab + '</span><select data-k="' + k + '">' + [[1, 'Bare steel (F = 1.0)'], [0.3, 'Fire-proof insulation 25 mm (F = 0.3)'], [0.15, 'Fire-proof insulation 50 mm (F = 0.15)'], [0.5, 'Drained to a remote impounding area (F = 0.5)']].map(o => '<option value="' + o[0] + '"' + (+I.fireF === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>';
       if (unit === 'bund') return '<label class="tk-f"><span>' + lab + '</span><select data-k="' + k + '">' + [[1.0, '100 % of the tank contents'], [1.1, '110 % of the tank contents']].map(o => '<option value="' + o[0] + '"' + (+I.bundF === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>';
       if (unit === 'sel') return '<label class="tk-f"><span>' + lab + '</span><select data-k="' + k + '">' + Object.keys(TK.MAT).map(m => '<option value="' + m + '"' + (m === I[k] ? ' selected' : '') + '>' + TK.MAT[m].name + ' (Sd ' + TK.MAT[m].Sd + ', St ' + TK.MAT[m].St + ' MPa)</option>').join('') + '</select></label>';
@@ -301,9 +310,9 @@
     const out = $('.tk-out');
     if (R.error) { $('#tk-err').hidden = false; $('#tk-err').textContent = R.error; out.classList.add('tk-stale'); $('#tk-sum').innerHTML = '<p class="tk-warn1">' + esc(R.error) + ' The results below are cleared until the input is fixed.</p>'; $('#tk-panel').innerHTML = ''; $('#tk-csv').disabled = true; $('#tk-ds').disabled = true; return; }
     $('#tk-err').hidden = true; out.classList.remove('tk-stale'); $('#tk-csv').disabled = false; $('#tk-ds').disabled = false;
-    const pr = SOL.find(x => x.s === I.prodId);
+    const pr = SOL.find(x => x.s === pid());
     P = TK.process(Object.assign({}, I, { prod: pr || null }), R);
-    if (P && P.error) { $('#tk-err').hidden = false; $('#tk-err').textContent = P.error; }
+    if (P && P.error) { $('#tk-err').hidden = false; $('#tk-err').textContent = P.error; $('#tk-ds').disabled = true; }
     summary(); panel(); draw();
   }
   function summary() {
@@ -313,7 +322,7 @@
       (P && !P.error ? '<div><dt>Working capacity <small>(low to high level)</small></dt><dd>' + f(P.cap.working, 0) + ' m³</dd></div>' : '<div><dt>Usable capacity <small>(low level to design level)</small></dt><dd>' + f(c.working, 0) + ' m³</dd></div>') +
       '<div><dt>Shell courses</dt><dd>' + R.courses.map(x => x.t || '>45').join(' / ') + ' mm</dd></div>' +
       '<div><dt>Steel, empty</dt><dd>' + f(w.total / 1000, 1) + ' t</dd></div></dl>' +
-      ((() => { const W = R.warn.concat(P && !P.error ? P.warn : []); return W.length ? '<ul class="tk-warn">' + W.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p class="tk-ok">All checks done here pass.</p>'; })());
+      ((() => { const W = R.warn.concat(P && !P.error ? P.warn : P && P.error ? [P.error] : []); return W.length ? '<ul class="tk-warn">' + W.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '<p class="tk-ok">All checks done here pass.</p>'; })());
   }
   function panel() { $('#tk-panel').innerHTML = panelHtml(tab); }
   function panelHtml(tab) {
@@ -323,19 +332,22 @@
       const A = Math.PI * r.input.D * r.input.D / 4, Lv = p.levels, v = p.vent;
       const lv = [['Design liquid level', Lv.design, 'shell design and water test'], ['High-high (trip)', Lv.HH, p.tr + ' min of filling below the design level'], ['High (alarm)', Lv.H, p.tr + ' min of filling below high-high'], ['Low (alarm)', Lv.L, 'as entered'], ['Low-low (pump trip)', Lv.LL, p.tr + ' min of emptying below low; needs at least ' + Lv.minLL.toFixed(2) + ' m for the outlet']];
       let h = '<h3>Levels and capacity</h3><div class="tk-scroll"><table class="tk-t"><thead><tr><th>Level</th><th>Height, m</th><th>Volume, m³</th><th>Basis</th></tr></thead><tbody>' +
-        lv.map(x => '<tr><td>' + x[0] + '</td><td>' + f(x[1], 2) + '</td><td>' + f(A * Math.max(0, x[1]), 0) + '</td><td>' + esc(x[2]) + '</td></tr>').join('') + '</tbody></table></div>' +
+        lv.map(x => '<tr><td>' + x[0] + '</td><td>' + (x[1] < 0 ? '–' : f(x[1], 2)) + '</td><td>' + (x[1] < 0 ? '–' : f(A * x[1], 0)) + '</td><td>' + esc(x[2]) + '</td></tr>').join('') + '</tbody></table></div>' +
         '<p>Working capacity (low to high) <b>' + f(p.cap.working, 0) + ' m³</b>; usable to the design level ' + f(p.cap.usable, 0) + ' m³; dead stock below the low level ' + f(p.cap.dead, 0) + ' m³.' + (p.cap.days ? ' At ' + f(+I.use, 0) + ' m³/day that is ' + f(p.cap.days, 1) + ' days of storage.' : '') + (p.cap.fillTime ? ' Filling from low to high takes ' + f(p.cap.fillTime, 1) + ' h' + (p.cap.emptyTime ? ', emptying ' + f(p.cap.emptyTime, 1) + ' h' : '') + '.' : '') + '</p>' +
         '<p class="tk-h">The outlet needs about ' + f(Lv.sub, 2) + ' m of liquid above its centre to keep a vortex out (S = d (1 + 2.3 Fr), Hydraulic Institute 9.8). A vortex breaker lets the level go lower.</p>';
+      if (v.na) h += '<h3>Venting</h3><p>API 2000 does not apply to external floating-roof tanks. The floating roof needs rim vents and vacuum breakers (roof-leg vents) for landing and refloating, sized with the roof design.</p>';
+      else {
       h += '<h3>Normal venting (API 2000)</h3>' + (p.Pv != null ? '<p>Vapour pressure at ' + f(p.Ts, 0) + ' °C: ' + f(p.Pv, 1) + ' kPa, so ' + (v.volat ? 'volatile: filling counts twice' : 'not volatile: filling counts once') + '; thermal in-breathing factor C = ' + v.C + '.</p>' : '') +
         '<div class="tk-scroll"><table class="tk-t"><thead><tr><th></th><th>Liquid movement</th><th>Thermal</th><th>Total, Nm³/h air</th><th>First-estimate opening</th></tr></thead><tbody>' +
         '<tr><td>Out-breathing (pressure)</td><td>' + f(v.out - v.outTh, 0) + '</td><td>' + f(v.outTh, 0) + '</td><td><b>' + f(v.out, 0) + '</b></td><td>' + (v.outA ? f(v.outA.d, 0) + ' mm at ' + f(r.input.Pi, 2) + ' kPa' : 'enter design pressure') + '</td></tr>' +
         '<tr><td>In-breathing (vacuum)</td><td>' + f(v.inb - v.inTh, 0) + '</td><td>' + f(v.inTh, 0) + '</td><td><b>' + f(v.inb, 0) + '</b></td><td>' + (v.inA ? f(v.inA.d, 0) + ' mm at ' + f(r.input.Pe, 2) + ' kPa' : 'enter design vacuum') + '</td></tr></tbody></table></div>' +
         '<p class="tk-h">General method, latitude below 42° (Y = 0.32), bare tank. The opening is a plain orifice at the full design pressure or vacuum; choose the breather valve from its certified flow curve, set below the design pressure, and allow for any flame arrester. More options in the <a href="' + (root.dataset.vent || '/calculators/tank-vent-sizing/') + '">tank vent calculator</a>.</p>';
       h += '<h3>Emergency venting (fire)</h3>' + (v.fire ? '<p>Wetted area ' + f(v.fire.Aw, 0) + ' m² (shell up to 9.14 m), heat input ' + f(v.fire.Q / 1.163, 0) + ' kcal/h (' + f(v.fire.Q / 1000, 0) + ' kW), F = ' + v.fire.F + ': <b>' + f(v.fire.q, 0) + ' Nm³/h of air</b> equivalent (' + f(v.fire.W, 0) + ' kg/h of vapour).</p>' : '<p>' + esc(p.notes[0] || '') + '</p>') +
-        '<p class="tk-h">' + (p.frangible ? 'A frangible roof-to-shell joint built to API 650 (5.10.2.6) can take the place of an emergency vent; small tanks rarely meet the frangibility rules and then need an emergency vent or a lifting manhole cover.' : 'An open-top tank with a floating roof has no fire venting case of this kind; the rim vents and roof seals are covered by the floating roof design.') + '</p>';
-      h += '<h3>Nozzles</h3><div class="tk-scroll"><table class="tk-t"><thead><tr><th>Connection</th><th>Size</th><th>Velocity, m/s</th><th>Basis</th></tr></thead><tbody>' + p.nozzles.map(n => '<tr><td>' + esc(n.n) + '</td><td>DN ' + n.dn + '</td><td>' + (n.v == null ? '–' : f(n.v, 2)) + '</td><td>' + esc(n.why) + '</td></tr>').join('') + '</tbody></table></div>' +
+        '<p class="tk-h">' + (p.frangible === 'possible' ? 'A supported cone roof at this slope can have a frangible roof-to-shell joint built to API 650 (5.10.2.6) in place of an emergency vent, if it meets all the conditions of that clause (stricter for tanks under 15 m diameter). Otherwise fit an emergency vent or a lifting manhole cover for this flow.' : 'This roof cannot be frangible: API 650 (5.10.2.6) needs a roof slope of 2:12 (9.46°) or less at the joint. Fit an emergency vent or a lifting manhole cover for this flow.') + '</p>';
+      }
+      h += '<h3>Nozzles</h3><div class="tk-scroll"><table class="tk-t"><thead><tr><th>Connection</th><th>Size</th><th>Velocity, m/s</th><th>Basis</th></tr></thead><tbody>' + p.nozzles.map(n => '<tr><td>' + esc(n.n) + '</td><td>' + (n.dn ? 'DN ' + n.dn : '–') + '</td><td>' + (n.v == null ? '–' : f(n.v, 2)) + '</td><td>' + esc(n.why) + '</td></tr>').join('') + '</tbody></table></div>' +
         '<p class="tk-h">Plus the vents above. Shell openings need reinforcement to 5.7, which is not designed here.</p>';
-      h += '<h3>Bund</h3>' + (p.bund.A ? '<p>Bund capacity ' + f(p.bund.V, 0) + ' m³ (' + f(p.bund.f * 100, 0) + ' % of the contents at the design level). With a ' + f(p.bund.h, 1) + ' m wall that needs <b>' + f(p.bund.A, 0) + ' m² of net bund floor</b>, about ' + f(p.bund.side, 1) + ' m square, not counting the space taken by other tanks inside it.</p>' : '<p>Enter a bund wall height.</p>') + '<p class="tk-h">Local rules decide the capacity, wall height and distances between tanks and to the bund wall; check them for your site.</p>';
+      h += '<h3>Bund</h3>' + (p.bund.A ? '<p>Bund capacity ' + f(p.bund.V, 0) + ' m³ (' + f(p.bund.f * 100, 0) + ' % of the contents at the design level). With a ' + f(p.bund.h, 1) + ' m wall that needs <b>' + f(p.bund.A, 0) + ' m² of floor inside the bund</b> (this tank’s footprint included), about ' + f(p.bund.side, 1) + ' m square. The wall height is taken as the liquid depth: add freeboard if your rules ask for it, and add the footprint of any other tank in the same bund.</p>' : '<p>Enter a bund wall height.</p>') + '<p class="tk-h">Local rules decide the capacity, wall height and distances between tanks and to the bund wall; check them for your site.</p>';
       if (p.notes.length > (v.fire ? 0 : 1)) h += '<ul class="tk-h">' + p.notes.slice(v.fire ? 0 : 1).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
       return h;
     }
@@ -447,10 +459,10 @@
         ['Design liquid level (m)', p.levels.design], ['High-high level (m)', p.levels.HH.toFixed(2)], ['High level (m)', p.levels.H.toFixed(2)], ['Low level (m)', p.levels.L], ['Low-low level (m)', p.levels.LL.toFixed(2)],
         ['Nominal capacity (m³)', Math.round(r.cap.nominal)], ['Working capacity (m³)', Math.round(p.cap.working)], ['Usable capacity to design level (m³)', Math.round(p.cap.usable)],
         ['Filling rate (m³/h)', p.fill], ['Emptying rate (m³/h)', p.empty],
-        ['Design pressure (kPa g)', r.input.Pi], ['Design vacuum (kPa)', r.input.Pe], ['Out-breathing (Nm³/h air)', Math.round(p.vent.out)], ['In-breathing (Nm³/h air)', Math.round(p.vent.inb)], ['Emergency venting (Nm³/h air)', p.vent.fire ? Math.round(p.vent.fire.q) : ''],
+        ['Design pressure (kPa g)', r.input.Pi], ['Design vacuum (kPa)', r.input.Pe], ['Out-breathing (Nm³/h air)', p.vent.na ? 'not applicable' : Math.round(p.vent.out)], ['In-breathing (Nm³/h air)', p.vent.na ? 'not applicable' : Math.round(p.vent.inb)], ['Emergency venting (Nm³/h air)', p.vent.fire ? Math.round(p.vent.fire.q) : ''],
         ['Shell plate material', r.input.mat.name], ['Corrosion allowance shell / bottom / roof (mm)', r.input.CAs + ' / ' + r.input.CAb + ' / ' + r.input.CAr],
-        ['Design wind speed (km/h)', r.input.V], ['Shell courses, bottom first (mm)', r.courses.map(c => c.t).join(' / ')], [],
-        ['Nozzle', 'Size', 'Purpose']].concat(p.nozzles.map(n => [n.n, 'DN ' + n.dn, n.why])).concat([[], ['Bund capacity (m³)', Math.round(p.bund.V)], ['Bund wall height (m)', p.bund.h], ['Net bund floor area (m²)', p.bund.A ? Math.round(p.bund.A) : '']]);
+        ['Design wind speed (km/h)', r.input.V], ['Shell courses, bottom first (mm)', r.courses.map(c => c.t || '>45').join(' / ')], ['Latent heat (kcal/kg)', p.lh == null ? '' : p.lh], ['Molecular weight', p.mw == null ? '' : p.mw], ['Boiling point (°C)', p.bp == null ? '' : p.bp], ['Fire protection factor F', I.fireF], ['Minimum low-low level for the outlet (m)', p.levels.minLL.toFixed(2)], [],
+        ['Nozzle', 'Size', 'Purpose']].concat(p.nozzles.map(n => [n.n, n.dn ? 'DN ' + n.dn : '', n.why])).concat([[], ['Bund capacity (m³)', Math.round(p.bund.V)], ['Bund wall height (m)', p.bund.h], ['Net bund floor area (m²)', p.bund.A ? Math.round(p.bund.A) : '']]);
       const a = document.createElement('a'), u = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r2 => r2.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
       a.href = u; a.download = 'tank-process-data-sheet.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); return;
     }
@@ -479,5 +491,5 @@
   window.addEventListener('beforeprint', () => { if (R && !R.error) $('#tk-panel').innerHTML = ['process', 'shell', 'bottom', 'wind', 'bom'].map(t => '<section class="tk-psec"><h3>' + { process: 'Process', shell: 'Shell', bottom: 'Bottom and roof', wind: 'Wind', bom: 'Weights and plates' }[t] + '</h3>' + panelHtml(t) + '</section>').join(''); });
   window.addEventListener('afterprint', () => { if (R && !R.error) panel(); });
   form(); run();
-  if (root.dataset.sol && typeof fetch === 'function') fetch(root.dataset.sol).then(r => r.json()).then(d => { SOL = d; const foc = document.activeElement; form(); run(); }).catch(() => {});
+  if (root.dataset.sol && typeof fetch === 'function') fetch(root.dataset.sol).then(r => r.json()).then(d => { SOL = d; const foc = document.activeElement, fk = foc && foc.dataset && foc.dataset.k; form(); run(); if (fk) { const el = $('[data-k="' + fk + '"]'); if (el) el.focus(); } }).catch(() => {});
 })();

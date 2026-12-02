@@ -96,6 +96,7 @@ last_modified_at: 2026-12-02
     <li><a href="#datasheet">The process data sheet</a><span>Working level</span></li>
     <li><a href="#nozzles">Nozzles and fittings</a><span>Working level</span></li>
     <li><a href="#venting">Venting, blanketing and overpressure</a><span>Working level</span></li>
+    <li><a href="#bund">Bund</a><span>Working level</span></li>
     <li><a href="#mechanical">The API 650 design, step by step</a><span>Going deeper</span></li>
     <li><a href="#build">Foundation, testing and inspection</a><span>Going deeper</span></li>
     <li><a href="#faq">Questions people ask</a></li>
@@ -122,7 +123,7 @@ last_modified_at: 2026-12-02
     <li><b>Low-low level</b>: the pump trips, so it never draws vapour or sediment. It sits above the outlet nozzle by enough to stop a vortex, typically a few hundred millimetres.</li>
     <li><b>Low level</b>: the alarm; the working volume starts here.</li>
     <li><b>High level</b>: the alarm; the working volume ends here.</li>
-    <li><b>High-high level</b>: an independent switch stops filling. Leave enough volume between high-high and the overflow or design level for the operator or the trip to act at the maximum filling rate, commonly 10 to 15 minutes.</li>
+    <li><b>High-high level</b>: an independent switch stops filling. Leave enough volume between high-high and the overflow or design level for the operator or the trip to act at the maximum filling rate; API 2350 sets minimum response times that depend on how the tank is attended and monitored, typically tens of minutes.</li>
     <li><b>Design liquid level</b>: the level used for the shell design and the hydrotest, at or below the overflow.</li>
   </ul>
   <p><b>Example.</b> Toluene, about 1 100 m³ working capacity, filled from road tankers at 60 m³/h and pumped out at 30 m³/h, with 30 minutes allowed to act on each level alarm. Choose 12 m diameter and 12 m shell height; the cross-section is π/4 × 12² = 113.1 m², so 30 minutes of filling is 30 m³, or 0.27 m of level. With the design liquid level at 11 m, the high-high level is 10.73 m and the high level 10.47 m. The outlet nozzle is DN 100 with its centre 0.3 m above the bottom; at 1 m/s it needs about 0.34 m of liquid above it to keep a vortex out, so the low-low level must stay above 0.64 m. Thirty minutes of emptying is 0.13 m, which puts the low level at 0.8 m and the low-low level at 0.67 m. The working capacity, low level to high level, is 113.1 × (10.47 − 0.8) = 1 094 m³, against a nominal capacity of 1 357 m³.</p>
@@ -148,7 +149,7 @@ last_modified_at: 2026-12-02
 
   <h2 id="nozzles">Nozzles and fittings</h2>
   <ul>
-    <li><b>Inlet</b>: for flammable liquids, a dip pipe to near the bottom, or a bottom inlet, so that the liquid does not free-fall and charge up. Keep the fill velocity at 1 m/s until the pipe outlet is covered; for the example’s 60 m³/h that means DN 150 (0.89 m/s).</li>
+    <li><b>Inlet</b>: for flammable liquids, a dip pipe to near the bottom, or a bottom inlet, so that the liquid does not free-fall and charge up. Keep the fill velocity at 1 m/s until the pipe outlet is covered by twice the pipe diameter, or start filling at a reduced rate; for the example’s 60 m³/h that means DN 150 (0.89 m/s).</li>
     <li><b>Outlet</b>: a little above the bottom, sized for pump suction (DN 100 at 1.0 m/s in the example), with a vortex breaker; a separate drain at the low point.</li>
     <li><b>Vents</b>: a pressure and vacuum relief valve (breather valve), an emergency vent or a frangible roof joint, and flame arresters where the vapour can burn.</li>
     <li><b>Level</b>: a continuous level transmitter (radar is usual) plus an independent high-high switch for overfill protection.</li>
@@ -157,11 +158,11 @@ last_modified_at: 2026-12-02
 
   <h2 id="venting">Venting, blanketing and overpressure</h2>
   <p>A fixed-roof tank is a weak pressure vessel: a few kPa of pressure or a fraction of a kPa of vacuum can damage it. The breather valve must pass the out-breathing from filling plus thermal breathing, and the in-breathing from emptying plus a sudden cold rain on a sun-heated roof, before the tank reaches its design pressure or vacuum. The fire case is usually covered by an emergency vent or by a frangible roof-to-shell joint that tears before the shell or bottom fails. Size them with the <a href="{{ '/calculators/tank-vent-sizing/' | relative_url }}">tank vent calculator (API 2000)</a>, or on the Process tab of the tank tool.</p>
-  <p>For the example, toluene at 35 &deg;C has a vapour pressure of about 6.2 kPa, so it counts as volatile and filling counts twice. Out-breathing is 2 × 60 + 211 (thermal) = 331 Nm³/h of air; in-breathing is 30 + 1 013 = 1 043 Nm³/h. Thermal in-breathing dominates, which is typical: the vacuum side of the breather valve is the larger one. The fire case is about 21 200 Nm³/h, far beyond any breather valve, so the tank either gets a frangible roof-to-shell joint or an emergency vent.</p>
+  <p>For the example, toluene at 35 &deg;C has a vapour pressure of about 6.2 kPa, so it counts as volatile and filling counts twice. Out-breathing is 2 × 60 + 211 (thermal) = 331 Nm³/h of air; in-breathing is 30 + 1 013 = 1 043 Nm³/h. Thermal in-breathing dominates, which is typical: the vacuum side of the breather valve is the larger one. The fire case is about 21 200 Nm³/h, far beyond the normal breather valve. With a 15° self-supporting cone the roof-to-shell joint cannot be frangible (API 650 allows a slope of 2:12, about 9.5°, at most), so this tank needs an emergency vent or a lifting manhole cover sized for that flow.</p>
   <p>Internal pressure also matters to the mechanical design. In the example tank, the unanchored wind check of API 650 5.11.2 passes with no internal pressure and only just passes at 0.75 kPa (1 241 against 1 244 kN·m); at 1 kPa it fails and the tank needs anchors. Small tanks with a few kPa of blanket pressure are often anchored for this reason, not for the wind.</p>
 
-  <h3>Bund</h3>
-  <p>A bund (dyke) around the tank must hold the contents if the tank fails. Rules differ by country and product; a common basis is 100 or 110 % of the largest tank. For the example at 110 % of the 1 244 m³ held to the design level, the bund holds 1 368 m³, which at a 1.5 m wall needs about 912 m² of net floor, roughly 30 m square, before allowing for other tanks inside it.</p>
+  <h2 id="bund">Bund</h2>
+  <p>A bund (dyke) around the tank must hold the contents if the tank fails. Rules differ by country and product; a common basis is 100 or 110 % of the largest tank. For the example at 110 % of the 1 244 m³ held to the design level, the bund holds 1 368 m³, which with 1.5 m of liquid depth needs about 912 m² of floor inside the bund wall (the tank’s own footprint included), roughly 30 m square. Add freeboard to the wall if your rules ask for it, and the footprint of any other tank in the same bund.</p>
 
   <h2 id="mechanical">The API 650 design, step by step</h2>
   <h3>1. Shell</h3>

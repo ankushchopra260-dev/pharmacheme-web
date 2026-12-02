@@ -39,7 +39,7 @@
       { k: 'empty', label: 'Maximum emptying rate', unit: 'm³/h', v: 15, help: 'Largest pump-out or gravity drain rate' },
       { k: 'sol', label: 'Solvent stored', type: 'sel', v: SOL.length ? 'methanol' : '', opts: solOpts, help: 'Sets whether the liquid is volatile and which C factor applies, from its vapour pressure' },
       { k: 'Ts', label: 'Average storage temperature', unit: '°C', v: 30, show: hasSol },
-      { k: 'vol', label: 'Liquid stored', type: 'sel', v: 'v', show: noSol, opts: [['v', 'Volatile: vapour pressure above 5 kPa at storage temperature'], ['n', 'Non-volatile: vapour pressure 5 kPa or below']], help: 'Methanol, acetone, toluene at 40 °C and most process solvents are volatile; water, glycols and heavy oils are not' },
+      { k: 'vol', label: 'Liquid stored', type: 'sel', v: 'v', show: noSol, opts: [['v', 'Volatile: vapour pressure above 5 kPa at storage temperature'], ['n', 'Non-volatile: vapour pressure 5 kPa or below']], help: 'Methanol, acetone, toluene at 40 °C and most process solvents are volatile; glycols, heavy oils and water below about 33 °C are not' },
       { k: 'lat', label: 'Latitude of the site', type: 'sel', v: 'lo', opts: [['lo', LAT.lo[0]], ['mid', LAT.mid[0]], ['hi', LAT.hi[0]]] },
       { k: 'vp', label: 'Vapour pressure of the liquid', type: 'sel', v: 'u', show: noSol, opts: [['u', 'Higher than hexane, or not known'], ['h', 'Similar to hexane or lower']], help: 'Hexane is about 20 kPa at 25 °C. Low vapour pressure liquids condense less on cooling, so in-breathing is smaller' },
       { k: 'ts', label: 'Average storage temperature', type: 'sel', v: 'h', opts: [['h', '25 °C or above'], ['l', 'Below 25 °C']], show: function (v) { return !v.sol && v.vp === 'h'; } }
