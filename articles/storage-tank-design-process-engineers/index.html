@@ -55,7 +55,7 @@ structured_data: |
             "name": "Does a storage tank need a hydrotest?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. API 650 tanks are filled with water to the design liquid level (or the top angle for some designs) after construction, which tests the shell and bottom welds and preloads the foundation. Settlement is measured as it fills. The water test is often the governing case for thickness when the product is lighter than water."
+              "text": "Yes. API 650 tanks are filled with water to the design liquid level after construction, which tests the shell and bottom welds and preloads the foundation. Settlement is measured as it fills. The water test is often the governing case for thickness when the product is lighter than water."
             }
           },
           {
@@ -125,7 +125,7 @@ last_modified_at: 2026-12-02
     <li><b>High-high level</b>: an independent switch stops filling. Leave enough volume between high-high and the overflow or design level for the operator or the trip to act at the maximum filling rate, commonly 10 to 15 minutes.</li>
     <li><b>Design liquid level</b>: the level used for the shell design and the hydrotest, at or below the overflow.</li>
   </ul>
-  <p><b>Example.</b> Toluene, about 1 150 m³ working capacity, filled from road tankers at 60 m³/h. Choose 12 m diameter and 12 m shell height; the cross-section is π/4 × 12² = 113.1 m². With the low liquid level at 0.6 m and the design liquid level at 11 m, the working capacity is 113.1 × (11 − 0.6) = 1 176 m³, against a nominal capacity of 1 357 m³. A high-high level 0.3 m below the design level holds 34 m³, which is 34 minutes at the filling rate.</p>
+  <p><b>Example.</b> Toluene, about 1 100 m³ working capacity, filled from road tankers at 60 m³/h. Choose 12 m diameter and 12 m shell height; the cross-section is π/4 × 12² = 113.1 m². Put the low liquid level at 0.6 m, the design liquid level at 11 m, the high-high level 0.3 m below it and the high level 0.3 m below that, at 10.4 m. The working capacity, low level to high level, is 113.1 × (10.4 − 0.6) = 1 108 m³. The volume between high-high and the design level is 34 m³, which is 34 minutes at the filling rate. Up to the design level the tank holds 1 176 m³ above the low level (the tool calls this the usable capacity), and the nominal capacity is 1 357 m³.</p>
   <p>For the height-to-diameter ratio, a taller tank uses less bottom and roof plate and less plot area but needs a thicker shell and stronger ground. Large tanks are usually 12 to 20 m high, set by the soil; small tanks are close to square. Use plate widths of 2.4 or 2.5 m so that the shell height is a whole number of courses.</p>
 
   <h2 id="datasheet">The process data sheet</h2>
@@ -134,7 +134,7 @@ last_modified_at: 2026-12-02
     <thead><tr><th>Item</th><th>Example (toluene tank)</th></tr></thead>
     <tbody>
       <tr><td>Product, specific gravity at the lowest storage temperature</td><td>Toluene, 0.87; design the shell for G = 0.87 and check the water test</td></tr>
-      <tr><td>Diameter, shell height, design liquid level, working capacity</td><td>12 m, 12 m, 11 m, 1 176 m³</td></tr>
+      <tr><td>Diameter, shell height, design liquid level, working capacity</td><td>12 m, 12 m, 11 m, 1 108 m³</td></tr>
       <tr><td>Design pressure and vacuum</td><td>Nitrogen blanket at 0.5 kPa; design 0.75 kPa and 0.25 kPa vacuum</td></tr>
       <tr><td>Design temperature, minimum design metal temperature</td><td>50 &deg;C, 5 &deg;C (8 &deg;C above the lowest one-day mean ambient)</td></tr>
       <tr><td>Corrosion allowance: shell, bottom, roof</td><td>1.5, 1.5 and 1 mm</td></tr>
@@ -163,13 +163,13 @@ last_modified_at: 2026-12-02
   <h3>1. Shell</h3>
   <p>For tanks up to 60 m diameter, the one-foot method designs each course for the liquid head at a point 0.3 m above its bottom edge:</p>
   <div class="formula-box">t<sub>d</sub> = 4.9 D (H − 0.3) G / S<sub>d</sub> + CA &nbsp;&nbsp;&nbsp; t<sub>t</sub> = 4.9 D (H − 0.3) / S<sub>t</sub><br><small>D in m, H the design liquid level above the bottom of the course in m, t in mm, S<sub>d</sub> and S<sub>t</sub> the allowable product and hydrotest stresses in MPa (Table 5-2a).</small></div>
-  <p>For the example, with A 36 plate (S<sub>d</sub> 160 MPa, S<sub>t</sub> 171 MPa), the bottom course needs t<sub>d</sub> = 4.9 × 12 × 10.7 × 0.87 / 160 + 1.5 = 4.92 mm and t<sub>t</sub> = 4.9 × 12 × 10.7 / 171 = 3.68 mm. Both are below the minimum of 5 mm for a tank under 15 m diameter, so all five courses are 5 mm. On larger tanks the bottom courses are set by the calculation and thin out going up; the 50 m crude tank in the tool goes from 25 mm at the bottom to 8 mm at the top.</p>
+  <p>For the example, with A 36 plate (S<sub>d</sub> 160 MPa, S<sub>t</sub> 171 MPa), the bottom course needs t<sub>d</sub> = 4.9 × 12 × 10.7 × 0.87 / 160 + 1.5 = 4.92 mm (4.95 mm with the 0.09 m of head the 0.75 kPa design pressure adds) and t<sub>t</sub> = 4.9 × 12 × 10.7 / 171 = 3.68 mm. Both are below the minimum of 5 mm for a tank under 15 m diameter, so all five courses are 5 mm. On larger tanks the bottom courses are set by the calculation and thin out going up; the 50 m crude tank in the tool goes from 25 mm at the bottom to 8 mm at the top.</p>
   <h3>2. Bottom and annular plates</h3>
-  <p>Bottom plates must be at least 6 mm after corrosion, so 8 mm with the 1.5 mm allowance (rounded up to a standard plate). Annular plates, a ring of thicker butt-welded plates under the shell, are needed when the bottom course works at more than 160 MPa in product or 171 MPa in the hydrotest. The example’s bottom course reaches 158 MPa in product (on the corroded plate) and 126 MPa in the test, so it does not need them.</p>
+  <p>Bottom plates must be at least 6 mm after corrosion, so 8 mm with the 1.5 mm allowance (rounded up to a standard plate). Annular plates, a ring of thicker butt-welded plates under the shell, are needed when the bottom course works at more than 160 MPa in product or 171 MPa in the hydrotest. The rule applies to the higher-strength plates (material Groups IV to VI); the example’s A 36 bottom course reaches 158 MPa in product (on the corroded plate) and 126 MPa in the test, so it does not need them either way.</p>
   <h3>3. Roof</h3>
   <p>A self-supporting cone at 15° needs t = D / (4.8 sin θ) × √(T / 2.2) plus corrosion allowance, where T is the roof design load in kPa. With a 1 kPa live load, 0.25 kPa vacuum and the plate’s own weight, T is about 1.87 kPa and the plate 8.9 mm, so 10 mm with the allowance. API 650 limits a self-supporting roof to 13 mm after corrosion, which is why they stop being practical above about 15 to 18 m diameter. A supported cone roof on rafters needs only 5 mm plus allowance; on the example tank it saves about 4 t of steel, at the cost of rafters and a column inside the tank.</p>
   <h3>4. Wind</h3>
-  <p>The top of the shell is stiffened by a top angle, 50 × 50 × 6 mm for a 12 m tank. A thin, tall shell may also need intermediate wind girders: API 650 compares the transformed shell height (each course scaled to the thinnest course) with the largest unstiffened height H<sub>1</sub> = 9.47 t √((t/D)³) × (190/V)². For the example at a design wind speed of 160 km/h, H<sub>1</sub> is 18.0 m against a transformed height of 12 m, so no intermediate girder is needed. The overturning check then decides whether the tank must be anchored.</p>
+  <p>On a supported roof the top of the shell is stiffened by a top angle, 50 × 50 × 6 mm for a 12 m tank. On a self-supporting roof like the example, the roof-to-shell junction must instead provide a participating area of at least p D² / (8 F<sub>a</sub> tan θ), here about 840 mm², which a normal angle with the adjoining shell and roof plate easily gives. A thin, tall shell may also need intermediate wind girders: API 650 compares the transformed shell height (each course scaled to the thinnest course) with the largest unstiffened height H<sub>1</sub> = 9.47 t √((t/D)³) × (190/V)². For the example at a design wind speed of 160 km/h, H<sub>1</sub> is 18.0 m against a transformed height of 12 m, so no intermediate girder is needed. The overturning check then decides whether the tank must be anchored.</p>
   <h3>5. Weights and plates</h3>
   <p>The example tank needs about 34 t of steel: 17.8 t of shell, 7.2 t of bottom and 9.2 t of roof plate, before nozzles, stairs and platforms. The hydrotest fills it with about 1 244 t of water, which is the load the foundation must carry.</p>
 
@@ -182,7 +182,7 @@ last_modified_at: 2026-12-02
   <h3>How do you choose the diameter and height of a storage tank?</h3>
   <p>Start from the working capacity, then pick the height. Taller tanks need a smaller plot and less bottom and roof plate, but a thicker shell and higher ground bearing pressure; the soil often limits the height to about 12 to 20 m for large tanks. Small tanks are usually close to equal height and diameter. Check that the result fits the plot, the dyke volume and the standard plate widths.</p>
   <h3>Does a storage tank need a hydrotest?</h3>
-  <p>Yes. API 650 tanks are filled with water to the design liquid level (or the top angle for some designs) after construction, which tests the shell and bottom welds and preloads the foundation. Settlement is measured as it fills. The water test is often the governing case for thickness when the product is lighter than water.</p>
+  <p>Yes. API 650 tanks are filled with water to the design liquid level after construction, which tests the shell and bottom welds and preloads the foundation. Settlement is measured as it fills. The water test is often the governing case for thickness when the product is lighter than water.</p>
   <h3>When should a storage tank be anchored?</h3>
   <p>When the unanchored checks of API 650 5.11 fail under wind, when the design internal pressure lifts the shell (often the case for small tanks with a few kPa of blanket pressure), or when seismic loads in Annex E need it. Anchor bolts and chairs are then designed to 5.12.</p>
   <h3>What is API 650 Annex J?</h3>

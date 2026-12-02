@@ -11,7 +11,7 @@
 .tk-in legend { font: 700 .95rem var(--f-display); color: var(--brass); padding: 0; margin-bottom: 4px; }
 .tk-f { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; padding: 4px 0; font-size: .86rem; color: #C9D4DE; }
 .tk-f small { color: var(--muted); }
-.tk-f input, .tk-f select { font: 500 .9rem var(--f-sans); color: var(--paper); background: var(--bg-deep); border: 1px solid #2C4C6C; border-radius: 6px; padding: 7px 8px; min-height: 38px; width: 100%; box-sizing: border-box; }
+.tk-f input, .tk-f select { font: 500 .9rem var(--f-sans); color: var(--paper); background: var(--bg-deep); border: 1px solid #4A6E92; border-radius: 6px; padding: 7px 8px; min-height: 38px; width: 100%; box-sizing: border-box; }
 .tk-f:has(select) { grid-template-columns: 1fr; }
 .tk-err { color: #FFB38A; font-size: .9rem; }
 .tk-out { min-width: 0; }
@@ -21,7 +21,7 @@
 .tk-leg { position: absolute; left: 10px; top: 8px; font-size: .78rem; color: #C9D4DE; background: rgba(11,23,36,.7); padding: 4px 8px; border-radius: 6px; max-width: calc(100% - 20px); }
 .tk-leg span { color: var(--muted); margin-right: 6px; }
 .tk-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 3px 0 6px; vertical-align: -1px; }
-.tk-3dh { position: absolute; right: 10px; bottom: 6px; margin: 0; font-size: .75rem; color: var(--muted); }
+.tk-3dh { position: absolute; right: 10px; bottom: 6px; margin: 0; font-size: .78rem; color: #B9C8D6; background: rgba(11,23,36,.6); padding: 2px 6px; border-radius: 4px; }
 .tk-sum dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 12px 0 6px; }
 .tk-sum dl div { background: var(--panel); border: 1px solid var(--grid-line); border-radius: 8px; padding: 8px 12px; }
 .tk-sum dt { font-size: .78rem; color: var(--muted); }
@@ -49,3 +49,9 @@
   .tk-in, .tk-sum dl div, .tk-3d { background: #fff !important; border-color: #999 !important; }
   .tk-f input, .tk-f select { color: #000 !important; background: #fff !important; }
 }
+
+.tk-stale .tk-3d { opacity: .35; }
+.tk-warn1 { color: #FFB38A; margin: 12px 0; }
+.tk-sum dt small { color: var(--muted); }
+.tk-chip { border-color: #4A6E92; }
+.tk-psec h3 { margin-top: 18px; }
