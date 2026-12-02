@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Storage Tank Design Calculator (API 650)"
+title: "Storage Tank Design Calculator (API 650 and Process)"
 seo_title: "Storage Tank Design Calculator, API 650 | PharmaChemE"
 description: "Free API 650 storage tank design: shell courses by the one-foot method, bottom and annular plates, roof, wind girders, overturning, weights and 3D."
 structured_data: |
@@ -85,11 +85,11 @@ last_modified_at: 2026-12-02
 
 <div class="container ut-head">
   <h1>Storage tank design (API 650)</h1>
-  <p>Enter the diameter, height, liquid and plate material of a vertical storage tank and see the shell course thicknesses by the one-foot method, the bottom and annular plates, the roof plate, wind girders, the wind overturning check, steel weights and a plate list, with a 3D model that updates as you change the design.</p>
+  <p>Design a vertical storage tank from both sides. On the process side: the levels and working capacity, normal and emergency venting, nozzle sizes and the bund, with a process data sheet to download. On the mechanical side, to API 650: shell courses by the one-foot method, bottom and annular plates, roof, wind girders, the overturning check, steel weights and a plate list. A 3D model updates as you change the design.</p>
 </div>
 
 <div class="container">
-  <div id="tank" data-three="{{ '/assets/vendor/three-r128.min.js' | relative_url }}"><noscript><p>This tool needs JavaScript.</p></noscript></div>
+  <div id="tank" data-sol="{{ '/assets/data/solvent-lite.json' | relative_url }}" data-vent="{{ '/calculators/tank-vent-sizing/' | relative_url }}" data-three="{{ '/assets/vendor/three-r128.min.js' | relative_url }}"><noscript><p>This tool needs JavaScript.</p></noscript></div>
 </div>
 
 <div class="container article-body" style="margin-top:28px;">
@@ -97,6 +97,7 @@ last_modified_at: 2026-12-02
   <div class="art-table-wrap"><table class="art-table">
     <thead><tr><th>Part</th><th>Rule (API 650)</th><th>Not covered</th></tr></thead>
     <tbody>
+      <tr><td>Process</td><td>Levels from the alarm response time, working and usable capacity, outlet submergence against vortexing, normal and fire venting (API 2000), nozzle sizes by velocity, bund area</td><td>Breather valve and flame arrester selection, heating and insulation, blanketing gas use</td></tr>
       <tr><td>Shell</td><td>One-foot method (5.6.3), minimum thickness by diameter (5.6.1.1), plate up to 45 mm</td><td>Variable-design-point method for tanks over 60 m; shell openings and reinforcement</td></tr>
       <tr><td>Bottom</td><td>6 mm after corrosion (5.4.1); annular plates when a Group IV to VI first course is stressed above 160 MPa in product or 171 MPa in the test (5.5, Table 5-1a)</td><td>Bottom slope, sumps, settlement</td></tr>
       <tr><td>Roof</td><td>Supported cone 5 mm minimum; self-supporting cone and dome thickness from the roof load, and the required roof-to-shell area (5.10.5, 5.10.6)</td><td>Rafters, columns, the available roof-to-shell area, frangible joint, unbalanced snow</td></tr>

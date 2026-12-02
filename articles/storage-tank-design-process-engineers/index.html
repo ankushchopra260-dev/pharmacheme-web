@@ -88,7 +88,7 @@ last_modified_at: 2026-12-02
 
   <p class="art-lede">A storage tank is designed twice. First the process engineer decides what it must hold and how it will be filled, emptied, vented and protected; that goes on the process data sheet. Then the mechanical designer turns it into plates to API 650. This article covers the first job in full and walks through the second far enough that you can check a vendor’s design, using a solvent tank as the example throughout.</p>
 
-  <div class="art-note"><b>Work along with the tool</b><p>The <a href="{{ '/design-tools/storage-tank-design/' | relative_url }}">storage tank design tool</a> does the API 650 checks in this article in your browser: shell courses, bottom and annular plates, roof, wind girders, overturning, weights and a plate list, with a 3D model. The example below is its “Solvent tank, 12 m” starting point.</p></div>
+  <div class="art-note"><b>Work along with the tool</b><p>The <a href="{{ '/design-tools/storage-tank-design/' | relative_url }}">storage tank design tool</a> does the API 650 checks in this article in your browser: shell courses, bottom and annular plates, roof, wind girders, overturning, weights and a plate list, with a 3D model. The example below is its “Solvent tank, 12 m” starting point; the Process tab gives the levels, venting, nozzles and bund, and the other tabs the API 650 design.</p></div>
 
   <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
     <li><a href="#types">Choosing the type of tank</a><span>Basics</span></li>
@@ -125,7 +125,7 @@ last_modified_at: 2026-12-02
     <li><b>High-high level</b>: an independent switch stops filling. Leave enough volume between high-high and the overflow or design level for the operator or the trip to act at the maximum filling rate, commonly 10 to 15 minutes.</li>
     <li><b>Design liquid level</b>: the level used for the shell design and the hydrotest, at or below the overflow.</li>
   </ul>
-  <p><b>Example.</b> Toluene, about 1 100 m³ working capacity, filled from road tankers at 60 m³/h. Choose 12 m diameter and 12 m shell height; the cross-section is π/4 × 12² = 113.1 m². Put the low liquid level at 0.6 m, the design liquid level at 11 m, the high-high level 0.3 m below it and the high level 0.3 m below that, at 10.4 m. The working capacity, low level to high level, is 113.1 × (10.4 − 0.6) = 1 108 m³. The volume between high-high and the design level is 34 m³, which is 34 minutes at the filling rate. Up to the design level the tank holds 1 176 m³ above the low level (the tool calls this the usable capacity), and the nominal capacity is 1 357 m³.</p>
+  <p><b>Example.</b> Toluene, about 1 100 m³ working capacity, filled from road tankers at 60 m³/h and pumped out at 30 m³/h, with 30 minutes allowed to act on each level alarm. Choose 12 m diameter and 12 m shell height; the cross-section is π/4 × 12² = 113.1 m², so 30 minutes of filling is 30 m³, or 0.27 m of level. With the design liquid level at 11 m, the high-high level is 10.73 m and the high level 10.47 m. The outlet nozzle is DN 100 with its centre 0.3 m above the bottom; at 1 m/s it needs about 0.34 m of liquid above it to keep a vortex out, so the low-low level must stay above 0.64 m. Thirty minutes of emptying is 0.13 m, which puts the low level at 0.8 m and the low-low level at 0.67 m. The working capacity, low level to high level, is 113.1 × (10.47 − 0.8) = 1 094 m³, against a nominal capacity of 1 357 m³.</p>
   <p>For the height-to-diameter ratio, a taller tank uses less bottom and roof plate and less plot area but needs a thicker shell and stronger ground. Large tanks are usually 12 to 20 m high, set by the soil; small tanks are close to square. Use plate widths of 2.4 or 2.5 m so that the shell height is a whole number of courses.</p>
 
   <h2 id="datasheet">The process data sheet</h2>
@@ -134,7 +134,7 @@ last_modified_at: 2026-12-02
     <thead><tr><th>Item</th><th>Example (toluene tank)</th></tr></thead>
     <tbody>
       <tr><td>Product, specific gravity at the lowest storage temperature</td><td>Toluene, 0.87; design the shell for G = 0.87 and check the water test</td></tr>
-      <tr><td>Diameter, shell height, design liquid level, working capacity</td><td>12 m, 12 m, 11 m, 1 108 m³</td></tr>
+      <tr><td>Diameter, shell height, design liquid level, working capacity</td><td>12 m, 12 m, 11 m, 1 094 m³</td></tr>
       <tr><td>Design pressure and vacuum</td><td>Nitrogen blanket at 0.5 kPa; design 0.75 kPa and 0.25 kPa vacuum</td></tr>
       <tr><td>Design temperature, minimum design metal temperature</td><td>50 &deg;C, 5 &deg;C (8 &deg;C above the lowest one-day mean ambient)</td></tr>
       <tr><td>Corrosion allowance: shell, bottom, roof</td><td>1.5, 1.5 and 1 mm</td></tr>
@@ -148,16 +148,20 @@ last_modified_at: 2026-12-02
 
   <h2 id="nozzles">Nozzles and fittings</h2>
   <ul>
-    <li><b>Inlet</b>: for flammable liquids, a dip pipe to near the bottom, or a bottom inlet, so that the liquid does not free-fall and charge up. Keep the fill velocity at 1 m/s until the pipe outlet is covered.</li>
-    <li><b>Outlet</b>: a little above the bottom, with a vortex breaker; a separate drain at the low point.</li>
+    <li><b>Inlet</b>: for flammable liquids, a dip pipe to near the bottom, or a bottom inlet, so that the liquid does not free-fall and charge up. Keep the fill velocity at 1 m/s until the pipe outlet is covered; for the example’s 60 m³/h that means DN 150 (0.89 m/s).</li>
+    <li><b>Outlet</b>: a little above the bottom, sized for pump suction (DN 100 at 1.0 m/s in the example), with a vortex breaker; a separate drain at the low point.</li>
     <li><b>Vents</b>: a pressure and vacuum relief valve (breather valve), an emergency vent or a frangible roof joint, and flame arresters where the vapour can burn.</li>
     <li><b>Level</b>: a continuous level transmitter (radar is usual) plus an independent high-high switch for overfill protection.</li>
     <li><b>Others</b>: temperature, sample point, shell and roof manholes, nitrogen supply and blanketing regulator, foam connections for fire fighting on flammable service.</li>
   </ul>
 
   <h2 id="venting">Venting, blanketing and overpressure</h2>
-  <p>A fixed-roof tank is a weak pressure vessel: a few kPa of pressure or a fraction of a kPa of vacuum can damage it. The breather valve must pass the out-breathing from filling plus thermal breathing, and the in-breathing from emptying plus a sudden cold rain on a sun-heated roof, before the tank reaches its design pressure or vacuum. The fire case is usually covered by an emergency vent or by a frangible roof-to-shell joint that tears before the shell or bottom fails. Size them with the <a href="{{ '/calculators/tank-vent-sizing/' | relative_url }}">tank vent calculator (API 2000)</a>.</p>
+  <p>A fixed-roof tank is a weak pressure vessel: a few kPa of pressure or a fraction of a kPa of vacuum can damage it. The breather valve must pass the out-breathing from filling plus thermal breathing, and the in-breathing from emptying plus a sudden cold rain on a sun-heated roof, before the tank reaches its design pressure or vacuum. The fire case is usually covered by an emergency vent or by a frangible roof-to-shell joint that tears before the shell or bottom fails. Size them with the <a href="{{ '/calculators/tank-vent-sizing/' | relative_url }}">tank vent calculator (API 2000)</a>, or on the Process tab of the tank tool.</p>
+  <p>For the example, toluene at 35 &deg;C has a vapour pressure of about 6.2 kPa, so it counts as volatile and filling counts twice. Out-breathing is 2 × 60 + 211 (thermal) = 331 Nm³/h of air; in-breathing is 30 + 1 013 = 1 043 Nm³/h. Thermal in-breathing dominates, which is typical: the vacuum side of the breather valve is the larger one. The fire case is about 21 200 Nm³/h, far beyond any breather valve, so the tank either gets a frangible roof-to-shell joint or an emergency vent.</p>
   <p>Internal pressure also matters to the mechanical design. In the example tank, the unanchored wind check of API 650 5.11.2 passes with no internal pressure and only just passes at 0.75 kPa (1 241 against 1 244 kN·m); at 1 kPa it fails and the tank needs anchors. Small tanks with a few kPa of blanket pressure are often anchored for this reason, not for the wind.</p>
+
+  <h3>Bund</h3>
+  <p>A bund (dyke) around the tank must hold the contents if the tank fails. Rules differ by country and product; a common basis is 100 or 110 % of the largest tank. For the example at 110 % of the 1 244 m³ held to the design level, the bund holds 1 368 m³, which at a 1.5 m wall needs about 912 m² of net floor, roughly 30 m square, before allowing for other tanks inside it.</p>
 
   <h2 id="mechanical">The API 650 design, step by step</h2>
   <h3>1. Shell</h3>
