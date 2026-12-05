@@ -41,10 +41,11 @@ structured_data: |
       "OSNAP, ORTHO, GRID and SNAP",
       "Layers",
       "A3 sheet with title block",
-      "Export to PDF and DXF"
+      "Export to PDF and DXF",
+      "Automatic check against the PharmaChemE P&ID rules"
     ]
   }
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-05
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/simple-tools.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -71,6 +72,7 @@ last_modified_at: 2026-11-30
     <li><strong>Work precisely.</strong> Keep SNAP on for a tidy 2.5 mm grid, ORTHO for straight horizontal or vertical moves, and OSNAP to land on nozzles and bends. When a command asks for a point, type <code>@50,0</code> to go 50 mm right, or just <code>50</code> to go 50 mm the way the cursor points.</li>
     <li><strong>Move around the sheet.</strong> Scroll to zoom, drag with the right or middle mouse button to pan, and double-click empty space to see the whole drawing. The <em>−  Fit  +</em> buttons at the bottom right of the sheet zoom out, fit the drawing and zoom in.</li>
     <li><strong>Trace an existing P&amp;ID.</strong> Under <em>More → Trace over an image</em>, choose a scan or a picture of a P&amp;ID (for a PDF, save the page as an image first). It sits behind the sheet, faded, so you can draw over it. It stays in your browser and is not exported.</li>
+    <li><strong>Check the drawing.</strong> Press <em>Check</em> (or type <code>CHECK</code>) to test the sheet against the 27 automatic <a href="{{ '/design-tools/pid/rules/' | relative_url }}">PharmaChemE P&amp;ID rules</a>: missing check valves and block valves at pumps, control valves without block valves or a fail position, vessels without relief or level, utilities without a check valve, and more. Click a finding to jump to it. The list updates as you fix things.</li>
     <li><strong>See it live in 3D.</strong> Press <em>View in 3D</em> to open the drawing as a <a href="{{ '/design-tools/pid-3d/' | relative_url }}">live 3D model</a>: pumps run, control valves follow their controllers, vessels fill and empty, and you can inject faults.</li>
     <li><strong>Finish and export.</strong> Press <em>Title block</em> (or type <code>TB</code>) to fill in the company, title, drawing number, revision and names, and choose A3, A2 or A1. Then press <em>PDF</em> to plot the sheet, <em>DXF</em> to open it in CAD software, or <em>PNG</em> for an image.</li>
   </ol>
@@ -86,6 +88,7 @@ last_modified_at: 2026-11-30
     <tr><td><b>U</b>, <b>REDO</b></td><td>Undo and redo (Ctrl+Z, Ctrl+Y).</td></tr>
     <tr><td><b>Z</b></td><td>Zoom: E extents, W window, I in, O out. Double-click empty space for extents.</td></tr>
     <tr><td><b>P</b></td><td>Pan. You can also drag with the middle or right mouse button.</td></tr>
+    <tr><td><b>CHECK</b></td><td>Check the drawing against the P&amp;ID rules and list what to fix.</td></tr>
     <tr><td><b>LA</b>, <b>TB</b></td><td>Layers on and off; title block and sheet size (A3, A2, A1).</td></tr>
     <tr><td><b>PDF</b>, <b>DXF</b>, <b>PNG</b></td><td>Plot the sheet to PDF, export a DXF that opens in CAD software, or save an image.</td></tr>
     <tr><td><b>F3 F7 F8 F9</b></td><td>OSNAP, GRID, ORTHO and SNAP on and off. Turn on <em>More → CAD mode</em> to see these as buttons in a status bar, with the command history.</td></tr>
@@ -98,4 +101,5 @@ last_modified_at: 2026-11-30
 
 <script src="{{ '/assets/js/line-network-engine.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/line-network-symbols.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/pid-check.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script src="{{ '/assets/js/sheet-draw.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

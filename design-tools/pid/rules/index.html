@@ -1,0 +1,186 @@
+---
+layout: default
+title: "P&ID Rules for Batch Chemical and API Plants"
+seo_title: "P&ID Rules Checklist for Batch and API Plants | PharmaChemE"
+description: "A P&ID checklist of 43 rules for batch chemical and API plants: pumps, valves, vessels, relief and instruments, with 27 checked by the free P&ID tool."
+breadcrumbs:
+  - label: "Design Tools"
+    url: /design-tools/
+  - label: "P&ID Drawing Tool"
+    url: /design-tools/pid/
+  - label: "P&ID rules"
+    url: /design-tools/pid/rules/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "P&ID Rules for Batch Chemical and API Plants",
+        "description": "A P&ID checklist of 43 rules for batch chemical and API plants: pumps, valves, vessels, relief and instruments, with 27 checked by the free P&ID tool.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What should be checked on a P&ID before it is issued?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "That every item and line is tagged and numbered, every pump has its check valve, block valves and pressure gauge, every control valve has block valves and a fail position, every vessel has relief, level and temperature or pressure measurement, utilities connect through a check valve, and relief devices show their set pressures. The full list is on this page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does every centrifugal pump need a check valve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On the P&IDs of most plants, yes, on the discharge and close to the pump. It stops reverse flow when the pump stops and keeps the delivery line full. Exceptions are rare and should be justified, for example a pump that recirculates to its own tank with no static head behind it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are these rules the same as an oil and gas P&ID standard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. They follow the same ISA-5.1 symbols and general practice, but are written for batch API and fine-chemical plants: smaller lines, solvents under nitrogen, glass-lined reactors and frequent product changes. Rules that only matter for large continuous plants are left out."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>P&amp;ID Rules for Batch Chemical and API Plants</h1>
+  <p class="article-meta">Design tools &middot; P&amp;ID &middot; <span class="art-updated">December 2026</span></p>
+  <p class="art-lede">These are the rules PharmaChemE uses to review a P&amp;ID: 43 of them, written for batch API and fine-chemical plants rather than refineries. 27 are checked by the <a href="{{ '/design-tools/pid/' | relative_url }}">free P&amp;ID drawing tool</a> (press <b>Check</b>); the rest need an engineer’s eye. Each rule says why it exists, so you can tell when an exception is justified.</p>
+  <div class="art-note"><b>How to use this list</b><p>Draw or trace the sheet in the P&amp;ID tool and press Check. Click a finding to jump to the item. Then go through the rules marked “By eye” with the drawing in front of you. “Auto, partly” means the tool checks part of the rule; the rest is yours. A clean check is not an approved drawing: process, safety and HAZOP reviews still decide whether the design is right.</p></div>
+  <nav class="art-toc" aria-label="Sections"><b>Sections</b><ol><li><a href="#pumps">Pumps</a></li><li><a href="#valves">Valves</a></li><li><a href="#vessels">Vessels, reactors and tanks</a></li><li><a href="#relief">Relief devices</a></li><li><a href="#instruments">Instruments and control</a></li><li><a href="#lines">Lines and utilities</a></li><li><a href="#tags">Tags and the drawing sheet</a></li><li><a href="#faq">Questions people ask</a></li></ol></nav>
+
+  <h2 id="pumps">Pumps</h2>
+  <div class="art-table-wrap"><table class="art-table pid-rules">
+    <thead><tr><th>Rule</th><th>What the drawing should show</th><th>Why</th><th>Checked by</th></tr></thead>
+    <tbody>
+      <tr id="pu1"><td><b>PU1</b><span class="pr-m">Auto</span></td><td>Each centrifugal pump has its own check valve on the discharge, close to the pump and before the line joins any other pump’s line.</td><td>When the pump stops, the delivery line drains back through it and can spin it backwards. With duty and standby pumps, a single check valve after the two lines join lets the running pump push liquid back through the idle one.</td><td class="pr-c">Auto</td></tr>
+      <tr id="pu2"><td><b>PU2</b><span class="pr-m">Auto, partly</span></td><td>Each pump has its own manual block valve on the discharge, after the check valve.</td><td>The pump has to be taken out behind a valve that can be closed and locked. An actuated valve does not count: it can open on a signal. (The tool checks that a manual valve is on the discharge, not that it comes after the check valve.)</td><td class="pr-c">Auto, partly</td></tr>
+      <tr id="pu3"><td><b>PU3</b><span class="pr-m">Auto</span></td><td>Each pump has its own manual block valve on the suction.</td><td>Without it the feed tank has to be emptied to change a seal. A valve on a shared suction header isolates every pump at once.</td><td class="pr-c">Auto</td></tr>
+      <tr id="pu4"><td><b>PU4</b><span class="pr-m">Auto</span></td><td>A strainer on the suction to catch stray debris: a temporary one for commissioning, a permanent one where loose material can reach the pump. Not on slurry lines.</td><td>Weld beads and gasket pieces left in new piping destroy impellers and seals on the first run. On a slurry line a strainer only blocks.</td><td class="pr-c">Auto</td></tr>
+      <tr id="pu5"><td><b>PU5</b><span class="pr-m">Auto, partly</span></td><td>A pressure gauge or transmitter between the pump and its discharge block valve.</td><td>Discharge pressure is the quickest way to tell whether a pump is running, cavitating or pushing against a closed valve. (The tool checks that a gauge is on the discharge, not its position.)</td><td class="pr-c">Auto, partly</td></tr>
+      <tr id="pu6"><td><b>PU6</b><span class="pr-m">Auto, partly</span></td><td>Gear, screw and piston pumps have a relief valve on the discharge, returning to the suction side or the source vessel. For an air-operated diaphragm pump, show the air regulator instead.</td><td>A positive displacement pump keeps building pressure against a closed valve until a gasket or casing fails. A standard diaphragm pump stalls at roughly its air supply pressure, so the regulator setting is what limits the delivery pressure. (The tool checks that a relief valve is on the discharge, not where it returns to.)</td><td class="pr-c">Auto, partly</td></tr>
+      <tr id="pu7"><td><b>PU7</b><span class="pr-m">Auto</span></td><td>The vessel feeding a pump has a low-level transmitter or switch that can stop the pump.</td><td>A pump that runs dry wrecks its mechanical seal in minutes, and a failed seal on a solvent pump is a leak and a fire risk.</td><td class="pr-c">Auto</td></tr>
+      <tr id="pu8"><td><b>PU8</b><span class="pr-m">By eye</span></td><td>Pumps in toxic or flammable service have a casing drain piped to a closed drain or catch pot.</td><td>The casing must be emptied safely before it is opened for maintenance.</td><td class="pr-c">By eye</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="valves">Valves</h2>
+  <div class="art-table-wrap"><table class="art-table pid-rules">
+    <thead><tr><th>Rule</th><th>What the drawing should show</th><th>Why</th><th>Checked by</th></tr></thead>
+    <tbody>
+      <tr id="va1"><td><b>VA1</b><span class="pr-m">Auto</span></td><td>Manual block valves upstream and downstream of every control valve, on its own branch.</td><td>So that the control valve can be taken out for repair with the rest of the line isolated.</td><td class="pr-c">Auto</td></tr>
+      <tr id="va2"><td><b>VA2</b><span class="pr-m">Auto</span></td><td>Next to every actuated valve: what it does when air or power is lost, written FC (closes), FO (opens) or FL (stays put).</td><td>This is one of the first things a HAZOP team asks about each valve. Feed and steam valves usually close and cooling valves usually open, but the choice is made case by case: on a jacket with several media, failing open can be the wrong answer.</td><td class="pr-c">Auto</td></tr>
+      <tr id="va3"><td><b>VA3</b><span class="pr-m">Auto</span></td><td>Where nitrogen, air or process water is piped into a vessel, the branch to that vessel has its own check valve and its own block valve. For toxic or high-pressure process, add a second block valve with a bleed, or a spectacle blind.</td><td>A check valve reduces backflow but does not stop it reliably. If one reactor can push liquid or vapour into the nitrogen header, every other reactor on that header is exposed.</td><td class="pr-c">Auto</td></tr>
+      <tr id="va4"><td><b>VA4</b><span class="pr-m">Auto, partly</span></td><td>A valve close to the nozzle on every line to a vessel, reactor or tank. Free-draining lines, vents and relief lines that must never be closed are the exceptions; mark them so.</td><td>The valve lets a line be shut for cleaning and routine maintenance. It is not enough on its own for anyone to enter the vessel: entry needs positive isolation, with blinds fitted or spools removed. (The tool checks that the line has a valve, not how close it is to the nozzle.)</td><td class="pr-c">Auto, partly</td></tr>
+      <tr id="va5"><td><b>VA5</b><span class="pr-m">By eye</span></td><td>A bypass with a globe valve around a control valve only where the process cannot stop while the valve is repaired. Many batch plants leave bypasses out as a policy; state that policy in the legend notes.</td><td>A bypass is a manual control valve with nobody watching it. Left slightly open, it defeats the control valve and any trip that closes it.</td><td class="pr-c">By eye</td></tr>
+      <tr id="va6"><td><b>VA6</b><span class="pr-m">By eye</span></td><td>Valves that are normally shut are shown filled or marked NC. Valves that must stay in one position for safety carry LO, LC, CSO or CSC.</td><td>Anyone reading the drawing assumes an unmarked valve is open. An open drain or bypass that should have been shut is a familiar cause of spills.</td><td class="pr-c">By eye</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="vessels">Vessels, reactors and tanks</h2>
+  <div class="art-table-wrap"><table class="art-table pid-rules">
+    <thead><tr><th>Rule</th><th>What the drawing should show</th><th>Why</th><th>Checked by</th></tr></thead>
+    <tbody>
+      <tr id="ve1"><td><b>VE1</b><span class="pr-m">Auto</span></td><td>Every closed vessel that could see more than its design pressure has a pressure safety valve or rupture disc, or a vent with no valve in it other than a flame arrester or breather valve.</td><td>Fire, a runaway reaction, a blocked outlet or a nitrogen regulator failing open can all over-pressure a vessel.</td><td class="pr-c">Auto</td></tr>
+      <tr id="ve2"><td><b>VE2</b><span class="pr-m">Auto</span></td><td>Atmospheric tanks have pressure and vacuum relief vents (a breather valve) or an open vent, with a flame arrester for flammable liquids, plus emergency venting for fire exposure to API 2000. Remember that a blocked flame arrester behaves like a closed vent: it needs regular inspection.</td><td>Tank roofs and shells are thin. Pumping out with the vent blocked can pull a tank in; filling against a blocked vent can split the roof seam.</td><td class="pr-c">Auto</td></tr>
+      <tr id="ve3"><td><b>VE3</b><span class="pr-m">Auto</span></td><td>Every vessel that holds liquid has a level gauge, level transmitter or load cells. A level switch alone does not count.</td><td>Operators need to see how much is in a vessel before they charge, heat or transfer. A switch only tells them when a limit has been reached.</td><td class="pr-c">Auto</td></tr>
+      <tr id="ve4"><td><b>VE4</b><span class="pr-m">Auto, partly</span></td><td>Every reactor has a temperature measurement in the reaction mass.</td><td>Batch temperature is the first warning of a runaway and the basis of every heating and cooling step. (The tool checks that a temperature instrument is on the reactor, not where it dips.)</td><td class="pr-c">Auto, partly</td></tr>
+      <tr id="ve5"><td><b>VE5</b><span class="pr-m">Auto</span></td><td>Reactors and closed vessels have a pressure gauge or transmitter.</td><td>Pressure tells the operator whether the vessel is under vacuum, blanketed with nitrogen or building up.</td><td class="pr-c">Auto</td></tr>
+      <tr id="ve6"><td><b>VE6</b><span class="pr-m">Auto, partly</span></td><td>A tank filled by a pump has a high-level switch that is separate from the level transmitter and stops the transfer.</td><td>Overfilling is one of the commonest causes of solvent spills. If the trip shares the transmitter, one fault removes both the reading and the protection. (The tool checks that a high-level switch is on the tank, not what it is wired to.)</td><td class="pr-c">Auto, partly</td></tr>
+      <tr id="ve7"><td><b>VE7</b><span class="pr-m">By eye</span></td><td>Every nozzle on the vessel data sheet appears on the P&amp;ID, used or spare: process connections, vent, drain, manway, relief, instruments and sampling.</td><td>A nozzle that is not on the P&amp;ID will one day be used for a hose connection that nobody reviewed.</td><td class="pr-c">By eye</td></tr>
+      <tr id="ve8"><td><b>VE8</b><span class="pr-m">By eye</span></td><td>Flammable solvents are kept under nitrogen: pressure-controlled blanketing on storage, inerting connections on reactors and receivers, and vents to a safe location rather than to the plant floor.</td><td>Keeps the vapour space below the oxygen level at which it can burn.</td><td class="pr-c">By eye</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="relief">Relief devices</h2>
+  <div class="art-table-wrap"><table class="art-table pid-rules">
+    <thead><tr><th>Rule</th><th>What the drawing should show</th><th>Why</th><th>Checked by</th></tr></thead>
+    <tbody>
+      <tr id="re1"><td><b>RE1</b><span class="pr-m">Auto</span></td><td>Set pressure written beside every relief valve, burst pressure beside every rupture disc. Size and relief case go in the relief device list.</td><td>Reviewers compare the set pressure with the vessel design pressure at every revision.</td><td class="pr-c">Auto</td></tr>
+      <tr id="re2"><td><b>RE2</b><span class="pr-m">By eye</span></td><td>Relief devices are not isolated. Where a valve is unavoidable, for example to change a spare relief valve, it is full bore and locked or car-sealed open, and the procedure for closing it is controlled.</td><td>A closed valve in a relief path removes the protection and nothing on site shows it.</td><td class="pr-c">By eye</td></tr>
+      <tr id="re3"><td><b>RE3</b><span class="pr-m">By eye</span></td><td>Each relief discharge goes somewhere safe, such as a catch pot, scrubber or vent header, or to open air at a safe height, and the destination is written on the line.</td><td>Relief flow from a batch reactor is often a hot, toxic mixture of vapour and liquid.</td><td class="pr-c">By eye</td></tr>
+      <tr id="re4"><td><b>RE4</b><span class="pr-m">By eye</span></td><td>Between a rupture disc and the relief valve behind it: a pressure gauge, pressure switch or try cock to show whether the disc is leaking.</td><td>A pinhole in the disc lets pressure build up behind it, and the disc then bursts late. ASME Section VIII asks for this tell-tale.</td><td class="pr-c">By eye</td></tr>
+      <tr id="re5"><td><b>RE5</b><span class="pr-m">By eye</span></td><td>Thermal relief on any liquid-full section that can be shut in and then warmed, such as the cold side of an exchanger or a long line in the sun.</td><td>Trapped liquid expands with heat and can burst flanges and gaskets.</td><td class="pr-c">By eye</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="instruments">Instruments and control</h2>
+  <div class="art-table-wrap"><table class="art-table pid-rules">
+    <thead><tr><th>Rule</th><th>What the drawing should show</th><th>Why</th><th>Checked by</th></tr></thead>
+    <tbody>
+      <tr id="in1"><td><b>IN1</b><span class="pr-m">Auto</span></td><td>Instrument letters follow ISA-5.1 and match the device: the first letter is what is measured, the rest say what the device does. PG and PI, TG and TI, LG and LI are treated as the same.</td><td>A pressure transmitter tagged TT will be calibrated and wired as a temperature loop.</td><td class="pr-c">Auto</td></tr>
+      <tr id="in2"><td><b>IN2</b><span class="pr-m">Auto</span></td><td>Every controller has a final element with the same loop number and the same first letter, for example FIC-101 driving FCV-101.</td><td>A controller with no valve in its loop does nothing, and usually means a valve has been left untagged or numbered into the wrong loop.</td><td class="pr-c">Auto</td></tr>
+      <tr id="in3"><td><b>IN3</b><span class="pr-m">By eye</span></td><td>Trips and interlocks have their own sensors, separate from the control loop, and point to the cause-and-effect chart that defines them.</td><td>If the control transmitter fails, a trip that reads the same transmitter fails with it.</td><td class="pr-c">By eye</td></tr>
+      <tr id="in4"><td><b>IN4</b><span class="pr-m">By eye</span></td><td>Local indicators wherever an operator needs a reading in the field during a batch: charging points, pump discharges, utility headers.</td><td>Operators should not have to walk back to the control room to confirm a step.</td><td class="pr-c">By eye</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="lines">Lines and utilities</h2>
+  <div class="art-table-wrap"><table class="art-table pid-rules">
+    <thead><tr><th>Rule</th><th>What the drawing should show</th><th>Why</th><th>Checked by</th></tr></thead>
+    <tbody>
+      <tr id="ln1"><td><b>LN1</b><span class="pr-m">By eye</span></td><td>The piping class is part of every line number, and a spec-break symbol shows where the class changes, at a flange or valve.</td><td>Fitting a gasket or valve from the wrong class during maintenance is a classic source of leaks.</td><td class="pr-c">By eye</td></tr>
+      <tr id="ln2"><td><b>LN2</b><span class="pr-m">By eye</span></td><td>A drain on every section that can be isolated between two valves, and vents at high points, capped or plugged when not in use.</td><td>An isolated section must be emptied and depressurised before it is opened.</td><td class="pr-c">By eye</td></tr>
+      <tr id="ln3"><td><b>LN3</b><span class="pr-m">By eye</span></td><td>Sample points with a sample valve, a closed sampling system for toxic or volatile materials, and a cooler for hot streams.</td><td>Open sampling of a hot solvent exposes the operator directly.</td><td class="pr-c">By eye</td></tr>
+      <tr id="ut1"><td><b>UT1</b><span class="pr-m">Auto</span></td><td>A steam trap on the condensate leaving each steam user, with isolation, and a strainer where the trap needs one.</td><td>Without a trap, either live steam blows straight through into the condensate system, or, if someone throttles the outlet valve instead, the jacket floods with condensate and loses its heating duty.</td><td class="pr-c">Auto</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="tags">Tags and the drawing sheet</h2>
+  <div class="art-table-wrap"><table class="art-table pid-rules">
+    <thead><tr><th>Rule</th><th>What the drawing should show</th><th>Why</th><th>Checked by</th></tr></thead>
+    <tbody>
+      <tr id="tg1"><td><b>TG1</b><span class="pr-m">Auto</span></td><td>Every equipment item has a tag.</td><td>An untagged item cannot be named in an SOP, a work permit or a HAZOP note.</td><td class="pr-c">Auto</td></tr>
+      <tr id="tg2"><td><b>TG2</b><span class="pr-m">Auto, partly</span></td><td>No tag is used twice. Duty and standby units carry the same number with A and B.</td><td>Two items with one tag will one day get the wrong maintenance or the wrong isolation. (The tool checks one sheet at a time, not the whole drawing set.)</td><td class="pr-c">Auto, partly</td></tr>
+      <tr id="tg3"><td><b>TG3</b><span class="pr-m">Auto, partly</span></td><td>Every line has a line number: size, service, sequence number and piping class.</td><td>The line number links the drawing to the line list, the isometrics and the pressure test. (The tool checks that a number is there, not its format.)</td><td class="pr-c">Auto, partly</td></tr>
+      <tr id="tg4"><td><b>TG4</b><span class="pr-m">Auto</span></td><td>Line sizes are shown.</td><td>Size decides which valves, fittings and gaskets go into the line.</td><td class="pr-c">Auto</td></tr>
+      <tr id="tg5"><td><b>TG5</b><span class="pr-m">Auto</span></td><td>Off-page connectors say which stream continues and on which drawing.</td><td>A connector that only says “to” sends the reader hunting through the whole set.</td><td class="pr-c">Auto</td></tr>
+      <tr id="tg6"><td><b>TG6</b><span class="pr-m">Auto, partly</span></td><td>The title block has a drawing number and a revision, and the newest revision row agrees with it.</td><td>Two prints with no revision cannot be told apart in the field. (The tool checks the drawing number only.)</td><td class="pr-c">Auto, partly</td></tr>
+      <tr id="dr1"><td><b>DR1</b><span class="pr-m">By eye</span></td><td>The project legend sheet is named on every P&amp;ID, and any symbol not in the legend is explained on the sheet.</td><td>Symbols differ from one company to the next. The legend is what lets a contractor read your drawings.</td><td class="pr-c">By eye</td></tr>
+      <tr id="dr2"><td><b>DR2</b><span class="pr-m">By eye</span></td><td>Items that are still open for this revision, such as a size not yet confirmed or a vendor package not yet chosen, are marked HOLD inside a cloud.</td><td>The cloud tells the construction team what not to build or buy yet.</td><td class="pr-c">By eye</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What should be checked on a P&ID before it is issued?</h3>
+  <p>That every item and line is tagged and numbered, every pump has its check valve, block valves and pressure gauge, every control valve has block valves and a fail position, every vessel has relief, level and temperature or pressure measurement, utilities connect through a check valve, and relief devices show their set pressures. The full list is on this page.</p>
+  <h3>Does every centrifugal pump need a check valve?</h3>
+  <p>On the P&IDs of most plants, yes, on the discharge and close to the pump. It stops reverse flow when the pump stops and keeps the delivery line full. Exceptions are rare and should be justified, for example a pump that recirculates to its own tank with no static head behind it.</p>
+  <h3>Are these rules the same as an oil and gas P&ID standard?</h3>
+  <p>No. They follow the same ISA-5.1 symbols and general practice, but are written for batch API and fine-chemical plants: smaller lines, solvents under nitrogen, glass-lined reactors and frequent product changes. Rules that only matter for large continuous plants are left out.</p>
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources"><li>ISA-5.1, <i>Instrumentation Symbols and Identification</i>, International Society of Automation</li><li>ISO 10628-1 and 10628-2, <i>Diagrams for the chemical and petrochemical industry</i></li><li>API Standard 520 and 521, pressure-relieving devices and systems; API Standard 2000 for tank venting</li><li>IEC 61511, functional safety, for the independence of safety trips from control</li></ul>
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/design-tools/pid/' | relative_url }}">P&amp;ID drawing tool with rule check</a>
+    <a href="{{ '/articles/how-to-read-a-pid/' | relative_url }}">How to read a P&amp;ID</a>
+    <a href="{{ '/equipment-instruments/' | relative_url }}">Equipment and instruments explained</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

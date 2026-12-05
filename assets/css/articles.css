@@ -78,3 +78,8 @@
 .gmp-hub-list li { margin: 0 0 8px; line-height: 1.5; }
 .gmp-hub-list a { font-weight: 600; margin-right: 4px; }
 .gmp-hub-list span { color: var(--muted); font-size: .92rem; }
+
+/* P&ID rules table */
+.pid-rules td:first-child, .pid-rules td:last-child { white-space: nowrap; }
+.pid-rules .pr-m { display: none; }
+@media (max-width: 640px) { .pid-rules th:last-child, .pid-rules td.pr-c { display: none; } .pid-rules .pr-m { display: block; font-size: .78rem; color: var(--muted); white-space: normal; margin-top: 4px; } .pid-rules td:first-child { white-space: normal; } }

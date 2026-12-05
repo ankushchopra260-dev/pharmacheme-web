@@ -33,8 +33,8 @@
   const item = id => doc.items.find(i => i.id === id), line = id => doc.lines.find(l => l.id === id), note = id => (doc.notes || []).find(n => n.id === id);
   const shown = ly => !(doc.hide && doc.hide[ly]);
   function snap() { undo.push(JSON.stringify(doc)); if (undo.length > 100) undo.shift(); redo = []; }
-  function doUndo() { if (!undo.length) return msg('Nothing to undo.'); redo.push(JSON.stringify(doc)); doc = norm(JSON.parse(undo.pop())); setSel([]); save(); refresh(); }
-  function doRedo() { if (!redo.length) return msg('Nothing to redo.'); undo.push(JSON.stringify(doc)); doc = norm(JSON.parse(redo.pop())); setSel([]); save(); refresh(); }
+  function doUndo() { if (!undo.length) return msg('Nothing to undo.'); redo.push(JSON.stringify(doc)); doc = norm(JSON.parse(undo.pop())); setSel([]); changed(); }
+  function doRedo() { if (!redo.length) return msg('Nothing to redo.'); undo.push(JSON.stringify(doc)); doc = norm(JSON.parse(redo.pop())); setSel([]); changed(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(doc)); } catch (e) { /* storage blocked: drawing still works */ } }
   function saveOpts() { try { localStorage.setItem(OKEY, JSON.stringify(opts)); } catch (e) { /* ignore */ } }
   function norm(d) { d.notes = d.notes || []; d.hide = d.hide || {}; d.tb = d.tb || {}; d.inst = d.inst || []; return d; }
@@ -50,7 +50,7 @@
   <span class="grp"><button type="button" id="sd-undo" title="Undo (Ctrl+Z)">Undo</button><button type="button" id="sd-redo" title="Redo (Ctrl+Y)">Redo</button></span>
   <button type="button" id="sd-more" aria-haspopup="true" aria-expanded="false">More</button>
   <span class="sp"></span>
-  ${PFD ? '' : '<button type="button" id="sd-3d" title="Open this drawing as a live 3D model">View in 3D</button>'}
+  ${PFD ? '' : '<button type="button" id="sd-chk" title="Check the drawing against the PharmaChemE P&amp;ID rules (CHECK)">Check</button><button type="button" id="sd-3d" title="Open this drawing as a live 3D model">View in 3D</button>'}
   <button type="button" id="sd-dl" aria-haspopup="true" aria-expanded="false">Download</button>
   <button type="button" id="sd-how" title="How to use this tool">Help</button>
   <button type="button" id="sd-full" class="sd-fs" title="Full screen (FULL)" aria-pressed="false">Full screen</button>
@@ -75,6 +75,7 @@
     <div class="sd-pop sd-help" id="sd-help" hidden></div>
     <div class="sd-pop sd-how" id="sd-howp" hidden></div>
     <div class="sd-pop sd-tracep" id="sd-tracep" hidden></div>
+    <div class="sd-pop sd-chkp" id="sd-chkp" hidden></div>
     <div class="sd-start" id="sd-start" hidden></div>
     <div class="sd-zoom"><button type="button" id="sd-zo" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="sd-fit" title="Fit drawing to screen (Z, E)">Fit</button><button type="button" id="sd-zi" aria-label="Zoom in" title="Zoom in">+</button></div>
   </div>
@@ -230,7 +231,8 @@
         c.font = '600 ' + Math.max(exp ? 1 : 9, 10 * k) + 'px IBM Plex Mono, monospace'; c.fillStyle = pal.mute; c.textAlign = 'center'; c.fillText(t, 0, -6 * k - (exp ? 0 : 3)); c.restore(); c.textAlign = 'left'; }
       if (shown('VALVES')) (ln.valves || []).forEach(vl => { if (!valveShown(vl)) return; const p = at(e.pts, vl.t), q = tx(p.x, p.y), s2 = live && inSel('valve', vl.id), pump = (ITEMS[vl.k] || {}).g === 'p';
         c.__ly = 'VALVES'; S.drawItem(c, vl.k, q[0], q[1], p.ang + (vl.rev ? Math.PI : 0), k * (PFD && pump ? 1.2 : 1), s2 ? pal.sel : pal.ink, pal.fill);
-        if (vl.tag && (k > .5 || exp) && shown('TEXT')) { c.__ly = 'TEXT'; c.font = '600 ' + Math.max(exp ? 1 : 8, 9 * k) + 'px IBM Plex Sans, sans-serif'; c.fillStyle = s2 ? pal.sel : pal.mute; c.textAlign = 'center'; c.fillText(vl.tag, q[0], q[1] + (pump ? 32 : 22) * k); c.textAlign = 'left'; } });
+        const vt = [vl.tag, !PFD && vl.fail].filter(Boolean).join(' ');
+        if (vt && (k > .5 || exp) && shown('TEXT')) { c.__ly = 'TEXT'; c.font = '600 ' + Math.max(exp ? 1 : 8, 9 * k) + 'px IBM Plex Sans, sans-serif'; c.fillStyle = s2 ? pal.sel : pal.mute; c.textAlign = 'center'; c.fillText(vt, q[0], q[1] + (pump ? 32 : 22) * k); c.textAlign = 'left'; } });
       if (PFD && sno[ln.id] != null && shown(LY)) { c.__ly = 'TEXT'; const m = at(e.pts, .5), q = tx(m.x, m.y), d = 11 * Math.max(exp ? .3 : .7, k); c.fillStyle = pal.fill; c.strokeStyle = col; c.lineWidth = 1.5; c.beginPath(); c.moveTo(q[0], q[1] - d); c.lineTo(q[0] + d, q[1]); c.lineTo(q[0], q[1] + d); c.lineTo(q[0] - d, q[1]); c.closePath(); c.fill(); c.stroke();
         c.fillStyle = pal.ink; c.font = '700 ' + Math.max(exp ? 1 : 8, 10 * Math.max(exp ? .3 : .7, k)) + 'px IBM Plex Sans, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(sno[ln.id]), q[0], q[1] + .5); c.textBaseline = 'alphabetic'; c.textAlign = 'left'; } });
     doc.items.forEach(it => { const q = tx(it.x, it.y), isS = live && inSel('item', it.id), cn = live && conn === it.id, col = isS || cn ? pal.sel : pal.ink, b = boxOf(it);
@@ -364,7 +366,7 @@
   /* ---------- command line ---------- */
   const ALIAS = { L: 'LINE', LINE: 'LINE', PL: 'LINE', C: 'LINE', CONNECT: 'LINE', I: 'INSERT', INSERT: 'INSERT', M: 'MOVE', MOVE: 'MOVE', CO: 'COPY', CP: 'COPY', COPY: 'COPY', RO: 'ROTATE', ROTATE: 'ROTATE', MI: 'MIRROR', MIRROR: 'MIRROR',
     E: 'ERASE', ERASE: 'ERASE', DEL: 'ERASE', U: 'UNDO', UNDO: 'UNDO', REDO: 'REDO', Z: 'ZOOM', ZOOM: 'ZOOM', P: 'PAN', PAN: 'PAN', T: 'TEXT', DT: 'TEXT', TEXT: 'TEXT', MT: 'TEXT', MTEXT: 'TEXT',
-    LA: 'LAYER', LAYER: 'LAYER', TB: 'TB', TITLE: 'TB', TITLEBLOCK: 'TB', GRID: 'GRID', SNAP: 'SNAP', SN: 'SNAP', ORTHO: 'ORTHO', OSNAP: 'OSNAP', OS: 'OSNAP', SHEET: 'SHEET', LIMITS: 'SHEET',
+    LA: 'LAYER', LAYER: 'LAYER', CHECK: 'CHECK', CHK: 'CHECK', TB: 'TB', TITLE: 'TB', TITLEBLOCK: 'TB', GRID: 'GRID', SNAP: 'SNAP', SN: 'SNAP', ORTHO: 'ORTHO', OSNAP: 'OSNAP', OS: 'OSNAP', SHEET: 'SHEET', LIMITS: 'SHEET',
     PDF: 'PDF', PLOT: 'PDF', PRINT: 'PDF', DXF: 'DXF', DXFOUT: 'DXF', SAVEAS: 'DXF', PNG: 'PNG', EXPORT: 'PNG', JPGOUT: 'PNG', PNGOUT: 'PNG', ALL: 'ALL', SELECTALL: 'ALL', HELP: 'HELP', '?': 'HELP', HOW: 'HOW', GUIDE: 'HOW', TUTORIAL: 'HOW', NEW: 'NEW', QNEW: 'NEW', REGEN: 'REGEN', RE: 'REGEN', FULL: 'FULL', CLEANSCREENON: 'FULL', FS: 'FULL' };
   const HELP = [['L', 'Line between two items (click nozzles with OSNAP on to fix the side)'], ['I name', 'Insert a symbol, e.g. I reactor, I ball, I PT'], ['T', 'Text note'], ['M', 'Move'], ['CO', 'Copy (repeat clicks for several copies, Enter to end)'], ['RO', 'Rotate the layout (equipment stays upright, lines re-route)'], ['MI', 'Mirror'], ['E', 'Erase (or press Delete)'],
     ['U / REDO', 'Undo / redo (Ctrl+Z, Ctrl+Y)'], ['Z', 'Zoom: E extents, W window, I in, O out'], ['P', 'Pan (or drag with the middle or right mouse button)'], ['LA', 'Layers on and off'], ['TB', 'Title block and sheet size'], ['ALL', 'Select everything (Ctrl+A)'],
@@ -393,6 +395,7 @@
       case 'TEXT': say('Command: TEXT'); cmd = { name, step: 'tpt' }; promptT('Specify start point of text:'); cin.placeholder = 'Click, or type x,y'; break;
       case 'LAYER': say('Command: LAYER'); layers(); break;
       case 'TB': say('Command: TITLE BLOCK'); titleBlock(); break;
+      case 'CHECK': if (PFD) { msg('The rule check is for P&IDs.'); break; } hidePops(); runCheck(); break;
       case 'GRID': case 'SNAP': case 'ORTHO': case 'OSNAP': case 'SHEET': toggle(name.toLowerCase()); break;
       case 'PDF': say('Command: PLOT to PDF'); plotPDF(); break;
       case 'DXF': say('Command: DXFOUT'); exportDXF(); break;
@@ -451,7 +454,28 @@
   function closeMenus() { ['#sd-moremenu', '#sd-dlmenu'].forEach(s2 => { $(s2).hidden = true; }); ['#sd-more', '#sd-dl'].forEach(s2 => $(s2).setAttribute('aria-expanded', 'false')); }
   function openMenu(btn, menu) { const was = !$(menu).hidden; closeMenus(); if (was) return; hidePops(); const m = $(menu), r = $(btn).getBoundingClientRect(), rr = root.getBoundingClientRect(); m.hidden = false; m.style.top = (r.bottom - rr.top + 4) + 'px'; m.style.left = Math.max(6, Math.min(r.left - rr.left, rr.width - m.offsetWidth - 6)) + 'px'; $(btn).setAttribute('aria-expanded', 'true'); }
   function modeUI() { root.classList.toggle('simple', !opts.cad); root.classList.toggle('pal-hide', !!opts.palhide); $('#sd-cad').setAttribute('aria-pressed', String(!!opts.cad)); $('#sd-palbtn').setAttribute('aria-pressed', String(!opts.palhide)); }
-  function hidePops() { ['#sd-layers', '#sd-tb', '#sd-help', '#sd-howp', '#sd-tracep'].forEach(s => { $(s).hidden = true; }); }
+  function hidePops() { ['#sd-layers', '#sd-tb', '#sd-help', '#sd-howp', '#sd-tracep', '#sd-chkp'].forEach(s => { const e = $(s); if (e) e.hidden = true; }); }
+  /* ---------- rule check ---------- */
+  let chkOn = false;
+  function runCheck(keepOpen) {
+    const C = window.PCE_PIDCHECK, p = $('#sd-chkp'); if (!C || !p) return;
+    const res = C.check(doc, { INST: S.INST, SVC, EQ, pfd: PFD }), LV = { bad: 'Problem', warn: 'Check', note: 'Note' }, n = { warn: 0, note: 0, bad: 0 }; res.forEach(r => n[r.lvl]++);
+    p.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h3>P&amp;ID check</h3>' +
+      '<p class="note">' + (res.length ? (n.bad + n.warn) + ' to check, ' + n.note + ' note' + (n.note === 1 ? '' : 's') + '. Click an item to find it on the drawing.' : 'No automatic rule is broken. Now go through the rules marked “By eye” on the rules page.') + '</p>' +
+      '<ol class="chk">' + res.map((r, i) => '<li class="chk-' + r.lvl + '"><button type="button" data-i="' + i + '"' + (r.ref ? '' : ' disabled') + '><b>' + LV[r.lvl] + ' · ' + r.id + '</b> ' + esc(r.text) + '</button> <a href="/design-tools/pid/rules/#' + r.id.toLowerCase() + '" target="_blank" rel="noopener">Rule ' + r.id + '</a></li>').join('') + '</ol>' +
+      '<p class="note"><a href="/design-tools/pid/rules/" target="_blank" rel="noopener">All PharmaChemE P&amp;ID rules</a>, including the ones to check by eye.</p>';
+    p.hidden = false; chkOn = true;
+    p.querySelector('.x').onclick = () => { p.hidden = true; chkOn = false; };
+    p.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const r = res[+b.dataset.i].ref; if (!r) return; const w = refPos(r); setSel([r]); if (w) { userView = true; view.x = w[0]; view.y = w[1]; view.z = Math.max(view.z, 1.2); } paint();
+      if (W < 800) { p.hidden = true; chkOn = false; msg('Press Check again to see the list.'); } });
+    if (!keepOpen) say('Command: CHECK ' + res.length + ' finding' + (res.length === 1 ? '' : 's'));
+  }
+  function refPos(r) { computeEnds();
+    if (r.k === 'item') { const it = item(r.id); return it ? [it.x, it.y] : null; }
+    if (r.k === 'line') { const e = ENDS[r.id]; if (!e) return null; const m = at(e.pts, .5); return [m.x, m.y]; }
+    if (r.k === 'valve') { const ln = line(r.line), e = ln && ENDS[ln.id], v = ln && (ln.valves || []).find(x => x.id === r.id); if (!v || !e) return null; const m = at(e.pts, v.t); return [m.x, m.y]; }
+    if (r.k === 'inst') { const q = doc.inst.find(x => x.id === r.id), ab = q && instPos(q); return ab ? ab[1] : null; }
+    return null; }
   const HOW = [
     ['Get room', 'Press <b>Full screen</b> (top right) to use the whole screen; Esc leaves it. Press <b>Symbols</b> to hide or show the symbol list.'],
     ['Start', 'Pick a blank sheet or a ready setup. <b>More → Templates</b> or <b>More → New drawing</b> starts again. Your drawing is saved in this browser.'],
@@ -588,6 +612,7 @@
   $('#sd-trace').onclick = () => { hidePops(); $('#sd-moremenu').hidden = true; $('#sd-more').setAttribute('aria-expanded', 'false'); tracePanel(); };
   if ($('#sd-3d')) $('#sd-3d').onclick = open3d;
   traceLoad();
+  if ($('#sd-chk')) $('#sd-chk').onclick = () => run('CHECK');
   $('#sd-png').onclick = () => run('PNG'); $('#sd-how').onclick = () => { hidePops(); howTo(); }; $('#sd-full').onclick = () => run('FULL');
 
   /* ---------- export ---------- */
@@ -688,14 +713,16 @@
       h += '<button type="button" id="c-flip">Reverse flow direction</button>'; }
     else if (sel.k === 'valve') { const ln = line(sel.line), v = ln && (ln.valves || []).find(x => x.id === sel.id); if (!v) return setSel([]);
       h += '<h3>' + esc(ITEMS[v.k].n) + '</h3>' + f('c-tag', 'Tag', v.tag || '', 'placeholder="optional"') + '<span style="font-size:12.5px;color:var(--muted)">On line ' + esc(ln.no || '') + '. Drag it along the line to move it.</span>'; bind.push(['c-tag', v, 'tag']);
+      if (['cv', 'onoff', 'solenoid'].includes(v.k)) { h += '<label>Fail position<select id="c-fail">' + [['', 'Not set'], ['FC', 'FC, fails closed'], ['FO', 'FO, fails open'], ['FL', 'FL, fails in last position']].map(([k2, l2]) => '<option value="' + k2 + '"' + (k2 === (v.fail || '') ? ' selected' : '') + '>' + l2 + '</option>').join('') + '</select></label>'; bind.push(['c-fail', v, 'fail']); }
       const lk = S.ITEMLINK[v.k]; if (lk) h += '<a href="/equipment-instruments/#' + lk + '" target="_blank" rel="noopener">How a ' + esc(ITEMS[v.k].n.toLowerCase()) + ' works</a>'; }
     else if (sel.k === 'inst') { const q = doc.inst.find(x => x.id === sel.id); if (!q) return setSel([]);
       h += '<h3>Instrument</h3><div class="two">' + f('c-tag', 'Tag', q.tag || '') + '<label>Mounting<select id="c-mount">' + [['field', 'Field'], ['panel', 'Local panel'], ['dcs', 'DCS / PLC']].map(([k2, l2]) => '<option value="' + k2 + '"' + (k2 === q.mount ? ' selected' : '') + '>' + l2 + '</option>').join('') + '</select></label></div>' +
-        '<span style="font-size:12.5px;color:var(--muted)">' + esc(S.INST[q.k] || q.k) + '</span>'; bind.push(['c-tag', q, 'tag'], ['c-mount', q, 'mount']); }
+        '<span style="font-size:12.5px;color:var(--muted)">' + esc(S.INST[q.k] || q.k) + '</span>'; bind.push(['c-tag', q, 'tag'], ['c-mount', q, 'mount']);
+      if (['PSV', 'RD', 'VB'].includes(q.k)) { h += f('c-set', q.k === 'RD' ? 'Burst pressure, barg' : q.k === 'VB' ? 'Set vacuum, mbar(g)' : 'Set pressure, barg', q.set || '', 'inputmode="decimal" placeholder="' + (q.k === 'VB' ? 'e.g. -5' : 'e.g. 3.5') + '"'); bind.push(['c-set', q, 'set']); } }
     else if (sel.k === 'note') { const n = note(sel.id); if (!n) return setSel([]);
       h += '<h3>Text</h3><label>Text<textarea id="c-note" rows="3">' + esc(n.t || '') + '</textarea></label><label>Height<select id="c-h">' + [[10, '2.5 mm'], [14, '3.5 mm'], [20, '5 mm'], [28, '7 mm'], [40, '10 mm']].map(([v, l2]) => '<option value="' + v + '"' + (+n.h === v ? ' selected' : '') + '>' + l2 + '</option>').join('') + '</select></label>'; }
     h += '<button type="button" class="del" id="c-del">Erase</button>'; box.innerHTML = h; box.hidden = false;
-    bind.forEach(([id, o, key]) => { const el = $('#' + id); if (el) el.onchange = () => { snap(); o[key] = el.value; if (o === line(sel.id) && key === 'no') o.autoNo = false; changed(); }; });
+    bind.forEach(([id, o, key]) => { const el = $('#' + id); if (el) el.onchange = () => { snap(); if (key === 'set') { const raw = el.value.trim().replace(/\s+/g, '').replace(/(barg|bar|mbar\(g\)|mbarg|mbar)$/i, '').replace(',', '.'); if (raw !== '' && !/^-?(\d+\.?\d*|\.\d+)$/.test(raw)) { msg('Enter the pressure as a number, for example 3.5 or -5.'); el.value = o[key] || ''; undo.pop(); return; } o[key] = raw.replace(/^(-?)\./, '$10.'); el.value = o[key]; } else o[key] = el.value; if (o === line(sel.id) && key === 'no') o.autoNo = false; changed(); }; });
     $('#c-x').onclick = () => setSel([]); $('#c-del').onclick = removeSel;
     if ($('#c-x2')) { const it = item(sel.id); $('#c-x2').onchange = e => { snap(); it.x = Math.round(+e.target.value * U); changed(); }; $('#c-y2').onchange = e => { snap(); it.y = Math.round(-e.target.value * U); changed(); }; }
     if ($('#c-note')) { const n = note(sel.id); $('#c-note').onchange = e => { snap(); n.t = e.target.value; changed(); }; $('#c-h').onchange = e => { snap(); n.h = +e.target.value; changed(); }; }
@@ -728,8 +755,8 @@
     const process = (T.ln || []).some(l => SVC[l.s].pfd && l.s !== 'SLD'), lines = [];
     (T.ln || []).forEach(l => { const [a, pa] = end(l.f), [b, pb] = end(l.t), ln = { id: nid('l'), a: a.id, b: b.id, pa, pb, r: l.route === 'h' ? '' : (l.route || ''), svc: l.s, no: '', autoNo: true, valves: [] };
       lines.push(ln); if (PFD && process && !SVC[l.s].pfd) return; doc.lines.push(ln); ln.no = nextLineNo(l.s);
-      (l.items || []).forEach(x => { const v = { id: nid('v'), k: x.k, t: x.t }; ln.valves.push(v); v.tag = x.tag ? x.tag : x.grp ? ((grp[x.grp] = grp[x.grp] || nextTag(x.pre)) + (x.sfx || '')) : x.pre ? nextTag(x.pre) + (x.sfx || '') : ''; }); });
-    if (!PFD) (T.in || []).forEach(q => { const o = { id: nid('q'), k: q.k, tag: nextTag(q.k), mount: q.mount || 'field', dx: q.dx || 0, dy: q.dy != null ? q.dy : -46 };
+      (l.items || []).forEach(x => { const v = { id: nid('v'), k: x.k, t: x.t }; if (x.fail && !PFD) v.fail = x.fail; ln.valves.push(v); v.tag = x.tag ? x.tag : x.grp ? ((grp[x.grp] = grp[x.grp] || nextTag(x.pre)) + (x.sfx || '')) : x.pre ? nextTag(x.pre) + (x.sfx || '') : ''; }); });
+    if (!PFD) (T.in || []).forEach(q => { const o = { id: nid('q'), k: q.k, tag: nextTag(q.k), mount: q.mount || 'field', dx: q.dx || 0, dy: q.dy != null ? q.dy : -46 }; if (q.set) o.set = q.set;
       if (/^line:/.test(q.on)) { o.on = lines[+q.on.slice(5)].id; o.t = q.t != null ? q.t : .5; } else { const tgt = nz[q.on] ? nz[q.on].on : id[q.on]; o.on = tgt.id; o.ax = q.ax || 0; } doc.inst.push(o); });
     if (PFD) { const used = new Set(); doc.lines.forEach(l => { used.add(l.a); used.add(l.b); }); doc.items = doc.items.filter(i => !(['opc', 'junction'].includes(i.sym) && !used.has(i.id))); }
     const out = doc; doc = prev; return out; }
@@ -742,7 +769,8 @@
       b.onclick = () => { if (b.dataset.k) { snap(); doc = norm(fromTemplate(S.TEMPLATES[b.dataset.k])); ensureSheet(); } s.hidden = true; setSel([]); setTool('move'); changed(); requestAnimationFrame(() => { fit(); paint(); }); let seen = false; try { seen = !!localStorage.getItem('pcme-cad-howto'); } catch (e) { seen = true; } if (!seen) howTo(); }; }); }
 
   /* ---------- refresh ---------- */
-  function changed() { save(); refresh(); }
+  window.PCE_SHEET_DOC = () => doc;
+  function changed() { save(); refresh(); if (chkOn && !$('#sd-chkp').hidden) runCheck(true); }
 
   /* ---------- trace over an image (kept in this browser only) ---------- */
   function traceLoad() {

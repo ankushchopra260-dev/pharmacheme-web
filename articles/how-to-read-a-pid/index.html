@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "How to Read a P&ID: Symbols, Tags, Line Numbers and Instrument Loops"
-seo_title: "How to Read a P&ID: Symbols, Tags, Line Numbers | PharmaChemE"
+seo_title: "How to Read a P&ID: Symbols, Tags and Lines | PharmaChemE"
 description: "How to read a P&ID: equipment tags, line numbers, valve and line symbols, ISA 5.1 instrument letters, control loops and interlocks. Interactive explorer."
 breadcrumbs:
   - label: Articles
@@ -62,7 +62,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-05
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -102,7 +102,7 @@ last_modified_at: 2026-11-28
   <p>The legend sheet, usually the first sheet in the set, defines the codes and symbols for that project. Read it before anything else.</p>
 
   <h2 id="lines">Lines and line numbers <span class="lvl l1">Basics</span></h2>
-  <p>A thick solid line is a main process line; a thinner solid line is a secondary or utility line. Instrument signals are drawn differently: dashed lines for electrical signals, lines with short cross-hatches for pneumatic (air) signals, and a line of small circles for software or data links. Arrows show the direction of flow, and an off-page connector (an arrow-shaped box) shows where the line continues on another sheet.</p>
+  <p>A thick solid line is a main process line; a thinner solid line is a secondary or utility line. Instrument signals are drawn differently: dashed lines for electrical signals, lines with pairs of short slashes (//) across them for pneumatic (air) signals, and a line of small circles for software or data links. Arrows show the direction of flow, and an off-page connector (an arrow-shaped box) shows where the line continues on another sheet.</p>
   <p>Every pipe has a line number. A typical format:</p>
   <div class="formula-box">50 &ndash; PS &ndash; 101 &ndash; A1
     <small>50: nominal size in mm (or 2&Prime;). PS: service code, here process solvent. 101: sequence number. A1: piping class, which fixes material, pressure rating, gasket and valve types. Some formats add insulation or tracing codes at the end.</small></div>
@@ -114,7 +114,7 @@ last_modified_at: 2026-11-28
     <li><strong>Globe valve:</strong> bow-tie with a solid dot in the middle. Used for throttling.</li>
     <li><strong>Ball valve:</strong> bow-tie with a circle in the middle. Quick on/off.</li>
     <li><strong>Butterfly valve:</strong> a line with a short bar across it, or a bow-tie with a vertical line.</li>
-    <li><strong>Check (non-return) valve:</strong> a bow-tie with one triangle filled, or an arrow with a bar, pointing in the allowed flow direction.</li>
+    <li><strong>Check (non-return) valve:</strong> a bow-tie with only the upstream triangle filled, its point showing the allowed flow direction; some legends use an arrow with a bar instead. Don’t confuse it with a fully filled bow-tie, which means a normally closed valve.</li>
     <li><strong>Control valve:</strong> a bow-tie with an actuator drawn on top: a dome for a diaphragm actuator. Labels FC (fail closed) or FO (fail open) tell you what it does when air or power fails. That single label is one of the most safety-relevant facts on the drawing.</li>
     <li><strong>Relief valve (PSV):</strong> a valve symbol with a spring zig-zag, discharging at a right angle. A <strong>rupture disc</strong> is drawn as a curved line across the pipe.</li>
   </ul>
@@ -223,14 +223,15 @@ last_modified_at: 2026-11-28
     <li>Treating a control alarm and a trip on the same sensor as two protections.</li>
     <li>Trusting a drawing that hasn't been walked since commissioning.</li>
   </ul>
+  <p>For the full review list, see the <a href="{{ '/design-tools/pid/rules/' | relative_url }}">P&amp;ID rules for batch chemical and API plants</a>. The drawing tool checks 27 of the 43 automatically.</p>
 
   <h2 id="faq">Questions people ask</h2>
   <h3>What is the difference between a PFD and a P&amp;ID?</h3>
-  <p>The PFD shows the main equipment, streams and the heat and material balance. The P&amp;ID shows every line, valve, instrument and interlock needed to build and operate the plant.</p>
-  <h3>What does TIC mean?</h3>
-  <p>Temperature indicating controller. The first letter is the measured variable; the rest are functions.</p>
-  <h3>How do you read a line number?</h3>
-  <p>Size, service code, sequence number and piping class, for example 50-PS-101-A1. The legend sheet defines the exact format.</p>
+  <p>A PFD (process flow diagram) shows the main equipment, main streams and the heat and material balance. A P&amp;ID shows every line, valve, instrument, control loop, interlock, vent, drain and utility connection needed to build and operate the plant.</p>
+  <h3>What does TIC mean on a P&amp;ID?</h3>
+  <p>Under ISA-5.1, the first letter is the measured variable and the following letters are functions. TIC is a temperature (T) indicating (I) controller (C). PSV is a pressure safety valve, LAH a level alarm high, FT a flow transmitter.</p>
+  <h3>How do you read a line number on a P&amp;ID?</h3>
+  <p>A line number usually combines size, service code, a sequence number and the piping class, for example 50-PS-101-A1: a 50 mm line carrying process solvent, line number 101, built to piping class A1. Some companies add insulation or tracing codes. The legend sheet defines the format.</p>
 
   <h2>Sources and further reading</h2>
   <ul class="art-sources">

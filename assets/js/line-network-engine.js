@@ -27,7 +27,7 @@
     strainer: { n: 'Y-strainer', K: 3, g: 'e' }, fe: { n: 'Flow element (orifice)', dp: 0.1, g: 'c', inst: 'FE' }, fm: { n: 'Flowmeter (magnetic)', K: 0.1, g: 'c', inst: 'FT' },
     sg: { n: 'Sight glass', K: 0.5, g: 'e' }, filter: { n: 'Filter', dp: 0.3, g: 'e' }, hx: { n: 'Heat exchanger', dp: 0.5, g: 'e' }, trap: { n: 'Steam trap', dp: 0.2, g: 'e' },
     solenoid: { n: 'Solenoid valve', K: 3, g: 'v' }, onoff: { n: 'On/off valve (actuated)', K: 0.05, g: 'v', inst: 'XV' }, breather: { n: 'Breather / vent valve', K: 2, g: 'e' },
-    flamearr: { n: 'Flame arrestor', dp: 0.02, g: 'e' }, rotameter: { n: 'Rotameter', dp: 0.05, g: 'c', inst: 'FI' },
+    flamearr: { n: 'Flame arrester', dp: 0.02, g: 'e' }, rotameter: { n: 'Rotameter', dp: 0.05, g: 'c', inst: 'FI' },
     pump: { n: 'Centrifugal pump', head: 30, g: 'p' }, aodd: { n: 'Diaphragm pump (AODD)', head: 40, g: 'p' }, gear: { n: 'Gear pump', head: 60, g: 'p' }, blower: { n: 'Blower / compressor', dp: -0.5, g: 'p' }
   };
   const MATERIALS = {
