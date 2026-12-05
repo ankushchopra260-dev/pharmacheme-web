@@ -1,0 +1,154 @@
+---
+layout: default
+title: "Documentation, Batch Records and Data Integrity for APIs"
+seo_title: "API GMP Documentation and Data Integrity | PharmaChemE"
+description: "ICH Q7 chapter 6 and data integrity: document control, retention, master and batch records, logbooks, batch record review and ALCOA+ in API plants."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Documentation, Batch Records and Data Integrity"
+    url: /articles/gmp-documentation-data-integrity/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Documentation, Batch Records and Data Integrity for APIs",
+        "description": "ICH Q7 chapter 6 and data integrity: document control, retention, master and batch records, logbooks, batch record review and ALCOA+ in API plants.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "GMP for APIs",
+          "url": "https://www.pharmacheme.in/gmp/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long must API batch records be kept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under ICH Q7, at least one year after the expiry date of the batch, or for APIs with a retest date, at least three years after the batch has been completely distributed. Many companies keep them longer to meet local law or customer requirements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does ALCOA+ stand for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Attributable, legible, contemporaneous, original and accurate, plus complete, consistent, enduring and available. It is the shorthand regulators use for what trustworthy GMP data look like, on paper or electronic."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can production review batch records instead of QA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For non-critical steps, yes, if a procedure approved by the quality unit allows it. Records of critical process steps must be reviewed and approved by the quality unit before an API batch is released."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Documentation, Batch Records and Data Integrity</h1>
+  <p class="article-meta">GMP for APIs &middot; Documentation &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">If it is not written down, it did not happen. Chapter 6 of ICH Q7 sets out which documents an API plant needs and how they are written, approved, used, reviewed and kept. Data integrity guidance, which came later, adds what inspectors now check first: whether records are complete, original and trustworthy. Both are covered here.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#system">The documentation system</a><span>Basics</span></li><li><a href="#retain">How long to keep records</a><span>Basics</span></li><li><a href="#mpr">Master production instructions and batch records</a><span>Working level</span></li><li><a href="#logs">Logbooks, laboratory records and other records</a><span>Working level</span></li><li><a href="#review">Batch record review before release</a><span>Working level</span></li><li><a href="#di">Data integrity and ALCOA+</a><span>Going deeper</span></li><li><a href="#faq">Questions people ask</a></li></ol></nav>
+
+  <h2 id="system">The documentation system</h2>
+<p>Every GMP document, from an SOP to a batch record, goes through a written cycle: drafted, checked, approved, issued, revised and finally withdrawn, with a revision history so you can tell which version was in force on any date. A retention procedure says which documents are kept and for how long; that includes development and scale-up reports, technology transfer and validation reports, training records and all production, control and distribution records.</p>
+  <p>The rules for writing in a record are simple and inspectors check them line by line:</p>
+  <ul>
+    <li>write at the time of the activity, in the space provided, so the entry cannot be erased or overwritten (on paper that means ink; electronically, a system that keeps the original);</li>
+    <li>make it clear who made each entry;</li>
+    <li>correct an error by crossing it through so the original can still be read, with the date, a signature and, where it is not obvious, the reason;</li>
+    <li>keep the record where the work was done, or where it can be found quickly. True copies, scans and electronic records are acceptable if they stay readable and retrievable for the full retention time.</li>
+  </ul>
+
+  <h2 id="retain">How long to keep records</h2>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Record</th><th>Minimum retention in ICH Q7</th></tr></thead><tbody><tr><td>Production, control and distribution records</td><td>At least 1 year after the expiry date of the batch</td></tr><tr><td>APIs with a retest date</td><td>At least 3 years after the batch is completely distributed</td></tr><tr><td>Reserve samples (for comparison)</td><td>See laboratory controls: 1 year after expiry or 3 years after distribution, whichever is longer</td></tr></tbody></table></div>
+  <p>Local law and customers often ask for longer. Many companies keep batch records for the life of the product plus several years. Write the periods into the retention procedure and make sure electronic data stay readable for the whole period, including after software upgrades.</p>
+
+  <h2 id="mpr">Master production instructions and batch records</h2>
+<p>The <b>master production instruction</b>, or master batch record, is the approved recipe. One person writes and signs it and a person from the quality unit checks and signs it independently. It has to let a trained operator make the batch without guessing, so it carries:</p>
+  <ul>
+    <li>the product name and a document number;</li>
+    <li>every raw material and intermediate, named or coded precisely enough to pick up any special grade, with its quantity or ratio and unit; if quantities scale with batch size, the calculation and the allowed variation;</li>
+    <li>where the batch is made and with which major equipment;</li>
+    <li>the step-by-step method: order of operations, parameter ranges, when and how to sample, in-process controls and their limits, time limits and expected yields;</li>
+    <li>precautions, and how the product is packed, labelled and stored, with any time limits.</li>
+  </ul>
+  <p>The <b>batch production record</b> is a copy of the master issued for one batch, checked against the current version, given its own batch number, dated and signed on issue. As the batch runs it fills up with what actually happened: dates and times, which reactor and dryer, the batch numbers and weights of everything charged, actual temperatures, pressures and times for the critical steps, who did and who checked each critical step, IPC and lab results, yields, labels used, and any deviation with its evaluation.</p>
+
+  <h2 id="logs">Logbooks, laboratory records and other records</h2>
+<ul>
+    <li><b>Equipment logbooks:</b> for each major item, what was made in it, when it was cleaned and maintained, and by whom. Dedicated equipment can record this in the batch record instead.</li>
+    <li><b>Material records:</b> for each delivery, who made it and who supplied it, quantity, the supplier’s and your own batch numbers, date received, test results and decision, where it was used, label checks, and what happened to anything rejected.</li>
+    <li><b>Laboratory records:</b> enough for another analyst to repeat and check the test: sample details, method, weights, standards and reagents used, every chromatogram and spectrum, every calculation, the result against the limit, and the signatures of the analyst and the reviewer.</li>
+    <li><b>Deviations:</b> recorded and investigated. See <a href="{{ '/articles/qa-gmp-deviation-capa/' | relative_url }}">deviations and CAPA</a>.</li>
+  </ul>
+
+  <h2 id="review">Batch record review before release</h2>
+<p>Before a batch goes out, a written procedure decides how its records are reviewed. The quality unit itself must review and approve the records of critical steps, together with every deviation, investigation and OOS report linked to the batch. Records of non-critical steps can be reviewed by trained production or other staff, if a procedure approved by QA allows it. QA can also let production release intermediates used on site, but never anything that leaves the company.</p>
+  <p>A practical review checklist: every page present, entries complete and legible, critical parameters within range, yields within the expected range, all IPCs passing, deviations closed or justified, laboratory results complete, labels correct, and electronic data (DCS trends, audit trails) consistent with the paper record.</p>
+
+  <h2 id="di">Data integrity and ALCOA+</h2>
+<p>Data integrity means data are complete, consistent and accurate throughout their life. Regulators summarise the expectation as <b>ALCOA+</b>:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Principle</th><th>In practice</th></tr></thead><tbody><tr><td>Attributable</td><td>Who recorded it and when; no shared logins</td></tr><tr><td>Legible</td><td>Readable and permanent for the retention period</td></tr><tr><td>Contemporaneous</td><td>Recorded when the activity happened, not afterwards from memory or scrap paper</td></tr><tr><td>Original</td><td>The first record, or a certified true copy; raw data, not just the summary</td></tr><tr><td>Accurate</td><td>Correct, with changes justified and traceable</td></tr><tr><td>Complete, consistent, enduring, available</td><td>All data including failed runs and repeats; sequence and time stamps make sense; kept and retrievable</td></tr></tbody></table></div>
+  <p>Common findings in API plants and laboratories:</p>
+  <ul>
+    <li>chromatography systems with shared logins, audit trails off, or users able to delete or reprocess data;</li>
+    <li>“trial” or “test” injections not reported, used to see a result before the official run;</li>
+    <li>uncontrolled blank forms, so a page can be rewritten;</li>
+    <li>recording on scrap paper and copying later; back-dating;</li>
+    <li>DCS or instrument clocks not synchronised, making the sequence of events unclear;</li>
+    <li>audit trails never reviewed.</li>
+  </ul>
+  <p>Fix the system, not only the event: unique logins and role-based access, audit trails on and reviewed with the data, issued and reconciled controlled forms, and a culture where people report errors instead of hiding them. <a href="{{ '/articles/generative-ai-sops-deviations/' | relative_url }}">Generative AI for SOPs and deviations</a> discusses where new tools fit and where they create data integrity risk.</p>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How long must API batch records be kept?</h3>
+  <p>Under ICH Q7, at least one year after the expiry date of the batch, or for APIs with a retest date, at least three years after the batch has been completely distributed. Many companies keep them longer to meet local law or customer requirements.</p>
+  <h3>What does ALCOA+ stand for?</h3>
+  <p>Attributable, legible, contemporaneous, original and accurate, plus complete, consistent, enduring and available. It is the shorthand regulators use for what trustworthy GMP data look like, on paper or electronic.</p>
+  <h3>Can production review batch records instead of QA?</h3>
+  <p>For non-critical steps, yes, if a procedure approved by the quality unit allows it. Records of critical process steps must be reviewed and approved by the quality unit before an API batch is released.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources"><li>ICH Q7, <i>Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients</i>, 2000, and ICH Q7 Questions and Answers, 2015</li><li>MHRA, <i>GXP Data Integrity Guidance and Definitions</i>, 2018</li><li>PIC/S PI 041-1, <i>Good Practices for Data Management and Integrity in Regulated GMP/GDP Environments</i>, 2021</li><li>US FDA, <i>Data Integrity and Compliance With Drug CGMP: Questions and Answers</i>, 2018</li><li>WHO TRS 1033 Annex 4, <i>Guideline on data integrity</i>, 2021</li></ul>
+
+  <aside class="art-note gmp-series" aria-label="GMP for APIs series"><b>GMP for APIs series</b><ol><li><a href="{{ '/articles/ich-q7-gmp-for-apis/' | relative_url }}">ICH Q7 explained: GMP for APIs</a></li><li><a href="{{ '/articles/gmp-api-quality-unit-and-people/' | relative_url }}">Quality unit, quality system and people</a></li><li><a href="{{ '/articles/gmp-api-facilities-hvac/' | relative_url }}">Buildings, facilities, HVAC and water</a></li><li><a href="{{ '/articles/gmp-api-equipment-computerised-systems/' | relative_url }}">Process equipment and computerised systems</a></li><li aria-current="page"><b>Documentation, batch records and data integrity</b></li><li><a href="{{ '/articles/gmp-api-materials-management/' | relative_url }}">Materials management and supplier qualification</a></li><li><a href="{{ '/articles/gmp-api-production-in-process-controls/' | relative_url }}">Production and in-process controls</a></li><li><a href="{{ '/articles/gmp-api-packaging-labelling-storage/' | relative_url }}">Packaging, labelling, storage and distribution</a></li><li><a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">Laboratory controls, stability and reserve samples</a></li><li><a href="{{ '/articles/api-process-validation/' | relative_url }}">Process validation for APIs</a></li><li><a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">Cleaning validation in API plants</a></li><li><a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">Reprocessing, reworking and solvent recovery</a></li><li><a href="{{ '/articles/gmp-complaints-recalls-contract-manufacturers/' | relative_url }}">Complaints, recalls, contractors and traders</a></li><li><a href="{{ '/articles/gmp-clinical-trial-apis-fermentation/' | relative_url }}">APIs for clinical trials and by fermentation</a></li><li><a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">Impurities: solvents, elements, nitrosamines</a></li><li><a href="{{ '/articles/gmp-inspection-readiness-common-findings/' | relative_url }}">Inspection readiness and common findings</a></li></ol><p><b>Tools</b></p><ul><li><a href="{{ '/gmp/ich-q7-self-inspection/' | relative_url }}">ICH Q7 self-inspection checklist</a></li><li><a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits (MACO)</a></li><li><a href="{{ '/gmp/impurity-limits/' | relative_url }}">Impurity limits calculator</a></li><li><a href="{{ '/gmp/stability-planner/' | relative_url }}">Stability and reserve sample planner</a></li></ul><p><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a></p></aside>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/mes-electronic-batch-records/' | relative_url }}">MES and electronic batch records</a>
+    <a href="{{ '/articles/qa-gmp-deviation-capa/' | relative_url }}">Deviations and CAPA</a>
+    <a href="{{ '/gmp/' | relative_url }}">GMP for APIs: all topics</a>
+  </div>
+  <p class="gmp-disc">This series explains GMP requirements in plain language for training and self-study. It is not a substitute for the guidelines themselves, your regulator’s current expectations or your own quality system.</p>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -1,0 +1,147 @@
+---
+layout: default
+title: "Buildings, Facilities, HVAC and Water Systems in API Plants"
+seo_title: "API Plant Facilities, HVAC and Water: GMP | PharmaChemE"
+description: "ICH Q7 chapter 4 for API plants: layout and flow, containment of potent APIs, HVAC and final API rooms, water quality, drainage, lighting and sanitation."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Buildings, Facilities, HVAC and Water"
+    url: /articles/gmp-api-facilities-hvac/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Buildings, Facilities, HVAC and Water Systems in API Plants",
+        "description": "ICH Q7 chapter 4 for API plants: layout and flow, containment of potent APIs, HVAC and final API rooms, water quality, drainage, lighting and sanitation.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "GMP for APIs",
+          "url": "https://www.pharmacheme.in/gmp/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does an API plant need cleanrooms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not for most steps. ICH Q7 asks for protection suited to the stage of manufacture, especially where the API is exposed. Final API rooms are normally controlled rooms with filtered air and a pressure cascade; many sites use grade D or ISO 8 as their own standard. Sterile APIs follow EU GMP Annex 1 for the sterile steps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What water quality is needed for API manufacture?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At least drinking-water quality to WHO guidelines, unless otherwise justified. Many companies use purified water for final crystallisation and washing, and must control microbial count and endotoxins in those steps when the API will be used in sterile products."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Must penicillin APIs be made in a dedicated plant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ICH Q7 requires dedicated production areas, including facilities, air handling and process equipment, for highly sensitising materials such as penicillins and cephalosporins."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Buildings, Facilities, HVAC and Water</h1>
+  <p class="article-meta">GMP for APIs &middot; Facilities &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">An API plant is mostly closed reactors, pipes and dryers, so the building matters less than in a tablet plant until the API is exposed: at charging, filtration, drying, milling and packing. ICH Q7 chapter 4 sets requirements for design, utilities, water, containment, lighting, drainage and sanitation. Each is explained below, with the choices engineers make in multipurpose plants.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#design">Design and layout</a><span>Basics</span></li><li><a href="#open">Closed and open processing</a><span>Working level</span></li><li><a href="#hvac">HVAC: ventilation, filtration and pressure</a><span>Working level</span></li><li><a href="#water">Water</a><span>Working level</span></li><li><a href="#contain">Containment: dedicated areas and potent compounds</a><span>Going deeper</span></li><li><a href="#other">Lighting, drainage, sewage and sanitation</a><span>Basics</span></li><li><a href="#faq">Questions people ask</a></li></ol></nav>
+
+  <h2 id="design">Design and layout</h2>
+<p>Buildings must be designed, built and maintained for the operations done in them, easy to clean and to maintain, and laid out to minimise mix-ups and contamination. The flow of materials and people should help prevent mix-ups.</p>
+  <p>Q7 wants a defined place, or an equivalent control, for each stage a material passes through: arrival, sampling and quarantine of incoming goods; quarantine and sampling of intermediates and APIs; a hold area for rejected material; storage of released stock; and the production, packing and laboratory areas themselves.</p>
+  <p>“Other control systems” matters: a validated computerised warehouse system can replace a physically separate quarantine area if it reliably prevents use of unreleased material.</p>
+
+  <h2 id="open">Closed and open processing</h2>
+<p>Where equipment is closed (a reactor, a pressure filter, a closed dryer), it can sit outdoors or in a general plant building. Open steps need protection proportionate to their risk:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Step</th><th>Typical protection</th></tr></thead><tbody><tr><td>Reaction in a closed reactor</td><td>General plant building or outdoors; protect charging points</td></tr><tr><td>Solid charging through a manway</td><td>Local extraction, a charging booth or a closed transfer system (split valve, containment bag)</td></tr><tr><td>Filtration and drying of an intermediate</td><td>Closed filter-dryer preferred; if open, a controlled room</td></tr><tr><td>Final API: isolation, drying, milling, sieving, blending, packing</td><td>Dedicated controlled room with filtered air, smooth cleanable surfaces, pressure cascade, limited access</td></tr></tbody></table></div>
+  <p>Q7 does not set cleanroom grades for API rooms. Many sites follow the EU GMP Annex 1 grade D or ISO 8 concept for final API rooms as a sensible standard; for a sterile API, the sterile steps fall under Annex 1 itself.</p>
+
+  <h2 id="hvac">HVAC: ventilation, filtration and pressure</h2>
+<p>Q7 asks for ventilation, filtration and exhaust that keep contamination down, with control of pressure, dust, temperature, humidity and, where it matters, microbes, matched to how far along the process is. The effort goes where the API is open to the room.</p>
+  <ul>
+    <li><b>Recirculated air</b> needs controls against contamination; where it goes back to a production area, filters suitable for the dust load (often HEPA) prevent cross-contamination between products.</li>
+    <li><b>Pressure differentials</b> protect the product or the people. A final API room is usually at higher pressure than the corridor; a potent API room may be at lower pressure, with an airlock as a pressure sink or bubble, so dust does not leave.</li>
+    <li><b>Permanently installed pipework</b> is identified (labels, colour codes, line numbers) and located to avoid contamination risks.</li>
+    <li><b>Monitoring:</b> pressure gauges or sensors with alarms, filter differential pressure, temperature and humidity where the product needs it, and a requalification schedule for air changes and filter integrity.</li>
+  </ul>
+
+  <h2 id="water">Water</h2>
+<p>You have to show the water suits its use. The floor is drinking-water quality to the WHO guidelines unless you can justify otherwise. Where that is not good enough for the product, set a tighter chemical or microbial specification and treat the water to meet it; purified water from reverse osmosis and electrodeionisation is the usual answer for final crystallisation and cake washing.</p>
+  <p>One case needs extra care: a non-sterile API that a customer will use to make a sterile product, or any API with an endotoxin limit. Water in the last isolation and purification steps then needs monitoring for total count, objectionable organisms and endotoxins.</p>
+  <p>A purified-water system is validated in phases (typically intensive sampling over two to four weeks, then reduced, then routine) and trended. Common findings are dead legs, uncontrolled sampling points, missing alert and action limits and no trending.</p>
+
+  <h2 id="contain">Containment: dedicated areas and potent compounds</h2>
+<p>Penicillins and cephalosporins sensitise people at tiny doses, so Q7 requires them to be made in <b>dedicated areas</b>: their own rooms, air handling and equipment. For infectious materials and for highly potent or toxic APIs (some steroids, cytotoxics), dedication is something to consider rather than a rule, and shared use is acceptable only with validated cleaning or inactivation.</p>
+  <p>Modern practice decides by the health-based exposure limit (PDE) and by how well residues can be detected and removed, as in the EU guideline on shared facilities. Practical measures:</p>
+  <ul>
+    <li>closed transfers (split butterfly valves, glove boxes, isolators) for charging and discharging potent solids;</li>
+    <li>separate air handling or single-pass air with HEPA exhaust;</li>
+    <li>change rooms and decontamination for people leaving the area;</li>
+    <li>campaign manufacture with verified cleaning between products, and analytical methods sensitive enough to measure residues below the limit (see the <a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">cleaning validation limits tool</a>).</li>
+  </ul>
+  <p>Highly toxic non-pharmaceutical products, such as herbicides and pesticides, should not share buildings or equipment with APIs at all. This matters for companies that run agrochemical and pharma blocks on one site: keep the blocks, equipment and utilities that touch product apart.</p>
+
+  <h2 id="other">Lighting, drainage, sewage and sanitation</h2>
+<ul>
+    <li><b>Lighting</b> adequate for cleaning, maintenance and operations.</li>
+    <li><b>Drains</b> of adequate size, with an air break or backflow prevention where needed, so contaminated water cannot flow back.</li>
+    <li><b>Sewage, refuse and waste</b> (solid, liquid, gaseous by-products) disposed of safely, promptly and hygienically; containers and pipes for waste clearly identified.</li>
+    <li><b>Sanitation and maintenance:</b> written procedures for cleaning buildings and facilities, with responsibilities, schedules, methods, equipment and materials; procedures for using pest control agents (rodenticides, insecticides, fungicides, fumigants) so they do not contaminate equipment, materials or products.</li>
+    <li><b>Washing and toilet facilities</b> separate from but easily reached from production areas, with hot and cold water, soap and single-use towels or dryers.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>Does an API plant need cleanrooms?</h3>
+  <p>Not for most steps. ICH Q7 asks for protection suited to the stage of manufacture, especially where the API is exposed. Final API rooms are normally controlled rooms with filtered air and a pressure cascade; many sites use grade D or ISO 8 as their own standard. Sterile APIs follow EU GMP Annex 1 for the sterile steps.</p>
+  <h3>What water quality is needed for API manufacture?</h3>
+  <p>At least drinking-water quality to WHO guidelines, unless otherwise justified. Many companies use purified water for final crystallisation and washing, and must control microbial count and endotoxins in those steps when the API will be used in sterile products.</p>
+  <h3>Must penicillin APIs be made in a dedicated plant?</h3>
+  <p>Yes. ICH Q7 requires dedicated production areas, including facilities, air handling and process equipment, for highly sensitising materials such as penicillins and cephalosporins.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources"><li>ICH Q7, <i>Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients</i>, 2000, and ICH Q7 Questions and Answers, 2015</li><li>EMA, <i>Guideline on setting health based exposure limits for use in risk identification in the manufacture of different medicinal products in shared facilities</i>, 2014, and its Q&A</li><li>WHO, <i>Guidelines for drinking-water quality</i></li><li>ISPE Baseline Guide, Volume 1: Active Pharmaceutical Ingredients</li></ul>
+
+  <aside class="art-note gmp-series" aria-label="GMP for APIs series"><b>GMP for APIs series</b><ol><li><a href="{{ '/articles/ich-q7-gmp-for-apis/' | relative_url }}">ICH Q7 explained: GMP for APIs</a></li><li><a href="{{ '/articles/gmp-api-quality-unit-and-people/' | relative_url }}">Quality unit, quality system and people</a></li><li aria-current="page"><b>Buildings, facilities, HVAC and water</b></li><li><a href="{{ '/articles/gmp-api-equipment-computerised-systems/' | relative_url }}">Process equipment and computerised systems</a></li><li><a href="{{ '/articles/gmp-documentation-data-integrity/' | relative_url }}">Documentation, batch records and data integrity</a></li><li><a href="{{ '/articles/gmp-api-materials-management/' | relative_url }}">Materials management and supplier qualification</a></li><li><a href="{{ '/articles/gmp-api-production-in-process-controls/' | relative_url }}">Production and in-process controls</a></li><li><a href="{{ '/articles/gmp-api-packaging-labelling-storage/' | relative_url }}">Packaging, labelling, storage and distribution</a></li><li><a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">Laboratory controls, stability and reserve samples</a></li><li><a href="{{ '/articles/api-process-validation/' | relative_url }}">Process validation for APIs</a></li><li><a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">Cleaning validation in API plants</a></li><li><a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">Reprocessing, reworking and solvent recovery</a></li><li><a href="{{ '/articles/gmp-complaints-recalls-contract-manufacturers/' | relative_url }}">Complaints, recalls, contractors and traders</a></li><li><a href="{{ '/articles/gmp-clinical-trial-apis-fermentation/' | relative_url }}">APIs for clinical trials and by fermentation</a></li><li><a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">Impurities: solvents, elements, nitrosamines</a></li><li><a href="{{ '/articles/gmp-inspection-readiness-common-findings/' | relative_url }}">Inspection readiness and common findings</a></li></ol><p><b>Tools</b></p><ul><li><a href="{{ '/gmp/ich-q7-self-inspection/' | relative_url }}">ICH Q7 self-inspection checklist</a></li><li><a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits (MACO)</a></li><li><a href="{{ '/gmp/impurity-limits/' | relative_url }}">Impurity limits calculator</a></li><li><a href="{{ '/gmp/stability-planner/' | relative_url }}">Stability and reserve sample planner</a></li></ul><p><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a></p></aside>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits tool</a>
+    <a href="{{ '/articles/equipment-qualification-dq-iq-oq-pq/' | relative_url }}">Equipment qualification</a>
+    <a href="{{ '/gmp/' | relative_url }}">GMP for APIs: all topics</a>
+  </div>
+  <p class="gmp-disc">This series explains GMP requirements in plain language for training and self-study. It is not a substitute for the guidelines themselves, your regulator’s current expectations or your own quality system.</p>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

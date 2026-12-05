@@ -1,0 +1,130 @@
+---
+layout: default
+title: "Process Equipment and Computerised Systems in API GMP"
+seo_title: "API Equipment and Computerised Systems GMP | PharmaChemE"
+description: "ICH Q7 chapter 5: equipment design and materials, maintenance and cleaning, calibration, and computerised systems with audit trails, access and backup."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Process Equipment and Computerised Systems"
+    url: /articles/gmp-api-equipment-computerised-systems/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Process Equipment and Computerised Systems in API GMP",
+        "description": "ICH Q7 chapter 5: equipment design and materials, maintenance and cleaning, calibration, and computerised systems with audit trails, access and backup.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "GMP for APIs",
+          "url": "https://www.pharmacheme.in/gmp/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which instruments need GMP calibration?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Those that control, weigh, measure, monitor or test anything critical to quality: critical process parameters, charge weights, in-process and release tests. A documented criticality assessment decides which instruments are critical; non-critical ones can follow an engineering schedule."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if a critical instrument fails calibration?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is taken out of use and an investigation looks at every batch made since the last successful calibration to decide whether quality was affected. The outcome is documented, and the interval may be shortened."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a DCS in an API plant need validation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, when it controls or records GMP-critical parameters. Validation covers configuration, recipes, alarms, access control, audit trails and data backup, scaled to the risk, typically following a GAMP 5 approach."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Process Equipment and Computerised Systems</h1>
+  <p class="article-meta">GMP for APIs &middot; Equipment &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Chapter 5 of ICH Q7 covers the reactors, filters, dryers, mills and instruments of an API plant, and the computer systems that control them and hold their data. It asks for equipment that suits the process and is easy to clean, a maintenance and cleaning system, calibration of instruments that matter for quality, and computerised systems that are validated and protect their data.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#design">Design, construction and materials</a><span>Basics</span></li><li><a href="#maint">Maintenance and cleaning</a><span>Working level</span></li><li><a href="#cal">Calibration</a><span>Working level</span></li><li><a href="#csv">Computerised systems</a><span>Going deeper</span></li><li><a href="#faq">Questions people ask</a></li></ol></nav>
+
+  <h2 id="design">Design, construction and materials</h2>
+<ul>
+    <li>Equipment must be of appropriate design and adequate size, and suitably located, for its intended use, cleaning, sanitation (where appropriate) and maintenance.</li>
+    <li>Product-contact surfaces must not alter the quality of intermediates or APIs beyond the specification. For acids and chlorides that means glass-lined steel, Hastelloy or PTFE-lined equipment rather than 316L; check gaskets (PTFE, Kalrez) and hoses too.</li>
+    <li>Equipment is used only within its qualified operating range.</li>
+    <li>Major equipment (reactors, storage vessels) and permanently installed process lines are identified.</li>
+    <li>Substances needed to run the equipment (lubricants, heating fluids, coolants) must not contact the product; any deviation is evaluated. Use food-grade lubricants where contact is possible.</li>
+    <li>Closed or contained equipment is used where appropriate. Where open equipment is used, or equipment is opened, precautions minimise contamination.</li>
+    <li>Current drawings are kept for equipment and critical installations such as instrumentation and utility systems.</li>
+  </ul>
+  <p>Qualification (DQ, IQ, OQ, PQ) shows the equipment is fit for purpose; see the <a href="{{ '/articles/equipment-qualification-dq-iq-oq-pq/' | relative_url }}">equipment qualification article</a>.</p>
+
+  <h2 id="maint">Maintenance and cleaning</h2>
+<p>Every piece of equipment needs a preventive maintenance schedule with a named owner. Cleaning needs a written procedure detailed enough that two shifts clean the same way: who does it and how often, the solvents or detergents and their strength, the sequence of rinses, how the old batch labels come off, how the clean equipment is protected until it is used, and a check before the next charge. Set a limit on how long dirty equipment may stand before cleaning, because residues harden.</p>
+  <p>Clean between different products every time. In a campaign of one product, full cleaning can wait for a set number of batches, chosen so degradants or microbes do not build up. Acceptance criteria for residues and cleaning agents are set and justified; see <a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">cleaning validation</a>.</p>
+  <p>Equipment status (clean, dirty, under maintenance, product and batch last made) is shown on the equipment and in the logbook.</p>
+
+  <h2 id="cal">Calibration</h2>
+<p>Any instrument whose reading decides quality, from a charge balance to the batch temperature probe to the HPLC, is calibrated to a written schedule against traceable reference standards where they exist. Anyone should be able to see at a glance whether it is in date, and an instrument that fails is taken out of use.</p>
+  <p>A failed calibration also looks backwards: you have to decide whether every batch since the last good calibration was affected. That is why calibration intervals are set from drift history: too long, and one failed calibration puts months of batches under review.</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Class</th><th>Examples</th><th>Treatment</th></tr></thead><tbody><tr><td>Critical (quality)</td><td>Batch temperature in a reaction with impurity risk, weighing balance for charges, pH in crystallisation, dryer vacuum and temperature</td><td>Calibrated to schedule, investigated if out of tolerance</td></tr><tr><td>Non-critical</td><td>Utility pressure gauges, jacket return temperature for information only</td><td>Checked under engineering maintenance</td></tr></tbody></table></div>
+
+  <h2 id="csv">Computerised systems</h2>
+<p>Any computer system that touches GMP data or control needs validation, scaled to how complex and how critical it is. A standard off-the-shelf package needs less testing than a configured control system; an old system never validated can be validated after the event if its documentation exists. Q7’s expectations group into five areas:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Area</th><th>What Q7 expects</th></tr></thead><tbody><tr><td>Fit for use</td><td>Installation and operational qualification; written procedures for running and maintaining the system</td></tr><tr><td>Access</td><td>Only authorised people can enter or change data; the system shows if data are missing</td></tr><tr><td>Audit trail</td><td>Every change keeps the old value, who changed it and when</td></tr><tr><td>Accuracy</td><td>Critical manual entries checked by a second person or by the system</td></tr><tr><td>Change and failure</td><td>Changes under change control and tested; incidents recorded and investigated; backup so a failure cannot lose records</td></tr></tbody></table></div>
+  <p>Inspectors today apply EU GMP Annex 11, US 21 CFR Part 11 and data integrity guidance on top of Q7. For distributed control systems in API plants, focus on access levels (operators cannot change recipes or alarm limits), audit trails for setpoint and recipe changes, time synchronisation and secure backup of batch data. The <a href="{{ '/articles/gmp-documentation-data-integrity/' | relative_url }}">data integrity article</a> goes further, and <a href="{{ '/articles/mes-electronic-batch-records/' | relative_url }}">electronic batch records</a> covers MES.</p>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>Which instruments need GMP calibration?</h3>
+  <p>Those that control, weigh, measure, monitor or test anything critical to quality: critical process parameters, charge weights, in-process and release tests. A documented criticality assessment decides which instruments are critical; non-critical ones can follow an engineering schedule.</p>
+  <h3>What happens if a critical instrument fails calibration?</h3>
+  <p>It is taken out of use and an investigation looks at every batch made since the last successful calibration to decide whether quality was affected. The outcome is documented, and the interval may be shortened.</p>
+  <h3>Does a DCS in an API plant need validation?</h3>
+  <p>Yes, when it controls or records GMP-critical parameters. Validation covers configuration, recipes, alarms, access control, audit trails and data backup, scaled to the risk, typically following a GAMP 5 approach.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources"><li>ICH Q7, <i>Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients</i>, 2000, and ICH Q7 Questions and Answers, 2015</li><li>EudraLex Volume 4, Annex 11: Computerised Systems, and Annex 15: Qualification and Validation</li><li>US 21 CFR Part 11, Electronic Records; Electronic Signatures</li><li>ISPE, <i>GAMP 5: A Risk-Based Approach to Compliant GxP Computerized Systems</i>, second edition, 2022</li></ul>
+
+  <aside class="art-note gmp-series" aria-label="GMP for APIs series"><b>GMP for APIs series</b><ol><li><a href="{{ '/articles/ich-q7-gmp-for-apis/' | relative_url }}">ICH Q7 explained: GMP for APIs</a></li><li><a href="{{ '/articles/gmp-api-quality-unit-and-people/' | relative_url }}">Quality unit, quality system and people</a></li><li><a href="{{ '/articles/gmp-api-facilities-hvac/' | relative_url }}">Buildings, facilities, HVAC and water</a></li><li aria-current="page"><b>Process equipment and computerised systems</b></li><li><a href="{{ '/articles/gmp-documentation-data-integrity/' | relative_url }}">Documentation, batch records and data integrity</a></li><li><a href="{{ '/articles/gmp-api-materials-management/' | relative_url }}">Materials management and supplier qualification</a></li><li><a href="{{ '/articles/gmp-api-production-in-process-controls/' | relative_url }}">Production and in-process controls</a></li><li><a href="{{ '/articles/gmp-api-packaging-labelling-storage/' | relative_url }}">Packaging, labelling, storage and distribution</a></li><li><a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">Laboratory controls, stability and reserve samples</a></li><li><a href="{{ '/articles/api-process-validation/' | relative_url }}">Process validation for APIs</a></li><li><a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">Cleaning validation in API plants</a></li><li><a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">Reprocessing, reworking and solvent recovery</a></li><li><a href="{{ '/articles/gmp-complaints-recalls-contract-manufacturers/' | relative_url }}">Complaints, recalls, contractors and traders</a></li><li><a href="{{ '/articles/gmp-clinical-trial-apis-fermentation/' | relative_url }}">APIs for clinical trials and by fermentation</a></li><li><a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">Impurities: solvents, elements, nitrosamines</a></li><li><a href="{{ '/articles/gmp-inspection-readiness-common-findings/' | relative_url }}">Inspection readiness and common findings</a></li></ol><p><b>Tools</b></p><ul><li><a href="{{ '/gmp/ich-q7-self-inspection/' | relative_url }}">ICH Q7 self-inspection checklist</a></li><li><a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits (MACO)</a></li><li><a href="{{ '/gmp/impurity-limits/' | relative_url }}">Impurity limits calculator</a></li><li><a href="{{ '/gmp/stability-planner/' | relative_url }}">Stability and reserve sample planner</a></li></ul><p><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a></p></aside>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/equipment-qualification-dq-iq-oq-pq/' | relative_url }}">Equipment qualification DQ, IQ, OQ, PQ</a>
+    <a href="{{ '/articles/mes-electronic-batch-records/' | relative_url }}">MES and electronic batch records</a>
+    <a href="{{ '/gmp/' | relative_url }}">GMP for APIs: all topics</a>
+  </div>
+  <p class="gmp-disc">This series explains GMP requirements in plain language for training and self-study. It is not a substitute for the guidelines themselves, your regulator’s current expectations or your own quality system.</p>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

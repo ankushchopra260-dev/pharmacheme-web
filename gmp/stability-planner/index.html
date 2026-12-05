@@ -1,0 +1,107 @@
+---
+layout: default
+title: "API Stability Pull Schedule and Reserve Sample Planner"
+seo_title: "API Stability Pull Schedule Planner | PharmaChemE"
+description: "Free API stability planner: conditions by climatic zone, pull dates by ICH Q1 (2026) frequency, sample quantity, and reserve sample retention by ICH Q7."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Stability Planner"
+    url: /gmp/stability-planner/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "API Stability Pull Schedule and Reserve Sample Planner",
+        "description": "Free API stability planner: conditions by climatic zone, pull dates by ICH Q1 (2026) frequency, sample quantity, and reserve sample retention by ICH Q7.",
+        "url": "https://www.pharmacheme.in/gmp/stability-planner/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What storage conditions apply to an API sold in India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "India is in climatic zone IVb, hot and very humid, so long-term stability is normally run at 30 °C and 75 % relative humidity, with accelerated testing at 40 °C and 75 %. Data at 30 °C / 75 % also support most other markets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How often should stability samples be tested?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under ICH Q1 (2026), long-term samples are tested every 3 months in the first year, every 6 months in the second and once a year after that; monthly for the first 3 months if the proposed retest period is shorter than 12 months. Accelerated samples are tested at least at 0, 3 and 6 months, and intermediate samples at 0, 6, 9 and 12 months."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long should API reserve samples be kept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under ICH Q7, for one year after the expiry date of the batch or three years after its distribution, whichever is longer. For APIs with a retest date, three years after the batch has been completely distributed. Keep enough for at least two full analyses."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/gmp.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Stability and Reserve Sample Planner</h1>
+  <p>Plan a stability study for an API: choose the climatic zone and study type, and get the storage conditions, every pull date for each condition, the material to set down, and how long to keep reserve samples under ICH Q7.</p>
+</div>
+
+<div class="container">
+  <div id="stab" class="gm"><noscript><p>This tool needs JavaScript.</p></noscript></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+<h2>The rules behind the planner</h2>
+  <ul>
+    <li><b>Conditions:</b> ICH Q1 (2026) Table 4: long-term by climatic zone (with the alternatives the table allows for zones I, II, III and IVa), accelerated at 40 °C / 75 % RH, intermediate at 30 °C / 65 % RH only with a 25 °C / 60 % RH long-term study. Frozen products are stored at their labelled condition, for example −20 °C or below.</li>
+    <li><b>Data at submission:</b> new synthetic API, 3 primary batches with 12 months long-term and 6 months accelerated; an existing API in an abbreviated application, 6 and 6 months.</li>
+    <li><b>Ongoing stability (ICH Q7 11.5):</b> the first three commercial batches to confirm the retest or expiry date, then at least one batch a year.</li>
+    <li><b>Reserve samples (ICH Q7 11.7):</b> one year after expiry or three years after distribution, whichever is longer; three years after complete distribution for retest-dated APIs; enough for two full analyses.</li>
+  </ul>
+  <p>ICH Q1, adopted in November 2026, replaces Q1A to Q1F and Q5C; regions adopt it on their own timetables, so check which version your regulator applies. Read the <a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">laboratory controls and stability article</a> for the full picture.</p>
+  <h2>Frequently asked questions</h2>
+  <h3>What storage conditions apply to an API sold in India?</h3><p>India is in climatic zone IVb, hot and very humid, so long-term stability is normally run at 30 °C and 75 % relative humidity, with accelerated testing at 40 °C and 75 %. Data at 30 °C / 75 % also support most other markets.</p>
+  <h3>How often should stability samples be tested?</h3><p>Under ICH Q1 (2026), long-term samples are tested every 3 months in the first year, every 6 months in the second and once a year after that; monthly for the first 3 months if the proposed retest period is shorter than 12 months. Accelerated samples are tested at least at 0, 3 and 6 months, and intermediate samples at 0, 6, 9 and 12 months.</p>
+  <h3>How long should API reserve samples be kept?</h3><p>Under ICH Q7, for one year after the expiry date of the batch or three years after its distribution, whichever is longer. For APIs with a retest date, three years after the batch has been completely distributed. Keep enough for at least two full analyses.</p>
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">Laboratory controls and stability</a><a href="{{ '/articles/qc-lab-basics-oos-oot/' | relative_url }}">OOS and OOT in the QC lab</a><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a>
+  </div>
+  <p class="gmp-disc">A planning aid. The study design, pull windows and retention times you use must follow your approved stability procedure and the guideline version your regulator applies.</p>
+</div>
+
+<script src="{{ '/assets/js/gmp-stability.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

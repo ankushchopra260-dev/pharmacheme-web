@@ -1,0 +1,134 @@
+---
+layout: default
+title: "Materials Management and Supplier Qualification for APIs"
+seo_title: "API Materials Management and Suppliers GMP | PharmaChemE"
+description: "ICH Q7 chapter 7: supplier approval, receipt and quarantine, identity testing, using supplier CoAs, sampling, tanker deliveries, storage and re-evaluation."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Materials Management and Supplier Qualification"
+    url: /articles/gmp-api-materials-management/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Materials Management and Supplier Qualification for APIs",
+        "description": "ICH Q7 chapter 7: supplier approval, receipt and quarantine, identity testing, using supplier CoAs, sampling, tanker deliveries, storage and re-evaluation.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "GMP for APIs",
+          "url": "https://www.pharmacheme.in/gmp/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Must every batch of raw material be tested on receipt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At least one identity test is needed on each batch, except for processing aids, hazardous or highly toxic materials, other special materials and materials transferred within the company, which can be accepted on the manufacturer’s certificate with documented justification. Other tests can rely on the supplier’s CoA if the supplier is evaluated and the CoA is checked periodically by full testing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the √n + 1 sampling rule required by ICH Q7?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ICH Q7 asks for scientifically sound sampling plans based on criticality, variability, supplier history and quantity. √n + 1 is a common industry and WHO starting point, but you must justify whatever plan you use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a tanker that carried another chemical deliver our solvent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only with assurance that there is no cross-contamination from the tanker, such as a cleaning certificate, testing for trace impurities or an audit of the supplier. A dedicated tanker removes the risk."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Materials Management and Supplier Qualification</h1>
+  <p class="article-meta">GMP for APIs &middot; Materials &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Chapter 7 of ICH Q7 covers how raw materials, solvents, reagents, intermediates and packaging materials are bought, received, sampled, tested, stored and released. Done well, it stops a wrong drum, a contaminated tanker or an unqualified supplier from ever reaching the reactor.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#suppliers">Supplier evaluation and approval</a><span>Basics</span></li><li><a href="#receipt">Receipt and quarantine</a><span>Basics</span></li><li><a href="#testing">Sampling and testing incoming materials</a><span>Working level</span></li><li><a href="#storage">Storage and re-evaluation</a><span>Working level</span></li><li><a href="#agreements">Quality agreements and supply-chain traceability</a><span>Going deeper</span></li><li><a href="#faq">Questions people ask</a></li></ol></nav>
+
+  <h2 id="suppliers">Supplier evaluation and approval</h2>
+<p>Materials are bought against an agreed specification from suppliers approved by the quality unit. For critical materials, the quality unit approves suppliers after an evaluation that gives enough evidence (for example past quality history) that the manufacturer can consistently supply material meeting specifications. Q7 expects full testing of at least three batches before in-house testing is reduced to an identity test plus the supplier’s certificate.</p>
+  <p>If you buy a critical material through a distributor, you still need to know the actual manufacturer’s name and address. A change of source for a critical material goes through change control, and all buying follows a written procedure.</p>
+  <p>Risk decides depth: a key starting material with impurity risk needs a questionnaire, a quality agreement and often an audit; a commodity solvent from a reputable maker may need only documentation and incoming testing. Nitrosamine and elemental impurity risk from suppliers is now part of the evaluation (see <a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">impurities</a>).</p>
+
+  <h2 id="receipt">Receipt and quarantine</h2>
+<p>Every delivery is checked before it is accepted: the label matches what was ordered (watch for suppliers who use a different name from yours), containers are undamaged, seals are intact and there is no sign of tampering or contamination. Then it waits in quarantine until it is sampled, tested and released.</p>
+  <p>Bulk solvents need two extra controls. A new delivery must be identified, tested where needed and released before it goes into a storage tank that already holds stock, and the unloading arrangements must make it hard to pump into the wrong tank. If the tanker is not dedicated, you need assurance it was clean: a cleaning certificate, a test for trace contaminants, or an audit of the supplier.</p>
+  <p>Every container or lot gets a receipt or batch number that follows it through the plant, and the system always shows its status: quarantined, released or rejected. Tanks, manifolds and fill lines are labelled.</p>
+
+  <h2 id="testing">Sampling and testing incoming materials</h2>
+<p>At least one test to verify the identity of each batch is done, except for the materials listed below. A supplier’s certificate of analysis can be used instead of other tests, provided the manufacturer has a system for evaluating suppliers.</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Situation</th><th>ICH Q7 expectation</th></tr></thead><tbody><tr><td>Identity test on every batch</td><td>Required, except as below</td></tr><tr><td>Other specification tests</td><td>May be replaced by the supplier’s CoA if the supplier is evaluated; the supplier’s results checked by full testing at regular intervals</td></tr><tr><td>Processing aids, hazardous or highly toxic raw materials, other special materials, materials transferred to another unit under the company’s control</td><td>Need not be tested if the manufacturer’s CoA is obtained showing they meet specifications; visual examination of containers, labels and batch numbers still done, and the reason for not testing on site is justified and documented</td></tr></tbody></table></div>
+  <p>A sampling plan must give a sample that represents the batch. It says how many containers to open, where in each container to sample and how much to take, and it depends on how critical the material is, how variable it has been, the supplier’s history and how much the tests need. Many sites use √n + 1 containers as a starting point for well-qualified suppliers, and every container for identity of critical starting materials, but Q7 leaves the plan to you, provided it is scientifically sound and justified.</p>
+  <p>Sample in a defined place, in a way that cannot contaminate the material or anything near it, then reseal each container and mark it as sampled.</p>
+
+  <h2 id="storage">Storage and re-evaluation</h2>
+<ul>
+    <li>Store and handle materials so they do not degrade or pick up contamination.</li>
+    <li>Keep drums, bags and boxes off the floor with space around them for cleaning and inspection.</li>
+    <li>Respect storage conditions and time limits, and use the oldest stock first.</li>
+    <li>Some materials can stay outdoors in suitable containers, provided labels stay readable and containers are cleaned before opening.</li>
+    <li>Keep rejected material under a quarantine system that stops anyone using it.</li>
+    <li>Re-evaluate material that has been stored a long time or exposed to heat or humidity before you use it.</li>
+  </ul>
+  <p>Assign a retest date to every raw material from supplier data or your own experience, and block expired or overdue material in the warehouse system.</p>
+
+  <h2 id="agreements">Quality agreements and supply-chain traceability</h2>
+<p>For critical materials, sign a quality agreement covering: specifications and test methods, notification of changes (route, site, equipment, key raw materials), deviation and OOS notification, right to audit, subcontracting, retention of records and samples, and complaint handling. Unnotified supplier changes are a frequent root cause of impurity problems, including nitrosamines from contaminated recovered solvents.</p>
+  <p>Know the actual manufacturer behind every trader or distributor. Q7 chapter 17 covers what traders must do; see <a href="{{ '/articles/gmp-complaints-recalls-contract-manufacturers/' | relative_url }}">contractors, agents and traders</a>.</p>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>Must every batch of raw material be tested on receipt?</h3>
+  <p>At least one identity test is needed on each batch, except for processing aids, hazardous or highly toxic materials, other special materials and materials transferred within the company, which can be accepted on the manufacturer’s certificate with documented justification. Other tests can rely on the supplier’s CoA if the supplier is evaluated and the CoA is checked periodically by full testing.</p>
+  <h3>Is the √n + 1 sampling rule required by ICH Q7?</h3>
+  <p>No. ICH Q7 asks for scientifically sound sampling plans based on criticality, variability, supplier history and quantity. √n + 1 is a common industry and WHO starting point, but you must justify whatever plan you use.</p>
+  <h3>Can a tanker that carried another chemical deliver our solvent?</h3>
+  <p>Only with assurance that there is no cross-contamination from the tanker, such as a cleaning certificate, testing for trace impurities or an audit of the supplier. A dedicated tanker removes the risk.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources"><li>ICH Q7, <i>Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients</i>, 2000, and ICH Q7 Questions and Answers, 2015</li><li>WHO TRS 929 Annex 4, <i>WHO guidelines for sampling of pharmaceutical products and related materials</i>, 2005</li><li>ICH Q9(R1), <i>Quality Risk Management</i>, 2023</li></ul>
+
+  <aside class="art-note gmp-series" aria-label="GMP for APIs series"><b>GMP for APIs series</b><ol><li><a href="{{ '/articles/ich-q7-gmp-for-apis/' | relative_url }}">ICH Q7 explained: GMP for APIs</a></li><li><a href="{{ '/articles/gmp-api-quality-unit-and-people/' | relative_url }}">Quality unit, quality system and people</a></li><li><a href="{{ '/articles/gmp-api-facilities-hvac/' | relative_url }}">Buildings, facilities, HVAC and water</a></li><li><a href="{{ '/articles/gmp-api-equipment-computerised-systems/' | relative_url }}">Process equipment and computerised systems</a></li><li><a href="{{ '/articles/gmp-documentation-data-integrity/' | relative_url }}">Documentation, batch records and data integrity</a></li><li aria-current="page"><b>Materials management and supplier qualification</b></li><li><a href="{{ '/articles/gmp-api-production-in-process-controls/' | relative_url }}">Production and in-process controls</a></li><li><a href="{{ '/articles/gmp-api-packaging-labelling-storage/' | relative_url }}">Packaging, labelling, storage and distribution</a></li><li><a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">Laboratory controls, stability and reserve samples</a></li><li><a href="{{ '/articles/api-process-validation/' | relative_url }}">Process validation for APIs</a></li><li><a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">Cleaning validation in API plants</a></li><li><a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">Reprocessing, reworking and solvent recovery</a></li><li><a href="{{ '/articles/gmp-complaints-recalls-contract-manufacturers/' | relative_url }}">Complaints, recalls, contractors and traders</a></li><li><a href="{{ '/articles/gmp-clinical-trial-apis-fermentation/' | relative_url }}">APIs for clinical trials and by fermentation</a></li><li><a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">Impurities: solvents, elements, nitrosamines</a></li><li><a href="{{ '/articles/gmp-inspection-readiness-common-findings/' | relative_url }}">Inspection readiness and common findings</a></li></ol><p><b>Tools</b></p><ul><li><a href="{{ '/gmp/ich-q7-self-inspection/' | relative_url }}">ICH Q7 self-inspection checklist</a></li><li><a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits (MACO)</a></li><li><a href="{{ '/gmp/impurity-limits/' | relative_url }}">Impurity limits calculator</a></li><li><a href="{{ '/gmp/stability-planner/' | relative_url }}">Stability and reserve sample planner</a></li></ul><p><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a></p></aside>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/regulatory-affairs-dmf-cep/' | relative_url }}">DMF and CEP</a>
+    <a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">API impurities</a>
+    <a href="{{ '/gmp/' | relative_url }}">GMP for APIs: all topics</a>
+  </div>
+  <p class="gmp-disc">This series explains GMP requirements in plain language for training and self-study. It is not a substitute for the guidelines themselves, your regulator’s current expectations or your own quality system.</p>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

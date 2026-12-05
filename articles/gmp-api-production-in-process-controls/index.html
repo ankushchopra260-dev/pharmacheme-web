@@ -1,0 +1,147 @@
+---
+layout: default
+title: "Production and In-Process Controls in API Manufacturing"
+seo_title: "API Production and In-Process Controls GMP | PharmaChemE"
+description: "ICH Q7 chapter 8: charging and weighing, yields, time limits, in-process sampling and controls, blending batches, and contamination control in API plants."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Production and In-Process Controls"
+    url: /articles/gmp-api-production-in-process-controls/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Production and In-Process Controls in API Manufacturing",
+        "description": "ICH Q7 chapter 8: charging and weighing, yields, time limits, in-process sampling and controls, blending batches, and contamination control in API plants.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "GMP for APIs",
+          "url": "https://www.pharmacheme.in/gmp/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can an out-of-specification API batch be blended with good batches?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. ICH Q7 states that out-of-specification batches must not be blended with other batches to meet specifications. Each batch in a blend must be made by the established process and individually tested and found to meet specifications first. An OOS batch can only be reprocessed or reworked under control, or rejected."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do in-process test failures need an OOS investigation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not normally, when the test is done to monitor or adjust the process, such as reaction completion. The result and the action taken are documented in the batch record. A failure of a critical in-process control that is a release criterion, or an unexpected trend, should be handled as a deviation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What expiry date does a blended batch get?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The expiry or retest date of a blended batch is based on the manufacturing date of the oldest batch or tailings in the blend."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Production and In-Process Controls</h1>
+  <p class="article-meta">GMP for APIs &middot; Production &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Chapter 8 of ICH Q7 deals with the batch itself: how raw materials are charged, how yields and time limits are used, how in-process controls are set and sampled, when batches may be blended, and how contamination is prevented. Process engineers will use it more than any other chapter.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#charging">Charging and weighing</a><span>Basics</span></li><li><a href="#yields">Yields and time limits</a><span>Working level</span></li><li><a href="#ipc">In-process sampling and controls</a><span>Working level</span></li><li><a href="#blending">Blending batches</a><span>Going deeper</span></li><li><a href="#contam">Contamination control</a><span>Working level</span></li><li><a href="#faq">Questions people ask</a></li></ol></nav>
+
+  <h2 id="charging">Charging and weighing</h2>
+<ul>
+    <li>Weigh and measure raw materials in conditions that do not harm them, on balances and meters accurate enough for the quantity.</li>
+    <li>When a material is split into smaller containers for later use, label each one with the material name or code, its receipt or batch number, the quantity, and its retest date where relevant.</li>
+    <li>Critical weighings and other critical steps need a second check: a person who witnesses them or a system that does the same job.</li>
+    <li>Before charging, production confirms each material is the one the batch record calls for.</li>
+  </ul>
+  <p>The “system that does the same job” is usually a weighing station linked to the batch record or a barcode scan that confirms the right material and quantity, replacing the second person.</p>
+
+  <h2 id="yields">Yields and time limits</h2>
+<p>Set an expected yield range at defined steps, from lab, pilot or plant history, and compare each batch with it. When a critical step falls outside the range, investigate what that means for the batch and any others affected.</p>
+  <p>A yield well above the range is as suspicious as one below: it may mean solvent or water retained in the product, a weighing error or an incomplete wash.</p>
+  <p>Time limits written into the master batch record must be met, and a missed limit is recorded and evaluated. Some steps have no sensible time limit because they run to an end point, such as a pH adjustment, a hydrogenation or drying to a loss-on-drying limit; there the in-process test decides when the step is finished.</p>
+  <p>Intermediates held before the next step need suitable storage, and the hold time should be backed by data.</p>
+
+  <h2 id="ipc">In-process sampling and controls</h2>
+<p>Steps that can change the quality of the product need in-process controls, with limits based on development work or plant history.</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>IPC</th><th>Example criterion</th><th>Why</th></tr></thead><tbody><tr><td>Reaction completion</td><td>HPLC: starting material ≤ 0.5 % area</td><td>Decides when to quench; affects impurity profile</td></tr><tr><td>Distillation end point</td><td>Residual solvent by GC, or volume or temperature</td><td>Affects next-step solvent swap</td></tr><tr><td>pH before crystallisation</td><td>pH 6.5 to 7.0</td><td>Affects polymorph, purity, yield</td></tr><tr><td>Drying</td><td>Loss on drying ≤ 0.5 %, or GC residual solvents</td><td>Release specification and stability</td></tr><tr><td>Wet cake wash</td><td>Mother liquor conductivity or chloride</td><td>Removes inorganic salts</td></tr></tbody></table></div>
+  <p>How tight the control is depends on the step. Early steps can be looser; the final isolation and purification need the tightest control. Critical IPCs, with their sampling points and methods, are written down and approved by QA. Trained production staff can run the tests and adjust the process themselves, as long as they stay within limits QA has approved, and every result goes in the batch record.</p>
+  <p>Sampling of in-process material follows a written, scientifically sound method that does not contaminate the batch or anything else, and protects the sample until it is tested.</p>
+  <p>A result outside limits on a test done only to monitor or adjust the process does not normally need an OOS investigation. Record it and the action taken.</p>
+
+  <h2 id="blending">Blending batches</h2>
+<p>Blending means combining batches that each meet the specification into one uniform batch. It is not blending when you collect several centrifuge loads from one crystallisation, or combine fractions from several batches for further processing: those are part of the process.</p>
+  <ul>
+    <li><b>Never blend to pass.</b> A batch that fails the specification cannot be mixed with good batches to bring it within limits. Each batch going into a blend must be made by the established process and tested and passed on its own first.</li>
+    <li><b>Acceptable reasons:</b> putting small batches together for a bigger lot, or combining small leftover quantities (tailings) of the same product into one batch.</li>
+    <li><b>Records:</b> the blend is controlled, documented and, where appropriate, tested, and its record traces back to every batch in it.</li>
+    <li><b>Physical properties:</b> where particle size, bulk density or tap density matter to the customer, as for an API going into tablets or a suspension, validate the blending step to show the blend is uniform.</li>
+    <li><b>Stability and dating:</b> if blending could affect stability, put the blend on stability. The blend’s retest or expiry date follows the oldest batch or tailing in it.</li>
+  </ul>
+
+  <h2 id="contam">Contamination control</h2>
+<p>Some carry-over between batches of the same product is unavoidable and acceptable if controlled: product stuck to a micronising mill wall, a heel of damp crystals in a centrifuge basket, the last litres in a vessel. The test is whether it could build up degradants or microbes and change the impurity profile.</p>
+  <p>Beyond that, run the plant so other materials cannot get into the product, with the most care once the API has been purified and is handled open.</p>
+  <p>Common contamination routes in API plants and their controls:</p>
+  <ul>
+    <li><b>Shared nitrogen and vacuum headers</b> carrying vapours or powder back into a clean vessel: check valves, knock-out pots, separate headers for final steps.</li>
+    <li><b>Common scrubbers and vent lines:</b> back-flow prevention, cleaning in the cleaning validation scope.</li>
+    <li><b>Shared hoses, scoops and transfer equipment:</b> dedicate or include in cleaning; label status.</li>
+    <li><b>Recovered solvents</b> used in other products: see <a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">solvent recovery</a>.</li>
+    <li><b>Foreign matter</b> from gaskets, filter cloths, sieves and dryer agitators: inspection before and after use, sieve integrity checks, metal detection at packing if justified.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>Can an out-of-specification API batch be blended with good batches?</h3>
+  <p>No. ICH Q7 states that out-of-specification batches must not be blended with other batches to meet specifications. Each batch in a blend must be made by the established process and individually tested and found to meet specifications first. An OOS batch can only be reprocessed or reworked under control, or rejected.</p>
+  <h3>Do in-process test failures need an OOS investigation?</h3>
+  <p>Not normally, when the test is done to monitor or adjust the process, such as reaction completion. The result and the action taken are documented in the batch record. A failure of a critical in-process control that is a release criterion, or an unexpected trend, should be handled as a deviation.</p>
+  <h3>What expiry date does a blended batch get?</h3>
+  <p>The expiry or retest date of a blended batch is based on the manufacturing date of the oldest batch or tailings in the blend.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources"><li>ICH Q7, <i>Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients</i>, 2000, and ICH Q7 Questions and Answers, 2015</li><li>ICH Q11, <i>Development and Manufacture of Drug Substances</i>, 2012</li></ul>
+
+  <aside class="art-note gmp-series" aria-label="GMP for APIs series"><b>GMP for APIs series</b><ol><li><a href="{{ '/articles/ich-q7-gmp-for-apis/' | relative_url }}">ICH Q7 explained: GMP for APIs</a></li><li><a href="{{ '/articles/gmp-api-quality-unit-and-people/' | relative_url }}">Quality unit, quality system and people</a></li><li><a href="{{ '/articles/gmp-api-facilities-hvac/' | relative_url }}">Buildings, facilities, HVAC and water</a></li><li><a href="{{ '/articles/gmp-api-equipment-computerised-systems/' | relative_url }}">Process equipment and computerised systems</a></li><li><a href="{{ '/articles/gmp-documentation-data-integrity/' | relative_url }}">Documentation, batch records and data integrity</a></li><li><a href="{{ '/articles/gmp-api-materials-management/' | relative_url }}">Materials management and supplier qualification</a></li><li aria-current="page"><b>Production and in-process controls</b></li><li><a href="{{ '/articles/gmp-api-packaging-labelling-storage/' | relative_url }}">Packaging, labelling, storage and distribution</a></li><li><a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">Laboratory controls, stability and reserve samples</a></li><li><a href="{{ '/articles/api-process-validation/' | relative_url }}">Process validation for APIs</a></li><li><a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">Cleaning validation in API plants</a></li><li><a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">Reprocessing, reworking and solvent recovery</a></li><li><a href="{{ '/articles/gmp-complaints-recalls-contract-manufacturers/' | relative_url }}">Complaints, recalls, contractors and traders</a></li><li><a href="{{ '/articles/gmp-clinical-trial-apis-fermentation/' | relative_url }}">APIs for clinical trials and by fermentation</a></li><li><a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">Impurities: solvents, elements, nitrosamines</a></li><li><a href="{{ '/articles/gmp-inspection-readiness-common-findings/' | relative_url }}">Inspection readiness and common findings</a></li></ol><p><b>Tools</b></p><ul><li><a href="{{ '/gmp/ich-q7-self-inspection/' | relative_url }}">ICH Q7 self-inspection checklist</a></li><li><a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits (MACO)</a></li><li><a href="{{ '/gmp/impurity-limits/' | relative_url }}">Impurity limits calculator</a></li><li><a href="{{ '/gmp/stability-planner/' | relative_url }}">Stability and reserve sample planner</a></li></ul><p><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a></p></aside>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/api-process-validation/' | relative_url }}">API process validation</a>
+    <a href="{{ '/articles/mes-electronic-batch-records/' | relative_url }}">MES and electronic batch records</a>
+    <a href="{{ '/gmp/' | relative_url }}">GMP for APIs: all topics</a>
+  </div>
+  <p class="gmp-disc">This series explains GMP requirements in plain language for training and self-study. It is not a substitute for the guidelines themselves, your regulator’s current expectations or your own quality system.</p>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

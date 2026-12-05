@@ -1,0 +1,139 @@
+---
+layout: default
+title: "Process Validation for Active Pharmaceutical Ingredients"
+seo_title: "API Process Validation: ICH Q7 Explained | PharmaChemE"
+description: "API process validation under ICH Q7 chapter 12 and the lifecycle approach: CPPs, protocols, three batches, concurrent, retrospective and CPV."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Process Validation for APIs"
+    url: /articles/api-process-validation/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Process Validation for Active Pharmaceutical Ingredients",
+        "description": "API process validation under ICH Q7 chapter 12 and the lifecycle approach: CPPs, protocols, three batches, concurrent, retrospective and CPV.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "GMP for APIs",
+          "url": "https://www.pharmacheme.in/gmp/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many batches are needed for API process validation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ICH Q7 gives three consecutive successful production batches as a guide for prospective and concurrent validation, with more where the process is complex or variable. Under the lifecycle approach the number is justified from process knowledge and risk; three remains common for well-understood chemical processes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is concurrent validation acceptable for an API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When only a limited number of batches has been made, batches are made infrequently, or a validated process has been modified. Batches can be released before the study is complete if they are thoroughly monitored and tested."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does continued process verification mean for an API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The third stage of the lifecycle approach: ongoing collection and statistical trending of critical process parameters, in-process results and quality attributes for commercial batches, to show the process stays in a state of control and to catch drift early."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Process Validation for APIs</h1>
+  <p class="article-meta">GMP for APIs &middot; Validation &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Process validation shows, with data, that an API process run within its set parameters consistently makes material of the required quality. ICH Q7 chapter 12 sets the basics; the lifecycle approach used by the FDA and the EU adds process design before validation and continued verification after it. Both are covered here, with the decisions a technology transfer or process engineer has to make.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#policy">Validation policy and documentation</a><span>Basics</span></li><li><a href="#approaches">Approaches: prospective, concurrent and retrospective</a><span>Working level</span></li><li><a href="#runs">How many batches</a><span>Working level</span></li><li><a href="#lifecycle">The lifecycle approach</a><span>Going deeper</span></li><li><a href="#protocol">What goes in a PPQ protocol</a><span>Working level</span></li><li><a href="#methods">Analytical method validation</a><span>Working level</span></li><li><a href="#faq">Questions people ask</a></li></ol></nav>
+
+  <h2 id="policy">Validation policy and documentation</h2>
+<p>Write down the company’s approach to validation: what gets validated (processes, cleaning, analytical and IPC methods, computerised systems), who designs, reviews and approves each stage, and how it is documented. Most sites put this in a validation master plan.</p>
+  <p>Before validation you need to know which quality attributes define the API, which process parameters can affect them, and the range each critical parameter will be run in. That knowledge comes from development or, for an old process, from batch history. Validation then covers the steps that matter for quality and purity.</p>
+  <p>Each validation runs to a protocol approved by QA and the departments involved, stating the critical steps, the acceptance criteria and the type of validation. The report refers back to the protocol, summarises the results, explains every deviation, draws a conclusion and recommends any changes. Any departure from the protocol is recorded with its justification.</p>
+
+  <h2 id="approaches">Approaches: prospective, concurrent and retrospective</h2>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Approach</th><th>When done</th><th>Use</th></tr></thead><tbody><tr><td>Prospective</td><td>Before any material from the process is sold</td><td>The normal approach, for new processes and significant changes</td></tr><tr><td>Concurrent</td><td>While validation batches are being released and sold</td><td>When few batches exist, batches are made rarely, or a validated process has been modified. Each batch can be released before the study ends if it is closely monitored and tested</td></tr><tr><td>Retrospective</td><td>From the records of batches already made</td><td>Only for an established process run without significant change, with a well-understood impurity profile and enough data, typically 10 to 30 consecutive batches</td></tr></tbody></table></div>
+  <p>Retrospective validation is ruled out if critical attributes or parameters have changed, the impurity profile has shifted, or the process has had failures of its own making. Regulators now see it as a legacy route; validate new processes prospectively.</p>
+
+  <h2 id="runs">How many batches</h2>
+<p>The number of batches depends on how complex the process is and how big the change. For prospective and concurrent validation, Q7 gives three consecutive successful production batches as a guide and allows more where consistency needs more proof, such as complex processes or very long batches.</p>
+  <p>The lifecycle approach does not fix a number; the company justifies the number from process knowledge and risk. Three is still the most common choice for a well-understood chemical process. Add batches where there is variability you cannot explain from development, a new piece of equipment with no history, or a step with a narrow proven range.</p>
+  <p>Monitor the parameters that affect quality. Parameters you control for other reasons, such as energy use or equipment wear, do not need to be in the protocol.</p>
+  <p>Validation must also show the impurity profile is within its limits and no worse than history, and, where they exist, than the development batches and the batches used in the key clinical and toxicology studies.</p>
+
+  <h2 id="lifecycle">The lifecycle approach</h2>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Stage</th><th>What happens</th></tr></thead><tbody><tr><td>Stage 1: process design</td><td>Development, scale-up studies, risk assessment, design of experiments to set proven acceptable ranges; define the control strategy</td></tr><tr><td>Stage 2: process qualification</td><td>Facility and equipment qualified; process performance qualification (PPQ) batches at commercial scale under an approved protocol with more sampling and testing than routine</td></tr><tr><td>Stage 3: continued process verification</td><td>Ongoing monitoring of CPPs, IPCs and CQAs with statistical trending (control charts, capability indices); feeds the product quality review and change control</td></tr></tbody></table></div>
+  <p>For APIs, Stage 1 links directly to ICH Q8 to Q11 concepts: a design of experiments can define the proven acceptable range of temperature and equivalents for a reaction, which then become the CPP limits in the master batch record. See <a href="{{ '/articles/design-of-experiments-process-development/' | relative_url }}">design of experiments in process development</a>.</p>
+  <p>Review validated processes periodically. If nothing significant has changed and the product quality review shows consistent results, revalidation is not needed.</p>
+
+  <h2 id="protocol">What goes in a PPQ protocol</h2>
+<ol>
+    <li>Scope, process description, batch size and equipment train, with qualification status.</li>
+    <li>Reference to the control strategy: CQAs, CPPs with ranges, IPCs.</li>
+    <li>Raw material batches (prefer more than one batch of key materials across the runs).</li>
+    <li>Extra sampling plan: locations (top, middle, bottom of dryer; several drums), time points, tests (impurities, residual solvents, particle size, polymorph, blend uniformity where relevant).</li>
+    <li>Acceptance criteria for each test and for yields, defined before the runs start.</li>
+    <li>Handling of deviations and what makes a run invalid.</li>
+    <li>Statistical evaluation planned for the report.</li>
+    <li>Responsibilities and approvals.</li>
+  </ol>
+  <p>Technology transfer feeds this: the <a href="{{ '/articles/validation-and-regulatory-in-technology-transfer/' | relative_url }}">validation and regulatory part of technology transfer</a> explains how the receiving site prepares.</p>
+
+  <h2 id="methods">Analytical method validation</h2>
+<p>Validate every analytical method unless it comes from a pharmacopoeia or another recognised standard; compendial methods still need a check that they work on your material in your laboratory. The characteristics to cover come from ICH Q2(R2): specificity, accuracy, precision (repeatability and intermediate precision), detection and quantitation limits where relevant, and the working range with its response. Robustness is now studied mainly during method development under ICH Q14. How far you go depends on what the method is for and how late in the process it is used. Qualify the instruments first, and keep full records of any change to a validated method, with data showing it still gives results as reliable as before.</p>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How many batches are needed for API process validation?</h3>
+  <p>ICH Q7 gives three consecutive successful production batches as a guide for prospective and concurrent validation, with more where the process is complex or variable. Under the lifecycle approach the number is justified from process knowledge and risk; three remains common for well-understood chemical processes.</p>
+  <h3>When is concurrent validation acceptable for an API?</h3>
+  <p>When only a limited number of batches has been made, batches are made infrequently, or a validated process has been modified. Batches can be released before the study is complete if they are thoroughly monitored and tested.</p>
+  <h3>What does continued process verification mean for an API?</h3>
+  <p>The third stage of the lifecycle approach: ongoing collection and statistical trending of critical process parameters, in-process results and quality attributes for commercial batches, to show the process stays in a state of control and to catch drift early.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources"><li>ICH Q7, <i>Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients</i>, 2000, and ICH Q7 Questions and Answers, 2015</li><li>US FDA, <i>Process Validation: General Principles and Practices</i>, 2011</li><li>EudraLex Volume 4, Annex 15: Qualification and Validation, 2015</li><li>ICH Q2(R2), <i>Validation of Analytical Procedures</i>, and ICH Q14, <i>Analytical Procedure Development</i>, 2023</li><li>ICH Q11, <i>Development and Manufacture of Drug Substances</i>, 2012</li></ul>
+
+  <aside class="art-note gmp-series" aria-label="GMP for APIs series"><b>GMP for APIs series</b><ol><li><a href="{{ '/articles/ich-q7-gmp-for-apis/' | relative_url }}">ICH Q7 explained: GMP for APIs</a></li><li><a href="{{ '/articles/gmp-api-quality-unit-and-people/' | relative_url }}">Quality unit, quality system and people</a></li><li><a href="{{ '/articles/gmp-api-facilities-hvac/' | relative_url }}">Buildings, facilities, HVAC and water</a></li><li><a href="{{ '/articles/gmp-api-equipment-computerised-systems/' | relative_url }}">Process equipment and computerised systems</a></li><li><a href="{{ '/articles/gmp-documentation-data-integrity/' | relative_url }}">Documentation, batch records and data integrity</a></li><li><a href="{{ '/articles/gmp-api-materials-management/' | relative_url }}">Materials management and supplier qualification</a></li><li><a href="{{ '/articles/gmp-api-production-in-process-controls/' | relative_url }}">Production and in-process controls</a></li><li><a href="{{ '/articles/gmp-api-packaging-labelling-storage/' | relative_url }}">Packaging, labelling, storage and distribution</a></li><li><a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">Laboratory controls, stability and reserve samples</a></li><li aria-current="page"><b>Process validation for APIs</b></li><li><a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">Cleaning validation in API plants</a></li><li><a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">Reprocessing, reworking and solvent recovery</a></li><li><a href="{{ '/articles/gmp-complaints-recalls-contract-manufacturers/' | relative_url }}">Complaints, recalls, contractors and traders</a></li><li><a href="{{ '/articles/gmp-clinical-trial-apis-fermentation/' | relative_url }}">APIs for clinical trials and by fermentation</a></li><li><a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">Impurities: solvents, elements, nitrosamines</a></li><li><a href="{{ '/articles/gmp-inspection-readiness-common-findings/' | relative_url }}">Inspection readiness and common findings</a></li></ol><p><b>Tools</b></p><ul><li><a href="{{ '/gmp/ich-q7-self-inspection/' | relative_url }}">ICH Q7 self-inspection checklist</a></li><li><a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits (MACO)</a></li><li><a href="{{ '/gmp/impurity-limits/' | relative_url }}">Impurity limits calculator</a></li><li><a href="{{ '/gmp/stability-planner/' | relative_url }}">Stability and reserve sample planner</a></li></ul><p><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a></p></aside>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/validation-and-regulatory-in-technology-transfer/' | relative_url }}">Validation in technology transfer</a>
+    <a href="{{ '/articles/design-of-experiments-process-development/' | relative_url }}">Design of experiments</a>
+    <a href="{{ '/gmp/' | relative_url }}">GMP for APIs: all topics</a>
+  </div>
+  <p class="gmp-disc">This series explains GMP requirements in plain language for training and self-study. It is not a substitute for the guidelines themselves, your regulator’s current expectations or your own quality system.</p>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

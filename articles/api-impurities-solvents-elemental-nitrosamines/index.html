@@ -1,0 +1,152 @@
+---
+layout: default
+title: "API Impurities: Residual Solvents, Elemental Impurities, Nitrosamines and Mutagenic Impurities"
+seo_title: "API Impurity Limits: Q3A, Q3C, Q3D, M7 | PharmaChemE"
+description: "How API impurity limits are set: ICH Q3A thresholds, Q3C residual solvents, Q3D elements, M7 mutagenic impurities and nitrosamine limits, with examples."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Impurities: Solvents, Elements, Nitrosamines"
+    url: /articles/api-impurities-solvents-elemental-nitrosamines/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "API Impurities: Residual Solvents, Elemental Impurities, Nitrosamines and Mutagenic Impurities",
+        "description": "How API impurity limits are set: ICH Q3A thresholds, Q3C residual solvents, Q3D elements, M7 mutagenic impurities and nitrosamine limits, with examples.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "GMP for APIs",
+          "url": "https://www.pharmacheme.in/gmp/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate a residual solvent limit for an API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under ICH Q3C Option 2, limit in ppm = 1000 × PDE in mg/day ÷ daily dose in g/day. Option 1 uses the ppm limits in the guideline, which assume 10 g/day and are therefore safe for any lower dose."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the TTC for mutagenic impurities?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "1.5 µg per day for lifetime exposure under ICH M7. Higher intakes are allowed for shorter treatments: 10 µg/day for 1 to 10 years, 20 µg/day for 1 to 12 months and 120 µg/day for up to one month. Nitrosamines and other cohort-of-concern compounds are excluded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the nitrosamine potency categories?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The carcinogenic potency categorisation approach places a nitrosamine in one of five categories from its structure, with acceptable intakes of 18, 100, 400, 1500 and 1500 ng/day for categories 1 to 5. It is used when no compound-specific limit has been published."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Impurities: Solvents, Elements, Nitrosamines</h1>
+  <p class="article-meta">GMP for APIs &middot; Impurities &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Every API specification has an impurities section, and most regulatory questions about an API dossier are about it. Five sets of guidance decide the limits: ICH Q3A for organic impurities, Q3C for residual solvents, Q3D for elemental impurities, M7 for mutagenic impurities, and the nitrosamine guidance from the major regulators. Each is explained below with worked numbers, and the <a href="{{ '/gmp/impurity-limits/' | relative_url }}">impurity limits calculator</a> does the arithmetic.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#q3a">Organic impurities: ICH Q3A thresholds</a><span>Basics</span></li><li><a href="#q3c">Residual solvents: ICH Q3C</a><span>Basics</span></li><li><a href="#q3d">Elemental impurities: ICH Q3D</a><span>Working level</span></li><li><a href="#m7">Mutagenic impurities: ICH M7</a><span>Working level</span></li><li><a href="#nitro">Nitrosamines</a><span>Going deeper</span></li><li><a href="#spec">Putting it into the specification</a><span>Working level</span></li><li><a href="#faq">Questions people ask</a></li></ol></nav>
+
+  <h2 id="q3a">Organic impurities: ICH Q3A thresholds</h2>
+<p>ICH Q3A(R2) applies to new drug substances made by chemical synthesis. It sets three thresholds based on the maximum daily dose:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Maximum daily dose</th><th>Reporting</th><th>Identification</th><th>Qualification</th></tr></thead><tbody><tr><td>≤ 2 g/day</td><td>0.05 %</td><td>0.10 % or 1.0 mg/day intake, whichever is lower</td><td>0.15 % or 1.0 mg/day intake, whichever is lower</td></tr><tr><td>> 2 g/day</td><td>0.03 %</td><td>0.05 %</td><td>0.05 %</td></tr></tbody></table></div>
+  <ul>
+    <li><b>Reporting:</b> above this level, the impurity is reported in batch results.</li>
+    <li><b>Identification:</b> above this level, its structure must be determined.</li>
+    <li><b>Qualification:</b> above this level, its biological safety must be established (by its presence in toxicology batches, literature, metabolite data or new studies).</li>
+  </ul>
+  <p>Example: an API dosed at 600 mg/day. 1.0 mg/day ÷ 600 mg = 0.17 %, so the identification threshold is the lower 0.10 % and the qualification threshold the lower 0.15 %. At 1500 mg/day, 1.0 mg ÷ 1500 mg = 0.067 %, which is below 0.10 % and 0.15 %, so both thresholds become 0.067 %.</p>
+  <p>Specifications list specified identified impurities, specified unidentified impurities, any unspecified impurity (limit not more than the identification threshold) and total impurities. Generic APIs often follow the pharmacopoeial monograph instead, but Q3A thinking still applies to new impurities from a different route.</p>
+
+  <h2 id="q3c">Residual solvents: ICH Q3C</h2>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Class</th><th>Meaning</th><th>Examples</th></tr></thead><tbody><tr><td>Class 1</td><td>Solvents to be avoided: known or strongly suspected human carcinogens and environmental hazards</td><td>Benzene 2 ppm, carbon tetrachloride 4 ppm, 1,2-dichloroethane 5 ppm, 1,1-dichloroethene 8 ppm, 1,1,1-trichloroethane 1500 ppm</td></tr><tr><td>Class 2</td><td>Solvents to be limited: non-genotoxic animal carcinogens or other irreversible toxicity</td><td>Each has a PDE; for example methanol 30 mg/day (3000 ppm), toluene 8.9 mg/day (890 ppm), dichloromethane 6.0 mg/day (600 ppm), acetonitrile 4.1 mg/day (410 ppm)</td></tr><tr><td>Class 3</td><td>Solvents with low toxic potential, PDE 50 mg/day or more</td><td>Ethanol, acetone, ethyl acetate, isopropanol and others: 5000 ppm (0.5 %) acceptable without justification</td></tr></tbody></table></div>
+  <p>The ppm limits in Q3C (Option 1) assume a daily dose of 10 g. For a known lower dose, Option 2 calculates the limit directly: <b>limit (ppm) = 1000 × PDE (mg/day) ÷ dose (g/day)</b>. Toluene in an API dosed at 0.5 g/day: 1000 × 8.9 ÷ 0.5 = 17 800 ppm, which shows how much room Option 2 gives; in practice the API specification is set far lower, close to what the process achieves. Only solvents used or produced in the process need testing. If only Class 3 solvents are present, a loss-on-drying test of not more than 0.5 % can be used instead of specific tests.</p>
+  <p>The solvent tab of the <a href="{{ '/gmp/impurity-limits/' | relative_url }}">calculator</a> holds the full Q3C(R9) list, and the <a href="{{ '/solvents/' | relative_url }}">solvent data sheets</a> give physical properties.</p>
+
+  <h2 id="q3d">Elemental impurities: ICH Q3D</h2>
+<p>ICH Q3D(R2) sets PDEs for 24 elements by route (oral, parenteral, inhalation, and cutaneous for some). Its focus is the finished product, but drug-product makers need the API supplier’s data, so API manufacturers do a risk assessment of their own.</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Class</th><th>Elements</th><th>When to assess</th></tr></thead><tbody><tr><td>Class 1</td><td>As, Cd, Hg, Pb</td><td>Human toxicants; assess in every risk assessment</td></tr><tr><td>Class 2A</td><td>Co, Ni, V</td><td>Relatively high probability of occurrence; assess always</td></tr><tr><td>Class 2B</td><td>Ag, Au, Ir, Os, Pd, Pt, Rh, Ru, Se, Tl</td><td>Low natural abundance; assess only if intentionally added (catalysts)</td></tr><tr><td>Class 3</td><td>Ba, Cr, Cu, Li, Mo, Sb, Sn</td><td>Low oral toxicity. Assess if added on purpose; otherwise all of them for inhalation products, and only Li, Sb and Cu for parenteral products</td></tr></tbody></table></div>
+  <p>Sources in an API process are intentionally added catalysts (Pd from couplings, Ni from hydrogenation, Pt, Rh, Ru), reagents, equipment (Cr, Ni, Mo from stainless steel corrosion) and water. If the expected level is consistently below 30 % of the PDE (the control threshold), no extra controls are needed. Palladium, oral PDE 100 µg/day, in an API dosed at 0.5 g/day: 100 ÷ 0.5 = 200 µg/g (ppm) in the API, before allowing for other components of the drug product.</p>
+
+  <h2 id="m7">Mutagenic impurities: ICH M7</h2>
+<p>ICH M7(R2) applies to DNA-reactive (mutagenic) impurities that could cause cancer at very low levels. Each actual and potential impurity is classified:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Class</th><th>Definition</th><th>Control</th></tr></thead><tbody><tr><td>Class 1</td><td>Known mutagenic carcinogen</td><td>Compound-specific acceptable intake</td></tr><tr><td>Class 2</td><td>Known mutagen with unknown carcinogenic potential</td><td>TTC-based limit</td></tr><tr><td>Class 3</td><td>Alerting structure unrelated to the API structure, no mutagenicity data</td><td>TTC-based limit, or Ames test to reclassify</td></tr><tr><td>Class 4</td><td>Alerting structure also present in the API, which tested negative</td><td>Treat as non-mutagenic (Q3A)</td></tr><tr><td>Class 5</td><td>No structural alert, or alert with sufficient negative data</td><td>Treat as non-mutagenic (Q3A)</td></tr></tbody></table></div>
+  <p>The threshold of toxicological concern (TTC) of 1.5 µg/day applies for lifetime use. Shorter treatments allow higher intakes:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Treatment duration</th><th>Acceptable intake per impurity</th></tr></thead><tbody><tr><td>≤ 1 month</td><td>120 µg/day</td></tr><tr><td>> 1 to 12 months</td><td>20 µg/day</td></tr><tr><td>> 1 to 10 years</td><td>10 µg/day</td></tr><tr><td>> 10 years to lifetime</td><td>1.5 µg/day</td></tr></tbody></table></div>
+  <p>Limit in the API (ppm) = acceptable intake (µg/day) ÷ maximum daily dose (g/day). At 1.5 µg/day and 0.5 g/day, the limit is 3 ppm. M7 allows four control options: test in the API specification (option 1); test in a raw material or intermediate at the API limit (option 2); test upstream at a higher limit with demonstrated purge (option 3); or rely on process understanding and purge factors without testing (option 4), supported by spiking studies or a purge calculation. Alkyl halides, sulfonate esters, hydrazines, epoxides and aromatic amines are common alerts in API routes.</p>
+  <p>Where three or more Class 2 or 3 impurities are specified in the API specification, M7 also limits their total: 120 µg/day up to 1 month, 60 µg/day up to 12 months, 30 µg/day up to 10 years and 5 µg/day beyond that. The individual limits above still apply to each impurity.</p>
+
+  <h2 id="nitro">Nitrosamines</h2>
+<p>N-nitrosamines are a “cohort of concern” under M7: potent enough that the TTC does not apply. After the sartan recalls of 2018, European and US regulators asked in 2019 and 2020 for every API and medicine to be assessed for nitrosamine risk, tested where a risk is found, and controlled.</p>
+  <ul>
+    <li><b>Small-molecule nitrosamines</b> such as NDMA and NDEA have published acceptable intakes (NDMA 96 ng/day, NDEA 26.5 ng/day).</li>
+    <li><b>Nitrosamine drug substance related impurities (NDSRIs)</b> form from the API itself when it has a secondary or tertiary amine. Their limits come from the carcinogenic potency categorisation approach (CPCA), which scores the structure around the N-nitroso group:</li>
+  </ul>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Potency category</th><th>Acceptable intake</th></tr></thead><tbody><tr><td>1</td><td>18 ng/day</td></tr><tr><td>2</td><td>100 ng/day</td></tr><tr><td>3</td><td>400 ng/day</td></tr><tr><td>4</td><td>1500 ng/day</td></tr><tr><td>5</td><td>1500 ng/day</td></tr></tbody></table></div>
+  <p>Limit (ppm) = acceptable intake (ng/day) ÷ maximum daily dose (mg/day). A category 2 NDSRI in an API dosed at 200 mg/day: 100 ÷ 200 = 0.5 ppm. Analytical methods need quantitation limits well below this, usually by LC-MS/MS.</p>
+  <p>Root causes in API processes: nitrite or nitrous acid (azide quench, nitrite in water or excipients), amine-containing solvents and reagents (DMF, NMP, triethylamine, diisopropylethylamine), recovered solvents, and nitrocellulose blister lidding in finished products. See <a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">solvent recovery</a> for the recovery risk.</p>
+
+  <h2 id="spec">Putting it into the specification</h2>
+<ol>
+    <li>List every impurity that is used, formed or could form: starting materials, intermediates, reagents, by-products, degradants, solvents, catalysts, nitrosamines.</li>
+    <li>Classify each under the right guideline (Q3A, Q3C, Q3D, M7, nitrosamine).</li>
+    <li>Calculate the safety-based limit from the dose.</li>
+    <li>Compare with batch data and purge capability; set the specification no wider than the safety limit and, normally, close to what the process achieves.</li>
+    <li>Decide where to test (API, intermediate, raw material) and document the justification for impurities not tested.</li>
+    <li>Revisit when the route, a supplier, the dose or the guidance changes.</li>
+  </ol>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How do you calculate a residual solvent limit for an API?</h3>
+  <p>Under ICH Q3C Option 2, limit in ppm = 1000 × PDE in mg/day ÷ daily dose in g/day. Option 1 uses the ppm limits in the guideline, which assume 10 g/day and are therefore safe for any lower dose.</p>
+  <h3>What is the TTC for mutagenic impurities?</h3>
+  <p>1.5 µg per day for lifetime exposure under ICH M7. Higher intakes are allowed for shorter treatments: 10 µg/day for 1 to 10 years, 20 µg/day for 1 to 12 months and 120 µg/day for up to one month. Nitrosamines and other cohort-of-concern compounds are excluded.</p>
+  <h3>What are the nitrosamine potency categories?</h3>
+  <p>The carcinogenic potency categorisation approach places a nitrosamine in one of five categories from its structure, with acceptable intakes of 18, 100, 400, 1500 and 1500 ng/day for categories 1 to 5. It is used when no compound-specific limit has been published.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources"><li>ICH Q3A(R2), <i>Impurities in New Drug Substances</i>, 2006</li><li>ICH Q3C(R9), <i>Impurities: Guideline for Residual Solvents</i>, 2024</li><li>ICH Q3D(R2), <i>Guideline for Elemental Impurities</i>, 2022</li><li>ICH M7(R2), <i>Assessment and Control of DNA Reactive (Mutagenic) Impurities in Pharmaceuticals to Limit Potential Carcinogenic Risk</i>, 2023</li><li>EMA, nitrosamine impurities Q&A and Appendix 1 (acceptable intakes); US FDA, <i>Recommended Acceptable Intake Limits for Nitrosamine Drug Substance-Related Impurities</i></li></ul>
+
+  <aside class="art-note gmp-series" aria-label="GMP for APIs series"><b>GMP for APIs series</b><ol><li><a href="{{ '/articles/ich-q7-gmp-for-apis/' | relative_url }}">ICH Q7 explained: GMP for APIs</a></li><li><a href="{{ '/articles/gmp-api-quality-unit-and-people/' | relative_url }}">Quality unit, quality system and people</a></li><li><a href="{{ '/articles/gmp-api-facilities-hvac/' | relative_url }}">Buildings, facilities, HVAC and water</a></li><li><a href="{{ '/articles/gmp-api-equipment-computerised-systems/' | relative_url }}">Process equipment and computerised systems</a></li><li><a href="{{ '/articles/gmp-documentation-data-integrity/' | relative_url }}">Documentation, batch records and data integrity</a></li><li><a href="{{ '/articles/gmp-api-materials-management/' | relative_url }}">Materials management and supplier qualification</a></li><li><a href="{{ '/articles/gmp-api-production-in-process-controls/' | relative_url }}">Production and in-process controls</a></li><li><a href="{{ '/articles/gmp-api-packaging-labelling-storage/' | relative_url }}">Packaging, labelling, storage and distribution</a></li><li><a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">Laboratory controls, stability and reserve samples</a></li><li><a href="{{ '/articles/api-process-validation/' | relative_url }}">Process validation for APIs</a></li><li><a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">Cleaning validation in API plants</a></li><li><a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">Reprocessing, reworking and solvent recovery</a></li><li><a href="{{ '/articles/gmp-complaints-recalls-contract-manufacturers/' | relative_url }}">Complaints, recalls, contractors and traders</a></li><li><a href="{{ '/articles/gmp-clinical-trial-apis-fermentation/' | relative_url }}">APIs for clinical trials and by fermentation</a></li><li aria-current="page"><b>Impurities: solvents, elements, nitrosamines</b></li><li><a href="{{ '/articles/gmp-inspection-readiness-common-findings/' | relative_url }}">Inspection readiness and common findings</a></li></ol><p><b>Tools</b></p><ul><li><a href="{{ '/gmp/ich-q7-self-inspection/' | relative_url }}">ICH Q7 self-inspection checklist</a></li><li><a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits (MACO)</a></li><li><a href="{{ '/gmp/impurity-limits/' | relative_url }}">Impurity limits calculator</a></li><li><a href="{{ '/gmp/stability-planner/' | relative_url }}">Stability and reserve sample planner</a></li></ul><p><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a></p></aside>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/gmp/impurity-limits/' | relative_url }}">Impurity limits calculator</a>
+    <a href="{{ '/solvents/' | relative_url }}">Solvent data sheets</a>
+    <a href="{{ '/gmp/' | relative_url }}">GMP for APIs: all topics</a>
+  </div>
+  <p class="gmp-disc">This series explains GMP requirements in plain language for training and self-study. It is not a substitute for the guidelines themselves, your regulator’s current expectations or your own quality system.</p>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

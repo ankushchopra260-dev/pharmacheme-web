@@ -1,0 +1,107 @@
+---
+layout: default
+title: "Impurity Limits Calculator: Solvents, Elements, Nitrosamines"
+seo_title: "API Impurity Limits Calculator: Q3C, Q3D | PharmaChemE"
+description: "Free impurity limits calculator: residual solvents (ICH Q3C), elemental impurities (Q3D), nitrosamine limits by CPCA category, Q3A thresholds and ICH M7."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Impurity Limits"
+    url: /gmp/impurity-limits/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Impurity Limits Calculator: Solvents, Elements, Nitrosamines",
+        "description": "Free impurity limits calculator: residual solvents (ICH Q3C), elemental impurities (Q3D), nitrosamine limits by CPCA category, Q3A thresholds and ICH M7.",
+        "url": "https://www.pharmacheme.in/gmp/impurity-limits/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you convert a PDE into a ppm limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the permitted daily exposure by the daily dose. For a solvent, ppm = PDE in mg/day × 1000 ÷ daily dose in g/day; for an element, µg/g = PDE in µg/day ÷ daily dose in g/day. The Option 1 limits in the guidelines assume 10 g of drug product a day, so they are safe for any dose up to 10 g."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is a nitrosamine limit calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Find the acceptable intake in ng/day, either a published compound-specific limit or the potency category from the carcinogenic potency categorisation approach (18, 100, 400 or 1500 ng/day). Divide by the maximum daily dose of the API in mg/day: the result is the limit in ppm (ng/mg)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which edition of the guidelines does the calculator use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ICH Q3C(R9) for residual solvents, ICH Q3D(R2) for elemental impurities, ICH Q3A(R2) thresholds and ICH M7 acceptable intakes. Nitrosamine categories follow the approach used by the European and US regulators. Check the current versions before using a limit for release."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/gmp.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Impurity Limits Calculator</h1>
+  <p>Turn the permitted daily exposures in the ICH impurity guidelines into concentration limits for your API and dose: residual solvents (Q3C R9), elemental impurities (Q3D R2), nitrosamines by potency category, ICH Q3A reporting, identification and qualification thresholds, and ICH M7 limits for mutagenic impurities.</p>
+</div>
+
+<div class="container">
+  <div id="imp" class="gm"><noscript><p>This tool needs JavaScript.</p></noscript></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+<h2>Where the numbers come from</h2>
+  <ul>
+    <li><b>Residual solvents:</b> ICH Q3C(R9), Class 1 concentration limits, Class 2 PDEs and limits, Class 3 list.</li>
+    <li><b>Elemental impurities:</b> ICH Q3D(R2), Table A.2.1, oral, parenteral and inhalation PDEs, with the 30 % control threshold.</li>
+    <li><b>Nitrosamines:</b> acceptable intakes for potency categories 1 to 5 (18, 100, 400, 1500 and 1500 ng/day).</li>
+    <li><b>Organic impurities:</b> ICH Q3A(R2) thresholds for new drug substances; ICH M7 acceptable intakes of 120, 20, 10 and 1.5 µg/day by treatment duration.</li>
+  </ul>
+  <p>The <a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">impurities article</a> explains risk assessment, purge factors and how these limits go into the specification.</p>
+  <h2>Frequently asked questions</h2>
+  <h3>How do you convert a PDE into a ppm limit?</h3><p>Divide the permitted daily exposure by the daily dose. For a solvent, ppm = PDE in mg/day × 1000 ÷ daily dose in g/day; for an element, µg/g = PDE in µg/day ÷ daily dose in g/day. The Option 1 limits in the guidelines assume 10 g of drug product a day, so they are safe for any dose up to 10 g.</p>
+  <h3>How is a nitrosamine limit calculated?</h3><p>Find the acceptable intake in ng/day, either a published compound-specific limit or the potency category from the carcinogenic potency categorisation approach (18, 100, 400 or 1500 ng/day). Divide by the maximum daily dose of the API in mg/day: the result is the limit in ppm (ng/mg).</p>
+  <h3>Which edition of the guidelines does the calculator use?</h3><p>ICH Q3C(R9) for residual solvents, ICH Q3D(R2) for elemental impurities, ICH Q3A(R2) thresholds and ICH M7 acceptable intakes. Nitrosamine categories follow the approach used by the European and US regulators. Check the current versions before using a limit for release.</p>
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">API impurities explained</a><a href="{{ '/solvents/' | relative_url }}">Solvent data sheets</a><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a>
+  </div>
+  <p class="gmp-disc">A working aid for training and first estimates. Specification limits must come from your own risk assessments, the current versions of the guidelines and your regulator’s published limits.</p>
+</div>
+
+<script src="{{ '/assets/js/gmp-impurities.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

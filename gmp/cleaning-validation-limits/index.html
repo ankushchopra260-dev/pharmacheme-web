@@ -1,0 +1,110 @@
+---
+layout: default
+title: "Cleaning Validation Limits Calculator (MACO)"
+seo_title: "Cleaning Validation MACO Calculator | PharmaChemE"
+description: "Free cleaning validation calculator for shared equipment: MACO by PDE, dose and 10 ppm, every product change, surface, swab and rinse limits."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Cleaning Validation Limits"
+    url: /gmp/cleaning-validation-limits/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Cleaning Validation Limits Calculator (MACO)",
+        "description": "Free cleaning validation calculator for shared equipment: MACO by PDE, dose and 10 ppm, every product change, surface, swab and rinse limits.",
+        "url": "https://www.pharmacheme.in/gmp/cleaning-validation-limits/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is MACO in cleaning validation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The maximum allowable carry-over: the largest amount of the previous product that may be left in the equipment and end up in the next batch without harm. It is set from the previous product’s health-based exposure limit (PDE) and the size and daily dose of the next product, then shared out over the product-contact surface to give a limit per square centimetre and per swab."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should cleaning limits be based on PDE, dose or 10 ppm?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Health-based limits (PDE) are now the expectation of European and PIC/S inspectors and the best science. Many companies also calculate the older 1/1000-of-dose and 10 ppm limits and use the lowest; legacy limits on their own are no longer accepted. For an intermediate, where no dose exists, limits are often based on what the next process steps remove."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use swab recovery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A swab never picks up everything on the surface. A recovery study on each surface material (stainless steel, glass, PTFE) shows what fraction is recovered. Either divide each swab result by the recovery before comparing it with the limit, or multiply the limit by the recovery and compare the raw result. Using both double-counts it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/gmp.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Cleaning Validation Limits (MACO)</h1>
+  <p>List the products made in the same equipment, enter their health-based exposure limits, doses and batch sizes, and get the maximum allowable carry-over for every product change, the worst case for the equipment train, and the surface, swab and rinse limits to put in the protocol.</p>
+</div>
+
+<div class="container">
+  <div id="cv" class="gm"><noscript><p>This tool needs JavaScript.</p></noscript></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+<h2>The formulas</h2>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Criterion</th><th>MACO (mg)</th></tr></thead>
+    <tbody>
+      <tr><td>Health-based</td><td>PDE of the residue (mg/day) × batch size of the next product (mg) ÷ maximum daily dose of the next product (mg/day)</td></tr>
+      <tr><td>Dose-based</td><td>Minimum therapeutic dose of the residue ÷ safety factor (normally 1000) × batch size of the next product ÷ its maximum daily dose</td></tr>
+      <tr><td>10 ppm</td><td>10 mg of residue per kg of the next batch</td></tr>
+    </tbody>
+  </table></div>
+  <p>Surface limit (µg/cm²) = MACO × 1000 ÷ shared product-contact area. Swab limit = surface limit × swab area. Rinse limit (mg/L) = MACO ÷ final rinse volume, assuming the rinse reaches every surface. The equipment must also be visually clean; residues usually become visible at around 1 to 4 µg/cm².</p>
+  <p>The worked method, worst-case selection, hold times and campaign rules are in the <a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">cleaning validation article</a>.</p>
+  <h2>Frequently asked questions</h2>
+  <h3>What is MACO in cleaning validation?</h3><p>The maximum allowable carry-over: the largest amount of the previous product that may be left in the equipment and end up in the next batch without harm. It is set from the previous product’s health-based exposure limit (PDE) and the size and daily dose of the next product, then shared out over the product-contact surface to give a limit per square centimetre and per swab.</p>
+  <h3>Should cleaning limits be based on PDE, dose or 10 ppm?</h3><p>Health-based limits (PDE) are now the expectation of European and PIC/S inspectors and the best science. Many companies also calculate the older 1/1000-of-dose and 10 ppm limits and use the lowest; legacy limits on their own are no longer accepted. For an intermediate, where no dose exists, limits are often based on what the next process steps remove.</p>
+  <h3>Why use swab recovery?</h3><p>A swab never picks up everything on the surface. A recovery study on each surface material (stainless steel, glass, PTFE) shows what fraction is recovered. Either divide each swab result by the recovery before comparing it with the limit, or multiply the limit by the recovery and compare the raw result. Using both double-counts it.</p>
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/cleaning-validation-api-plants/' | relative_url }}">Cleaning validation in API plants</a><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a><a href="{{ '/articles/gmp-api-equipment-computerised-systems/' | relative_url }}">Process equipment</a>
+  </div>
+  <p class="gmp-disc">A working aid for training and first estimates. Limits used in a cleaning validation protocol must come from your approved procedures, PDEs set by a qualified toxicologist and the current guidelines.</p>
+</div>
+
+<script src="{{ '/assets/js/gmp-cleaning.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

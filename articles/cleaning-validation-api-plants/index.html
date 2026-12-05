@@ -1,0 +1,158 @@
+---
+layout: default
+title: "Cleaning Validation in API Plants: Limits, Sampling and Worst Case"
+seo_title: "Cleaning Validation in API Plants: MACO, PDE | PharmaChemE"
+description: "Cleaning validation for multipurpose API plants: PDE-based MACO with a worked example, worst-case product, swab and rinse sampling, hold times, campaigns."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Cleaning Validation in API Plants"
+    url: /articles/cleaning-validation-api-plants/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Cleaning Validation in API Plants: Limits, Sampling and Worst Case",
+        "description": "Cleaning validation for multipurpose API plants: PDE-based MACO with a worked example, worst-case product, swab and rinse sampling, hold times, campaigns.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "GMP for APIs",
+          "url": "https://www.pharmacheme.in/gmp/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the formula for MACO in cleaning validation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Health-based MACO = PDE of the previous product (mg/day) × batch size of the next product (mg) ÷ maximum daily dose of the next product (mg/day). Many companies also calculate dose-based and 10 ppm limits and use the lowest; legacy limits on their own are no longer accepted."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the 10 ppm criterion still acceptable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As an additional, more stringent limit, yes. On its own it is no longer accepted by EU and PIC/S inspectors, who expect limits based on a health-based exposure limit (PDE) set by a qualified toxicologist."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many runs are needed for cleaning validation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Traditionally three consecutive successful cleaning runs of the worst-case product. Under a risk-based approach the number is justified, and routine monitoring continues after validation."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Cleaning Validation in API Plants</h1>
+  <p class="article-meta">GMP for APIs &middot; Cleaning validation &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">In a multipurpose API plant the same reactor may make five products in a month. Cleaning validation proves that each cleaning procedure removes the previous product, its degradants and the cleaning agents to a level that is safe for the next product. ICH Q7 section 12.7 sets the principles; the EU guideline on health-based exposure limits sets how limits are calculated today. Below are the limits, worst-case choice, sampling, analytical methods and what happens after validation.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol><li><a href="#why">What ICH Q7 asks for</a><span>Basics</span></li><li><a href="#limits">Setting the acceptance limits</a><span>Working level</span></li><li><a href="#example">Worked example</a><span>Working level</span></li><li><a href="#worst">Choosing the worst case</a><span>Working level</span></li><li><a href="#sampling">Sampling and analytical methods</a><span>Working level</span></li><li><a href="#hold">Hold times, campaigns and the number of runs</a><span>Going deeper</span></li><li><a href="#faq">Questions people ask</a></li></ol></nav>
+
+  <h2 id="why">What ICH Q7 asks for</h2>
+<p>Section 12.7 of ICH Q7 is short, but each line carries weight:</p>
+  <ul>
+    <li><b>Validate cleaning where carry-over matters most.</b> Early steps whose residues are removed by later purification may not need validated cleaning.</li>
+    <li><b>Validate what you actually do.</b> If several products share equipment and one cleaning procedure, you can validate a representative worst case, chosen on solubility, how hard it is to clean, and residue limits based on potency, toxicity and stability.</li>
+    <li><b>Write a protocol</b> that names the equipment, the cleaning procedure and agents, the limits, the parameters to control and the analytical methods, and says how samples are taken and labelled.</li>
+    <li><b>Sample for soluble and insoluble residues</b> by swab, rinse or another suitable method such as direct extraction. Swabs cannot reach everything: hose bores, transfer lines, reactors with small manways, mills such as jet mills, and situations where handling a toxic product makes swabbing unsafe. Rinse samples cover those.</li>
+    <li><b>Use methods sensitive enough</b> to measure residues below the limit, and validate them.</li>
+    <li><b>Include microbes and endotoxins</b> where the API has limits for them.</li>
+    <li><b>Keep checking after validation</b>, by testing at intervals and by visual inspection wherever you can see the surface.</li>
+  </ul>
+  <p>Limits must be achievable, measurable and based on the most harmful residue.</p>
+
+  <h2 id="limits">Setting the acceptance limits</h2>
+<p>The maximum allowable carry-over (MACO) is the largest amount of the previous product (A) that may be left in the shared equipment and end up in a batch of the next product (B):</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Criterion</th><th>Formula</th><th>Notes</th></tr></thead><tbody><tr><td>Health-based (preferred)</td><td>MACO = PDE<sub>A</sub> × MBS<sub>B</sub> ÷ MDD<sub>B</sub></td><td>PDE in mg/day from a toxicologist’s assessment; MBS = minimum batch size of B in mg; MDD = maximum daily dose of B in mg/day</td></tr><tr><td>Dose-based (legacy)</td><td>MACO = (minimum therapeutic dose<sub>A</sub> ÷ safety factor) × MBS<sub>B</sub> ÷ MDD<sub>B</sub></td><td>Safety factor typically 1000 for oral; used alongside the PDE when the company chooses</td></tr><tr><td>10 ppm (legacy)</td><td>MACO = 10 mg per kg of B</td><td>General limit; useful for intermediates and as an upper cap</td></tr></tbody></table></div>
+  <p>European and PIC/S inspectors expect limits based on a health-based exposure limit (HBEL), the PDE, derived by a qualified toxicologist from the toxicological data (NOAEL divided by adjustment factors for species, variability, study duration and severity). Companies may still use the more stringent of PDE-based and legacy limits; legacy limits alone, or limits based on LD50, are not accepted.</p>
+  <p>When the next product is an intermediate, with no daily dose of its own, use the dose of the final API and the yield to it, or set limits from what subsequent purification steps are shown to remove, and justify the approach.</p>
+  <p>Divide MACO by the shared product-contact surface area of the whole equipment train to get a surface limit, then multiply by the swab area for the limit per swab.</p>
+
+  <h2 id="example">Worked example</h2>
+<p>Product A is cleaned out of a reactor, filter-dryer and associated lines; product B follows.</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Input</th><th>Value</th></tr></thead><tbody><tr><td>PDE of A</td><td>0.05 mg/day</td></tr><tr><td>Minimum therapeutic dose of A</td><td>25 mg/day</td></tr><tr><td>Batch size of B</td><td>300 kg = 3 × 10⁸ mg</td></tr><tr><td>Maximum daily dose of B</td><td>1000 mg/day</td></tr><tr><td>Shared surface area</td><td>40 m² = 400 000 cm²</td></tr><tr><td>Swab area, recovery</td><td>100 cm², 80 %</td></tr><tr><td>Final rinse volume</td><td>200 L</td></tr></tbody></table></div>
+  <ul>
+    <li>Health-based: 0.05 × 3 × 10⁸ ÷ 1000 = <b>15 000 mg</b></li>
+    <li>Dose-based: (25 ÷ 1000) × 3 × 10⁸ ÷ 1000 = <b>7 500 mg</b></li>
+    <li>10 ppm: 10 × 300 = <b>3 000 mg</b></li>
+  </ul>
+  <p>If the company takes the lowest, MACO = 3 000 mg. Surface limit = 3 000 × 1000 ÷ 400 000 = 7.5 µg/cm². Per swab: 7.5 × 100 = 750 µg, or 600 µg on the raw result after allowing for 80 % recovery. Rinse limit: 3 000 ÷ 200 = 15 mg/L.</p>
+  <p>Here the surface limit is above the level at which residues usually become visible (about 1 to 4 µg/cm²), so visually clean is the tighter practical criterion. With a potent product A (PDE of a few micrograms a day) the reverse happens and the analytical method’s quantitation limit becomes the challenge. The <a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">cleaning validation limits tool</a> does this for every product pair in a train.</p>
+
+  <h2 id="worst">Choosing the worst case</h2>
+<p>Rather than validating every product change, group products cleaned by the same procedure in the same equipment and validate the worst case:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Criterion</th><th>What to look at</th><th>Use</th></tr></thead><tbody><tr><td>Hardest to clean</td><td>Lowest solubility in the cleaning solvent, stickiest, tendency to form crusts or polymers</td><td>The product whose residue is validated</td></tr><tr><td>Most hazardous residue</td><td>Lowest PDE</td><td>Sets the tightest MACO when it is the previous product</td></tr><tr><td>Most sensitive next product</td><td>Largest MDD to batch size ratio</td><td>Sets the tightest MACO when it is the next product</td></tr></tbody></table></div>
+  <p>A product matrix (all products × all equipment trains) with a scoring of solubility, cleanability and toxicity documents the choice. Equipment worst cases are hard-to-clean locations: spray-ball shadows, agitator shafts and seals, bottom outlet valves, filter cloth and screens, dryer agitator blades, condensers and vapour lines.</p>
+
+  <h2 id="sampling">Sampling and analytical methods</h2>
+<ul>
+    <li><b>Swab:</b> direct sampling of a defined area (often 25 or 100 cm²) at worst-case locations; recovery studies on each surface material (stainless steel, glass, PTFE, Hastelloy) at levels around the limit. Recovery above about 50 % is commonly expected, and consistent recovery matters more than a high number.</li>
+    <li><b>Rinse:</b> samples the whole surface including inaccessible parts, but residues may not dissolve evenly; use where swabbing is impossible or alongside swabs.</li>
+    <li><b>Methods:</b> specific (HPLC) where possible; non-specific (total organic carbon, UV, conductivity) acceptable if all signal is attributed to the most hazardous residue. Validate specificity, quantitation limit (well below the limit, often 10 to 30 % of it), linearity, precision and accuracy (recovery).</li>
+    <li><b>Cleaning agents:</b> residue limits for detergents too, from their own toxicity data.</li>
+    <li><b>Degradants:</b> if cleaning degrades the product (hot caustic hydrolysis), assess the degradation products and their toxicity rather than measuring only the parent.</li>
+  </ul>
+
+  <h2 id="hold">Hold times, campaigns and the number of runs</h2>
+<ul>
+    <li><b>Dirty hold time:</b> the maximum time between end of production and start of cleaning, validated because residues dry and harden.</li>
+    <li><b>Clean hold time:</b> how long cleaned equipment stays fit for use, especially for microbial growth in water-washed equipment; recheck or reclean after it.</li>
+    <li><b>Campaign length:</b> the maximum number of batches or days of the same product between full cleanings, validated for build-up of degradants and impurities.</li>
+    <li><b>Number of runs:</b> traditionally three consecutive successful cleaning runs; a risk-based justification can differ.</li>
+    <li><b>After validation:</b> routine verification at a defined frequency, visual inspection every time, and revalidation on change (new product, new equipment, changed procedure or agent). Trending results shows if cleaning is drifting.</li>
+  </ul>
+  <p>Common findings: limits not based on PDE, no recovery studies, analytical method not sensitive enough, worst case not justified, visual inspection not documented, and new products introduced without assessing the cleaning matrix.</p>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What is the formula for MACO in cleaning validation?</h3>
+  <p>Health-based MACO = PDE of the previous product (mg/day) × batch size of the next product (mg) ÷ maximum daily dose of the next product (mg/day). Many companies also calculate dose-based and 10 ppm limits and use the lowest; legacy limits on their own are no longer accepted.</p>
+  <h3>Is the 10 ppm criterion still acceptable?</h3>
+  <p>As an additional, more stringent limit, yes. On its own it is no longer accepted by EU and PIC/S inspectors, who expect limits based on a health-based exposure limit (PDE) set by a qualified toxicologist.</p>
+  <h3>How many runs are needed for cleaning validation?</h3>
+  <p>Traditionally three consecutive successful cleaning runs of the worst-case product. Under a risk-based approach the number is justified, and routine monitoring continues after validation.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources"><li>ICH Q7, <i>Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients</i>, 2000, and ICH Q7 Questions and Answers, 2015</li><li>EMA, <i>Guideline on setting health based exposure limits for use in risk identification in the manufacture of different medicinal products in shared facilities</i>, EMA/CHMP/CVMP/SWP/169430/2012, and Q&A on its implementation, 2018</li><li>PIC/S PI 052-1, <i>Aide-memoire on inspection of health based exposure limit (HBEL) assessments and use in quality risk management</i>, 2020</li><li>APIC (CEFIC), <i>Guidance on aspects of cleaning validation in active pharmaceutical ingredient plants</i>, current revision</li></ul>
+
+  <aside class="art-note gmp-series" aria-label="GMP for APIs series"><b>GMP for APIs series</b><ol><li><a href="{{ '/articles/ich-q7-gmp-for-apis/' | relative_url }}">ICH Q7 explained: GMP for APIs</a></li><li><a href="{{ '/articles/gmp-api-quality-unit-and-people/' | relative_url }}">Quality unit, quality system and people</a></li><li><a href="{{ '/articles/gmp-api-facilities-hvac/' | relative_url }}">Buildings, facilities, HVAC and water</a></li><li><a href="{{ '/articles/gmp-api-equipment-computerised-systems/' | relative_url }}">Process equipment and computerised systems</a></li><li><a href="{{ '/articles/gmp-documentation-data-integrity/' | relative_url }}">Documentation, batch records and data integrity</a></li><li><a href="{{ '/articles/gmp-api-materials-management/' | relative_url }}">Materials management and supplier qualification</a></li><li><a href="{{ '/articles/gmp-api-production-in-process-controls/' | relative_url }}">Production and in-process controls</a></li><li><a href="{{ '/articles/gmp-api-packaging-labelling-storage/' | relative_url }}">Packaging, labelling, storage and distribution</a></li><li><a href="{{ '/articles/gmp-api-laboratory-controls-stability/' | relative_url }}">Laboratory controls, stability and reserve samples</a></li><li><a href="{{ '/articles/api-process-validation/' | relative_url }}">Process validation for APIs</a></li><li aria-current="page"><b>Cleaning validation in API plants</b></li><li><a href="{{ '/articles/api-reprocessing-reworking-solvent-recovery/' | relative_url }}">Reprocessing, reworking and solvent recovery</a></li><li><a href="{{ '/articles/gmp-complaints-recalls-contract-manufacturers/' | relative_url }}">Complaints, recalls, contractors and traders</a></li><li><a href="{{ '/articles/gmp-clinical-trial-apis-fermentation/' | relative_url }}">APIs for clinical trials and by fermentation</a></li><li><a href="{{ '/articles/api-impurities-solvents-elemental-nitrosamines/' | relative_url }}">Impurities: solvents, elements, nitrosamines</a></li><li><a href="{{ '/articles/gmp-inspection-readiness-common-findings/' | relative_url }}">Inspection readiness and common findings</a></li></ol><p><b>Tools</b></p><ul><li><a href="{{ '/gmp/ich-q7-self-inspection/' | relative_url }}">ICH Q7 self-inspection checklist</a></li><li><a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits (MACO)</a></li><li><a href="{{ '/gmp/impurity-limits/' | relative_url }}">Impurity limits calculator</a></li><li><a href="{{ '/gmp/stability-planner/' | relative_url }}">Stability and reserve sample planner</a></li></ul><p><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a></p></aside>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits tool</a>
+    <a href="{{ '/articles/gmp-api-equipment-computerised-systems/' | relative_url }}">Process equipment and cleaning</a>
+    <a href="{{ '/gmp/' | relative_url }}">GMP for APIs: all topics</a>
+  </div>
+  <p class="gmp-disc">This series explains GMP requirements in plain language for training and self-study. It is not a substitute for the guidelines themselves, your regulator’s current expectations or your own quality system.</p>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
