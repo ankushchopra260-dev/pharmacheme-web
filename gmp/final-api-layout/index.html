@@ -1,0 +1,122 @@
+---
+layout: default
+title: "Final API Area Layout Builder with GMP Checks"
+seo_title: "Final API Area Layout Tool with GMP Checks | PharmaChemE"
+description: "Draw the final API block: rooms, airlocks, grades, pressures and doors. Closed or open transfer, people and material routes, GMP checks and room schedule."
+breadcrumbs:
+  - label: "GMP for APIs"
+    url: /gmp/
+  - label: "Final API Layout"
+    url: /gmp/final-api-layout/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Final API Area Layout Builder with GMP Checks",
+        "description": "Draw the final API block: rooms, airlocks, grades, pressures and doors. Closed or open transfer, people and material routes, GMP checks and room schedule.",
+        "url": "https://www.pharmacheme.in/gmp/final-api-layout/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a final API area?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The part of an API plant where the purified product is isolated, dried and given its final physical form: milling, sifting, blending and packing. It is the last stage before the API is packed and released, so any contamination here goes straight to the drug product maker. ICH Q7 asks for particular attention where the API is exposed (4.21); in practice this means controlled rooms with filtered air, airlocks and a pressure cascade."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does closed transfer change the room grade needed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It can. If the API stays inside closed equipment and closed transfers (split butterfly valves, continuous liners, vacuum conveying) from the dryer to the sealed drum, the room protects the equipment rather than the product. A documented risk assessment may then justify a lower room grade. Any point where the API meets room air, including sampling, keeps the higher grade for that room."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What pressure difference is used between rooms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A common design value is 10 to 15 Pa between rooms of different grades, with the cleaner room at the higher pressure, and at least 5 Pa where air must flow one way between rooms of the same grade. For potent APIs, a bubble airlock (higher than both sides) or a sink airlock (lower than both sides) stops air passing directly between the potent room and the corridor."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-05
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/gmp.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/gmp-layout.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Final API Area Layout Builder</h1>
+  <p>Lay out the rooms where the API is dried, milled, sifted, blended and packed. Set each room’s grade, pressure and air changes, add doors, mark which transfers are closed, and the tool draws the people and material routes, shades the rooms where the API is open to the air and checks the layout against common GMP practice.</p>
+</div>
+
+<div class="container">
+  <div id="lay" class="gm"><noscript><p>This tool needs JavaScript.</p></noscript></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+<h2>How to use it</h2>
+  <ol>
+    <li>Start from a template: closed handling, open handling, or a potent API block with room airlocks. Or start from a blank sheet.</li>
+    <li>Draw or move rooms on the grid with a mouse, or use “Add a room” and set its position and size in the room panel. The room type sets a starting grade, pressure and air-change rate that you can change.</li>
+    <li>Add doors with the door tool, or tick them in the room panel. Doors decide the people and material routes.</li>
+    <li>Fill in the process route: the room for each step, and whether the transfer into it and the equipment are closed.</li>
+    <li>Work through the checks, then download the drawing and the room schedule for the design review.</li>
+  </ol>
+  <h2>What the checks look for</h2>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Check</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>API open to the air only in controlled rooms, Grade D (ISO 8 at rest) preferred</td><td>ICH Q7 4.10 and 4.21: facilities and air handling suited to the stage of manufacture, with particular attention where the API is exposed. Grade D is common industry practice, not a Q7 requirement.</td></tr>
+      <tr><td>Entry to classified rooms only through a change room or airlock</td><td>Contamination control and the flow of people and materials (ICH Q7 4.10, 4.13)</td></tr>
+      <tr><td>Separate people and material routes, both reaching every process room</td><td>Flow of materials and people designed to prevent mix-ups and contamination (ICH Q7 4.13)</td></tr>
+      <tr><td>10 to 15 Pa between grades, cleaner side higher; at least 5 Pa between an exposed room and a corridor of the same grade, either above it (product protection) or below it behind an airlock (dust containment)</td><td>Common HVAC design practice; WHO guidance on HVAC for non-sterile products (TRS 1010 Annex 8) describes pressure cascades and airlock types</td></tr>
+      <tr><td>Potent API rooms reached through a bubble or sink airlock, so air cannot pass directly between the room and the corridor</td><td>Containment of potent or toxic material (ICH Q7 4.41, 4.42); WHO TRS 1010 Annex 8 on airlocks</td></tr>
+      <tr><td>15 to 25 air changes per hour as a starting point for Grade D</td><td>Typical design value; the real test is the cleanroom recovery time at qualification</td></tr>
+      <tr><td>Wash room and quarantine area present</td><td>Equipment cleaning (ICH Q7 5.2) and segregation of materials awaiting release (ICH Q7 4.14)</td></tr>
+    </tbody>
+  </table></div>
+  <p>The checks find common layout errors; they cannot judge everything a design review covers, such as door interlocks, HVAC zoning, drainage, dust extraction, fire escape and cleanability of finishes. Read the <a href="{{ '/articles/gmp-api-facilities-hvac/' | relative_url }}">facilities and HVAC article</a> and the <a href="{{ '/articles/gmp-api-production-in-process-controls/' | relative_url }}">production article</a> for the background.</p>
+  <h2>Frequently asked questions</h2>
+  <h3>What is a final API area?</h3><p>The part of an API plant where the purified product is isolated, dried and given its final physical form: milling, sifting, blending and packing. It is the last stage before the API is packed and released, so any contamination here goes straight to the drug product maker. ICH Q7 asks for particular attention where the API is exposed (4.21); in practice this means controlled rooms with filtered air, airlocks and a pressure cascade.</p>
+  <h3>Does closed transfer change the room grade needed?</h3><p>It can. If the API stays inside closed equipment and closed transfers (split butterfly valves, continuous liners, vacuum conveying) from the dryer to the sealed drum, the room protects the equipment rather than the product. A documented risk assessment may then justify a lower room grade. Any point where the API meets room air, including sampling, keeps the higher grade for that room.</p>
+  <h3>What pressure difference is used between rooms?</h3><p>A common design value is 10 to 15 Pa between rooms of different grades, with the cleaner room at the higher pressure, and at least 5 Pa where air must flow one way between rooms of the same grade. For potent APIs, a bubble airlock (higher than both sides) or a sink airlock (lower than both sides) stops air passing directly between the potent room and the corridor.</p>
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/gmp-api-facilities-hvac/' | relative_url }}">Facilities, HVAC and water</a><a href="{{ '/gmp/cleaning-validation-limits/' | relative_url }}">Cleaning validation limits</a><a href="{{ '/gmp/' | relative_url }}">All GMP for APIs topics</a>
+  </div>
+  <p class="gmp-disc">A design aid for concept layouts and training. A real layout must be agreed by QA, engineering and HVAC specialists, follow your site standards and local building and fire rules, and be proven at qualification.</p>
+</div>
+
+<script src="{{ '/assets/js/gmp-layout.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
