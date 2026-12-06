@@ -56,20 +56,21 @@ const TPL_PAY = 'Hello {name},\n\nThank you for your interest in {title} from Ph
 const TPL_OK = 'Hello {name},\n\nWe have received your payment. {title} is now open for you{until}.\n\nOpen {url} and sign in with {email}.\n\nThank you,\nPharmaChemE';
 const fill = (t, v) => t.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 const FROM = 'pharmacheme.app@gmail.com';
-const gmail = (to, subject, body) => 'https://mail.google.com/mail/u/' + encodeURIComponent(FROM) + '/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+const OWNER_BCC = 'ankushchopra260@gmail.com';
+const gmail = (to, subject, body, bcc) => 'https://mail.google.com/mail/u/' + encodeURIComponent(FROM) + '/?view=cm&fs=1&to=' + encodeURIComponent(to) + (bcc ? '&bcc=' + encodeURIComponent(bcc) : '') + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 const NOTIFY = {{ site.notify_url | jsonify }};
 let MAILKEY = '';
 // Send through the PharmaChemE mail web app (from pharmacheme.app@gmail.com, BCC to the owner). Falls back to Gmail compose.
-async function postMail(to, subject, body) {
-  if (!MAILKEY || !NOTIFY) { sendMail(to, subject, body); return { ok: false, fallback: true, error: MAILKEY ? 'no mail web app' : 'mail key not saved' }; }
+async function postMail(to, subject, body, bcc) {
+  if (!MAILKEY || !NOTIFY) { sendMail(to, subject, body, null, bcc); return { ok: false, fallback: true, error: MAILKEY ? 'no mail web app' : 'mail key not saved' }; }
   try {
-    const r = await fetch(NOTIFY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'mail', key: MAILKEY, to, subject, body }) });
+    const r = await fetch(NOTIFY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'mail', key: MAILKEY, to, subject, body }, bcc ? { bcc } : {})) });
     const j = await r.json(); if (j && j.ok) return j; throw new Error((j && j.error) || 'not sent');
-  } catch (e) { toast('Automatic email failed (' + e.message + '). Opening Gmail instead.'); sendMail(to, subject, body); return { ok: false, fallback: true, error: e.message }; }
+  } catch (e) { toast('Automatic email failed (' + e.message + '). Opening Gmail instead.'); sendMail(to, subject, body, null, bcc); return { ok: false, fallback: true, error: e.message }; }
 }
-function sendMail(to, subject, body, pre) {
+function sendMail(to, subject, body, pre, bcc) {
   let w = pre || null;
-  if (w && !w.closed) w.location.href = gmail(to, subject, body); else w = window.open(gmail(to, subject, body), '_blank');
+  if (w && !w.closed) w.location.href = gmail(to, subject, body, bcc); else w = window.open(gmail(to, subject, body, bcc), '_blank');
   try { navigator.clipboard.writeText(body).catch(() => {}); } catch (e) { /* clipboard blocked */ }
   toast(w ? 'Gmail opened in a new tab, signed in as ' + FROM + '. Check it and press Send. (The message is also copied, in case you want to paste it elsewhere.)' : 'Your browser blocked the new tab. Allow pop-ups for this site, or paste the copied message into an email to ' + to + '.');
 }
@@ -142,7 +143,7 @@ async function load(user) {
     if (!due.length || !MAILKEY || !NOTIFY) { if (due.length) { const n = $('rv-auto'); if (n) n.textContent += ' ' + due.length + ' waiting: save the mail key to send them.'; } return; }
     let sent = 0;
     for (const a of due.slice(0, 20)) {
-      try { const r = await fetch(NOTIFY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'mail', key: MAILKEY, to: a.email, subject: reviewSubj(a), body: reviewBody(a) }) });
+      try { const r = await fetch(NOTIFY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'mail', key: MAILKEY, to: a.email, bcc: OWNER_BCC, subject: reviewSubj(a), body: reviewBody(a) }) });
         const j = await r.json(); if (!(j && j.ok)) continue;
         await setDoc(doc(db, 'access', '_config'), { reviewAsked: { [askKey(a)]: serverTimestamp() } }, { merge: true }); ASKED[askKey(a)] = { toDate: () => new Date() }; sent++;
       } catch (e) { /* try again next time */ }
@@ -213,7 +214,7 @@ async function load(user) {
     await updateDoc(doc(db, 'access', a.id), P[a.pid] && P[a.pid].gate ? { until: ts } : { ['items.' + a.pid]: ts }); load(user); });
   root.querySelectorAll('[data-ask]').forEach(b => b.onclick = async () => { const a = rows[+b.dataset.ask], item = pname(a.pid), body = reviewBody(a);
     if (!confirm('Email ' + a.email + ' asking for a review of ' + item + '?')) return;
-    b.disabled = true; const res = await postMail(a.email, reviewSubj(a), body); b.disabled = false;
+    b.disabled = true; const res = await postMail(a.email, reviewSubj(a), body, OWNER_BCC); b.disabled = false;
     if (res && res.ok) toast('Review request sent to ' + a.email + '.');
     try { await setDoc(doc(db, 'access', '_config'), { reviewAsked: { [askKey(a)]: serverTimestamp() } }, { merge: true }); } catch (e) { /* note only */ }
     if (res && res.ok) load(user); });
