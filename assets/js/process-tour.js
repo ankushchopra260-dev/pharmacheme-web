@@ -40,15 +40,15 @@
   root.innerHTML =
     '<div class="pt-top"><b class="pt-title">' + esc(D.title) + '</b>' +
     '<div class="pt-ctl"><button type="button" class="pt-btn" data-a="play">Start the tour</button><button type="button" class="pt-btn ghost" data-a="all">Plant overview</button><button type="button" class="pt-btn ghost" data-a="motion" aria-pressed="' + (reduce ? 'false' : 'true') + '">' + (reduce ? 'Flow off' : 'Flow on') + '</button></div></div>' +
-    '<div class="pt-stage"><svg class="pt-svg" role="img" aria-label="Plant scene: ' + esc(D.title) + '. Select a unit to visit it."></svg>' +
-    '<div class="pt-hint">Tap any unit, or use Next</div></div>' +
+    '<div class="pt-stage"><svg class="pt-svg" role="group" aria-label="Plant scene: ' + esc(D.title) + '. Select a unit to visit it."></svg>' +
+    '<div class="pt-hint">Tap any unit, or press Start</div></div>' +
     '<div class="pt-prog" role="tablist" aria-label="Tour stops"></div>' +
     '<div class="pt-panel" aria-live="polite"></div>';
   var svg = root.querySelector('.pt-svg'), panel = root.querySelector('.pt-panel'), prog = root.querySelector('.pt-prog'), hint = root.querySelector('.pt-hint');
   var flowOn = !reduce, cur = -1, timer = null, vb = null, anim = null;
   if (!flowOn) root.classList.add('still');
 
-  prog.innerHTML = S.map(function (s, i) { return '<button type="button" role="tab" aria-selected="false" data-i="' + i + '" title="' + esc(s.n) + '"><span>' + (i + 1) + '</span></button>'; }).join('');
+  prog.innerHTML = S.map(function (s, i) { return '<button type="button" role="tab" aria-selected="false" data-i="' + i + '" title="' + esc(s.n) + '" aria-label="Stop ' + (i + 1) + ': ' + esc(s.n) + '"><span>' + (i + 1) + '</span></button>'; }).join('');
 
   /* ---------- layout: snake through a grid ---------- */
   var L = {};
@@ -109,7 +109,7 @@
 
   /* ---------- camera ---------- */
   function focusBox(i) {
-    var p = L.pos[i], w = Math.min(L.W, L.cols === 2 ? 420 : 620), h = w * (L.H / L.W) > 0 ? w * 0.62 : w;
+    var p = L.pos[i], w = Math.min(L.W, L.cols === 2 ? 420 : 620), h = w * 0.62;
     var x = Math.max(0, Math.min(L.W - w, p.x - w / 2)), y = Math.max(0, Math.min(L.H - h, p.y - h / 2 + 10));
     return [x, y, w, Math.min(h, L.H)];
   }
@@ -130,7 +130,9 @@
     svg.querySelectorAll('.pt-u').forEach(function (g) { var i = +g.dataset.i; g.classList.toggle('on', i === cur); g.classList.toggle('done', i < cur); });
     prog.querySelectorAll('button').forEach(function (b) { var i = +b.dataset.i; b.setAttribute('aria-selected', String(i === cur)); b.classList.toggle('done', i < cur); });
   }
+  var pinRun = 0;
   function pinTo(i, from) {
+    var run = ++pinRun;
     var pin = svg.querySelector('.pt-pin'); if (!pin) return;
     var p = L.pos[i], end = [p.x, p.y - 82];
     pin.setAttribute('opacity', '1');
@@ -138,6 +140,7 @@
     if (!path || reduce) { pin.setAttribute('transform', 'translate(' + end[0] + ' ' + end[1] + ')'); return; }
     var len = path.getTotalLength(), t0 = performance.now(), dur = 700;
     (function step(ts) {
+      if (run !== pinRun) return;
       var k = Math.min(1, (ts - t0) / dur), q;
       if (k < 1) { q = path.getPointAtLength(len * k); pin.setAttribute('transform', 'translate(' + q.x + ' ' + (q.y - 20) + ')'); requestAnimationFrame(step); }
       else pin.setAttribute('transform', 'translate(' + end[0] + ' ' + end[1] + ')');
@@ -167,8 +170,7 @@
     var b = e.target.closest('[data-a]'); if (!b) return;
     var a = b.dataset.a;
     if (a === 'play') { if (cur < 0 && !timer) { go(0); b.textContent = 'Auto-play'; } else play(); }
-    else if (a === 'next') { stopPlay(); go(cur + 1); }
-    else if (a === 'prev') { stopPlay(); go(cur - 1); }
+    else if (a === 'next' || a === 'prev') { stopPlay(); go(cur + (a === 'next' ? 1 : -1)); var nb = panel.querySelector('.pt-nav [data-a="' + a + '"]:not([disabled])') || panel.querySelector('.pt-nav .pt-btn:not([disabled])'); if (nb) nb.focus(); }
     else if (a === 'all') { stopPlay(); cur = -1; mark(); var pn = svg.querySelector('.pt-pin'); if (pn) pn.setAttribute('opacity', '0'); setVB([0, 0, L.W, L.H]); panel.innerHTML = overview(); hint.hidden = false; }
     else if (a === 'motion') { flowOn = !flowOn; root.classList.toggle('still', !flowOn); b.setAttribute('aria-pressed', String(flowOn)); b.textContent = flowOn ? 'Flow on' : 'Flow off'; draw(); }
   });
@@ -182,7 +184,7 @@
     return '<p class="pt-step">Plant overview</p><h3>' + N + ' stops from raw material to product</h3><p>' + esc(D.intro) + '</p><ol class="pt-list">' +
       S.map(function (s, i) { return '<li><button type="button" class="pt-link" data-go="' + i + '">' + esc(s.n) + '</button></li>'; }).join('') + '</ol>';
   }
-  panel.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { stopPlay(); go(+b.dataset.go); } });
+  panel.addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (b) { stopPlay(); go(+b.dataset.go); var h = panel.querySelector('h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } });
   panel.innerHTML = overview();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var was = L.cols; var n = root.clientWidth < 620 ? 2 : Math.min(4, N); if (n !== was) layout(); }, 150); });
   layout();
