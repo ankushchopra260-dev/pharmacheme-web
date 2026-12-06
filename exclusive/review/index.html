@@ -1,0 +1,91 @@
+---
+layout: default
+title: "Review your purchase"
+seo_title: "Review Your Purchase | PharmaChemE"
+description: "Tell PharmaChemE how the item you bought worked for you."
+noindex: true
+sitemap: false
+guide: false
+breadcrumbs:
+  - label: "Exclusive content"
+    url: /exclusive/
+  - label: "Review"
+    url: /exclusive/review/
+---
+<style>
+.rv-wrap { max-width: 640px; margin: 0 auto; padding: 8px 0 48px; }
+.rv-wrap h1 { font-family: var(--f-display); color: var(--paper); font-size: 1.7rem; margin: 0 0 6px; }
+.rv-item { color: var(--brass); font-weight: 600; margin: 0 0 18px; }
+.rv-wrap fieldset { border: 0; padding: 0; margin: 0; }
+.rv-wrap legend { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.rv-stars { display: flex; flex-wrap: wrap; gap: 8px; }
+.rv-stars label { margin: 0; cursor: pointer; }
+.rv-stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rv-stars span { display: inline-block; min-width: 54px; text-align: center; padding: 8px 12px; border: 1px solid var(--grid-line); border-radius: 20px; color: var(--paper); font-size: 0.9rem; }
+.rv-stars input:checked + span { background: var(--brass); border-color: var(--brass); color: var(--bg-deep); font-weight: 600; }
+.rv-stars input:focus-visible + span { outline: 2px solid var(--brass); outline-offset: 2px; }
+.rv-hint { color: var(--muted); font-size: 0.8rem; margin: 4px 0 0; }
+#rv-status { min-height: 1.2em; }
+</style>
+
+<section class="container rv-wrap">
+  <h1>How did it work for you?</h1>
+  <p class="rv-item" id="rv-item" hidden></p>
+  <p>Your review comes straight to me by email and is used to improve the content. It is not published on the site.</p>
+  <form class="enquiry-form" id="rv-form" action="https://formspree.io/f/maeyvvbg" method="POST" novalidate>
+    <input type="hidden" name="_subject" id="rv-subj" value="Review">
+    <input type="hidden" name="source" value="Review page">
+    <input type="hidden" name="item_id" id="rv-id" value="">
+    <input type="hidden" name="item" id="rv-title" value="">
+    <div id="rv-pick-wrap" hidden><label for="rv-pick">Item you are reviewing</label><select id="rv-pick"><option value="">Choose an item</option>{% for it in site.data.exclusive.items %}{% unless it.hidden %}<option value="{{ it.id }}">{{ it.title | escape }}</option>{% endunless %}{% endfor %}<option value="gate-test-series">GATE CH test series</option></select></div>
+    <fieldset>
+      <legend>Rating</legend>
+      <div class="rv-stars">
+        <label><input type="radio" name="rating" value="1 of 5" required><span>1 ★</span></label>
+        <label><input type="radio" name="rating" value="2 of 5"><span>2 ★</span></label>
+        <label><input type="radio" name="rating" value="3 of 5"><span>3 ★</span></label>
+        <label><input type="radio" name="rating" value="4 of 5"><span>4 ★</span></label>
+        <label><input type="radio" name="rating" value="5 of 5"><span>5 ★</span></label>
+      </div>
+    </fieldset>
+    <div><label for="rv-good">What was useful?</label><textarea id="rv-good" name="useful" rows="4"></textarea></div>
+    <div><label for="rv-bad">What was missing, unclear or wrong?</label><textarea id="rv-bad" name="improve" rows="4"></textarea></div>
+    <div><label for="rv-name">Your name</label><input type="text" id="rv-name" name="name" autocomplete="name"></div>
+    <div><label for="rv-email">Email you bought with</label><input type="email" id="rv-email" name="email" required autocomplete="email"><p class="rv-hint">So I can match your review to your purchase and reply if needed.</p></div>
+    <button type="submit" class="btn btn-primary" id="rv-submit">Send review</button>
+    <p id="rv-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script>
+(function () {
+  var TITLES = {{ site.data.exclusive.items | map: 'title' | jsonify }}, IDS = {{ site.data.exclusive.items | map: 'id' | jsonify }}, NAME = {};
+  IDS.forEach(function (id, i) { NAME[id] = TITLES[i]; }); NAME['gate-test-series'] = 'GATE CH test series';
+  var form = document.getElementById('rv-form'), status = document.getElementById('rv-status'), btn = document.getElementById('rv-submit');
+  var pick = document.getElementById('rv-pick'), itemEl = document.getElementById('rv-item');
+  function setItem(id) {
+    var t = NAME[id] || '';
+    document.getElementById('rv-id').value = t ? id : '';
+    document.getElementById('rv-title').value = t;
+    document.getElementById('rv-subj').value = t ? 'Review: ' + t : 'Review';
+  }
+  var id = new URLSearchParams(location.search).get('item') || '';
+  if (NAME[id]) { setItem(id); itemEl.textContent = NAME[id]; itemEl.hidden = false; }
+  else { document.getElementById('rv-pick-wrap').hidden = false; pick.addEventListener('change', function () { setItem(pick.value); }); }
+  function fail(msg) { status.style.color = 'var(--rust)'; status.textContent = msg; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); status.textContent = ''; status.style.color = '';
+    if (!document.getElementById('rv-id').value) return fail('Choose the item you are reviewing.');
+    if (!form.querySelector('input[name="rating"]:checked')) return fail('Choose a rating from 1 to 5.');
+    var em = document.getElementById('rv-email');
+    if (!em.value.trim() || !em.checkValidity()) return fail('Enter the email you bought with.');
+    if (!document.getElementById('rv-good').value.trim() && !document.getElementById('rv-bad').value.trim()) return fail('Write a line or two in at least one of the boxes.');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } }).then(function (r) {
+      if (r.ok) { Array.prototype.forEach.call(form.children, function (n) { if (n !== status) n.style.display = 'none'; }); status.style.color = 'var(--brass)'; status.style.fontSize = '0.95rem'; status.textContent = 'Thank you. Your review has been sent.'; if (window.gtag) gtag('event', 'review_sent'); }
+      else return r.json().then(function (d) { fail((d && d.errors && d.errors.map(function (x) { return x.message; }).join(', ')) || 'Something went wrong. Please try again or email pharmacheme.app@gmail.com.'); });
+    }).catch(function () { fail('Network error. Please try again or email pharmacheme.app@gmail.com.'); })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Send review'; });
+  });
+})();
+</script>
