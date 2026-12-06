@@ -58,7 +58,7 @@
   function showButtons() { document.querySelectorAll('.pce-install').forEach(b => { b.hidden = false; b.onclick = install; }); }
 
   function showBar() {
-    if (recentlyDismissed || document.getElementById('pce-install-bar')) return;
+    if (recentlyDismissed || document.getElementById('pce-install-bar') || document.querySelector('[data-nobar]')) return;
     const bar = document.createElement('div'); bar.id = 'pce-install-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Install app');
     bar.innerHTML = '<img class="pce-bar-guide" src="/assets/img/guide-face.webp" alt="" width="52" height="52">' + (mobile
       ? '<span><b>Keep me on your phone!</b><br>Install the PharmaChemE app. Free, no login.</span>'
