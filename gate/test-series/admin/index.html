@@ -78,6 +78,26 @@ const prodOpts = sel => PRODUCTS.map(p => '<option value="' + p.id + '"' + (p.id
 
 function signedOut() { root.innerHTML = '<section><p>Sign in with the owner\'s Google account.</p><button class="ts-btn prim" id="in">Sign in with Google</button></section>'; document.getElementById('in').onclick = () => signInWithPopup(auth, new GoogleAuthProvider()); }
 
+/* Reviews of exclusive items: buyers submit, they stay pending until approved here. No email is stored with a review. */
+async function reviewsAdmin() {
+  const box = document.getElementById('rv-admin'); if (!box) return;
+  let list;
+  try { list = (await getDocs(collection(db, 'reviews'))).docs.map(d => Object.assign({ id: d.id }, d.data())); }
+  catch (e) { box.innerHTML = '<h2>Reviews</h2><p class="mute">Could not read reviews (' + esc(e.code || e.message) + '). Publish the reviews block in the Firestore rules first.</p>'; return; }
+  const ord = { pending: 0, approved: 1, hidden: 2 };
+  list.sort((a, b) => (ord[a.status] ?? 3) - (ord[b.status] ?? 3) || (b.at?.seconds || 0) - (a.at?.seconds || 0));
+  const pend = list.filter(r => r.status === 'pending').length;
+  const st = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+  const title = id => (P[id] && P[id].title) || id;
+  box.innerHTML = '<h2>Reviews (' + list.length + (pend ? ', ' + pend + ' waiting' : '') + ')</h2>' + (list.length ? '<table><thead><tr><th>Item</th><th>Review</th><th>Status</th><th></th></tr></thead><tbody>' + list.map((r, i) =>
+    '<tr><td>' + esc(title(r.item)) + '<br><span class="mute">' + esc(r.at && r.at.toDate ? r.at.toDate().toLocaleDateString('en-IN') : '') + '</span></td><td><b>' + esc(st(r.stars || 0)) + '</b> ' + esc(r.name) + '<br>' + esc(r.text) + '</td><td>' + esc(r.status) + '</td><td>' +
+    (r.status !== 'approved' ? '<button class="ts-btn prim" data-rv="approved" data-i="' + i + '">Approve</button> ' : '') + (r.status !== 'hidden' ? '<button class="ts-btn" data-rv="hidden" data-i="' + i + '">Hide</button> ' : '') + '<button class="ts-link" data-rv="del" data-i="' + i + '">Delete</button></td></tr>').join('') + '</tbody></table>' : '<p class="mute">No reviews yet.</p>') +
+    '<p class="mute">Only buyers can submit. Edited reviews come back here as pending. Approve only genuine reviews; hide anything abusive or off-topic.</p>';
+  box.querySelectorAll('[data-rv]').forEach(b => b.onclick = async () => { const r = list[+b.dataset.i], a = b.dataset.rv;
+    try { if (a === 'del') { if (!confirm('Delete this review permanently?')) return; await deleteDoc(doc(db, 'reviews', r.id)); } else await updateDoc(doc(db, 'reviews', r.id), { status: a });
+      toast(a === 'del' ? 'Review deleted.' : a === 'approved' ? 'Review approved. It is now on the item page.' : 'Review hidden.'); reviewsAdmin(); }
+    catch (e) { toast('Could not update (' + (e.code || e.message) + ').'); } });
+}
 async function load(user) {
   root.innerHTML = '<p class="mute">Loading…</p>';
   let reqs, acc, mocks, items;
@@ -123,10 +143,12 @@ async function load(user) {
     '<section><h2>Certificates (' + CERTS.length + ')</h2><div class="row"><input type="email" id="c-e" placeholder="student@gmail.com" size="24"><input type="text" id="c-n" placeholder="Name as it should appear" size="24"><select id="c-k">' + CERTFOR.map(c => '<option value="' + esc(c.key) + '">' + esc(c.title) + '</option>').join('') + '</select><button class="ts-btn prim" id="c-go">Issue certificate</button></div><p class="mute">Check their progress or final test first. The certificate gets an ID anyone can check at ' + SITE + '/verify/.</p>' +
       (CERTS.length ? '<table><thead><tr><th>ID</th><th>Name</th><th>For</th><th>Issued</th></tr></thead><tbody>' + CERTS.map(c => '<tr><td><a href="' + SITE + '/verify/?id=' + encodeURIComponent(c.id) + '" target="_blank" rel="noopener">' + esc(c.id) + '</a></td><td>' + esc(c.name) + '<br><span class="mute">' + esc(c.email) + '</span></td><td>' + esc(c.title) + '</td><td>' + esc(c.issued && c.issued.toDate ? fmt(c.issued.toDate()) : '') + '</td></tr>').join('') + '</tbody></table>' : '') + '</section>' +
     '<section><h2>Expired records</h2><p class="mute">Automatic deletion needs the paid Firebase plan, so clear old records here about once a month. This deletes purchase requests and learning progress whose keep-until date has passed (8 years for paid records, 2 years for progress, as the privacy policy says).</p><div class="row"><button class="ts-btn" id="exp-check">Check for expired records</button><span id="exp-out" class="mute"></span></div></section>' +
+    '<section id="rv-admin"><h2>Reviews</h2><p class="mute">Loading reviews…</p></section>' +
     '<section><h2>Content in the database</h2><p class="mute">GATE mocks (' + M.length + '/10): ' + (M.join(', ') || 'none') + '</p><p class="mute">Exclusive items (' + IT.length + '/' + CAT.length + '): ' + (IT.length ? IT.length === CAT.length ? 'all uploaded' : 'missing ' + CAT.filter(c => !IT.includes(c.id)).map(c => c.id).join(', ') : 'none') + '</p>' +
     '<div class="row"><input type="file" id="files" accept=".json,application/json" multiple><button class="ts-btn prim" id="up">Upload</button></div><p class="mute">Choose m01.json … m10.json (private repo, gate/dist) and/or exclusive.json (private repo, exclusive/dist). Uploading again replaces what is there.</p><p class="msg" id="up-msg"></p></section>';
   const $ = id => document.getElementById(id);
   $('out').onclick = () => signOut(auth);
+  reviewsAdmin();
   $('upi-save').onclick = async () => { const v = $('upi').value.trim(); ls.set('ts-upi', v);
     try { await setDoc(doc(db, 'access', '_config'), { upi: v }, { merge: true }); toast('UPI ID saved.'); } catch (e) { toast('Saved in this browser only (' + (e.code || e.message) + ').'); } };
   $('mkey-save').onclick = async () => { const v = $('mkey').value.trim(); try { await setDoc(doc(db, 'access', '_config'), { mailKey: v }, { merge: true }); MAILKEY = v; toast(v ? 'Mail key saved. Emails will now be sent automatically.' : 'Mail key removed.'); } catch (e) { toast('Could not save (' + (e.code || e.message) + ').'); } };

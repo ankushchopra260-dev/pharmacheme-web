@@ -5,7 +5,7 @@
    Progress is in progress/{email}: { items: { id: { done: [page numbers], total, fin: true } }, at }. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore.js';
 
 const app = initializeApp({ apiKey: 'AIzaSyAoko-Lgtl23DrJQ5_Dk3bQpdCHX0NvMCc', authDomain: 'pharmacheme-1f559.firebaseapp.com', projectId: 'pharmacheme-1f559', storageBucket: 'pharmacheme-1f559.firebasestorage.app', messagingSenderId: '324335799446', appId: '1:324335799446:web:a7bb53bbc3e4b67c9906b7' });
 const auth = getAuth(app), db = getFirestore(app);
@@ -279,4 +279,76 @@ function drawPathsFor(p) { const b = document.getElementById('ex-paths'); if (b)
 
 demos();
 samples();
-onAuthStateChanged(auth, async u => { user = u; await loadMine(); if (document.getElementById('ex-cert')) certificate(); else if (page) item(); else hub(); });
+/* ---------- reviews ----------
+   reviews/{uid}__{item}: { item, uid, name, stars 1-5, text, status: pending|approved|hidden, at }.
+   Only people with an access record for the item can write one (checked in the Firestore rules). Every new or edited
+   review is saved as pending and appears only after the owner approves it in the admin page. No email is stored. */
+const RV_MIN = 20, RV_MAX = 800;
+const starTxt = n => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
+const hadAccess = id => !!ACC[id];
+const shortName = () => { const n = (user && user.displayName || '').trim().split(/\s+/); return n[0] ? (n[0] + (n.length > 1 ? ' ' + n[n.length - 1][0] + '.' : '')).slice(0, 40) : 'PharmaChemE buyer'; };
+const rvDate = t => { try { return t.toDate().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
+let RV_CACHE = null;
+async function approved(item) {
+  if (!RV_CACHE) RV_CACHE = (async () => { try { const q = item ? query(collection(db, 'reviews'), where('status', '==', 'approved'), where('item', '==', item)) : query(collection(db, 'reviews'), where('status', '==', 'approved')); return (await getDocs(q)).docs.map(d => d.data()); } catch (e) { return null; } })();
+  return RV_CACHE;
+}
+function rvSummary(list) {
+  if (!list.length) return '';
+  const avg = list.reduce((a, r) => a + r.stars, 0) / list.length;
+  return '<p class="ex-rv-sum"><span class="ex-rv-stars" aria-hidden="true">' + starTxt(Math.round(avg)) + '</span> <b>' + avg.toFixed(1) + ' out of 5</b> from ' + list.length + (list.length === 1 ? ' review' : ' reviews') + '</p>';
+}
+async function reviews() {
+  const box = document.getElementById('ex-rv'); if (!box || !ID) return;
+  const all = await approved(ID);
+  let list = all ? all.filter(r => r.item === ID) : [];
+  list.sort((a, b) => ((b.at && b.at.toMillis && b.at.toMillis()) || 0) - ((a.at && a.at.toMillis && a.at.toMillis()) || 0));
+  const rid = user ? user.uid + '__' + ID : '';
+  let mine = null;
+  if (user && hadAccess(ID)) { try { const m = await getDoc(doc(db, 'reviews', rid)); if (m.exists()) mine = m.data(); } catch (e) { /* none yet */ } }
+  const shown = list.length ? rvSummary(list) + '<ul class="ex-rv-list">' + list.map(r => '<li><p class="ex-rv-head"><span class="ex-rv-stars" role="img" aria-label="' + r.stars + ' out of 5 stars">' + starTxt(r.stars) + '</span> <b>' + esc(r.name) + '</b> <span class="ex-rv-ver">Verified buyer</span> <span class="ex-rv-date">' + esc(rvDate(r.at)) + '</span></p><p class="ex-rv-text">' + esc(r.text) + '</p></li>').join('') + '</ul>'
+    : '<p class="ex-rv-empty">' + (all === null ? 'Reviews could not be loaded just now.' : 'No reviews yet.') + '</p>';
+  let act = '';
+  if (!user) act = '<p class="ex-rv-note">Bought this? <button type="button" class="ts-link" id="ex-rv-in">Sign in</button> to write a review.</p>';
+  else if (!hadAccess(ID)) act = '<p class="ex-rv-note">Only buyers of this item can write a review.</p>';
+  else if (mine) act = '<div class="ex-rv-mine"><p><b>Your review</b> <span class="ex-rv-st ex-rv-' + esc(mine.status) + '">' + ({ pending: 'Waiting for approval', approved: 'Published', hidden: 'Not published' }[mine.status] || '') + '</span></p><p><span class="ex-rv-stars">' + starTxt(mine.stars) + '</span> ' + esc(mine.text) + '</p><button type="button" class="ts-btn" id="ex-rv-edit">Edit</button> <button type="button" class="ts-link" id="ex-rv-del">Delete</button></div>';
+  else act = '<button type="button" class="ts-btn prim" id="ex-rv-new">Write a review</button>';
+  box.innerHTML = shown + act + '<div id="ex-rv-form"></div>';
+  const b = id => document.getElementById(id);
+  if (b('ex-rv-in')) b('ex-rv-in').onclick = signIn;
+  if (b('ex-rv-new')) b('ex-rv-new').onclick = () => rvForm(rid, null);
+  if (b('ex-rv-edit')) b('ex-rv-edit').onclick = () => rvForm(rid, mine);
+  if (b('ex-rv-del')) b('ex-rv-del').onclick = async () => { try { await deleteDoc(doc(db, 'reviews', rid)); toast('Your review was deleted.'); RV_CACHE = null; reviews(); } catch (e) { toast('Could not delete (' + (e.code || e.message) + ').'); } };
+}
+function rvForm(rid, old) {
+  const f = document.getElementById('ex-rv-form'); if (!f) return;
+  const st = old ? old.stars : 0;
+  f.innerHTML = '<form class="ex-rv-f" novalidate><fieldset><legend>Your rating</legend><div class="ex-rv-pick">' + [1, 2, 3, 4, 5].map(n => '<label><input type="radio" name="rv-s" value="' + n + '"' + (n === st ? ' checked' : '') + '><span>' + n + ' ★</span></label>').join('') + '</div></fieldset>' +
+    '<label for="rv-t">What helped you, and what could be better?</label><textarea id="rv-t" rows="5" maxlength="' + RV_MAX + '">' + esc(old ? old.text : '') + '</textarea><p class="ts-mute" id="rv-c"></p>' +
+    '<label for="rv-n">Name shown with your review</label><input type="text" id="rv-n" maxlength="40" value="' + esc(old ? old.name : shortName()) + '">' +
+    '<p class="ts-mute">Your email is not shown or stored with the review. Reviews appear after a quick check.</p><p class="ex-rv-err" id="rv-e" role="alert"></p>' +
+    '<button type="submit" class="ts-btn prim">Submit review</button> <button type="button" class="ts-link" id="rv-x">Cancel</button></form>';
+  const t = document.getElementById('rv-t'), c = document.getElementById('rv-c'), e = document.getElementById('rv-e');
+  const cnt = () => { c.textContent = t.value.trim().length + ' / ' + RV_MAX + ' characters (at least ' + RV_MIN + ')'; }; cnt(); t.oninput = cnt;
+  document.getElementById('rv-x').onclick = () => { f.innerHTML = ''; };
+  f.querySelector('form').onsubmit = async ev => {
+    ev.preventDefault();
+    const s = f.querySelector('input[name="rv-s"]:checked'), text = t.value.trim().replace(/\s+\n/g, '\n'), name = document.getElementById('rv-n').value.trim().replace(/\s+/g, ' ');
+    if (!s) { e.textContent = 'Choose a rating from 1 to 5 stars.'; return; }
+    if (text.length < RV_MIN) { e.textContent = 'Write at least ' + RV_MIN + ' characters.'; return; }
+    if (!name) { e.textContent = 'Enter the name to show with your review.'; return; }
+    const btn = f.querySelector('button[type="submit"]'); btn.disabled = true; e.textContent = '';
+    try { await setDoc(doc(db, 'reviews', rid), { item: ID, uid: user.uid, name: name.slice(0, 40), stars: +s.value, text: text.slice(0, RV_MAX), status: 'pending', at: serverTimestamp() });
+      toast('Thank you. Your review will appear after a quick check.'); RV_CACHE = null; reviews(); }
+    catch (er) { btn.disabled = false; e.textContent = 'Could not save your review (' + (er.code || er.message) + '). Please try again, or email ' + CONTACT + '.'; }
+  };
+}
+async function hubRatings() {
+  const cards = document.querySelectorAll('.ex-card[data-id]'); if (!cards.length) return;
+  const all = await approved(null); if (!all || !all.length) return;
+  const by = {}; all.forEach(r => { (by[r.item] = by[r.item] || []).push(r.stars); });
+  cards.forEach(c => { const a = by[c.dataset.id]; if (!a || c.querySelector('.ex-rate')) return; const avg = a.reduce((x, y) => x + y, 0) / a.length;
+    const el = document.createElement('span'); el.className = 'ex-rate'; el.setAttribute('aria-label', 'Rated ' + avg.toFixed(1) + ' out of 5 from ' + a.length + (a.length === 1 ? ' review' : ' reviews')); el.textContent = '★ ' + avg.toFixed(1) + ' (' + a.length + ')'; c.appendChild(el); });
+}
+
+onAuthStateChanged(auth, async u => { user = u; await loadMine(); if (document.getElementById('ex-cert')) certificate(); else if (page) { item(); reviews(); } else { hub(); hubRatings(); } });
