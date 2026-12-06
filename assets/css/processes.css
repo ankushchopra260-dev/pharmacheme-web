@@ -1,0 +1,57 @@
+/* Chemical process industries pages */
+.pf-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin: 0 0 22px; }
+.pf-facts div { background: var(--panel); border: 1px solid var(--grid-line); border-radius: 8px; padding: 9px 12px; }
+.pf-facts dt { font-size: .72rem; color: var(--muted); margin: 0 0 2px; }
+.pf-facts dd { margin: 0; color: var(--paper); font-size: .9rem; line-height: 1.4; }
+.pf-fig { margin: 10px 0 22px; background: var(--panel); border: 1px solid var(--grid-line); border-radius: 10px; padding: 12px; }
+.pf-scroll { overflow-x: auto; }
+.pf-svg { display: block; width: 100%; min-width: 600px; height: auto; font-family: var(--f-sans); }
+.pf-b rect { fill: #13263A; stroke: #3A5B7C; stroke-width: 1.4; }
+.pf-r rect { stroke: var(--brass); stroke-width: 2; }
+.pf-n { fill: var(--paper); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.pf-d { fill: #A9B9C9; font-size: 11.5px; text-anchor: middle; }
+.pf-s { fill: #C9D6E2; font-size: 11.5px; }
+.pf-sl { text-anchor: end; }
+.pf-f { stroke: var(--brass); stroke-width: 2; }
+.pf-in { stroke: #6FA8DC; stroke-width: 1.6; }
+.pf-out { stroke: #8FD1A5; stroke-width: 1.6; }
+.pf-rc { fill: none; stroke: #E8A07A; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.pf-rt { fill: #E8A07A; font-size: 10.5px; }
+.pf-mf { fill: var(--brass); } .pf-mi { fill: #6FA8DC; } .pf-mo { fill: #8FD1A5; } .pf-mr { fill: #E8A07A; }
+.pf-f, .pf-in, .pf-out { stroke-dasharray: 7 5; animation: pf-flow 1.1s linear infinite; }
+.pf-fig.paused .pf-f, .pf-fig.paused .pf-in, .pf-fig.paused .pf-out { animation: none; stroke-dasharray: none; }
+@keyframes pf-flow { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { .pf-f, .pf-in, .pf-out { animation: none; stroke-dasharray: none; } }
+.pf-fig figcaption { font-size: .8rem; color: var(--muted); margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; }
+.pf-anim { font: inherit; font-size: .78rem; color: var(--brass); background: none; border: 1px solid var(--grid-line); border-radius: 14px; padding: 3px 10px; cursor: pointer; }
+.pf-rx { background: var(--panel); border-left: 4px solid var(--brass); border-radius: 0 8px 8px 0; padding: 8px 16px; margin: 12px 0; }
+.pf-rx p { margin: 6px 0; font-family: var(--f-mono); font-size: .9rem; overflow-x: auto; }
+.pf-steps li { margin: 0 0 10px; line-height: 1.6; }
+.pf-note { font-size: .8rem; color: var(--muted); }
+.pq-q { border: 1px solid var(--grid-line); border-radius: 8px; padding: 10px 14px 6px; margin: 0 0 12px; background: var(--panel); }
+.pq-q legend { padding: 0 6px; color: var(--paper); font-weight: 600; }
+.pq-q label { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; cursor: pointer; }
+.pq-q input { margin-top: 4px; accent-color: var(--brass); }
+.pq-q.ok { border-color: #3E7A55; } .pq-q.bad { border-color: #9A4F3B; }
+.pq-why { margin: 6px 0 4px; font-size: .88rem; color: #C9D6E2; }
+.pq-score { display: inline-block; margin-left: 10px; color: var(--brass); }
+.pf-more { margin: 26px 0 0; }
+.pf-more ul { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; padding: 0; margin: 6px 0; }
+.pf-more a { color: var(--brass); }
+/* hub */
+.ph-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.ph-filter button { font: inherit; font-size: .82rem; color: var(--paper); background: var(--panel); border: 1px solid var(--grid-line); border-radius: 20px; padding: 5px 12px; cursor: pointer; }
+.ph-filter button[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: var(--bg-deep); }
+.ph-filter button:focus-visible, .pf-anim:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.ph-card { display: block; background: var(--panel); border: 1px solid var(--grid-line); border-radius: 10px; padding: 14px 16px; color: inherit; text-decoration: none; }
+.ph-card:hover { border-color: var(--brass); }
+.ph-card h3 { margin: 0 0 6px; color: var(--paper); font-size: 1.05rem; }
+.ph-card p { margin: 0 0 8px; font-size: .88rem; color: #C9D6E2; line-height: 1.5; }
+.ph-k { font-size: .75rem; color: var(--brass); font-family: var(--f-mono); }
+.ph-sec[hidden] { display: none; }
+.pf-sep { stroke: #2C4C6C; stroke-width: 1; stroke-dasharray: 3 4; }
+.pf-st { fill: var(--muted); font-size: 11.5px; }
+.pf-swipe { display: none; margin: 0 0 6px; font-size: .78rem; color: var(--muted); }
+@media (max-width: 640px) { .pf-swipe { display: block; } }
+.pf-scroll:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
