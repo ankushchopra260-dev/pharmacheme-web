@@ -63,14 +63,16 @@ breadcrumbs:
     url: /calculators/
   - label: "Steam Tables, Flash Steam and Desuperheater"
     url: /calculators/steam-tables/
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-08
 ---
 <link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/steam.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container ut-head">
   <h1>Steam Tables, Flash Steam and Desuperheater</h1>
   <p>Saturated and superheated steam properties in kcal/kg and kJ/kg at any pressure, calculated from IAPWS-IF97, plus flash steam from condensate and desuperheater spray water.</p>
+  <nav class="st-family" aria-label="Steam table pages"><span aria-current="page">Calculator: any pressure</span><a href="{{ '/calculators/steam-tables/full-table/' | relative_url }}">Full steam table</a><a href="{{ '/calculators/steam-tables/mollier-chart/' | relative_url }}">Mollier and T–s chart</a><a href="{{ '/calculators/steam-tables/how-to-read/' | relative_url }}">How to read a steam table</a></nav>
   <ul class="ut-jump"><li><a href="#steam-sat">Saturated steam</a></li><li><a href="#steam-super">Superheated steam</a></li><li><a href="#condensate-flash">Flash steam</a></li><li><a href="#desuperheater">Desuperheater</a></li><li><a href="#guide">How it works</a></li></ul>
 </div>
 
@@ -103,6 +105,9 @@ last_modified_at: 2026-11-23
 
   <div class="related-box">
     <h3>Related</h3>
+    <a href="{{ '/calculators/steam-tables/how-to-read/' | relative_url }}">How to read a steam table: worked examples</a>
+    <a href="{{ '/calculators/steam-tables/full-table/' | relative_url }}">Full steam table, printable</a>
+    <a href="{{ '/calculators/steam-tables/mollier-chart/' | relative_url }}">Interactive Mollier chart</a>
     <a href="{{ '/whiteboard/steam-and-steam-traps/' | relative_url }}">Steam and steam traps: whiteboard lesson</a>
     <a href="{{ '/utilities/steam-boiler/' | relative_url }}">Steam &amp; Boiler: fuel, flash steam and trap losses</a>
     <a href="{{ '/calculators/steam-heating-calculator/' | relative_url }}">Steam needed to heat a batch</a>

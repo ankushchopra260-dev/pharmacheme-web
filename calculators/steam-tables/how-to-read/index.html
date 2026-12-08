@@ -1,0 +1,176 @@
+---
+layout: default
+title: "How to Read a Steam Table: Worked Examples for Plant Engineers"
+seo_title: "How to Read a Steam Table: Worked Plant Examples"
+description: "How to read a steam table step by step: barg vs bar abs, latent heat, steam to heat a batch, flash steam, wet and superheated steam, vacuum, interpolation."
+keywords: "how to read steam table, steam table explained, latent heat of steam, steam consumption calculation, flash steam calculation, barg to bar abs steam table"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Read a Steam Table: Worked Examples for Plant Engineers",
+        "url": "https://www.pharmacheme.in/calculators/steam-tables/how-to-read/",
+        "description": "How to read a steam table step by step: barg vs bar abs, latent heat, steam to heat a batch, flash steam, wet and superheated steam, vacuum, interpolation.",
+        "author": {
+          "@type": "Person",
+          "name": "Ankush Chopra"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "dateModified": "2026-12-08",
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does latent heat decrease as steam pressure increases?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "As pressure rises, liquid water and steam become more alike: the water expands and the steam gets denser. Less energy is needed to turn one into the other, so hfg falls, from 539.0 kcal/kg at 0 barg to 484.9 kcal/kg at 8 barg, and to zero at the critical point (374 °C, 220.6 bar abs)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use hg or hfg to calculate steam consumption?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use hfg when the condensate leaves at saturation through a steam trap, which is the usual case. Use hg minus the enthalpy of the leaving condensate when the condensate is cooled further, or when you are doing a boiler fuel balance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the temperature of 3 barg steam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Saturated steam at 3 barg (4.013 bar abs) is at 143.7 °C, with a latent heat of 509.5 kcal/kg and a total heat of 654.0 kcal/kg."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Steam Tables"
+    url: /calculators/steam-tables/
+  - label: "How to read a steam table"
+    url: /calculators/steam-tables/how-to-read/
+last_modified_at: 2026-12-08
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/steam.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/processes.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="container article-body st-page">
+<h1>How to Read a Steam Table</h1>
+<p class="art-lede">A steam table answers two questions plant engineers ask every day: how hot is my steam, and how much heat does each kilo give? This page walks through the table column by column, then works six real plant cases: heating a batch, choosing a steam pressure, flash steam, wet steam, superheated steam and vacuum.</p>
+<nav class="st-family" aria-label="Steam table pages"><a href="{{ '/calculators/steam-tables/' | relative_url }}">Calculator: any pressure</a><a href="{{ '/calculators/steam-tables/full-table/' | relative_url }}">Full steam table</a><a href="{{ '/calculators/steam-tables/mollier-chart/' | relative_url }}">Mollier and T–s chart</a><span aria-current="page">How to read a steam table</span></nav>
+
+<nav class="st-toc" aria-label="On this page"><a href="#columns">The columns</a> <a href="#gauge">barg or bar abs</a> <a href="#ex1">Heating a batch</a> <a href="#ex2">Which steam pressure</a> <a href="#ex3">Flash steam</a> <a href="#ex4">Wet steam</a> <a href="#ex5">Superheated steam</a> <a href="#ex6">Vacuum</a> <a href="#interp">Interpolation</a> <a href="#check">Test yourself</a></nav>
+
+<h2 id="columns">1. The columns of a saturated steam table</h2>
+<p>Here are seven rows of the saturated steam table, by gauge pressure. The <a href="{{ '/calculators/steam-tables/full-table/' | relative_url }}">full steam table</a> has the same columns for every pressure from deep vacuum to 160 barg.</p>
+<div class="art-table-wrap"><table class="art-table st-mini"><caption>Saturated steam (IAPWS-IF97), kcal/kg</caption><thead><tr><th scope="col">barg</th><th scope="col">bar abs</th><th scope="col">T<sub>sat</sub> °C</th><th scope="col">h<sub>f</sub></th><th scope="col">h<sub>fg</sub></th><th scope="col">h<sub>g</sub></th><th scope="col">v<sub>g</sub> m³/kg</th></tr></thead><tbody><tr><th scope="row">0</th><td>1.013</td><td>100.0</td><td>100.1</td><td>539.0</td><td>639.0</td><td>1.67</td></tr><tr><th scope="row">1</th><td>2.013</td><td>120.4</td><td>120.8</td><td>525.7</td><td>646.4</td><td>0.880</td></tr><tr><th scope="row">2</th><td>3.013</td><td>133.7</td><td>134.3</td><td>516.6</td><td>650.9</td><td>0.603</td></tr><tr><th scope="row">3</th><td>4.013</td><td>143.7</td><td>144.6</td><td>509.5</td><td>654.0</td><td>0.461</td></tr><tr><th scope="row">5</th><td>6.013</td><td>158.9</td><td>160.2</td><td>498.1</td><td>658.3</td><td>0.315</td></tr><tr><th scope="row">7</th><td>8.013</td><td>170.5</td><td>172.3</td><td>488.9</td><td>661.2</td><td>0.240</td></tr><tr><th scope="row">10</th><td>11.013</td><td>184.1</td><td>186.6</td><td>477.5</td><td>664.2</td><td>0.177</td></tr></tbody></table></div>
+<ul>
+<li><b>T<sub>sat</sub></b> is the saturation temperature. At this temperature the steam condenses on your jacket wall, and water boils in the boiler. It is fixed by the pressure: saturated steam at 3 barg is always at 143.7 °C. If the jacket reads 120 °C, the steam there is at a lower pressure (about 1 barg), for example after a throttling control valve.</li>
+<li><b>h<sub>f</sub></b> is the heat in 1 kg of water at that temperature (sensible heat). It is roughly the temperature in °C, because water holds about 1 kcal/kg per °C.</li>
+<li><b>h<sub>fg</sub></b> is the latent heat: what 1 kg of steam gives when it condenses to water at the same temperature. This is the number you use for heating duty.</li>
+<li><b>h<sub>g</sub> = h<sub>f</sub> + h<sub>fg</sub></b> is the total heat in 1 kg of dry steam.</li>
+<li><b>v<sub>g</sub></b> is how much space 1 kg of steam takes. At 0 barg it is about 1.7 m³; at 10 barg it is under 0.18 m³. That is why low-pressure steam needs big pipes.</li>
+</ul>
+<p>Notice what happens down the table. As the pressure rises, the temperature and h<sub>g</sub> go up, but the latent heat h<sub>fg</sub> goes <em>down</em>. Higher-pressure steam is hotter, but each kilo gives less heat when it condenses.</p>
+
+<h2 id="gauge">2. barg or bar abs: the most common mistake</h2>
+<p>A steam table is built on absolute pressure. The gauge on the header shows gauge pressure, which leaves out the atmosphere. Add 1.013 bar before you look up a value.</p>
+<div class="art-note"><b>Example</b><p>The gauge reads 3 barg. Absolute pressure = 3 + 1.013 = 4.013 bar abs, and the steam is at <strong>143.7 °C</strong>. If you look up 3 bar abs by mistake, you read 133.5 °C, which is 10.2 °C too low. On a jacket with a small temperature difference, that error changes your heating time a lot.</p></div>
+<p>The tables on this site list both barg and bar abs, so you can look up the gauge reading directly. If your gauge reads in kg/cm², 1 kg/cm² = 0.981 bar; the <a href="{{ '/calculators/steam-tables/' | relative_url }}">steam calculator</a> converts it for you.</p>
+
+<h2 id="ex1">3. Example: steam needed to heat a batch</h2>
+<p>A reactor holds 4,000 kg of reaction mass with a specific heat of 0.5 kcal/kg·°C. You need to heat it from 30 °C to 110 °C with 3 barg steam in the jacket.</p>
+<ol>
+<li>Heat needed: Q = m × C<sub>p</sub> × ΔT = 4,000 × 0.5 × (110 − 30) = <b>1,60,000 kcal</b>.</li>
+<li>From the table at 3 barg: h<sub>fg</sub> = 509.5 kcal/kg. The steam trap lets out condensate at about the saturation temperature, so each kg of steam gives its latent heat and no more.</li>
+<li>Steam needed = 1,60,000 ÷ 509.5 = <b>about 314 kg</b>, plus losses from the vessel and lines (often 10 to 20 % more).</li>
+</ol>
+<p>Use h<sub>fg</sub>, not h<sub>g</sub>. The condensate still holds h<sub>f</sub> = 144.6 kcal/kg when it leaves the trap; that heat goes back to the boiler (or is lost as flash steam), not into your batch. For the full calculation including the vessel and heat loss, use <a href="{{ '/calculators/steam-heating-calculator/' | relative_url }}">steam to heat a batch</a>.</p>
+
+<h2 id="ex2">4. Example: which steam pressure to use</h2>
+<p>The same batch could be heated with 8 barg steam. Read both rows:</p>
+<ul>
+<li>3 barg: 143.7 °C, h<sub>fg</sub> 509.5 kcal/kg, so 314 kg of steam.</li>
+<li>8 barg: 175.4 °C, h<sub>fg</sub> 484.9 kcal/kg, so 330 kg of steam.</li>
+</ul>
+<p>At 3 barg each kilo of steam gives 5.1 % more heat, and less of the condensate turns to flash steam. At 8 barg the jacket is hotter, so the batch heats faster. The rule on most plants: use the lowest pressure that still gives a fast enough heat-up and keeps the wall temperature safe for your product.</p>
+
+<h2 id="ex3">5. Example: flash steam from condensate</h2>
+<p>Condensate leaves a 7 barg heater at saturation and drops into a vented tank at 0 barg. Part of it boils off as flash steam, because water at 7 barg holds more heat than water at 0 barg can keep.</p>
+<ol>
+<li>h<sub>f</sub> at 7 barg = 172.3 kcal/kg.</li>
+<li>h<sub>f</sub> at 0 barg = 100.1 kcal/kg, and h<sub>fg</sub> at 0 barg = 539.0 kcal/kg.</li>
+<li>Flash fraction = (172.3 − 100.1) ÷ 539.0 = <b>13.4 %</b>.</li>
+</ol>
+<p>Every tonne of condensate throws off about 134 kg of steam from the vent. If you flash into a 1 barg header instead, the fraction drops to (172.3 − 120.8) ÷ 525.7 = 9.8 %, and that steam can heat something useful.</p>
+
+<h2 id="ex4">6. Example: wet steam</h2>
+<p>Steam from a long uninsulated line is often wet: it carries water droplets. The dryness fraction x is the share that is actually steam. At 5 barg with x = 0.95:</p>
+<ul>
+<li>Enthalpy h = h<sub>f</sub> + x × h<sub>fg</sub> = 160.2 + 0.95 × 498.1 = <b>633.4 kcal/kg</b>.</li>
+<li>Heat given on condensing = x × h<sub>fg</sub> = 473.2 kcal/kg instead of 498.1.</li>
+</ul>
+<p>So 5 % water in the steam means you need 5.3 % more steam for the same duty, and the water film on the heating surface slows heat transfer. Separators and good line drainage pay for themselves.</p>
+
+<h2 id="ex5">7. Example: superheated steam</h2>
+<p>A header carries steam at 10 barg and 250 °C. From the saturated table, steam at 10 barg condenses at 184.1 °C, so this steam has 65.9 °C of superheat. Read the superheated table (10 barg row, 250 °C column): h = <b>702.1 kcal/kg</b>.</p>
+<p>Cooled and condensed to water at 10 barg, it gives h − h<sub>f</sub> = 702.1 − 186.6 = 515.5 kcal/kg. Of this, only 37.9 kcal/kg is from the superheat. That part comes off slowly, because hot dry gas transfers heat poorly. This is why process heaters use saturated steam and a desuperheater sits before them.</p>
+
+<h2 id="ex6">8. Example: boiling under vacuum</h2>
+<p>A vacuum evaporator runs at 100 mmHg abs (0.133 bar abs). From the table by pressure, water boils at <b>51.5 °C</b>, and the latent heat is 568.0 kcal/kg, higher than at atmospheric pressure. At 50 mmHg abs it boils at 38.1 °C.</p>
+<p>Vapour at this pressure takes 11.2 m³/kg. That huge volume is why vacuum vapour lines and condensers are so large, and why a small air leak hurts a vacuum system so much.</p>
+
+<h2 id="interp">9. When your pressure is not in the table</h2>
+<p>A printed table jumps in steps, so you interpolate in a straight line between two rows. For 3.7 barg between the 3 and 4 barg rows:</p>
+<ul>
+<li>Temperature: 143.73 + (151.94 − 143.73) × 0.7 = 149.48 °C. The exact value is 149.62 °C, only 0.14 °C away.</li>
+<li>Latent heat: 509.5 + (503.4 − 509.5) × 0.7 = 505.2 kcal/kg. The exact value is 505.1 kcal/kg.</li>
+</ul>
+<p>Between close rows the straight line is good enough. Across wide gaps, or in the superheated table near saturation, it is not: use the Find box on the <a href="{{ '/calculators/steam-tables/full-table/' | relative_url }}">full steam table</a> or the <a href="{{ '/calculators/steam-tables/' | relative_url }}">steam calculator</a>, which calculate the exact value.</p>
+
+<h2 id="mollier">10. Beyond the table: the Mollier chart</h2>
+<p>For turbines, pressure-reducing valves and ejectors you follow steam through a change of state. A chart shows that better than a table. Try the <a href="{{ '/calculators/steam-tables/mollier-chart/' | relative_url }}">interactive Mollier chart</a>: enter 10 barg saturated steam, reduce it to 1 barg, and watch it become superheated.</p>
+
+<h2 id="check">Test yourself</h2>
+<div class="pq" data-quiz>
+<fieldset class="pq-q" data-ans="1"><legend>1. The header gauge reads 4 barg. Which pressure do you look up in a steam table built on absolute pressure?</legend><label><input type="radio" name="q0" value="0"> <span>4 bar abs</span></label><label><input type="radio" name="q0" value="1"> <span>5.013 bar abs</span></label><label><input type="radio" name="q0" value="2"> <span>2.987 bar abs</span></label><p class="pq-why" hidden>Absolute pressure = gauge + atmosphere = 4 + 1.013 bar.</p></fieldset>
+<fieldset class="pq-q" data-ans="2"><legend>2. Which column gives the heat one kg of steam gives to a jacket, when the trap discharges condensate at saturation?</legend><label><input type="radio" name="q1" value="0"> <span>h<sub>g</sub></span></label><label><input type="radio" name="q1" value="1"> <span>h<sub>f</sub></span></label><label><input type="radio" name="q1" value="2"> <span>h<sub>fg</sub></span></label><p class="pq-why" hidden>The steam gives its latent heat h<sub>fg</sub>; the condensate leaves still holding h<sub>f</sub>.</p></fieldset>
+<fieldset class="pq-q" data-ans="0"><legend>3. You raise the jacket steam from 3 barg to 8 barg. What happens to the heat given per kg of steam?</legend><label><input type="radio" name="q2" value="0"> <span>It falls, from 509.5 to 484.9 kcal/kg</span></label><label><input type="radio" name="q2" value="1"> <span>It rises, because the steam is hotter</span></label><label><input type="radio" name="q2" value="2"> <span>It stays the same</span></label><p class="pq-why" hidden>Latent heat falls as pressure rises. The batch heats faster at 8 barg because the temperature difference is bigger, not because each kg gives more heat.</p></fieldset>
+<fieldset class="pq-q" data-ans="1"><legend>4. Condensate at 7 barg flashes into a vented tank at 0 barg. About how much of it becomes steam?</legend><label><input type="radio" name="q3" value="0"> <span>About 1 %</span></label><label><input type="radio" name="q3" value="1"> <span>About 13.4 %</span></label><label><input type="radio" name="q3" value="2"> <span>About 50 %</span></label><p class="pq-why" hidden>(172.3 − 100.1) ÷ 539.0 = 13.4 %.</p></fieldset>
+<fieldset class="pq-q" data-ans="2"><legend>5. At what temperature does water boil at 100 mmHg abs?</legend><label><input type="radio" name="q4" value="0"> <span>100 °C</span></label><label><input type="radio" name="q4" value="1"> <span>About 25 °C</span></label><label><input type="radio" name="q4" value="2"> <span>About 51.5 °C</span></label><p class="pq-why" hidden>100 mmHg abs is 0.133 bar abs; the saturation temperature there is 51.5 °C.</p></fieldset>
+<button type="button" class="btn btn-primary pq-check">Check answers</button> <p class="pq-score" aria-live="polite"></p></div>
+
+<h2 id="faq">Frequently asked questions</h2>
+<!--faq-->
+<h3>Why does latent heat decrease as steam pressure increases?</h3>
+<p>As pressure rises, liquid water and steam become more alike: the water expands and the steam gets denser. Less energy is needed to turn one into the other, so h<sub>fg</sub> falls, from 539.0 kcal/kg at 0 barg to 484.9 kcal/kg at 8 barg, and to zero at the critical point (374 °C, 220.6 bar abs).</p>
+<h3>Should I use h<sub>g</sub> or h<sub>fg</sub> to calculate steam consumption?</h3>
+<p>Use h<sub>fg</sub> when the condensate leaves at saturation through a steam trap, which is the usual case. Use h<sub>g</sub> minus the enthalpy of the leaving condensate when the condensate is cooled further, or when you are doing a boiler fuel balance.</p>
+<h3>What is the temperature of 3 barg steam?</h3>
+<p>Saturated steam at 3 barg (4.013 bar abs) is at 143.7 °C, with a latent heat of 509.5 kcal/kg and a total heat of 654.0 kcal/kg.</p>
+<!--/faq-->
+<div class="related-box">
+  <h3>Related</h3>
+  <a href="{{ '/calculators/steam-heating-calculator/' | relative_url }}">Steam needed to heat a batch</a>
+  <a href="{{ '/utilities/steam-boiler/' | relative_url }}">Steam &amp; Boiler: fuel, flash steam and trap losses</a>
+  <a href="{{ '/whiteboard/steam-and-steam-traps/' | relative_url }}">Steam and steam traps: whiteboard lesson</a>
+  <a href="{{ '/utilities/mee-steam-economy/' | relative_url }}">MEE steam economy</a>
+  <a href="{{ '/articles/steam-system-efficiency/' | relative_url }}">Steam system efficiency</a>
+</div>
+</div>
+<script src="{{ '/assets/js/processes.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -1,0 +1,102 @@
+---
+layout: default
+title: "Interactive Mollier Chart (h–s) and T–s Diagram for Steam"
+seo_title: "Interactive Mollier Chart and T–s Diagram for Steam"
+description: "Interactive Mollier (h–s) chart and T–s diagram for steam in kcal and °C. Tap any point to read pressure, temperature, enthalpy, entropy and dryness."
+keywords: "mollier chart, mollier diagram steam, h-s diagram, T-s diagram steam, steam chart, interactive mollier chart"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Interactive Mollier chart and T–s diagram for steam",
+        "url": "https://www.pharmacheme.in/calculators/steam-tables/mollier-chart/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "description": "Interactive Mollier (h–s) chart and T–s diagram for steam in kcal and °C. Tap any point to read pressure, temperature, enthalpy, entropy and dryness.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a Mollier chart?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Mollier chart plots the enthalpy of steam against its entropy (an h–s diagram). Lines of constant pressure and temperature are drawn on it, so you can read the state of steam and follow a process, such as expansion through a turbine or a pressure-reducing valve, as a line on the chart."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you read a T–s diagram for steam?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The dome is the saturation line. Left of it the water is liquid, inside it is a mix of water and steam (wet steam), and right of it the steam is superheated. Horizontal lines inside the dome are boiling at constant temperature and pressure. The width of the dome at a temperature, times that temperature in kelvin, is the latent heat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is a throttling valve a horizontal line on the Mollier chart?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A pressure-reducing valve does not add or remove heat or work, so the enthalpy of the steam stays the same. On an h–s chart that is a horizontal line moving to the right. Saturated steam throttled from 10 barg to 1 barg ends up at about 156 °C, superheated by about 35 °C."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Steam Tables"
+    url: /calculators/steam-tables/
+  - label: "Mollier and T–s chart"
+    url: /calculators/steam-tables/mollier-chart/
+last_modified_at: 2026-12-08
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/steam.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="container article-body st-page st-wide">
+<h1>Interactive Mollier Chart and T–s Diagram for Steam</h1>
+<p class="art-lede">Tap or drag anywhere on the chart to read the steam there: pressure, temperature, enthalpy, entropy, and dryness or degrees of superheat. Switch between the Mollier (h–s) chart and the T–s diagram. Every point is calculated from IAPWS-IF97, not read off a picture.</p>
+<nav class="st-family" aria-label="Steam table pages"><a href="{{ '/calculators/steam-tables/' | relative_url }}">Calculator: any pressure</a><a href="{{ '/calculators/steam-tables/full-table/' | relative_url }}">Full steam table</a><span aria-current="page">Mollier and T–s chart</span><a href="{{ '/calculators/steam-tables/how-to-read/' | relative_url }}">How to read a steam table</a></nav>
+<div class="sc" id="sc"><div class="sc-bar"><div class="st-tabs" role="tablist" aria-label="Chart"><button type="button" role="tab" aria-selected="true" data-view="hs">Mollier h–s</button><button type="button" role="tab" aria-selected="false" data-view="ts">T–s diagram</button></div><div class="st-units" role="group" aria-label="Units"><button type="button" data-u="k" aria-pressed="true">kcal</button><button type="button" data-u="j" aria-pressed="false">kJ</button></div></div><div class="sc-fig"><svg class="sc-svg" role="img" aria-labelledby="sc-title sc-desc"><title id="sc-title">Steam chart</title><desc id="sc-desc">Saturation dome with lines of constant pressure and temperature. Use the form below the chart to place a point without a mouse.</desc></svg><noscript><p>The chart needs JavaScript. The <a href="{{ '/calculators/steam-tables/full-table/' | relative_url }}">full steam table</a> has the same data.</p></noscript></div><div class="sc-read" aria-live="polite"><p class="sc-hint">Tap the chart to read a point.</p></div><form class="sc-form"><fieldset><legend>Place a point</legend><label>Pressure <input name="p" type="number" step="any" inputmode="decimal" value="10"></label><select name="pu" aria-label="Pressure unit"><option value="barg">barg</option><option value="bara">bar abs</option></select><label>and <select name="m" aria-label="Second property"><option value="t">temperature, °C</option><option value="x">dryness, 0 to 1</option></select></label><input name="v" type="number" step="any" inputmode="decimal" value="250" aria-label="Value"><button type="submit" class="btn btn-primary btn-sm">Show</button><button type="button" class="btn btn-outline btn-sm sc-prv">Add a pressure-reducing valve to</button><input name="p2" type="number" step="any" inputmode="decimal" value="1" aria-label="Downstream pressure, barg"><span class="st-unit">barg</span></fieldset></form></div>
+<h2 id="read">How to use the chart</h2>
+<ul>
+<li><b>Saturation dome:</b> the thick curve. Inside it the steam is wet (a mix of steam and water); the dryness lines show the fraction that is steam. Right of it the steam is superheated.</li>
+<li><b>Pressure lines</b> (brass) are labelled in bar abs. On the Mollier chart they rise steeply to the right; on the T–s diagram they run flat across the dome, because boiling happens at constant temperature.</li>
+<li><b>Temperature lines</b> (blue, Mollier chart only) flatten out as steam becomes more superheated, because hot, low-pressure steam behaves almost like an ideal gas.</li>
+<li><b>Pressure-reducing valve:</b> enter the steam state, then the downstream pressure, and the chart draws the valve as a horizontal line (constant enthalpy). You can see how much superheat you get after the valve.</li>
+</ul>
+<div class="art-note"><b>Range</b><p>The chart covers 0.006 to 100 bar abs and up to 600 °C, which covers process and utility steam. Near the critical point (above 350 °C on the saturation line) the dome is drawn dashed: IAPWS-IF97 uses a separate set of equations there that this page does not include.</p></div>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>What is a Mollier chart?</h3>
+<p>A Mollier chart plots the enthalpy of steam against its entropy (an h–s diagram). Lines of constant pressure and temperature are drawn on it, so you can read the state of steam and follow a process, such as expansion through a turbine or a pressure-reducing valve, as a line on the chart.</p>
+<h3>How do you read a T–s diagram for steam?</h3>
+<p>The dome is the saturation line. Left of it the water is liquid, inside it is a mix of water and steam (wet steam), and right of it the steam is superheated. Horizontal lines inside the dome are boiling at constant temperature and pressure. The width of the dome at a temperature, times that temperature in kelvin, is the latent heat.</p>
+<h3>Why is a throttling valve a horizontal line on the Mollier chart?</h3>
+<p>A pressure-reducing valve does not add or remove heat or work, so the enthalpy of the steam stays the same. On an h–s chart that is a horizontal line moving to the right. Saturated steam throttled from 10 barg to 1 barg ends up at about 156 °C, superheated by about 35 °C.</p>
+<div class="related-box">
+  <h3>Related</h3>
+  <a href="{{ '/calculators/steam-heating-calculator/' | relative_url }}">Steam needed to heat a batch</a>
+  <a href="{{ '/utilities/steam-boiler/' | relative_url }}">Steam &amp; Boiler: fuel, flash steam and trap losses</a>
+  <a href="{{ '/whiteboard/steam-and-steam-traps/' | relative_url }}">Steam and steam traps: whiteboard lesson</a>
+  <a href="{{ '/utilities/mee-steam-economy/' | relative_url }}">MEE steam economy</a>
+  <a href="{{ '/articles/steam-system-efficiency/' | relative_url }}">Steam system efficiency</a>
+</div>
+</div>
+<script src="{{ '/assets/js/if97.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/steam-chart.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
