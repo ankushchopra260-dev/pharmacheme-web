@@ -1,0 +1,95 @@
+---
+layout: default
+title: "Project Planner with Gantt Chart, Critical Path and Resources"
+seo_title: "Free Project Planner: Gantt Chart and Critical Path"
+description: "Free online project planner for plant projects: Gantt chart, task links, critical path, resources and cost, leveling and baseline. Works in your browser."
+keywords: "project planner, gantt chart maker, critical path method, project scheduling tool, shutdown planning, resource leveling, free project management tool"
+%%LD%%
+breadcrumbs:
+  - label: "Design Tools"
+    url: /design-tools/
+  - label: "Project Planner"
+    url: /design-tools/project-planner/
+last_modified_at: %%TODAY%%
+---
+<link rel="stylesheet" href="{{ '/assets/css/simple-tools.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/planner.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="container st-head">
+  <h1>Project Planner with Gantt Chart and Critical Path</h1>
+  <p>Plan a plant project, an equipment installation, a shutdown or a technology transfer. Type the tasks, durations and links; the planner works out the dates, the critical path, the cost and who is overloaded. Start from a template under <b>Project</b>, or clear it and build your own.</p>
+</div>
+<div class="container pl-wrap">
+  <div id="pl-app"><noscript>This planner needs JavaScript.</noscript></div>
+</div>
+<div class="container article-body pl-article" style="margin-top:28px;">
+  <h2 id="how">How to use it</h2>
+  <ol>
+    <li><b>Tasks.</b> Click <b>+ Task</b>, type the name and the duration in working days (or <code>2w</code> for two weeks). A duration of 0 makes a milestone. Press Enter to move down a row.</li>
+    <li><b>Groups.</b> Select a task and click <b>Indent</b> to put it under the task above. That task becomes a group (a summary task), and its dates come from the tasks inside it.</li>
+    <li><b>Links.</b> Turn on <b>All columns</b> and type row numbers in <b>Predecessors</b>: <code>3</code> means "start after task 3 finishes". You can also drag from the small circle at the end of a bar onto another bar.</li>
+    <li><b>Dates.</b> You do not type start dates: they follow from the links. To hold a task back, type a date in its Start cell or drag its bar. That sets "start no earlier than" (shown with a flag).</li>
+    <li><b>Resources.</b> Type who does the work, such as <code>Fitter[2], Welder</code>, and set their rates and how many are available on the <b>Resources</b> tab.</li>
+    <li><b>Track.</b> Click <b>Set baseline</b> when the plan is agreed. Turn on All columns, enter % done, and set a status date in Project settings as work goes on. Grey bars show the baseline, and the summary shows how late or early you are.</li>
+  </ol>
+  <p>Your projects are saved in this browser as you work, and nothing is sent to a server. Use <b>Project → Save project file</b> to keep a copy or move it to another computer, and <b>Print or PDF</b> to share the Gantt chart.</p>
+
+  <h2 id="cpm">How the dates and the critical path are worked out</h2>
+  <p>The planner uses the critical path method. A <b>forward pass</b> gives each task its earliest start: the latest of the project start, its "start no earlier than" date and the dates its links allow. The last finish is the project finish. A <b>backward pass</b> from that finish gives each task its latest start and finish without delaying the project.</p>
+  <p><b>Total float</b> is latest start minus earliest start: how long a task can slip before the project finish moves. Tasks with zero float form the <b>critical path</b>, shown in red. <b>Free float</b> is how long a task can slip before it delays the next task. Shorten the project by shortening critical tasks, or by running them in parallel; speeding up a task with float changes nothing.</p>
+  <div class="art-table-wrap"><table class="art-table"><caption>Link types (type them after the row number, with an optional lag)</caption>
+    <thead><tr><th scope="col">Type</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+    <tbody>
+      <tr><td>FS (default)</td><td>Finish to start: B starts after A finishes</td><td><code>5</code> or <code>5FS+2</code>: start 2 days after task 5 finishes, for example concrete curing</td></tr>
+      <tr><td>SS</td><td>Start to start: B starts after A starts</td><td><code>7SS+3</code>: start piping 3 days after erection starts</td></tr>
+      <tr><td>FF</td><td>Finish to finish: B finishes after A finishes</td><td><code>9FF</code>: weld repairs finish when tray repair finishes</td></tr>
+      <tr><td>SF</td><td>Start to finish: B finishes after A starts</td><td><code>4SF</code>: the old system runs until the new one starts (rare)</td></tr>
+    </tbody></table></div>
+  <p>A negative lag (<code>5FS-2</code>) lets the next task start two days before task 5 finishes. Links to a group apply to every task inside it.</p>
+
+  <h2 id="calendar">Working days, holidays and shutdowns</h2>
+  <p>Durations count working days only. The default week is Monday to Saturday; change it and add holidays under Project settings. For a shutdown, choose <b>Hours, round the clock</b>: durations are then in hours, and every hour counts, day and night. The Plant shutdown template is set up this way.</p>
+
+  <h2 id="resources">Resources, cost and leveling</h2>
+  <p>Each resource has a rate per day (or per hour), an optional cost per use (a crane call-out, for example) and the number available at once. A task's cost is rate × units × duration, plus the cost per use and any fixed cost you enter for the task, such as an equipment purchase. The Resource load tab shows each resource over time; anything above the dashed line is an overload, and those tasks get an orange mark.</p>
+  <p><b>Level resources</b> fixes overloads by delaying tasks. Tasks that start earlier keep their resources; when two start together, the one with less float goes first. Leveling usually moves the finish date: with too few people, the work simply takes longer. <b>Clear leveling</b> puts the tasks back.</p>
+
+  <h2 id="templates">Templates</h2>
+  <ul>
+    <li><b>New plant or block:</b> URS, basic and detail engineering, statutory approvals, procurement, civil, erection, piping, E&amp;I, IQ, OQ, trial batches and handover.</li>
+    <li><b>Equipment installation:</b> enquiry, DQ, purchase, fabrication, FAT, foundation, erection, hook-up, SAT, IQ and OQ for one major item such as a reactor.</li>
+    <li><b>Plant shutdown:</b> hour by hour from feed stop to restart, including purging, blinding, permits, vessel entry, exchanger cleaning, PSV testing, box-up and leak test.</li>
+    <li><b>Technology transfer:</b> data review, thermal safety studies, risk assessment, batch record, method transfer, trial batch and three validation batches.</li>
+  </ul>
+  <p>Durations and rates in the templates are only examples. Replace them with your own before you use the dates or costs.</p>
+
+  <h2 id="keys">Keyboard shortcuts</h2>
+  <ul>
+    <li>Ctrl+Enter: add a task below the selected one.</li>
+    <li>Alt+Shift+Right or Left: indent or outdent. Alt+Up or Down: move the task (with its group).</li>
+    <li>Ctrl+Z and Ctrl+Y: undo and redo.</li>
+    <li>Enter: save the cell and move down a row.</li>
+  </ul>
+
+  <h2 id="faq">Frequently asked questions</h2>
+<!--faq-->
+  <h3>Is this project planner free, and where is my data stored?</h3>
+  <p>It is free, with no sign-in. Your projects are kept in your own browser and are never uploaded. Clearing the browser data removes them, so save a project file to keep a copy.</p>
+  <h3>What is the critical path in a project?</h3>
+  <p>It is the chain of linked tasks with zero float, from the start to the finish. Any delay to one of these tasks delays the whole project by the same amount. The planner shows them in red.</p>
+  <h3>How do I plan a plant shutdown hour by hour?</h3>
+  <p>Open Project settings and choose Hours, round the clock, or start from the Plant shutdown template. Durations are then in hours, every hour of the day counts, and the chart shows the hours.</p>
+  <h3>What does resource leveling do?</h3>
+  <p>It delays tasks until no resource is asked to do more than it can at once. Tasks that start earlier keep their resources, and among tasks that start together the one with more float waits. The finish date often moves.</p>
+<!--/faq-->
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}">Project execution: URS to handover</a>
+    <a href="{{ '/design-tools/urs-builder/' | relative_url }}">URS builder</a>
+    <a href="{{ '/articles/equipment-qualification-dq-iq-oq-pq/' | relative_url }}">Equipment qualification: DQ, IQ, OQ, PQ</a>
+    <a href="{{ '/articles/batch-cycle-time-debottlenecking/' | relative_url }}">Batch cycle time and debottlenecking</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/planner-core.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/planner-templates.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/planner.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
