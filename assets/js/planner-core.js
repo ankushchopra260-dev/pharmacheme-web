@@ -6,6 +6,7 @@
   'use strict';
   var DAY = 86400000;
   var TYPES = { FS: 1, SS: 1, FF: 1, SF: 1 };
+  var CTYPES = { SNET: 'Start no earlier than', SNLT: 'Start no later than', FNET: 'Finish no earlier than', FNLT: 'Finish no later than', MSO: 'Must start on', MFO: 'Must finish on' };
 
   /* ---------- dates ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -79,10 +80,10 @@
     var out = [], bad = [];
     String(txt || '').split(/[,;]/).forEach(function (part) {
       var s = part.trim().toUpperCase().replace(/\s+/g, ''); if (!s) return;
-      var m = /^(\d+)(FS|SS|FF|SF)?(?:([+-])(\d+(?:\.\d+)?)([DWHM])?)?$/.exec(s);
+      var m = /^(\d+)(FS|SS|FF|SF)?(?:([+-])(\d+(?:\.\d+)?)(D|DAYS?|W|WKS?|WEEKS?|H|HRS?|HOURS?|M|MOS?|MONS?|MONTHS?)?)?$/.exec(s);
       if (!m) { bad.push(part.trim()); return; }
       var lag = 0;
-      if (m[3]) { var l = parseDur(m[4] + (m[5] || '').toLowerCase(), cal); if (l == null) { bad.push(part.trim()); return; } lag = m[3] === '-' ? -l : l; }
+      if (m[3]) { var l = parseDur(m[4] + (m[5] || '').charAt(0).toLowerCase(), cal); if (l == null) { bad.push(part.trim()); return; } lag = m[3] === '-' ? -l : l; }
       out.push({ row: +m[1], type: m[2] || 'FS', lag: lag });
     });
     return { links: out, bad: bad };
@@ -131,6 +132,11 @@
     var R = {}; (p.resources || []).forEach(function (r) { R[r.name.toLowerCase()] = r; });
     var dur = T.map(function (t, k) { return st.isSum[k] ? 0 : Math.max(0, Math.round(+t.dur || 0)); });
     var cons = T.map(function (t) { return t.snet ? cal.index(parseYmd(t.snet)) : 0; });
+    /* other constraint types and actual dates; finish dates are converted to an exclusive end index */
+    function sIdx(d) { var x = parseYmd(d); return x ? cal.index(x) : null; }
+    function fIdx(d) { var x = parseYmd(d); if (!x) return null; return cal.unit === 'h' ? cal.index(x) : cal.index(new Date(x.getTime() + DAY)); }
+    var CT = T.map(function (t, k) { return t.ct && t.cd && CTYPES[t.ct] && t.ct !== 'SNET' ? { type: t.ct, s: sIdx(t.cd), f: dur[k] === 0 ? sIdx(t.cd) : fIdx(t.cd) } : null; });
+    var AS = T.map(function (t) { return t.as ? sIdx(t.as) : null; }), AF = T.map(function (t, k) { if (!(t.as && t.af)) return null; return dur[k] === 0 && sIdx(t.af) === AS[k] ? AS[k] : fIdx(t.af); });
     var lvl = T.map(function (t) { return opt.noLevel ? 0 : (t.lvlDelay | 0); });
     var warn = T.map(function () { return []; });
     /* expanded leaf edges */
@@ -173,7 +179,14 @@
         if (v > x) x = v;
       });
       if (x < 0) x = 0;
-      es[b] = x; ef[b] = x + dur[b]; done[b] = true;
+      var c = CT[b];
+      if (c && c.s != null) {
+        if (c.type === 'FNET') x = Math.max(x, c.f - dur[b]);
+        else if (c.type === 'MSO' || c.type === 'MFO') { var forced = Math.max(0, c.type === 'MSO' ? c.s : c.f - dur[b]); if (x > forced) warn[b].push('Its links want it later than the date it must ' + (c.type === 'MSO' ? 'start' : 'finish') + ' on.'); x = forced; }
+      }
+      if (AS[b] != null) { x = AS[b]; es[b] = x; ef[b] = AF[b] != null ? Math.max(AF[b], x) : x + dur[b]; dur[b] = ef[b] - es[b]; }
+      else { es[b] = x; ef[b] = x + dur[b]; }
+      done[b] = true;
     });
     var finish = 0; leaf.forEach(function (k2) { if (ef[k2] > finish) finish = ef[k2]; });
     /* backward pass (leaf level) */
@@ -186,7 +199,10 @@
         if (e.type === 'FS') v = ls[b] - e.lag; else if (e.type === 'SS') v = ls[b] - e.lag + dur[a]; else if (e.type === 'FF') v = lf[b] - e.lag; else v = lf[b] - e.lag + dur[a];
         if (v < x2) x2 = v;
       });
+      var c2 = CT[a];
+      if (c2 && c2.s != null) { if (c2.type === 'SNLT' || c2.type === 'MSO') x2 = Math.min(x2, c2.s + dur[a]); else if (c2.type === 'FNLT' || c2.type === 'MFO') x2 = Math.min(x2, c2.f); }
       lf[a] = x2; ls[a] = x2 - dur[a];
+      if (c2 && (c2.type === 'SNLT' || c2.type === 'FNLT') && ls[a] < es[a] && AF[a] == null) warn[a].push('It cannot meet its "' + (c2.type === 'SNLT' ? 'start' : 'finish') + ' no later than" date: it is ' + (es[a] - ls[a]) + (cal.unit === 'h' ? ' h' : ' days') + ' late.');
     }
     var tf = new Array(n).fill(0), ff = new Array(n).fill(0);
     leaf.forEach(function (a) {
@@ -226,12 +242,12 @@
       });
     });
     /* summaries roll up */
-    var pc = T.map(function (t) { return Math.max(0, Math.min(100, +t.pc || 0)); });
+    var pc = T.map(function (t, k2) { return AF[k2] != null ? 100 : Math.max(0, Math.min(100, +t.pc || 0)); });
     for (i = n - 1; i >= 0; i--) {
       if (!st.isSum[i]) continue;
       var L2 = st.leaves(i), mn = Infinity, mx2 = -Infinity, c2 = 0, w = 0, wd = 0, cr = false, ov = false, minTf = Infinity;
-      L2.forEach(function (a) { if (es[a] < mn) mn = es[a]; if (ef[a] > mx2) mx2 = ef[a]; c2 += cost[a]; w += pc[a] * Math.max(dur[a], 0.0001); wd += Math.max(dur[a], 0.0001); if (tf[a] <= 0) cr = true; if (over[a]) ov = true; if (tf[a] < minTf) minTf = tf[a]; });
-      es[i] = mn === Infinity ? 0 : mn; ef[i] = mx2 === -Infinity ? 0 : mx2; var fx = +T[i].fixed || 0; for (var d2 = i + 1; d2 < n && T[d2].lvl > T[i].lvl; d2++) if (st.isSum[d2]) fx += +T[d2].fixed || 0; cost[i] = c2 + fx; pc[i] = wd ? w / wd : 0; tf[i] = minTf === Infinity ? 0 : minTf; over[i] = ov;
+      L2.forEach(function (a) { if (es[a] < mn) mn = es[a]; if (ef[a] > mx2) mx2 = ef[a]; c2 += cost[a]; w += pc[a] * Math.max(dur[a], 0.0001); wd += Math.max(dur[a], 0.0001); if (tf[a] <= 0) cr = true; if (over[a]) ov = true; if (tf[a] < minTf && AF[a] == null) minTf = tf[a]; });
+      tf[i] = minTf === Infinity ? Infinity : minTf; es[i] = mn === Infinity ? 0 : mn; ef[i] = mx2 === -Infinity ? 0 : mx2; var fx = +T[i].fixed || 0; for (var d2 = i + 1; d2 < n && T[d2].lvl > T[i].lvl; d2++) if (st.isSum[d2]) fx += +T[d2].fixed || 0; cost[i] = c2 + fx; pc[i] = wd ? w / wd : 0; over[i] = ov;
       dur[i] = durBetween(cal, es[i], ef[i]);
     }
     /* status: planned % at the status date */
@@ -251,8 +267,8 @@
       var b = base && base.tasks && base.tasks[t.id];
       return {
         i: k2, id: t.id, wbs: st.wbs[k2], sum: st.isSum[k2], lvl: t.lvl, es: es[k2], ef: ef[k2], dur: dur[k2],
-        ls: st.isSum[k2] ? null : ls[k2], lf: st.isSum[k2] ? null : lf[k2], tf: tf[k2], ff: st.isSum[k2] ? null : ff[k2],
-        crit: st.isSum[k2] ? tf[k2] <= 0 : tf[k2] <= 0, milestone: !st.isSum[k2] && dur[k2] === 0,
+        ls: st.isSum[k2] ? null : ls[k2], lf: st.isSum[k2] ? null : lf[k2], tf: tf[k2] === Infinity ? null : tf[k2], ff: st.isSum[k2] ? null : ff[k2],
+        crit: st.isSum[k2] ? (tf[k2] !== Infinity && tf[k2] <= 0) : (tf[k2] <= 0 && AF[k2] == null), done: AF[k2] != null, started: AS[k2] != null, ct: t.ct && t.ct !== 'SNET' && t.cd ? t.ct : (t.snet ? 'SNET' : null), milestone: !st.isSum[k2] && dur[k2] === 0,
         cost: cost[k2], work: work[k2], over: over[k2], pc: pc[k2], planned: planned[k2], warn: warn[k2],
         base: b || null, varF: b ? ef[k2] - b.ef : null, varC: b ? cost[k2] - b.c : null, constrained: !!t.snet, leveled: !!lvl[k2]
       };
@@ -260,7 +276,7 @@
     var totalCost = 0; leaf.forEach(function (k2) { totalCost += cost[k2]; });
     T.forEach(function (t, k2) { if (st.isSum[k2]) totalCost += +t.fixed || 0; });
     var pcAll = 0, dAll = 0; leaf.forEach(function (a) { pcAll += pc[a] * Math.max(dur[a], 0.0001); dAll += Math.max(dur[a], 0.0001); });
-    return { cal: cal, rows: rows, finish: finish, cost: totalCost, pc: dAll ? pcAll / dAll : 0, load: load, overRes: Object.keys(overRes), unknownRes: Object.keys(unknownRes), loops: cyc.length > 0, statusIdx: sd, st: st,
+    return { cal: cal, rows: rows, edges: edges, finish: finish, cost: totalCost, pc: dAll ? pcAll / dAll : 0, load: load, overRes: Object.keys(overRes), unknownRes: Object.keys(unknownRes), loops: cyc.length > 0, statusIdx: sd, st: st,
       baseFinish: base ? base.finish : null };
   }
   function durBetween(cal, a, b) { return Math.max(0, b - a); }
@@ -277,7 +293,9 @@
       var S = schedule(p), rows = S.rows, use = {}, changed = false;
       if (S.finish > 4 * f0 + 200) break; /* delays are chasing each other: stop */
       Object.keys(R).forEach(function (k) { use[k] = []; });
-      var cand = rows.filter(function (r) { return !r.sum && r.dur > 0; }).sort(function (a, b) { return a.es - b.es || a.tf - b.tf || a.i - b.i; });
+      var fixedT = function (t) { return t.as || ((t.ct === 'MSO' || t.ct === 'MFO') && t.cd); };
+      rows.forEach(function (r) { var t = p.tasks[r.i]; if (r.sum || !fixedT(t)) return; (t.res || []).forEach(function (a) { var U = use[a.name.toLowerCase()]; if (U) for (var x = r.es; x < r.ef; x++) U[x] = (U[x] || 0) + (+a.u); }); });
+      var cand = rows.filter(function (r) { return !r.sum && r.dur > 0 && !fixedT(p.tasks[r.i]); }).sort(function (a, b) { return a.es - b.es || a.tf - b.tf || a.i - b.i; });
       for (var c = 0; c < cand.length; c++) {
         var r = cand[c], t = p.tasks[r.i], start = r.es, res = (t.res || []).filter(function (a) { return R[a.name.toLowerCase()]; });
         var fits = function (s0) {
@@ -303,6 +321,6 @@
     p.baseline = b; return b;
   }
 
-  var api = { Calendar: Calendar, schedule: schedule, level: level, setBaseline: setBaseline, parseDur: parseDur, fmtDur: fmtDur, parsePred: parsePred, fmtPred: fmtPred, parseRes: parseRes, structure: structure, parseYmd: parseYmd, ymd: ymd, fmtDate: fmtDate, fmtHour: fmtHour, MON: MON, DOW: DOW };
+  var api = { CTYPES: CTYPES, Calendar: Calendar, schedule: schedule, level: level, setBaseline: setBaseline, parseDur: parseDur, fmtDur: fmtDur, parsePred: parsePred, fmtPred: fmtPred, parseRes: parseRes, structure: structure, parseYmd: parseYmd, ymd: ymd, fmtDate: fmtDate, fmtHour: fmtHour, MON: MON, DOW: DOW };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PlannerCore = api;
 })(this);

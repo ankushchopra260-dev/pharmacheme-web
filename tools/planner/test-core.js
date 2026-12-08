@@ -57,5 +57,26 @@ eq(P.parseRes('Fitter[2], Welder').list, [{ name: 'Fitter', u: 2 }, { name: 'Wel
 p = { unit: 'd', start: '2027-01-04', cal: allDays, tasks: [{ id: 1, dur: 10, pc: 30 }, { id: 2, dur: 4, pred: [L(1)] }], status: '2027-01-09' };
 P.setBaseline(p); p.tasks[0].dur = 12; S = P.schedule(p);
 eq([S.rows[0].varF, S.rows[1].varF], [2, 2], 'finish variance'); eq(Math.round(S.rows[0].planned), 42, 'planned % at status date (5 of 12 days)');
+// 10. constraint types (all days working, start Mon 4 Jan 2027 = index 0)
+p = { unit: 'd', start: '2027-01-04', cal: allDays, tasks: [
+  { id: 1, dur: 4 }, { id: 2, dur: 3, pred: [L(1)], ct: 'FNET', cd: '2027-01-12' }, { id: 3, dur: 2, pred: [L(1)], ct: 'MSO', cd: '2027-01-06' },
+  { id: 4, dur: 5, pred: [L(1)], ct: 'FNLT', cd: '2027-01-08' }, { id: 5, dur: 2, ct: 'MFO', cd: '2027-01-15' }, { id: 6, dur: 1, pred: [L(1)], ct: 'SNLT', cd: '2027-01-20' } ] };
+S = P.schedule(p);
+eq(S.rows.map(r => [r.es, r.ef]), [[0,4],[6,9],[2,4],[4,9],[10,12],[4,5]], 'constraint forward pass');
+eq(S.rows[2].warn.length, 1, 'must-start-on earlier than links gives a warning');
+eq(S.rows[3].tf, -4, 'finish no later than: negative float'); eq(S.rows[3].warn.length, 1, 'FNLT miss warning');
+eq(S.rows[5].tf, 7, 'SNLT limits late start (LS 11 - ES 4 = 7)');
+// 11. actual dates
+p = { unit: 'd', start: '2027-01-04', cal: allDays, tasks: [ { id: 1, dur: 5, as: '2027-01-05', af: '2027-01-11' }, { id: 2, dur: 3, pred: [L(1)], as: '2027-01-13' }, { id: 3, dur: 2, pred: [L(2)] } ] };
+S = P.schedule(p);
+eq(S.rows.map(r => [r.es, r.ef]), [[1,8],[9,12],[12,14]], 'actual start and finish override the plan');
+eq([S.rows[0].pc, S.rows[0].done, S.rows[0].crit], [100, true, false], 'finished task: 100 %, not critical');
+// 12. milestones with actual dates and finish constraints stay 0 days
+p = { unit: 'd', start: '2027-01-04', cal: allDays, tasks: [ { id: 1, dur: 4 }, { id: 2, dur: 0, pred: [L(1)], as: '2027-01-08', af: '2027-01-08' }, { id: 3, dur: 2, pred: [L(2)] },
+  { id: 4, dur: 0, pred: [L(1)], ct: 'MFO', cd: '2027-01-08' } ] };
+S = P.schedule(p);
+eq(S.rows.map(r => [r.es, r.ef]), [[0,4],[4,4],[4,6],[4,4]], 'milestone actuals and must-finish-on');
+eq(S.rows[0].tf, 0, 'no false float before a constrained milestone');
+eq(P.parsePred('3FS+2 days', S.cal).links, [{ row: 3, type: 'FS', lag: 2 }], 'lag written as days');
 console.log(fail ? fail + ' FAILED' : 'all core tests passed');
 process.exit(fail ? 1 : 0);

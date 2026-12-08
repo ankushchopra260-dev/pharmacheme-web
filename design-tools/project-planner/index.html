@@ -56,6 +56,14 @@ structured_data: |
           },
           {
             "@type": "Question",
+            "name": "Can I paste my task list from Excel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Copy the rows in Excel and paste them into any Task name cell, or click Paste rows. Columns are read from a header row (Task name, Duration, Predecessors, Resources, % complete, WBS or Outline level). Without a header row, the first column is the task name (after an optional ID column), followed by duration, predecessors and resources. Predecessor numbers are read as row numbers in the pasted list."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "What does resource leveling do?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -86,12 +94,13 @@ last_modified_at: 2026-12-08
 <div class="container article-body pl-article" style="margin-top:28px;">
   <h2 id="how">How to use it</h2>
   <ol>
-    <li><b>Tasks.</b> Click <b>+ Task</b>, type the name and the duration in working days (or <code>2w</code> for two weeks). A duration of 0 makes a milestone. Press Enter to move down a row.</li>
+    <li><b>Tasks.</b> Click <b>+ Task</b>, type the name and the duration in working days (or <code>2w</code> for two weeks). A duration of 0 makes a milestone. Press Enter to move down a row. Already have the list in Excel? Copy the rows and paste them into any Task name cell, or use <b>Paste rows</b>.</li>
     <li><b>Groups.</b> Select a task and click <b>Indent</b> to put it under the task above. That task becomes a group (a summary task), and its dates come from the tasks inside it.</li>
-    <li><b>Links.</b> Turn on <b>All columns</b> and type row numbers in <b>Predecessors</b>: <code>3</code> means "start after task 3 finishes". You can also drag from the small circle at the end of a bar onto another bar.</li>
-    <li><b>Dates.</b> You do not type start dates: they follow from the links. To hold a task back, type a date in its Start cell or drag its bar. That sets "start no earlier than" (shown with a flag).</li>
+    <li><b>Links.</b> Type row numbers in <b>Predecessors</b>: <code>3</code> means "start after task 3 finishes". You can also drag from the small circle at the end of a bar onto another bar.</li>
+    <li><b>Dates.</b> You do not type start dates: they follow from the links. To hold a task back, type a date in its Start cell or drag its bar. That sets "start no earlier than" (shown with a flag). Other constraints, such as "must finish on" or "finish no later than", are in the task details below the chart.</li>
     <li><b>Resources.</b> Type who does the work, such as <code>Fitter[2], Welder</code>, and set their rates and how many are available on the <b>Resources</b> tab.</li>
-    <li><b>Track.</b> Click <b>Set baseline</b> when the plan is agreed. Turn on All columns, enter % done, and set a status date in Project settings as work goes on. Grey bars show the baseline, and the summary shows how late or early you are.</li>
+    <li><b>Track.</b> Click <b>Set baseline</b> when the plan is agreed. As work goes on, show the Actual start, Actual finish and % done columns (from <b>Columns</b>) and fill them in, and set a status date in Project settings. A task with an actual finish turns green and stops counting as critical; the rest of the plan moves with it. Grey bars show the baseline, and the summary shows how late or early you are.</li>
+    <li><b>Views.</b> <b>Columns</b> chooses what the task sheet shows (WBS, constraint, baseline dates, variance, cost, float and more). The <b>Network diagram</b> tab shows each task as a box after the tasks it waits for, with the critical path in red.</li>
   </ol>
   <p>Your projects are saved in this browser as you work, and nothing is sent to a server. Use <b>Project → Save project file</b> to keep a copy or move it to another computer, and <b>Print or PDF</b> to share the Gantt chart.</p>
 
@@ -107,6 +116,14 @@ last_modified_at: 2026-12-08
       <tr><td>SF</td><td>Start to finish: B finishes after A starts</td><td><code>4SF</code>: the old system runs until the new one starts (rare)</td></tr>
     </tbody></table></div>
   <p>A negative lag (<code>5FS-2</code>) lets the next task start two days before task 5 finishes. Links to a group apply to every task inside it.</p>
+  <div class="art-table-wrap"><table class="art-table"><caption>Constraints (task details, below the chart)</caption>
+    <thead><tr><th scope="col">Constraint</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td>As soon as possible (default)</td><td>The task starts as soon as its links allow.</td></tr>
+      <tr><td>Start no earlier than / Finish no earlier than</td><td>Holds the task back, for example until material arrives or a permit is due.</td></tr>
+      <tr><td>Start no later than / Finish no later than</td><td>A deadline. The task still starts as early as possible; if its links push it past the date, its float goes negative and it is flagged.</td></tr>
+      <tr><td>Must start on / Must finish on</td><td>Fixes the date, even if the links want it later; that conflict is flagged. Use sparingly, for a fixed date such as an audit or a shutdown window.</td></tr>
+    </tbody></table></div>
 
   <h2 id="calendar">Working days, holidays and shutdowns</h2>
   <p>Durations count working days only. The default week is Monday to Saturday; change it and add holidays under Project settings. For a shutdown, choose <b>Hours, round the clock</b>: durations are then in hours, and every hour counts, day and night. The Plant shutdown template is set up this way.</p>
@@ -140,6 +157,8 @@ last_modified_at: 2026-12-08
   <p>It is the chain of linked tasks with zero float, from the start to the finish. Any delay to one of these tasks delays the whole project by the same amount. The planner shows them in red.</p>
   <h3>How do I plan a plant shutdown hour by hour?</h3>
   <p>Open Project settings and choose Hours, round the clock, or start from the Plant shutdown template. Durations are then in hours, every hour of the day counts, and the chart shows the hours.</p>
+  <h3>Can I paste my task list from Excel?</h3>
+  <p>Yes. Copy the rows in Excel and paste them into any Task name cell, or click Paste rows. Columns are read from a header row (Task name, Duration, Predecessors, Resources, % complete, WBS or Outline level). Without a header row, the first column is the task name (after an optional ID column), followed by duration, predecessors and resources. Predecessor numbers are read as row numbers in the pasted list.</p>
   <h3>What does resource leveling do?</h3>
   <p>It delays tasks until no resource is asked to do more than it can at once. Tasks that start earlier keep their resources, and among tasks that start together the one with more float waits. The finish date often moves.</p>
 <!--/faq-->
