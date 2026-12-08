@@ -59,6 +59,14 @@ evap:svg(220,150,
  '<rect class="ei-st" x="70" y="46" width="34" height="86" rx="6"/><path class="ei-st ei-ac" d="M80 52 v74 M88 52 v74 M96 52 v74"/>'+
  '<ellipse class="ei-st" cx="150" cy="40" rx="30" ry="28"/><path class="ei-st" d="M104 52 q20 -12 22 -16"/><path class="ei-st ei-hot" d="M70 64 h-18 M70 112 h-18"/>'+
  arr('M87 148 V132')+arr('M150 12 V2')+arr('M104 118 q40 0 46 -50',false)+'<text class="ei-txt" x="8" y="60" style="fill:var(--accent2)">steam</text><text class="ei-txt" x="160" y="14">vapour</text>'),
+mvr:svg(220,150,
+ '<rect class="ei-st" x="22" y="30" width="32" height="94" rx="5"/><path class="ei-st ei-ac" d="M31 36 v82 M38 36 v82 M45 36 v82"/>'+
+ '<rect class="ei-st" x="92" y="50" width="36" height="68" rx="12"/><path class="ei-fl" d="M94 94 h32 v14 q0 8 -16 8 q-16 0 -16 -8z"/>'+
+ '<path class="ei-st" d="M38 124 v8 h40 v-24 h14"/>'+
+ '<circle class="ei-st" cx="176" cy="46" r="16"/><path class="ei-st ei-ac" d="M176 46 l10 -8 M176 46 l-12 -4 M176 46 l2 13"/>'+
+ '<rect class="ei-st" x="196" y="39" width="20" height="14" rx="2"/><line class="ei-st" x1="192" y1="46" x2="196" y2="46"/>'+
+ arr('M110 50 V46 H160')+arr('M176 30 V14 H66 V54 H54',true)+arr('M38 2 V30')+arr('M22 116 H12 V146')+arr('M110 118 V146')+
+ '<text class="ei-txt" x="2" y="14">feed</text><text class="ei-txt" x="84" y="10" style="fill:var(--accent2)">hot vapour</text><text class="ei-txt" x="148" y="80">compressor</text><text class="ei-txt" x="18" y="144">condensate</text><text class="ei-txt" x="116" y="144">concentrate</text>'),
 cooling:svg(220,150,
  '<path class="ei-st" d="M62 26 h96 l-12 100 h-72z"/><path class="ei-st ei-ac" d="M80 60 h60 M78 76 h64 M76 92 h68 M74 108 h72"/>'+
  '<ellipse class="ei-st" cx="110" cy="22" rx="24" ry="7"/><path class="ei-st" d="M110 22 L92 18 M110 22 L128 18"/>'+
@@ -263,9 +271,15 @@ E('Heat Transfer','Agitated Thin Film Evaporator (ATFE)','evap',
 E('Heat Transfer','Multiple-effect Evaporator (MEE)','evap',
  'A series of evaporators where vapour from one effect heats the next, which saves steam.',
  ['Live steam heats the first effect.','Vapour from effect 1 becomes the heating medium for effect 2, which runs at a lower pressure.','The chain continues through all effects, and the last vapour goes to the condenser.','Concentrated liquor leaves the last effect in forward feed, or the first effect in backward feed.'],
- ['A rough screening rule is a steam economy of about 0.8 x N kg of water evaporated per kg of steam (N = number of effects). Actual economy depends on feed condition, boiling point elevation, heat losses, configuration and operating conditions.','Higher boiling-point elevation reduces usable temperature difference per effect.','Feed arrangements: forward, backward, mixed.'],
+ ['A rough screening rule is a steam economy of about 0.8 x N kg of water evaporated per kg of steam (N = number of effects). Actual economy depends on feed condition, boiling point elevation, heat losses, configuration and operating conditions.','Higher boiling-point elevation reduces usable temperature difference per effect.','Feed arrangements: forward, backward, mixed.','For large steady loads with low boiling point elevation, an MVR evaporator can replace most of the steam with electricity.'],
  'Scaling and salting, foaming, carryover to the condensate.',
  'ETP concentrate treatment, salt recovery, caustic concentration.');
+E('Heat Transfer','Mechanical Vapour Recompression (MVR) Evaporator','mvr',
+ 'An evaporator that reuses its own vapour as the heating medium: a compressor raises the vapour pressure so it can condense on the heating surface of the same body.',
+ ['Feed is preheated with the outgoing condensate and concentrate, then is heated on one side of the tubes (falling film, or forced circulation with flashing in the separator).','Vapour from the separator passes a demister and goes to the compressor suction.','The compressor raises its pressure so that its condensing temperature goes up by about 5 to 10 \u00b0C (more with two stages).','The compressed vapour condenses on the other side of the tubes and gives its latent heat back to the boiling liquid. Condensate and concentrate leave through the feed preheater.','Live steam is needed only at start-up and as a small top-up for heat losses.'],
+ ['The compressor supplies only the small lift; the latent heat is recycled. At a 100 \u00b0C boiling point and an 8 \u00b0C lift, the ideal compression work is about 49 kJ/kg of vapour, roughly 18 kWh per tonne of water at 75 % efficiency, against about 539 kcal/kg (627 kWh per tonne) of latent heat recycled. Plants typically use about 15 to 35 kWh per tonne of water evaporated on low-BPE liquors; salt-crystallising ZLD brines often need 35 to 60.','Boiling point elevation (BPE) uses up part of the temperature lift. If the liquor boils 6 \u00b0C above pure water and the fan gives 8 \u00b0C, only about 2 \u00b0C drives heat transfer, so the area becomes huge. High-BPE brines need two fans in series, a higher-ratio compressor, or a hybrid with a final steam-heated MEE or forced-circulation crystalliser.','Compressed vapour leaves superheated (about 15 to 20 \u00b0C at an 8 \u00b0C lift). A condensate spray at the compressor or in the duct (desuperheater) brings it close to saturation; this adds a little vapour and avoids hot, dry spots where the vapour enters.','Compressor types: single-stage high-speed fans (pressure ratio about 1.2 to 1.4) for large flows, multi-stage centrifugal compressors for higher lifts, and lobe (roots) blowers for small units. Speed is set by a VFD to hold evaporation rate.','The heat balance is tight, so feed preheating, insulation and non-condensable venting decide whether the plant runs without live steam.'],
+ 'Droplet carryover eroding the compressor impeller (check the demister), compressor surge at low load, rising BPE as the liquor concentrates, scaling of the tubes, non-condensable gas blanketing the heating side, and volatile solvents or ammonia in the feed, which go over with the vapour into the compressor and the condensate (strip them out upstream).',
+ 'ZLD and ETP reject concentration (RO reject), salt and sodium sulphate crystallisation, dairy and juice concentration, recovery of condensate for reuse.');
 
 /* Separation */
 E('Separation','Distillation Column (Tray / Packed)','column',
@@ -896,7 +910,7 @@ function decode(t){
 /* ============ EXTRA DATA ============ */
 var QFRAW=[
 'Batch Reactor (Glass-lined / SS)|Batch|Heat balance','Semi-batch Reactor|Dosing-controlled|Runaway risk','CSTR (Continuous Stirred-Tank Reactor)|Continuous|tau = V/Q','Plug-flow / Tubular Reactor (PFR)|Continuous|No back-mixing','Hydrogenator / Autoclave|High pressure|Gas-liquid-solid','Packed-bed Catalytic Reactor|Catalyst|Ergun dP',
-'Shell and Tube Heat Exchanger|2 fluids|LMTD','Plate Heat Exchanger|Gasketed|High U','Jacket, Half-coil and Limpet Coil|Utility side|Vessel wall','Condenser|Latent heat|Non-condensables','Reboiler|Boil-up|Thermosyphon','Cooling Tower|Evaporative|Approach','Chiller (Vapour-compression)|Refrigeration|COP','Steam Boiler (Fire-tube / Water-tube)|Steam|Efficiency','Thermic Fluid Heater|Hot oil|Low pressure','Falling-film Evaporator|Thin film|Heat sensitive','Agitated Thin Film Evaporator (ATFE)|Viscous|Short residence','Multiple-effect Evaporator (MEE)|Steam economy|Effects',
+'Shell and Tube Heat Exchanger|2 fluids|LMTD','Plate Heat Exchanger|Gasketed|High U','Jacket, Half-coil and Limpet Coil|Utility side|Vessel wall','Condenser|Latent heat|Non-condensables','Reboiler|Boil-up|Thermosyphon','Cooling Tower|Evaporative|Approach','Chiller (Vapour-compression)|Refrigeration|COP','Steam Boiler (Fire-tube / Water-tube)|Steam|Efficiency','Thermic Fluid Heater|Hot oil|Low pressure','Falling-film Evaporator|Thin film|Heat sensitive','Agitated Thin Film Evaporator (ATFE)|Viscous|Short residence','Multiple-effect Evaporator (MEE)|Steam economy|Effects','Mechanical Vapour Recompression (MVR) Evaporator|Compressor|Low steam',
 'Distillation Column (Tray / Packed)|Boiling point|Reflux','Liquid-Liquid Separator / Decanter|Immiscible|Stokes settling','Liquid-Liquid Extraction|Solvent|Distribution K','Absorber / Scrubber|Gas-liquid|HTU x NTU','Crystallizer|Supersaturation|Particle size','Centrifuge (Basket / Peeler / Decanter)|Solid-liquid|High RPM','Agitated Nutsche Filter Dryer (ANFD)|Filter + dry|Contained','Filter Press / Plate and Frame|Batch filtration|Darcy','Cartridge / Bag / Sparkler Filter|Polishing|Beta ratio','Membrane Separation (RO / UF / NF)|Pressure driven|Recovery','Activated Carbon Adsorber|Adsorption|Breakthrough',
 'Tray Dryer|Batch|Hot air','Fluid Bed Dryer (FBD)|Fluidised|Fast drying','Rotocone Vacuum Dryer (RCVD)|Vacuum|Gentle','Spray Dryer|Atomised|Powder',
 'Mills (Multi-mill / Pulveriser / Jet Mill)|Size reduction|Bond energy','Vibro Sifter|Screening|Mesh','Blenders (Ribbon / Double Cone / V)|Powder mixing|Blend RSD',
@@ -917,6 +931,7 @@ var QF={};
 QFRAW.concat(IQFRAW).forEach(function(l){var p=l.split('|');QF[p[0]]=[p[1],p[2]];});
 
 var KW={
+'Mechanical Vapour Recompression (MVR) Evaporator':'mvr mechanical vapor vapour recompression compressor fan blower turbo roots lobe zld rejects ro reject evaporator kwh electricity boiling point elevation bpe desuperheater tvr steam economy',
 'Centrifugal Pump':'pump head npsh cavitation bep affinity laws impeller volute seal dead head suction discharge efficiency',
 'Diaphragm Pump (AODD)':'pump aodd air operated double diaphragm slurry pulsation',
 'Gear Pump (Positive Displacement)':'pump pd viscous metering relief valve',
@@ -1015,6 +1030,13 @@ function relFor(type,it){
 
 /* Troubleshoot scenarios. o = [option, isBestFirstCheck, why] */
 var TS={
+'Mechanical Vapour Recompression (MVR) Evaporator':{q:'An MVR evaporator has lost about a quarter of its evaporation over two weeks. The compressor is at full speed. The heating-side temperature reads several degrees below the saturation temperature for the heating-side pressure. Feed concentration has not changed. What do you check first?',
+ o:[['The non-condensable gas vent from the heating side: is it open and flowing?',true,'Heating-side temperature well below the saturation temperature at that pressure means the space is not pure steam. Air or dissolved gases have built up and blanket the tubes. A throttled or blocked vent is the usual cause.'],
+    ['Open the live steam make-up valve and keep it open',false,'This hides the problem and wastes steam. The compressor is already at full speed because the heat is not getting through the tubes.'],
+    ['Raise the feed rate',false,'More feed with the same heat transfer only lowers the concentration and can upset the separator level.'],
+    ['Stop at once for a full chemical clean',false,'Scaling also cuts capacity, but it does not make the heating side run below its saturation temperature. Check the vent first: it takes minutes.'],
+    ['Replace the compressor VFD',false,'The drive is reaching full speed, so it is doing its job.']],
+ n:'After venting, compare the heating-side temperature with the saturation temperature again. If capacity is still low with a clean vent, trend the overall heat-transfer coefficient (duty divided by area times temperature difference) to judge scaling, and check the boiling point elevation of the concentrate.'},
 'Centrifugal Pump':{q:'Discharge pressure and flow have dropped on a pump that was fine yesterday. It now makes a rattling, gravel-like noise. What do you check first?',
  o:[['Suction side: strainer, suction valve, tank level and liquid temperature',true,'Gravel-like noise with falling flow is the classic sign of cavitation. Cavitation starts on the suction side when NPSH available falls below NPSH required.'],
     ['Mechanical seal leakage',false,'A leaking seal shows as a leak, not as noise and loss of head.'],
@@ -1124,6 +1146,9 @@ var CMP=[
 {id:'hx',title:'Heat exchangers',cols:['Shell and tube','Plate','Jacket / coil'],open:['Shell and Tube Heat Exchanger','Plate Heat Exchanger','Jacket, Half-coil and Limpet Coil'],
  rows:[['Heat-transfer performance','Good','Very good (high U)','Moderate'],['Pressure and temperature limits','High','Limited by gaskets (brazed or welded units go higher)','Set by the vessel and jacket design'],['Fouling tolerance','Moderate, cleanable','Good for fine fouling; poor with particles or fibres (narrow channels)','Process side cleaned with the vessel'],['Typical use','Utility heating, cooling and condensing','Clean services, heat recovery','Heating or cooling a stirred vessel']],
  choose:['Shell and tube: high pressure, fouling services, condensing.','Plate: clean fluids needing close temperature approach.','Jacket or coil: temperature control of a reactor or receiver.']},
+{id:'evap',title:'Evaporators: MEE or MVR',cols:['Multiple-effect (MEE)','MVR'],open:['Multiple-effect Evaporator (MEE)','Mechanical Vapour Recompression (MVR) Evaporator'],
+ rows:[['Main energy','Live steam to the first effect','Electricity to the compressor; steam only at start-up and for top-up'],['Energy use (typical)','About 0.3 t of steam per t of water, with 4 effects','About 15 to 35 kWh per t of water (more for high-BPE brines)'],['Cooling water','Large: the last effect vapour needs a condenser','Small: a vent condenser for non-condensables and a trim condenser for surplus vapour'],['Temperature difference available','The total difference is split across the effects','About 5 to 10 \u00b0C per compressor stage; boiling point elevation reduces it'],['Capital cost','Lower','Higher (compressor, drive, controls)'],['Turndown','Fair: falling-film effects need a minimum wetting rate','Narrower: compressor surge, plus the same wetting limit']],
+ choose:['MEE: high boiling point elevation, cheap steam, or small and variable loads.','MVR: large steady loads with low boiling point elevation, where steam is costly and power is reliable.','Hybrid: MVR for the bulk of the water, then a small steam-heated MEE or crystalliser to finish high-BPE brine.']},
 {id:'vac',title:'Vacuum sources',cols:['Liquid ring','Dry screw','Steam ejector'],open:['Liquid-ring Vacuum Pump','Dry Screw Vacuum Pump','Steam Ejector'],
  rows:[['Condensable vapours','Handled well','Must stay above dew point inside the pump','Handled with intercondensers'],['Process contamination','Gas contacts the sealing liquid','None (dry)','Steam mixes with the gas'],['Effluent','Seal-liquid effluent unless recirculated','Little','Steam condensate'],['Utilities','Seal liquid, power','Power, cooling','Motive steam, cooling water'],['Moving parts','Yes','Yes','None']],
  choose:['Liquid ring: rugged, copes with wet vapours, lower capital cost.','Dry screw: solvent recovery and clean effluent.','Steam ejector: deep vacuum where steam is available and maintenance must be minimal.']}
@@ -1143,7 +1168,7 @@ var FLOWS=[
  {t:'Primary clarifier',role:'Settles suspended solids and chemical sludge from primary treatment.',eq:'ETP Clarifier'},
  {t:'Aeration tank',role:'Bacteria consume dissolved organic pollutants; a secondary clarifier then settles the biomass and returns sludge to the tank.',eq:'Activated Sludge'},
  {t:'Membrane unit',role:'After clarification and filtration, polishes the treated water for reuse.',eq:'Membrane'},
- {t:'Multiple-effect evaporator',role:'Concentrates the reject stream to reduce its volume.',eq:'Multiple-effect'}]}
+ {t:'Evaporator (MEE or MVR)',role:'Concentrates the reject stream to reduce its volume.',eq:'Multiple-effect'}]}
 ];
 
 /* ============ HELPERS ============ */
