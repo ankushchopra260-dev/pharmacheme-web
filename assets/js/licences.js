@@ -3,7 +3,7 @@
   if (!form || !out) return;
   var ALWAYS = ['reg', 'site', 'land', 'plan', 'osh', 'cto', 'fire', 'run'];
   var MAP = { ec: ['ec'], gw: ['gw'], solv: ['pesoplan', 'peso'], gas: ['pesoplan', 'peso'], boiler: ['boiler'], ht: ['elec'],
-              haz: ['msihc', 'pli'], il: ['il'], prod: ['product'] };
+              haz: ['msihc', 'pli'], il: ['il'], prod: ['product'], eth: ['pesoplan', 'peso'] };
   var EXTRA = { ndps: ['NCB registration for controlled substances', '#r-acetylation', 4],
                 eth: ['State excise licence for ethanol', '#r-ethanol', 4] };
   var stages = [].slice.call(document.querySelectorAll('.lc-stage'));
@@ -19,6 +19,7 @@
       [].slice.call(st.querySelectorAll('.lc-chip')).forEach(function (c) {
         var on = !!need[c.getAttribute('data-k')];
         c.classList.toggle('lc-off', any && !on);
+        if (any && !on) c.setAttribute('aria-label', c.textContent + ' (not needed)'); else c.removeAttribute('aria-label');
         if (on) items.push('<li><a href="' + c.getAttribute('href') + '">' + c.textContent + '</a></li>');
       });
       ticked.forEach(function (t) {
