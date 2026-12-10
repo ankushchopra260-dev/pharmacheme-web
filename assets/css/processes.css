@@ -177,3 +177,8 @@ details.pf-static { margin: 0 0 22px; } details.pf-static summary { cursor: poin
 .article-body .lc-flow { margin-left: 0; padding-left: 0; }
 .lc-more a, .lc-out a { color: var(--brass); text-decoration: underline; }
 .lc-card > :last-child { margin-bottom: 0; }
+.pc-tabs { display: flex; flex-wrap: wrap; gap: 0; margin: 4px 0 18px; border-bottom: 1px solid var(--grid-line); }
+.pc-tabs a { padding: 9px 16px; color: var(--paper); text-decoration: none; font-weight: 600; font-size: .95rem; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.pc-tabs a:hover, .pc-tabs a:focus-visible { color: var(--brass); }
+.pc-tabs a[aria-current="page"] { color: var(--brass); border-bottom-color: var(--brass); }
+@media (max-width: 520px) { .pc-tabs a { padding: 8px 10px; font-size: .88rem; } }
