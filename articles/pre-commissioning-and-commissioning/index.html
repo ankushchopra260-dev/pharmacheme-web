@@ -1,0 +1,434 @@
+---
+layout: default
+title: "Pre-commissioning and Commissioning of a Chemical Plant: Checklist"
+seo_title: "Pre-commissioning & Commissioning Checklist | PharmaChemE"
+description: "Pre-commissioning and commissioning of a batch chemical or API plant: punch lists, flushing, hydrotest, vacuum hold test, loop checks, water trials, PSSR."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: "Pre-commissioning and Commissioning"
+    url: /articles/pre-commissioning-and-commissioning/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Pre-commissioning and Commissioning of a Chemical Plant: Checklist",
+        "description": "Pre-commissioning and commissioning of a batch chemical or API plant: punch lists, flushing, hydrotest, vacuum hold test, loop checks, water trials, PSSR.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between pre-commissioning and commissioning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pre-commissioning is the work done without process fluids: checking construction against drawings, flushing, pressure testing, loop checks and motor solo runs. Commissioning starts when utilities and then water or solvent are put into the system to prove it works as designed, and ends when the plant is ready for its first production batch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are A, B and C punch points?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A punch points stop the next stage: they must be closed before testing or start-up because they affect safety, integrity or operation. B points can be closed after start-up but before final handover. C points are minor or cosmetic, such as paint touch-up or a missing tag plate. Each project defines its own categories in the commissioning procedure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you calculate the leak rate from a vacuum hold test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Leak rate Q = V × ΔP / Δt. For a 5,000 L system that rises 18 mbar in 30 minutes (1,800 s), Q = 5,000 × 18 / 1,800 = 50 mbar·L/s, which is about 0.21 kg/h of air at 25 °C. A steady straight-line rise means a leak; a rise that flattens out means moisture or solvent evaporating."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a hydrotest the same as a leak test?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A hydrotest is a strength test at above design pressure, for example 1.5 times design pressure for piping under ASME B31.3, corrected for temperature. A leak test checks tightness, usually at or below operating pressure with nitrogen, air or helium, after the system has been reassembled with its final gaskets and instruments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a pre-startup safety review (PSSR)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A PSSR is a formal check, done by a small team before hazardous chemicals are first introduced, that the plant is built to design, procedures and emergency arrangements are in place, hazard study actions are closed and operators are trained. It comes from process safety management practice and is signed off before the first solvent or reagent charge."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-12
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<style>
+  .pcl-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0 10px; }
+  .pcl-btn { font: 600 .88rem var(--f-sans, system-ui, sans-serif); color: var(--bg-deep); background: var(--brass); border: 1px solid var(--brass); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .pcl-btn:hover { filter: brightness(1.08); }
+  .pcl-btn:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+  .pcl-tools small { color: var(--muted); font-size: .82rem; }
+  .pcl-table td.pcl-box { text-align: center; white-space: nowrap; }
+  .pcl-table .pcl-stage td { color: var(--brass); font-weight: 700; padding-top: 14px; }
+  .pcl-table td:first-child { white-space: nowrap; color: var(--muted); }
+  .pcl-print-head { display: none; }
+  @media print {
+    body { background: #fff !important; }
+    .pcl-tools, .related-box, .art-toc, .site-nav, .site-footer, .breadcrumbs, .crumb-bar { display: none !important; }
+    .article-body, .article-body p, .article-body li, .article-body h1, .article-body h2, .article-body h3, .article-body td, .article-body th, .article-body .formula-box, .article-body .art-note, .article-body a { color: #000 !important; background: transparent !important; }
+    .article-body .art-table th, .article-body .art-table td { border-bottom: 1px solid #999 !important; }
+    .art-table-wrap { overflow: visible !important; }
+    .pcl-table tr { break-inside: avoid; page-break-inside: avoid; }
+    html.pcl-printing body * { visibility: hidden !important; }
+    html.pcl-printing #checklist, html.pcl-printing #checklist * { visibility: visible !important; }
+    html.pcl-printing #checklist { position: absolute; left: 0; top: 0; width: 100%; }
+    html.pcl-printing .article-body > *:not(#checklist) { display: none !important; }
+    html.pcl-printing .pcl-print-head { display: block; font-size: 11pt; margin: 0 0 6pt; }
+    html.pcl-printing .pcl-table { font-size: 9pt; }
+    @page { margin: 12mm; }
+  }
+</style>
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Pre-commissioning and Commissioning of a Chemical Plant: Checklist</h1>
+  <p class="article-meta">Projects &middot; Commissioning &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Construction is &ldquo;95% complete&rdquo; for many weeks on most projects. The last stretch, from mechanical completion to the first real batch, decides whether the plant starts cleanly or spends its first six months fighting leaks, dirty lines and wrong interlocks. This article walks through that stretch for a batch API, pharma intermediate or specialty chemical block in India, with the tests, the numbers and a checklist you can print and sign.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#stages">Stages and words</a><span>Basics</span></li>
+    <li><a href="#mc">Mechanical completion and punch lists</a><span>Basics</span></li>
+    <li><a href="#systems">Systems, line walks and flushing</a><span>Working level</span></li>
+    <li><a href="#testing">Hydrotest, leak test and vacuum hold</a><span>Working level</span></li>
+    <li><a href="#ss">Pickling and passivation</a><span>Working level</span></li>
+    <li><a href="#inst">Loop checks, interlocks and solo runs</a><span>Working level</span></li>
+    <li><a href="#utilities">Utilities first</a><span>Working level</span></li>
+    <li><a href="#trials">Water trials and solvent trials</a><span>Going deeper</span></li>
+    <li><a href="#ready">First batch readiness and PSSR</a><span>Going deeper</span></li>
+    <li><a href="#gmp">Link to IQ, OQ and PQ</a><span>Going deeper</span></li>
+    <li><a href="#checklist">Printable checklist</a></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <figure class="art-fig" style="margin:18px 0 24px;">
+    <svg viewBox="0 0 720 120" width="100%" role="img" aria-labelledby="pcc-title pcc-desc" style="max-width:720px;color:currentColor;display:block;">
+      <title id="pcc-title">From construction to first batch</title>
+      <desc id="pcc-desc">Five stages in sequence: mechanical completion, pre-commissioning with no process fluid, commissioning with utilities and water, solvent trials and pre-startup safety review, and first production batch.</desc>
+      <defs><marker id="pcc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="28" width="124" height="56" rx="6"/>
+        <rect x="150" y="28" width="124" height="56" rx="6"/>
+        <rect x="296" y="28" width="124" height="56" rx="6"/>
+        <rect x="442" y="28" width="124" height="56" rx="6"/>
+        <rect x="588" y="28" width="128" height="56" rx="6"/>
+        <line x1="128" y1="56" x2="148" y2="56" marker-end="url(#pcc-arrow)"/>
+        <line x1="274" y1="56" x2="294" y2="56" marker-end="url(#pcc-arrow)"/>
+        <line x1="420" y1="56" x2="440" y2="56" marker-end="url(#pcc-arrow)"/>
+        <line x1="566" y1="56" x2="586" y2="56" marker-end="url(#pcc-arrow)"/>
+      </g>
+      <g font-family="system-ui, sans-serif" fill="currentColor" text-anchor="middle" font-size="13">
+        <text x="66" y="52" font-weight="700">Mechanical</text>
+        <text x="66" y="68" font-weight="700">completion</text>
+        <text x="212" y="52" font-weight="700">Pre-commissioning</text>
+        <text x="212" y="70" font-size="11">dry, cold, no process fluid</text>
+        <text x="358" y="52" font-weight="700">Commissioning</text>
+        <text x="358" y="70" font-size="11">utilities, water trials</text>
+        <text x="504" y="52" font-weight="700">Solvent trials</text>
+        <text x="504" y="70" font-size="11">PSSR sign-off</text>
+        <text x="652" y="52" font-weight="700">First batch</text>
+        <text x="652" y="70" font-size="11">start-up</text>
+      </g>
+      <text x="360" y="110" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="currentColor">Each stage is signed off system by system, not for the whole plant at once.</text>
+    </svg>
+    <figcaption style="font-size:.9em;opacity:.8;margin-top:6px;">The usual sequence. On a real project different systems sit at different stages on the same day.</figcaption>
+  </figure>
+
+  <h2 id="stages">Stages and words <span class="lvl l1">Basics</span></h2>
+  <p>Different companies use these words differently, so agree the definitions in the commissioning procedure before work starts. The common usage is:</p>
+  <ul>
+    <li><strong>Mechanical completion (MC):</strong> the system is built as per the drawings and the contractor says it is ready. No fluid has been put in it yet.</li>
+    <li><strong>Pre-commissioning:</strong> checks and preparation with no process fluid. Line walks, flushing and blowing, pressure and leak tests, loop checks, motor solo runs. Sometimes called &ldquo;cold commissioning&rdquo;.</li>
+    <li><strong>Commissioning:</strong> utilities are put in, then water, then solvent, to prove the system does what it was designed for. Ends at &ldquo;ready for start-up&rdquo;.</li>
+    <li><strong>Start-up:</strong> the first batch with real raw materials.</li>
+  </ul>
+  <p>The process engineer's job through all of this is to keep asking one question: does the plant as built match what the process needs? The project schedule will push for dates. Your water trial numbers and test records are what protect the first batch. The wider project path is in <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}">project execution from URS to handover</a>.</p>
+
+  <h2 id="mc">Mechanical completion and punch lists <span class="lvl l1">Basics</span></h2>
+  <p>Mechanical completion is declared system by system. A joint walk-down by construction, projects, process, production, maintenance, instrumentation and safety produces the <strong>punch list</strong>: every point where the plant differs from the drawings or is unfinished. Each point gets a category, an owner and a target date.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th>Category</th><th>Meaning</th><th>Examples</th></tr>
+    <tr><td>A</td><td>Must be closed before the next stage (test, flushing or start-up). Affects safety, pressure integrity or operation.</td><td>Missing relief valve, wrong gasket rating, support missing on a line, earthing not done, wrong valve type, PSV inlet blinded</td></tr>
+    <tr><td>B</td><td>Can be closed after start-up, before final handover. Does not stop safe operation.</td><td>Insulation incomplete on a cold-side line, line numbering pending, minor access platform change</td></tr>
+    <tr><td>C</td><td>Minor or cosmetic. Close when convenient, before project closure.</td><td>Paint touch-up, tag plates, housekeeping, drawing redline not yet updated</td></tr>
+  </table></div>
+  <p>Some projects use only A and B, or define A as &ldquo;before pre-commissioning&rdquo; and B as &ldquo;before start-up&rdquo;. What matters is that the categories are written down and that nobody quietly moves an A point to B to meet a date. Keep the punch list in one register, with photos, and close points only after the person who raised them has seen the fix.</p>
+
+  <h2 id="systems">Systems, line walks and flushing <span class="lvl l2">Working level</span></h2>
+  <h3>System and subsystem boundaries</h3>
+  <p>Split the plant into <strong>systems</strong> (for example: nitrogen distribution, chilled brine, reactor R-201 with its condenser and receivers, vacuum system V-301) and then into <strong>subsystems</strong> small enough to test and hand over on their own. Mark the boundaries on a set of P&amp;IDs in colour, with the isolation points: a closed valve, a spectacle blind or a spool removed. Every test pack, flushing plan and commissioning record then refers to a subsystem number. Without this, two teams end up testing the same line and nobody tests the one in between.</p>
+
+  <h3>Line walk against the P&amp;ID</h3>
+  <p>Walk every line with the latest P&amp;ID in hand and mark it in highlighter as you go. Check line size, material, flow direction of check valves and control valves, valve type, slope and drain points, vents at high points, instrument tapping positions, spectacle blinds, spray guards on acid and caustic flanges, earthing and bonding jumpers on solvent lines, and that relief valve outlets go where the P&amp;ID says. Things I find on almost every walk: check valves fitted backwards, a drain at the high point instead of the low point, a temperature element in a dead leg, and a nitrogen line without its non-return valve. See <a href="{{ '/articles/how-to-read-a-pid/' | relative_url }}">how to read a P&amp;ID</a> if you are new to this.</p>
+
+  <h3>Flushing and blowing</h3>
+  <p>New lines contain weld spatter, grinding dust, mill scale, cut gasket pieces and the occasional glove. All of it will end up in your pump seals, control valves, filter cloths and, worst of all, in product. Before flushing, remove or bypass control valves, flow meters, rotameters, strainers, orifice plates and steam traps, and fit temporary spools. Put temporary cone strainers on pump suctions for the first weeks of running.</p>
+  <ul>
+    <li><strong>Water flushing</strong> for liquid lines: use plenty of flow, from high point to low point, with open-ended discharge where possible. Many project specifications ask for a flushing velocity of around 1.5 m/s or more. Acceptance is usually visual: water runs clear at the outlet, or a fine mesh or cloth held at the outlet stays clean for a set time. Use DM or low-chloride water for stainless steel and drain fully afterwards; chloride left to dry in SS lines starts pitting.</li>
+    <li><strong>Air blowing</strong> for air, nitrogen, vacuum and solvent vapour lines, and lines that must not get wet: pressurise with compressed air and release suddenly through a quick-opening valve at the end (&ldquo;shock blowing&rdquo;), repeated several times. Acceptance: a white cloth or painted target board held at the outlet shows no rust, scale or debris. Mark an exclusion zone; debris comes out fast.</li>
+    <li><strong>Steam blowing</strong> for steam headers and branches: warm the line slowly, drain condensate, then blow to atmosphere through a temporary exhaust pipe with the line hot, cool, and repeat. The heat-cool cycles loosen mill scale. Acceptance is by target plates, usually polished aluminium or mild steel, placed in the exhaust: blowing continues until consecutive plates meet the specified limit on number and size of impact marks. In a batch plant steam blowing is normally done on the main and sub-headers; small branches to jackets are blown through to drain with the traps removed. Steam blowing is noisy and dangerous; use silencers, barricades and a permit.</li>
+  </ul>
+  <p>Never flush dirty water through a glass-lined reactor or a plate heat exchanger. Blind them off or route the flush to drain before the equipment.</p>
+
+  <h2 id="testing">Hydrotest, leak test and vacuum hold <span class="lvl l2">Working level</span></h2>
+  <h3>Pressure test versus leak test</h3>
+  <p>These are two different tests and people mix them up all the time.</p>
+  <ul>
+    <li>A <strong>pressure test</strong> (hydrotest or pneumatic test) proves strength. It is done above design pressure, before insulation and painting of the joints, with instruments, relief valves and bellows removed or blinded. For piping, ASME B31.3 Chapter VI asks for a hydrostatic test of at least 1.5 times design pressure, increased by the ratio of allowable stress at test temperature to that at design temperature, held for at least 10 minutes and then all joints inspected. A line designed for 6 barg at ambient temperature is tested at 9 barg minimum. A pneumatic test is at 1.1 times design pressure and stores far more energy than water, so it is used only where water cannot be, under a written procedure with exclusion zones.</li>
+    <li>A <strong>leak test</strong> (also called a service or tightness test) proves the reassembled system does not leak. It is done after the test spools are removed and final gaskets, instruments, valves and sight glasses are in place, usually at or a bit above operating pressure with nitrogen or air. Check every flange, gland and threaded joint with soap solution, or monitor pressure decay over a fixed time with temperature recorded.</li>
+  </ul>
+  <p>Pressure vessels such as reactors and receivers are normally hydrotested at the fabricator's shop under the design code and the statutory requirements, and the certificates come with the vessel. Do not repeat a hydrotest on site to the shop test pressure without checking with the vendor. A glass-lined vessel or a jacket can be damaged by a test done carelessly. Statutory testing of vessels in service is covered in <a href="{{ '/articles/lifting-equipment-and-pressure-vessel-testing/' | relative_url }}">testing of lifting equipment and pressure vessels</a>.</p>
+
+  <h3>Leak tests for vacuum systems</h3>
+  <p>Batch plants run a lot under vacuum: distillation, drying, solvent stripping. A vacuum system that passes a pressure test can still leak at gland packings, agitator seals and sight glass gaskets under vacuum. Three tests are common:</p>
+  <ul>
+    <li><strong>Nitrogen pressure hold</strong> at a low positive pressure (often 0.5 to 1 barg, within the rating of the weakest item) with soap solution on joints. Cheap and quick, finds the big leaks.</li>
+    <li><strong>Vacuum hold test</strong> (rate-of-rise): evacuate, isolate the pump, record the pressure rise. Measures the total leak of the system.</li>
+    <li><strong>Helium leak test</strong>: spray helium on each joint while a mass spectrometer leak detector samples the vacuum side, or pressurise with a helium mix and sniff outside. Locates very small leaks. Used for deep-vacuum equipment, dryers and short-path systems; rarely needed for a normal liquid ring pump system.</li>
+  </ul>
+
+  <h3>Worked example: vacuum hold leak rate</h3>
+  <p>A reactor system (reactor, overhead condenser, two receivers and vapour lines) has a total empty volume of 5,000 L. It is evacuated to about 10 mbar abs, the pump valve is closed, and the pressure is left 10 minutes to settle. Then readings are taken: 12 mbar at the start and 30 mbar after 30 minutes. Temperature stayed steady.</p>
+  <div class="formula-box">Q = V &times; &Delta;P / &Delta;t
+    <small>Q leak rate (mbar&middot;L/s), V system volume (L), &Delta;P pressure rise (mbar), &Delta;t time (s).</small></div>
+  <ol>
+    <li>&Delta;P = 30 &minus; 12 = 18 mbar; &Delta;t = 30 &times; 60 = 1,800 s.</li>
+    <li>Q = 5,000 &times; 18 / 1,800 = <strong>50 mbar&middot;L/s</strong> (a rise of 0.6 mbar/min).</li>
+    <li>As air mass: 50 mbar&middot;L/s = 5 Pa&middot;m&sup3;/s. m = Q &times; M / (R &times; T) = 5 &times; 0.029 / (8.314 &times; 298) = 5.85 &times; 10<sup>&minus;5</sup> kg/s = <strong>0.21 kg/h of air</strong>.</li>
+    <li>At an operating pressure of 30 mbar and 25 &deg;C, air has a density of about 0.035 kg/m&sup3;, so this leak takes up about 6 m&sup3;/h of the vacuum pump's suction capacity.</li>
+  </ol>
+  <p>Compare the result with the leak allowance in your vacuum system design, or the acceptance figure in the project specification. There is no single number that fits every system; a large system with many joints will always leak more than a small one. Plot the readings. A straight-line rise means a real leak. A rise that is fast at first and then flattens out means water or solvent is evaporating inside: dry the system (warm it, purge with nitrogen) and repeat. Record the figure; it becomes the baseline you compare against after every shutdown. More on this in <a href="{{ '/articles/vacuum-systems/' | relative_url }}">vacuum systems in batch plants</a>.</p>
+
+  <h2 id="ss">Pickling and passivation of stainless steel <span class="lvl l2">Working level</span></h2>
+  <p>Welding and fabrication leave heat tint, free iron from tools and embedded scale on stainless steel. These spots rust and pit in service and, in a GMP plant, show up as rouge or particles. Where the URS asks for it (product-contact SS lines, purified water, WFI, some solvent lines), the SS is cleaned in three steps, as described in ASTM A380 and ASTM A967:</p>
+  <ul>
+    <li><strong>Degreasing:</strong> alkaline cleaning to remove oil and marking.</li>
+    <li><strong>Pickling:</strong> usually a nitric&ndash;hydrofluoric acid mix or pickling paste on welds, to remove heat tint and scale. Only where there is scale to remove; it also removes some base metal.</li>
+    <li><strong>Passivation:</strong> nitric acid or citric acid solution to remove free iron and build the chromium oxide layer. Then rinse with DM or purified water until the rinse conductivity and pH match the incoming water.</li>
+  </ul>
+  <p>Get the contractor's procedure approved before work starts: concentrations, temperature, contact time, rinse criteria and how the spent acid will be neutralised and sent to the ETP. HF is dangerous; it needs its own PPE and first aid (calcium gluconate gel on site). Glass-lined, Hastelloy and carbon steel parts must be isolated from the circuit.</p>
+
+  <h2 id="inst">Loop checks, interlocks and solo runs <span class="lvl l2">Working level</span></h2>
+  <h3>Instrument calibration and loop checks</h3>
+  <p>Every transmitter should come with a calibration certificate traceable to national standards; critical ones are rechecked on site, typically at 0, 25, 50, 75 and 100% of range. Check that the range on the instrument matches the instrument data sheet and the DCS or PLC configuration. A 0&ndash;10 bar transmitter configured as 0&ndash;16 bar in the system will read wrong for years.</p>
+  <p>A <strong>loop check</strong> proves the whole chain from field to screen and back. For an input: simulate the signal at the transmitter and confirm the right tag shows the right value, units and alarms on the operator screen. For an output: command the valve from the screen and watch it move, full stroke, in the right direction, with the right fail position on air or power failure. Tick the loop sheet only when you have seen both ends. See <a href="{{ '/articles/instrumentation-basics/' | relative_url }}">instrumentation basics</a>.</p>
+
+  <h3>Interlock and trip testing against the cause and effect</h3>
+  <p>The cause and effect chart lists every trip: what initiates it (cause) and what it does (effects). Test each line of the chart, one by one, by simulating the cause at the field device where possible, not by forcing a bit in the PLC. Record that every effect happened: steam valve closed, dosing pump stopped, alarm raised, reset needs operator action. Test the trip at its setpoint and check that the bypass or override switch is logged and visible. Safety instrumented functions with a SIL rating need a proof test procedure of their own. The logic behind interlocks is explained in <a href="{{ '/articles/batch-logic-sequences-interlocks/' | relative_url }}">batch logic sequences and interlocks</a> and <a href="{{ '/articles/lopa-and-sil-basics/' | relative_url }}">LOPA and SIL basics</a>.</p>
+
+  <h3>Motor solo runs and direction checks</h3>
+  <p>Before a motor is coupled to its pump, agitator or fan, it is run uncoupled (&ldquo;solo run&rdquo;), commonly for 2 to 4 hours. Check insulation resistance before the first start, direction of rotation with a short bump, no-load current on all three phases, vibration, bearing temperature and noise. A reversed agitator or a pump running backwards will still turn and still draw current, but it will not mix or pump properly. Confirm local and remote start and stop, the emergency stop push button, and the earthing of motor and frame.</p>
+
+  <h3>Pump and agitator run-in</h3>
+  <p>After coupling and alignment, run pumps on water with the suction strainer in place. Never run a mechanical seal dry, even for a direction check; that is what the solo run is for. Check that the seal flush or barrier fluid system is commissioned first. Record discharge pressure against the pump curve at a known flow, motor current, vibration and seal leakage. For agitators, run with the vessel filled above the lowest impeller, check the seal pot or cartridge seal, gearbox oil level, and record current at each speed. Common seal problems after start-up are covered in <a href="{{ '/articles/pump-and-mechanical-seal-troubleshooting/' | relative_url }}">pump and mechanical seal troubleshooting</a>.</p>
+
+  <h2 id="utilities">Utilities first <span class="lvl l2">Working level</span></h2>
+  <p>A process block cannot be commissioned before its utilities. Bring them in this order, each one proved stable before it is used for the next:</p>
+  <ol>
+    <li><strong>Power:</strong> HT and LT panels charged, protection relays set and tested, earthing pit values recorded, DG changeover and UPS for the control system tested.</li>
+    <li><strong>Water:</strong> raw, soft and DM water; purified water if the block needs it. Tanks cleaned, lines flushed, quality checked.</li>
+    <li><strong>Compressed air:</strong> dryer dew point checked, instrument air header pressure stable. Without it no control valve moves.</li>
+    <li><strong>Nitrogen:</strong> purity checked at the point of use (oxygen analyser), not only at the generator. Check pressure regulators and non-return valves at each user. See <a href="{{ '/articles/compressed-air-and-nitrogen/' | relative_url }}">compressed air and nitrogen</a>.</li>
+    <li><strong>Steam and condensate:</strong> headers blown, traps fitted after blowing, condensate return proved, PRVs set, safety valves set and sealed.</li>
+    <li><strong>Cooling water:</strong> cooling tower filled and dosed, pumps run, flow and return temperature measured at the farthest user.</li>
+    <li><strong>Chilled water and brine:</strong> chiller commissioned by its vendor, brine concentration checked against the lowest operating temperature, flows balanced between users.</li>
+  </ol>
+  <p>Measure the actual supply pressure and temperature of each utility at the reactor block, not at the utility building. These are the numbers you will use in the water trials. The design loads are discussed in <a href="{{ '/articles/utility-load-estimation/' | relative_url }}">utility load estimation</a>.</p>
+
+  <h2 id="trials">Water trials and solvent trials <span class="lvl l3">Going deeper</span></h2>
+  <h3>Water trials</h3>
+  <p>A water trial runs the equipment as if it were a batch, using water. It is the cheapest way to find problems, because a mistake costs only water and time. For each reactor and its auxiliaries, record:</p>
+  <ul>
+    <li><strong>Level calibration:</strong> add water in known steps (by flow meter or by weighing) and record the level transmitter reading and the sight glass at each step. Make your own volume&ndash;level table and compare it with the vendor's.</li>
+    <li><strong>Heating and cooling rates</strong> with steam, hot water, cooling water and brine, at the actual utility conditions.</li>
+    <li><strong>Agitation:</strong> current at each speed, vortex, splashing, minimum stirrable volume.</li>
+    <li><strong>Transfer times</strong> reactor to reactor, reactor to filter, through each pump and each line, and the hold-up left behind.</li>
+    <li><strong>Vacuum and pressure:</strong> pump-down time, lowest pressure reached, nitrogen pressurisation and venting.</li>
+    <li><strong>Sequences:</strong> run each automatic sequence with water and check every step and transition.</li>
+  </ul>
+
+  <h3>Worked example: heat-up rate check</h3>
+  <p>A 6 KL SS reactor is charged with 5,000 kg of water at 30 &deg;C and heated with steam at 3 barg in the jacket. The water reaches 80 &deg;C in 75 minutes. Is the jacket performing?</p>
+  <p><strong>Duty actually achieved:</strong></p>
+  <div class="formula-box">Q = m &times; c<sub>p</sub> &times; &Delta;T / t = 5,000 &times; 1.0 &times; (80 &minus; 30) / 1.25 h = 200,000 kcal/h</div>
+  <p><strong>Duty expected from the design:</strong> steam at 3 barg (4 bara) condenses at about 143.6 &deg;C. For batch heating with a condensing utility, the right mean temperature difference is the log mean of the start and end differences:</p>
+  <div class="formula-box">&Delta;T<sub>lm</sub> = (80 &minus; 30) / ln[(143.6 &minus; 30) / (143.6 &minus; 80)] = 50 / ln(113.6 / 63.6) = 86.2 &deg;C
+    <small>Design values: U = 400 kcal/h&middot;m&sup2;&middot;&deg;C for this SS jacket with water inside, wetted jacket area A = 9.5 m&sup2;.</small></div>
+  <div class="formula-box">Q<sub>expected</sub> = U &times; A &times; &Delta;T<sub>lm</sub> = 400 &times; 9.5 &times; 86.2 = 327,500 kcal/h, so the heat-up should take 5,000 &times; 50 / 327,500 = 0.76 h, about 46 minutes</div>
+  <p>The reactor achieved only 61% of the expected duty. The U it actually achieved is 200,000 / (9.5 &times; 86.2) = 244 kcal/h&middot;m&sup2;&middot;&deg;C. Before blaming the design, check the usual suspects: steam pressure at the jacket inlet (not at the header) during the heat-up, a steam trap that is undersized or stuck, condensate backing up because the return line is pressurised, air not vented from the jacket, a partly closed isolation valve, and agitator speed. Also include the heat taken by the vessel metal; it adds a few percent to the duty for a short heat-up. Steam consumption here is about 200,000 / 510 &asymp; 390 kg/h, which you can cross-check against a steam flow meter if one is fitted. Do the same check for cooling with cooling water and brine. The <a href="{{ '/calculators/jacketed-vessel-heat-transfer/' | relative_url }}">jacketed vessel heat transfer calculator</a>, <a href="{{ '/calculators/lmtd-calculator/' | relative_url }}">LMTD calculator</a> and <a href="{{ '/calculators/steam-tables/' | relative_url }}">steam tables</a> help here, and the jacket side is explained in <a href="{{ '/articles/jacket-and-limpet-coil-design/' | relative_url }}">jacket and limpet coil design</a>.</p>
+
+  <h3>Solvent trials</h3>
+  <p>After the water trials, drain and dry the system thoroughly; water left in a reactor ruins a moisture-sensitive first batch. Then run a solvent trial with the main process solvent: charge, heat to reflux, distil under vacuum and atmospheric, transfer, and recover. This proves things water cannot: condenser capacity on the real vapour, vent losses, earthing and bonding for static, nitrogen inerting and oxygen levels, gasket and seal compatibility, and the solvent recovery route. Before the solvent trial the plant is handling a flammable liquid, so the PSSR for that system must be complete. The trial solvent is often recovered and reused for the first batch.</p>
+
+  <h2 id="ready">First batch readiness and PSSR <span class="lvl l3">Going deeper</span></h2>
+  <p>Before the first charge of hazardous material, run a <strong>pre-startup safety review (PSSR)</strong>. The concept comes from process safety management rules (the US OSHA PSM standard requires it for new and modified facilities) and is described in detail in the CCPS guidelines on pre-startup safety reviews. A small team, including someone not from the project, confirms in the field and on paper that:</p>
+  <ul>
+    <li>Construction and equipment match the design; all A punch points are closed.</li>
+    <li>The HAZOP or other hazard study is done and its actions are closed or have an approved plan. See <a href="{{ '/articles/hazop-made-practical/' | relative_url }}">HAZOP made practical</a>.</li>
+    <li>Operating, cleaning, maintenance and emergency procedures are approved and on the shop floor.</li>
+    <li>Operators and shift engineers are trained on those SOPs, and training is recorded.</li>
+    <li>Relief valves are set, sealed and certified; rupture discs installed the right way round.</li>
+    <li>Interlocks tested and bypasses removed; fire protection, gas detectors, eyewash and showers working.</li>
+    <li>Changes made during construction have gone through <a href="{{ '/articles/management-of-change/' | relative_url }}">management of change</a>, and the P&amp;IDs are marked up to as-built.</li>
+    <li>Statutory permissions in place for the activity: consent to operate, licences, factory approvals as applicable.</li>
+  </ul>
+  <p>For the first batch itself, have the batch record approved, raw materials tested and released, sampling points and tools ready, and the process engineer and R&amp;D or technology transfer person on the shop floor for the full batch. Plan the first batch at a smaller size if the process allows it.</p>
+
+  <h2 id="gmp">Link to IQ, OQ and PQ in GMP plants <span class="lvl l3">Going deeper</span></h2>
+  <p>In a GMP plant, commissioning and qualification overlap. Qualification is the documented proof that the equipment and systems are fit for their intended use:</p>
+  <ul>
+    <li><strong>IQ (installation qualification):</strong> the equipment is installed as per the approved design and URS. Much of it can reuse commissioning records: line walk, material certificates, calibration, as-built drawings.</li>
+    <li><strong>OQ (operational qualification):</strong> the equipment works across its operating ranges. Water trials, alarm and interlock tests and sequence tests feed into it.</li>
+    <li><strong>PQ (performance qualification):</strong> the equipment performs consistently in actual use, usually with product or a representative material.</li>
+  </ul>
+  <p>The ISPE Baseline Guide on commissioning and qualification encourages a risk-based approach: do good engineering commissioning once, under QA-approved procedures where it touches critical aspects, and reference those records in qualification rather than repeating tests. Agree with QA before commissioning starts which tests will be used for qualification, so the records are made to GMP documentation standards from day one. More in <a href="{{ '/articles/equipment-qualification-dq-iq-oq-pq/' | relative_url }}">equipment qualification: DQ, IQ, OQ and PQ</a> and <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}">project execution from URS to handover</a>.</p>
+
+  <div class="art-note"><b>On the plant</b><p>Keep a single commissioning file per system: the marked-up P&amp;ID, test packs, flushing records, loop sheets, solo run sheets, water trial data and the PSSR. Six months later, when someone asks why the reactor heats slowly, the water trial page answers it in a minute.</p></div>
+
+  <section id="checklist">
+    <h2>Printable checklist</h2>
+    <p class="pcl-print-head"><b>Pre-commissioning and commissioning checklist</b> &middot; System / subsystem: ____________ &middot; Area: ____________ &middot; Date: ____________</p>
+    <div class="pcl-tools">
+      <button type="button" class="pcl-btn" id="pcl-print">Print checklist</button>
+      <small>Prints only this table. Use &ldquo;Save as PDF&rdquo; in the print dialog to keep a copy.</small>
+    </div>
+    <div class="art-table-wrap" tabindex="0" role="region" aria-label="Commissioning checklist table"><table class="art-table pcl-table">
+      <thead><tr><th scope="col">No.</th><th scope="col">Check</th><th scope="col">Record / acceptance</th><th scope="col">Done</th><th scope="col">Sign / date</th></tr></thead>
+      <tbody>
+        <tr class="pcl-stage"><td colspan="5">Mechanical completion</td></tr>
+        <tr><td>1</td><td>System and subsystem boundaries marked on P&amp;IDs</td><td>Boundary P&amp;ID set approved</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>2</td><td>Line walk against latest P&amp;ID done</td><td>Highlighted P&amp;ID, deviations on punch list</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>3</td><td>Joint walk-down, punch list categorised A / B / C</td><td>Punch register with owners and dates</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>4</td><td>All A points for this stage closed and verified</td><td>Closed by the person who raised them</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr class="pcl-stage"><td colspan="5">Pre-commissioning</td></tr>
+        <tr><td>5</td><td>Control valves, meters, traps, strainers removed or bypassed for flushing</td><td>Removal list, temporary spools tagged</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>6</td><td>Water flushing of liquid lines</td><td>Clear outlet / clean mesh; flush record</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>7</td><td>Air blowing of gas, vacuum and vapour lines</td><td>Clean target cloth or board</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>8</td><td>Steam blowing of headers</td><td>Target plates within spec limit</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>9</td><td>Hydrotest / pneumatic test of piping per test pack</td><td>Test pressure, hold time, witnessed certificate</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>10</td><td>Vessel shop test certificates received</td><td>Certificates filed with vessel dossier</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>11</td><td>Reinstatement: test blinds out, final gaskets and instruments in</td><td>Reinstatement checklist signed</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>12</td><td>Service leak test with nitrogen / air</td><td>Soap test or pressure decay record</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>13</td><td>Vacuum hold test</td><td>Leak rate in mbar&middot;L/s and kg/h air; baseline</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>14</td><td>Pickling / passivation of SS where specified</td><td>Procedure, rinse pH and conductivity</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>15</td><td>Instrument calibration certificates and ranges checked</td><td>Range matches data sheet and DCS / PLC</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>16</td><td>Loop checks, inputs and outputs</td><td>Signed loop sheets, fail positions seen</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>17</td><td>Interlocks and trips tested line by line against cause and effect</td><td>Each cause and every effect recorded</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>18</td><td>Motor insulation resistance, solo run, direction</td><td>IR value, current, vibration, bearing temp</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>19</td><td>Earthing and bonding continuity on solvent equipment and lines</td><td>Continuity / resistance record</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr class="pcl-stage"><td colspan="5">Commissioning</td></tr>
+        <tr><td>20</td><td>Utilities live and stable at the block: power, water, air, N<sub>2</sub>, steam, CW, brine</td><td>Pressure and temperature at point of use</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>21</td><td>Nitrogen purity at point of use</td><td>O<sub>2</sub> reading at user</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>22</td><td>Pump run-in on water, seal system commissioned</td><td>Head vs curve, current, seal leakage</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>23</td><td>Agitator run-in at each speed</td><td>Current, vibration, seal and gearbox</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>24</td><td>Level calibration with water</td><td>Volume&ndash;level table</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>25</td><td>Heating and cooling rate trials</td><td>Actual vs expected U&middot;A&middot;&Delta;T<sub>lm</sub></td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>26</td><td>Transfer times and hold-up</td><td>Minutes per transfer, residue left</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>27</td><td>Automatic sequences run with water</td><td>Each step and transition checked</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>28</td><td>System drained and dried after water trial</td><td>Moisture check (KF of rinse or dew point)</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr class="pcl-stage"><td colspan="5">Readiness and start-up</td></tr>
+        <tr><td>29</td><td>PSSR completed before solvent trial</td><td>PSSR report signed</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>30</td><td>Solvent trial: reflux, distillation, transfer, recovery</td><td>Condenser and vent performance, losses</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>31</td><td>Relief valves set, sealed; rupture discs orientation checked</td><td>Set pressure certificates</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>32</td><td>SOPs approved and operators trained</td><td>Training records</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>33</td><td>HAZOP and MOC actions closed, P&amp;IDs marked as-built</td><td>Action tracker, redlined P&amp;IDs</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>34</td><td>Commissioning records agreed with QA for IQ / OQ use (GMP)</td><td>Cross-reference list</td><td class="pcl-box">&#9744;</td><td></td></tr>
+        <tr><td>35</td><td>First batch record approved, materials released</td><td>Batch record number</td><td class="pcl-box">&#9744;</td><td></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <h2>Mistakes I see most often</h2>
+  <ul>
+    <li>Flushing through control valves, plate exchangers or glass-lined vessels.</li>
+    <li>Calling a hydrotest a leak test, then finding leaks at the instrument flanges fitted afterwards.</li>
+    <li>Running a mechanical seal dry for a &ldquo;quick&rdquo; direction check.</li>
+    <li>Vacuum hold test on a wet system, then chasing a leak that is really evaporation.</li>
+    <li>Testing interlocks by forcing logic in the PLC instead of from the field device.</li>
+    <li>No heating and cooling data from water trials, so slow batches are blamed on the process.</li>
+    <li>Water left in the reactor after trials, ruining the first moisture-sensitive batch.</li>
+    <li>Moving A punch points to B to meet the start-up date.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What is the difference between pre-commissioning and commissioning?</h3>
+  <p>Pre-commissioning is the work done without process fluids: checking construction against drawings, flushing, pressure testing, loop checks and motor solo runs. Commissioning starts when utilities and then water or solvent are put into the system to prove it works as designed, and ends when the plant is ready for its first production batch.</p>
+  <h3>What are A, B and C punch points?</h3>
+  <p>A punch points stop the next stage: they must be closed before testing or start-up because they affect safety, integrity or operation. B points can be closed after start-up but before final handover. C points are minor or cosmetic, such as paint touch-up or a missing tag plate. Each project defines its own categories in the commissioning procedure.</p>
+  <h3>How do you calculate the leak rate from a vacuum hold test?</h3>
+  <p>Leak rate Q = V × ΔP / Δt. For a 5,000 L system that rises 18 mbar in 30 minutes (1,800 s), Q = 5,000 × 18 / 1,800 = 50 mbar·L/s, which is about 0.21 kg/h of air at 25 °C. A steady straight-line rise means a leak; a rise that flattens out means moisture or solvent evaporating.</p>
+  <h3>Is a hydrotest the same as a leak test?</h3>
+  <p>No. A hydrotest is a strength test at above design pressure, for example 1.5 times design pressure for piping under ASME B31.3, corrected for temperature. A leak test checks tightness, usually at or below operating pressure with nitrogen, air or helium, after the system has been reassembled with its final gaskets and instruments.</p>
+  <h3>What is a pre-startup safety review (PSSR)?</h3>
+  <p>A PSSR is a formal check, done by a small team before hazardous chemicals are first introduced, that the plant is built to design, procedures and emergency arrangements are in place, hazard study actions are closed and operators are trained. It comes from process safety management practice and is signed off before the first solvent or reagent charge.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>ASME B31.3, <i>Process Piping</i>, Chapter VI: Inspection, Examination and Testing (para. 345, leak testing)</li>
+    <li>CCPS (AIChE), <i>Guidelines for Performing Effective Pre-Startup Safety Reviews</i>, Wiley, 2007</li>
+    <li>CCPS (AIChE), <i>Guidelines for Risk Based Process Safety</i>, Wiley, 2007</li>
+    <li>US OSHA, 29 CFR 1910.119, Process Safety Management, para. (i) Pre-startup safety review</li>
+    <li>ISPE, <i>Baseline Guide Volume 5: Commissioning and Qualification</i>, 2nd ed., 2019</li>
+    <li>ASTM A380, Cleaning, Descaling and Passivation of Stainless Steel Parts, Equipment and Systems; ASTM A967, Chemical Passivation Treatments for Stainless Steel Parts</li>
+    <li>Ryans &amp; Roper, <i>Process Vacuum System Design and Operation</i>, McGraw-Hill, 1986</li>
+    <li>Kern, <i>Process Heat Transfer</i>, McGraw-Hill (batch heating with an isothermal medium)</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}">Project execution from URS to handover</a>
+    <a href="{{ '/articles/equipment-qualification-dq-iq-oq-pq/' | relative_url }}">Equipment qualification: DQ, IQ, OQ and PQ</a>
+    <a href="{{ '/articles/vacuum-systems/' | relative_url }}">Vacuum systems in batch plants</a>
+    <a href="{{ '/articles/how-to-read-a-pid/' | relative_url }}">How to read a P&amp;ID</a>
+    <a href="{{ '/articles/batch-logic-sequences-interlocks/' | relative_url }}">Batch logic sequences and interlocks</a>
+    <a href="{{ '/calculators/jacketed-vessel-heat-transfer/' | relative_url }}">Jacketed vessel heat transfer calculator</a>
+    <a href="{{ '/design-tools/urs-builder/' | relative_url }}">URS builder</a>
+  </div>
+</div>
+<script>
+(function () {
+  var b = document.getElementById('pcl-print');
+  if (!b) return;
+  var root = document.documentElement;
+  function done() { root.classList.remove('pcl-printing'); }
+  b.addEventListener('click', function () {
+    root.classList.add('pcl-printing');
+    window.print();
+  });
+  window.addEventListener('afterprint', done);
+  if (window.matchMedia) {
+    var mq = window.matchMedia('print');
+    var h = function (e) { if (!e.matches) done(); };
+    if (mq.addEventListener) mq.addEventListener('change', h); else if (mq.addListener) mq.addListener(h);
+  }
+})();
+</script>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

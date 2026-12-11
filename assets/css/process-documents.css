@@ -1,0 +1,114 @@
+/* Process engineering document templates */
+.pd-app { color: var(--paper); }
+.pd-app *, .pd-app *::before, .pd-app *::after { box-sizing: border-box; }
+.pd-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.pd-tab, .pd-btn { background: var(--bg-deep); color: var(--paper); border: 1px solid #2C4C6C; border-radius: 6px; padding: 8px 12px; font: 500 .9rem var(--f-sans); cursor: pointer; }
+.pd-tab[aria-selected="true"], .pd-btn.primary { background: var(--brass); color: #0B1622; border-color: var(--brass); font-weight: 700; }
+.pd-tab:hover, .pd-btn:hover { border-color: var(--brass); }
+.pd-app button:focus-visible, .pd-app input:focus-visible, .pd-app select:focus-visible, .pd-app textarea:focus-visible, .pd-app summary:focus-visible, .pd-scroll:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.pd-panel { background: var(--panel); border: 1px solid var(--grid-line); border-radius: 10px; padding: 16px; min-width: 0; }
+.pd-panel:focus { outline: none; }
+.pd-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+.pd-saved { color: var(--muted); font-size: .82rem; }
+.pd-small, .pd-note { color: #B9C8D6; font-size: .86rem; margin: 6px 0 10px; max-width: 80ch; }
+.pd-note { border-left: 3px solid var(--brass); padding: 6px 10px; background: var(--bg-deep); border-radius: 0 6px 6px 0; }
+.pd-warn { color: #F0A58F; font-size: .88rem; margin: 6px 0; }
+.pd-sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pd-hdr, .pd-sec { border: 1px solid var(--grid-line); border-radius: 8px; padding: 10px 12px 12px; margin: 0 0 14px; min-width: 0; }
+.pd-hdr legend, .pd-sec legend { color: var(--brass); font-weight: 600; font-size: .9rem; padding: 0 6px; }
+.pd-hgrid, .pd-dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pd-dgrid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.pd-f { display: flex; flex-direction: column; gap: 4px; font-size: .8rem; color: var(--muted); min-width: 0; }
+.pd-f > span { color: #A9BCCF; }
+.pd-f i { font-style: normal; color: var(--muted); }
+.pd-f.wide { grid-column: span 2; }
+.pd-app input[type="text"], .pd-app input[type="date"], .pd-app select, .pd-app textarea { background: var(--bg-deep); color: var(--paper); border: 1px solid #2C4C6C; border-radius: 5px; padding: 7px 8px; font: 400 .88rem var(--f-sans); width: 100%; min-width: 0; }
+.pd-app input[type="date"] { color-scheme: dark; }
+.pd-notes { margin-top: 14px; }
+.pd-scroll { position: relative; overflow-x: auto; max-width: 100%; border: 1px solid var(--grid-line); border-radius: 8px; background: #0E1B29; }
+.pd-t { border-collapse: collapse; table-layout: fixed; font-size: .82rem; }
+.pd-t th { background: #16283C; color: #C9D6E2; font-weight: 600; padding: 6px 5px; border: 1px solid #22405E; text-align: left; vertical-align: bottom; line-height: 1.25; }
+.pd-t th.pd-grp { text-align: center; color: var(--brass); }
+.pd-t td { border: 1px solid #1C3450; padding: 0; vertical-align: top; }
+.pd-t td input[type="text"], .pd-t td select { border: 0; border-radius: 0; background: transparent; padding: 6px 5px; font-size: .82rem; }
+.pd-t td input:focus { background: #13263B; }
+.pd-t input.num, .pd-t td.num { text-align: right; font-family: var(--f-mono); }
+.pd-t .pd-rn { width: 34px; text-align: center; color: var(--muted); padding: 6px 2px; font-size: .75rem; }
+.pd-t .pd-act { white-space: nowrap; padding: 2px; text-align: center; }
+.pd-ib { background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: 4px; width: 26px; height: 26px; font-size: 1rem; line-height: 1; cursor: pointer; }
+.pd-ib:hover { color: var(--paper); border-color: #2C4C6C; }
+.pd-ib.del:hover { color: #F0A58F; border-color: var(--rust); }
+.pd-t tfoot td, .pd-t tfoot th { background: #13263B; padding: 6px 5px; font-weight: 600; }
+.pd-t tfoot td.num { color: var(--brass); }
+.pd-t-util thead th { font-size: .76rem; }
+.pd-rowbar { margin-top: 10px; }
+.pd-paste { flex: 1 1 100%; }
+.pd-paste summary { cursor: pointer; color: var(--brass); font-size: .9rem; padding: 4px 0; }
+.pd-paste .pd-f { margin-bottom: 8px; }
+.pd-pastebox { font-family: var(--f-mono) !important; font-size: .8rem !important; }
+.pd-chk { display: flex; gap: 8px; align-items: center; font-size: .85rem; color: #B9C8D6; margin-bottom: 8px; }
+.pd-kind { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 12px; }
+.pd-radio { display: flex; gap: 6px; align-items: center; font-size: .92rem; cursor: pointer; }
+.pd-calc { border-left: 4px solid var(--brass); background: var(--bg-deep); border-radius: 0 8px 8px 0; padding: 10px 14px; }
+.pd-calc h3 { margin: 0 0 8px; font-size: 1rem; color: var(--brass); }
+.pd-ct { border-collapse: collapse; font-size: .86rem; width: 100%; }
+.pd-ct th { text-align: left; font-weight: 600; color: #C9D6E2; padding: 4px 10px 4px 0; vertical-align: top; }
+.pd-ct td { padding: 4px 10px 4px 0; vertical-align: top; }
+.pd-ct td:nth-child(2) { font-family: var(--f-mono); color: var(--paper); white-space: nowrap; }
+.pd-ct td:nth-child(3) { color: var(--muted); }
+.pd-tbe-top, .pd-vnames { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.pd-h3 { font-size: 1.02rem; margin: 16px 0 4px; }
+.pd-tbe .pd-vc select { border-bottom: 1px dashed #22405E; font-weight: 600; }
+.pd-vc.st-C select { color: #8FD1A5; }
+.pd-vc.st-D select { color: #F0A58F; }
+.pd-vc.st-Q select { color: var(--brass); }
+.pd-score .pd-u { display: block; font-weight: 400; color: var(--muted); font-size: .72rem; }
+.pd-score input.bad { background: #3A1E1A; }
+.pd-score tfoot td { color: var(--paper); }
+.pd-score tfoot td.num { color: var(--brass); font-size: .92rem; }
+@media (max-width: 600px) {
+  .pd-panel { padding: 10px; }
+  .pd-hgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pd-dgrid { grid-template-columns: minmax(0, 1fr); }
+  .pd-f.wide { grid-column: 1 / -1; }
+  .pd-tab { padding: 7px 9px; font-size: .84rem; }
+}
+
+/* print view: only the document */
+#pd-print { display: none; }
+@media print {
+  html.pd-printing body > *:not(#pd-print) { display: none !important; }
+  html.pd-printing, html.pd-printing body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; }
+  html.pd-printing #pd-print { display: block !important; }
+  .pp { font: 8.5pt/1.3 Arial, Helvetica, sans-serif; color: #000; }
+  .pp table { border-collapse: collapse; width: 100%; }
+  .pp th, .pp td { border: 0.6pt solid #555; padding: 2.5pt 3pt; vertical-align: top; text-align: left; color: #000; background: #fff; }
+  .pp thead { display: table-header-group; }
+  .pp tr { page-break-inside: avoid; break-inside: avoid; }
+  .pp thead th { background: #E6E9EE !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pp .pd-grp { text-align: center; }
+  .pp-hdr { margin-bottom: 6pt; }
+  .pp-hdr td { font-size: 8.5pt; }
+  .pp-hdr td span { display: block; font-size: 6.5pt; color: #444; text-transform: uppercase; letter-spacing: .03em; }
+  .pp-hdr .pp-title { width: 30%; vertical-align: middle; }
+  .pp-hdr .pp-title b { font-size: 13pt; display: block; }
+  .pp-hdr .pp-title em { font-style: normal; font-size: 9pt; }
+  .pp-extra { margin: 0 0 5pt; font-size: 8pt; }
+  .pp-t td.n, .pp-sc td.n { text-align: right; }
+  .pp-sc { table-layout: fixed; }
+  .pp-sc th:first-child, .pp-sc td:first-child { width: 26%; }
+  .pp-tot th, .pp-tot td { font-weight: 700; background: #F2F2F2 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pp-util .pp-t { font-size: 7pt; }
+  .pp-util .pp-t th, .pp-util .pp-t td { padding: 2pt; }
+  .pp-line .pp-t, .pp-equip .pp-t, .pp-tie .pp-t, .pp-eff .pp-t { font-size: 7.5pt; }
+  .pp-ds .pp-sec { background: #E6E9EE !important; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pp-ds .pp-l { width: 27%; color: #333; }
+  .pp-h3 { font-size: 10pt; margin: 8pt 0 4pt; break-after: avoid; page-break-after: avoid; }
+  .pp-sc { break-inside: avoid; page-break-inside: avoid; }
+  .pp-st-D b { color: #9A2A16; }
+  .pp-st-Q b { color: #7A5A00; }
+  .pp-notes { margin-top: 6pt; border: 0.6pt solid #555; padding: 4pt 6pt; page-break-inside: avoid; }
+  .pp-notes p { margin: 2pt 0 0; }
+  .pp-note { font-size: 8pt; margin: 6pt 0 0; }
+  .pp-foot { font-size: 6.5pt; color: #555; margin-top: 6pt; }
+}

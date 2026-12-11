@@ -1,0 +1,207 @@
+---
+layout: default
+title: "Process Engineering Document Templates"
+seo_title: "Process Engineering Document Templates (Free) | PharmaChemE"
+description: "Free equipment list, line list, data sheet, utility summary, effluent list, tie-in list and bid evaluation templates. Autosaves, prints to PDF."
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Process Engineering Document Templates",
+        "url": "https://www.pharmacheme.in/design-tools/process-documents/",
+        "description": "Fill-in templates for the equipment list, line list, process data sheets, utility summary, effluent and emission summary, tie-in list and technical bid evaluation, with worked examples, autosave in the browser and print to PDF.",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between an equipment list and a process data sheet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The equipment list has one line per item with the headline numbers: tag, service, quantity, capacity, operating and design conditions, MOC and motor rating. The process data sheet covers one item in full, with fluid properties, every operating case, geometry, nozzles and the duty the vendor must guarantee. The list is for the whole project team; the data sheet is what goes to the vendor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the hydrotest pressure of a line decided?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under ASME B31.3 the hydrostatic test pressure is at least 1.5 times the design pressure, raised by the ratio of allowable stress at test temperature to allowable stress at design temperature when the line runs hot. A pneumatic test is at 1.1 times the design pressure. The basis is always design pressure, never operating pressure. A line designed for 10 barg is hydrotested at 15 barg or more."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should standby equipment be counted in the utility peak?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Normally no, because a standby pump or vacuum pump does not run at the same time as the working one. Write the working and standby count against each consumer so the reader can see what was included. Count the standby only where the operating philosophy runs both together, for example during changeover or when two pumps run in parallel at peak demand."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are price bids opened only after the technical bid evaluation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "So that the technical judgement is not influenced by price. Every vendor is first checked against the same specification and deviations are closed or accepted in writing. Only the technically qualified vendors then have their price bids opened and compared on a like-for-like scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the data I type here uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each document is saved only in this browser's local storage on your device. Clearing the browser data removes it. Print or save each document as PDF to keep a copy."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: Design Tools
+    url: /design-tools/
+  - label: "Process Document Templates"
+    url: /design-tools/process-documents/
+last_modified_at: 2026-12-12
+---
+<link rel="stylesheet" href="{{ '/assets/css/simple-tools.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/process-documents.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="container st-head">
+  <h1>Process Engineering Document Templates</h1>
+  <p>Seven fill-in templates: equipment list, line list, process data sheet, utility summary, effluent and emission summary, tie-in list and technical bid evaluation. Each one has a worked example, saves itself in your browser and prints to A4 PDF with a proper title block.</p>
+</div>
+<div class="container">
+  <div id="pd-app" class="pd-app"><noscript>This tool needs JavaScript.</noscript></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+  <nav class="art-toc" aria-label="On this page"><b>On this page</b><ol>
+    <li><a href="#what">What each document is for</a></li>
+    <li><a href="#links">How the documents link</a></li>
+    <li><a href="#mistakes">Mistakes that come back at site</a></li>
+    <li><a href="#use">Using the templates</a></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="what">What each document is for</h2>
+  <p>The worked examples in the tool all belong to one small block: a reactor R-101 making an API intermediate in toluene, a cooler E-102, a transfer pump P-103A/B, a receiver V-104 and a packed column C-105 that recovers the toluene. The tags are invented. Load any example and the numbers below will match.</p>
+
+  <h3>Equipment list</h3>
+  <p>One line per item: tag, service, type, working and standby count, capacity, operating and design pressure and temperature, MOC, main dimensions and motor rating. Process engineering owns it. Projects use it for the cost estimate and the order schedule, mechanical for vessel design, electrical for the motor list and load calculation, and civil for foundations. It is usually the first document that every department reads.</p>
+
+  <h3>Line list</h3>
+  <p>One line per pipe: line number, size, from and to, fluid, phase, operating and design conditions, test pressure and medium, piping class, insulation and tracing, and the P&amp;ID sheet. Piping uses it for stress analysis, isometrics and the test packs. QA and the contractor use it to plan hydrotests. It is built from the P&amp;ID, so it can only be finished once the P&amp;ID is stable.</p>
+
+  <h3>Process data sheet</h3>
+  <p>The full process requirement for one item, written for the vendor. For a vessel: fluid, conditions, volume, levels, heating and cooling, relief and nozzles. For a pump: the liquid properties at pumping temperature, rated and minimum flow, suction and discharge pressure and NPSH available. For a shell and tube exchanger: both sides' flows, temperatures, fouling and allowable pressure drop, and the duty. The vendor answers with a mechanical data sheet and drawings. The tool checks the basic arithmetic as you type: vessel volume from diameter and height, pump head and power, heat balance, LMTD, the F factor and area.</p>
+
+  <h3>Utility summary</h3>
+  <p>Each consumer with its steam, cooling water, chilled water, brine, power, nitrogen and instrument air, at normal and peak load. Utilities engineering sizes boilers, cooling towers, chillers, compressors and headers from it, and electrical takes the power column into the load list. The column totals and the design load (summed peak times a diversity factor) are worked out for you. For how to build the numbers, see <a href="{{ '/articles/utility-load-estimation/' | relative_url }}">utility load estimation for a new block</a>.</p>
+
+  <h3>Effluent and emission summary</h3>
+  <p>Every liquid effluent, gas emission and solid or residue stream, with source, flow, composition, COD and TDS or concentration in mg/Nm³, frequency and destination. It feeds the ETP and MEE design, the scrubber design and the consent application to the State Pollution Control Board. A stream with high TDS, like the 60,000 mg/L work-up layer in the example, needs a stripper and MEE, not the biological ETP. See <a href="{{ '/articles/etp-basics/' | relative_url }}">ETP basics</a> and <a href="{{ '/articles/scrubber-design/' | relative_url }}">scrubber design</a>.</p>
+
+  <h3>Tie-in list</h3>
+  <p>Every point where new piping joins the existing plant: location, P&amp;ID, existing line or equipment, new line, size, rating, type (hot tap, cold cut, flanged or valve-to-valve), whether a shutdown is needed, and status. Maintenance and production plan the shutdown from it. It is also a <a href="{{ '/articles/management-of-change/' | relative_url }}">management of change</a> document, because each tie-in touches a live system.</p>
+
+  <h3>Technical bid evaluation (TBE)</h3>
+  <p>A requirement-by-requirement comparison of vendor offers against your data sheet or <a href="{{ '/design-tools/urs-builder/' | relative_url }}">URS</a>, marked complies, deviation or clarification with a note, followed by a weighted score. Process and mechanical engineers prepare it, purchase uses it, and the approver signs it before any price is seen. The commercial price bid is opened separately, and only for the vendors who qualify technically.</p>
+
+  <h2 id="links">How the documents link</h2>
+  <p>The order matters, because each document takes its numbers from the one before it.</p>
+  <ol>
+    <li>The <a href="{{ '/articles/material-and-energy-balance/' | relative_url }}">mass and energy balance</a> and the PFD fix the streams and duties.</li>
+    <li>The equipment list takes every item on the PFD and gives it a tag, capacity and conditions.</li>
+    <li>A data sheet is written for each item on the equipment list and sent to vendors.</li>
+    <li>The P&amp;ID adds every line, valve and instrument. See <a href="{{ '/articles/how-to-read-a-pid/' | relative_url }}">how to read a P&amp;ID</a>.</li>
+    <li>The line list is taken off the P&amp;ID, line by line.</li>
+  </ol>
+  <p>Alongside this chain, the utility summary and the effluent summary come from the same balance and the equipment list. The tie-in list comes from the P&amp;ID plus a site survey. The TBE comes last, when offers arrive against the data sheets. If a number changes in an early document, every later one must be revised, with a new revision letter in the title block. The bigger picture is in <a href="{{ '/articles/process-engineering-deliverables/' | relative_url }}">what process engineering delivers</a> and <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}">project execution from URS to handover</a>.</p>
+
+  <h2 id="mistakes">Mistakes that come back at site</h2>
+  <h3>Design pressure copied into the operating column</h3>
+  <p>V-104 runs at 0.05 barg under a nitrogen blanket and is designed for 3.5 barg and full vacuum. If 3.5 barg is written as operating, the relief, utility and instrument people all work from the wrong number. Keep the two apart. Coulson and Richardson Vol. 6 notes that the design pressure is normally set 5 to 10% above the normal working pressure, so that the relief device does not lift during small upsets. In batch plants it is often set higher still, to cover a blocked vent or nitrogen regulator failure, and it must match the relief set pressure on the data sheet.</p>
+
+  <h3>Test pressure on the wrong basis</h3>
+  <p>The test pressure comes from the design pressure, not the operating pressure. For process piping, ASME B31.3 asks for a hydrotest at not less than 1.5 times design pressure, raised by the stress ratio for lines with a hot design temperature, and a pneumatic test at 1.1 times design pressure. In the example, the solvent line 50-SL-1005 operates at 3.5 barg, is designed for 10 barg and is hydrotested at 15 barg. The nitrogen line designed for 10 barg is tested pneumatically at 11 barg. Pressure vessels follow their own code; under ASME Section VIII Division 1 the standard hydrotest is 1.3 times the MAWP times the stress ratio. Write the medium as well as the pressure.</p>
+
+  <h3>Standby counts and peaks in the utility summary</h3>
+  <p>P-103A/B is one working and one standby pump. Its 3.7 kW is counted once, and the "W+S" column says so. If the count is missing, someone will either double it or wonder whether it was left out. The opposite mistake is adding every peak as if they all happen together. In the example the LP steam peaks add to 1,150 kg/h against a normal total of 800 kg/h, because R-101 heats up while the reboiler is not at full duty. With a diversity factor of 0.8 the design load is 920 kg/h. Check any factor against the batch occupancy chart, not by habit.</p>
+
+  <h3>Emissions and effluents without units</h3>
+  <p>"Toluene 100" on an emission list means nothing. Write mg/Nm³, say whether it is dry, and say which normal conditions are used (0 °C and 1.01325 bar in the example). For incinerator and boiler stacks the limit is usually quoted at a reference oxygen level, so state that too. For liquids, write m³/batch or m³/day and the number of batches per day, otherwise the ETP is sized on a guess.</p>
+
+  <h3>Data sheets that do not balance</h3>
+  <p>On E-102, the reaction mass side gives 5,000 kg/h &times; 0.45 kcal/kg&middot;°C &times; (80 &minus; 40) °C = 90,000 kcal/h, and the cooling water side gives 18,000 kg/h &times; 1.0 &times; (37 &minus; 32) = 90,000 kcal/h. If the two sides do not agree within 2 to 3%, a flow, Cp or temperature is wrong and the vendor will size on whichever side suits the offer. With terminal differences of 43 °C and 8 °C the counter-current LMTD is 20.8 °C. With one shell pass and two tube passes, R = 8 and P = 0.104, so F = 0.90. At a fouled U of 350 kcal/h&middot;m²&middot;°C the area needed is 90,000 / (350 &times; 0.90 &times; 20.8) = 13.7 m². Ninety tubes of 19.05 mm OD and 3 m length give 16.2 m², about 18% excess. Check numbers like these with the <a href="{{ '/calculators/lmtd-calculator/' | relative_url }}">LMTD calculator</a>.</p>
+  <p>For P-103A/B, toluene at 860 kg/m³ with 0.2 barg suction and 3.5 barg discharge needs 3.3 bar, which is 3.3 &times; 10⁵ / (860 &times; 9.81) = 39.1 m of head. Hydraulic power is 12 m³/h &times; 3.3 bar / 36 = 1.1 kW. At 45% efficiency the shaft needs 2.44 kW, so a 3.7 kW motor leaves room for the end of the curve. See the <a href="{{ '/calculators/pump-head-calculator/' | relative_url }}">pump head calculator</a>.</p>
+
+  <h3>Tie-ins and bid evaluations done in a hurry</h3>
+  <p>A hot tap is planned without a wall thickness survey, or a "flanged" tie-in turns out to need a header shutdown because the blind is on the wrong side of the only isolation valve. Walk every tie-in before the list is approved. In a TBE, the common faults are scores with no notes to back them, weights changed after the scores are known, and deviations marked "accepted" without anyone signing for them. Fix the weights before the bids are opened.</p>
+
+  <div class="art-note"><b>On the plant</b><p>Use the same document number pattern and the same revision letter in all seven documents for one package. When the equipment list moves to Rev B, check which data sheets and line list entries moved with it.</p></div>
+
+  <h2 id="use">Using the templates</h2>
+  <p>Pick a document from the tabs. Press <em>Load filled example</em> to see a completed version, or start typing in the blank rows. Use <em>Add row</em> or the + and &times; buttons on each row. To bring in rows from a spreadsheet, copy the cells and paste them into any cell of the table: the block spreads to the right and downwards, and rows are added as needed. The <em>Paste rows from a spreadsheet</em> box does the same for a whole block at once. Every document saves itself in this browser as you type. <em>Print / Save as PDF</em> prints only the document, with the title block on top, on A4 landscape for the lists and A4 portrait for the data sheet. Choose "Save as PDF" as the printer to get a file.</p>
+  <p>For line sizes, use the <a href="{{ '/design-tools/line-sizing/' | relative_url }}">line sizing tool</a>. For relief cases on the data sheet, use the <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">relief valve sizing calculator</a>, and for steam temperatures the <a href="{{ '/calculators/steam-tables/' | relative_url }}">steam tables</a>.</p>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What is the difference between an equipment list and a process data sheet?</h3>
+  <p>The equipment list has one line per item with the headline numbers: tag, service, quantity, capacity, operating and design conditions, MOC and motor rating. The process data sheet covers one item in full, with fluid properties, every operating case, geometry, nozzles and the duty the vendor must guarantee. The list is for the whole project team; the data sheet is what goes to the vendor.</p>
+  <h3>How is the hydrotest pressure of a line decided?</h3>
+  <p>Under ASME B31.3 the hydrostatic test pressure is at least 1.5 times the design pressure, raised by the ratio of allowable stress at test temperature to allowable stress at design temperature when the line runs hot. A pneumatic test is at 1.1 times the design pressure. The basis is always design pressure, never operating pressure. A line designed for 10 barg is hydrotested at 15 barg or more.</p>
+  <h3>Should standby equipment be counted in the utility peak?</h3>
+  <p>Normally no, because a standby pump or vacuum pump does not run at the same time as the working one. Write the working and standby count against each consumer so the reader can see what was included. Count the standby only where the operating philosophy runs both together, for example during changeover or when two pumps run in parallel at peak demand.</p>
+  <h3>Why are price bids opened only after the technical bid evaluation?</h3>
+  <p>So that the technical judgement is not influenced by price. Every vendor is first checked against the same specification and deviations are closed or accepted in writing. Only the technically qualified vendors then have their price bids opened and compared on a like-for-like scope.</p>
+  <h3>Is the data I type here uploaded anywhere?</h3>
+  <p>No. Each document is saved only in this browser's local storage on your device. Clearing the browser data removes it. Print or save each document as PDF to keep a copy.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>ASME B31.3, Process Piping: leak testing requirements (hydrostatic and pneumatic test pressures).</li>
+    <li>ASME Boiler and Pressure Vessel Code, Section VIII Division 1: standard hydrostatic test.</li>
+    <li>Standards of the Tubular Exchanger Manufacturers Association (TEMA): exchanger types, classes and fouling resistances.</li>
+    <li>R. K. Sinnott, Coulson and Richardson's Chemical Engineering Vol. 6, Chemical Engineering Design: design pressure, data sheets and the F factor.</li>
+    <li>G. Towler and R. Sinnott, Chemical Engineering Design: equipment lists, line lists and utility estimates.</li>
+    <li>D. Q. Kern, Process Heat Transfer: LMTD correction factor for 1-2 exchangers.</li>
+    <li>Perry's Chemical Engineers' Handbook: pump power and heat exchanger design.</li>
+  </ul>
+  <p style="color:var(--muted);font-size:.92rem;">The templates and examples are a general starting point. The example plant and tags are invented. Check each entry against your design basis, the codes that apply to your project and your site procedures before issue.</p>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/process-engineering-deliverables/' | relative_url }}">What process engineering delivers</a>
+    <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}">Project execution: URS to handover</a>
+    <a href="{{ '/design-tools/urs-builder/' | relative_url }}">URS builder for process equipment</a>
+    <a href="{{ '/articles/utility-load-estimation/' | relative_url }}">Utility load estimation for a new block</a>
+    <a href="{{ '/articles/how-to-read-a-pid/' | relative_url }}">How to read a P&amp;ID</a>
+    <a href="{{ '/design-tools/line-sizing/' | relative_url }}">Line sizing tool</a>
+    <a href="{{ '/calculators/vessel-volume-calculator/' | relative_url }}">Vessel volume calculator</a>
+    <a href="{{ '/articles/rules-of-thumb-myths-and-facts/' | relative_url }}">Rules of thumb: myths and facts</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/process-documents.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

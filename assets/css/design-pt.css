@@ -1,0 +1,65 @@
+/* Design pressure and temperature calculator: DP-DT diagram and print layout (with utilities.css and pce-kit.css) */
+.dpt-box { fill: rgba(201, 162, 39, .12); stroke: var(--brass); stroke-width: 2; }
+.dpt-boxlab { fill: var(--brass); font: 600 11px var(--f-sans); }
+.dpt-atm { stroke: var(--muted); stroke-width: 1; stroke-opacity: .7; }
+.dpt-vac { stroke: #5B9BFF; stroke-width: 2; stroke-dasharray: 6 4; }
+.dpt-bot { stroke: var(--brass); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.dpt-vlab { fill: #8FB8FF; font: 11px var(--f-sans); }
+.dpt-pt { fill: var(--paper); stroke: var(--bg-deep); stroke-width: 2; }
+.dpt-pt.mx { fill: #E8B04A; }
+.dpt-pt.mn { fill: #6FCB9F; }
+.dpt-pt.up { fill: #B48CFF; }
+.dpt-pt.out { fill: #E07A6A; stroke: #fff; }
+.dpt-plab { fill: var(--paper); font: 11px var(--f-sans); paint-order: stroke; stroke: var(--bg-deep); stroke-width: 3px; stroke-linejoin: round; }
+.dpt-plab.out { fill: #FFB4A6; }
+.dpt-key { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 6px 0 0; font-size: .78rem; color: var(--muted); }
+.dpt-key span { display: inline-block; width: 14px; height: 10px; margin-right: -8px; vertical-align: middle; }
+.dpt-key .k-box { background: rgba(201, 162, 39, .25); border: 2px solid var(--brass); }
+.dpt-key .k-vac { height: 0; border-top: 2px dashed #5B9BFF; }
+.dpt-key .k-pt { width: 10px; border-radius: 50%; background: var(--paper); }
+.dpt-key .k-out { width: 10px; border-radius: 50%; background: #E07A6A; }
+#dpt .pk-extra .ut-table td { white-space: normal; }
+#dpt .pk-extra .ut-table td:last-child { white-space: nowrap; }
+.dpt-printbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0 0; }
+.dpt-printbar button { font: 600 .85rem var(--f-sans); color: var(--paper); background: none; border: 1px solid var(--brass); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+.dpt-printbar button:hover, .dpt-printbar button:focus-visible { background: rgba(201, 162, 39, .14); outline: 2px solid var(--brass); outline-offset: 1px; }
+.dpt-printbar span { color: var(--muted); font-size: .8rem; }
+.dpt-print-head { display: none; }
+
+@media (max-width: 760px) {
+  #dpt .ut-body { grid-template-columns: minmax(0, 1fr); }
+  #dpt .ut-out { border-left: 0; border-top: 1px solid var(--grid-line); }
+}
+
+@media print {
+  html, body, main { background: #fff !important; color: #000 !important; }
+  .ut-jump { display: none !important; }
+  .site-nav, .site-footer, .breadcrumbs, .crumb-bar, .share-row, .author-box, .page-updated, .xl-offer, .gd-wrap, .skip-link, .eng-disclaimer,
+  .pk-tools, .pk-meta, .dpt-printbar, .ut-head p, .companion, [class*="companion"] { display: none !important; }
+  body.dpt-pc #guide { display: none !important; }
+  .dpt-print-head { display: block; font-size: 10pt; color: #333; margin: 0 0 6px; }
+  .ut-card { background: #fff !important; border: 1px solid #999 !important; border-top: 3px solid #8a6d00 !important; break-inside: auto; }
+  .ut-hd h3, .ut-res dd, .ut-note.lead, .pk-th { color: #000 !important; }
+  .ut-out { background: #fff !important; border-color: #999 !important; }
+  #dpt .ut-body { grid-template-columns: 1fr 1fr; }
+  .ut-in input, .ut-in select { color: #000 !important; background: #fff !important; border: 1px solid #999 !important; }
+  .ut-f, .ut-res dt, .pk-help, .ut-note { color: #222 !important; }
+  .ut-note.lead { background: #f6efd6 !important; }
+  .ut-table th, .ut-table td { color: #000 !important; border-color: #bbb !important; }
+  .pk-svg { break-inside: avoid; }
+  .pk-ax, .dpt-vlab { fill: #333 !important; }
+  .pk-frame { stroke: #888 !important; }
+  .pk-grid { stroke: #ccc !important; stroke-opacity: 1 !important; }
+  .dpt-box { fill: rgba(201, 162, 39, .15) !important; stroke: #8a6d00 !important; }
+  .dpt-boxlab { fill: #6b5400 !important; }
+  .dpt-plab { fill: #000 !important; stroke: #fff !important; }
+  .dpt-pt { stroke: #000 !important; }
+  .dpt-pt:not(.mx):not(.mn):not(.up):not(.out) { fill: #555 !important; }
+  .pk-refs[open], .pk-refs { color: #222 !important; }
+  a { color: #000 !important; }
+}
+@media (max-width: 600px) {
+  #dpt .pk-extra .ut-table td:last-child, #dpt .pk-extra .ut-table th { white-space: normal; }
+  #dpt .pk-extra .ut-table th, #dpt .pk-extra .ut-table td { padding: 6px 5px; font-size: .8rem; }
+  .dpt-plab, .dpt-vlab, .dpt-boxlab, #dpt .pk-ax { font-size: 15px; }
+}

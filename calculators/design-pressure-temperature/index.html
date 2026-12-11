@@ -1,0 +1,295 @@
+---
+layout: default
+title: "Design Pressure and Design Temperature Calculator for Vessels and Lines"
+seo_title: "Design Pressure & Temperature Calculator | PharmaChemE"
+description: "Set design pressure and temperature for a vessel or line: margin rules, pump shut-off, static head, full vacuum, MDMT, PSV set pressure and hydrotest."
+keywords: "design pressure calculation, design temperature, design pressure margin, pump shut-off design pressure, full vacuum design, MDMT, DP DT diagram, hydrotest pressure UG-99, B31.3 hydrotest"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Design Pressure and Design Temperature Calculator",
+        "url": "https://www.pharmacheme.in/calculators/design-pressure-temperature/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "description": "Set design pressure and temperature for a vessel or line: margin rules, pump shut-off, static head, full vacuum, MDMT, PSV set pressure and hydrotest.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "Article",
+        "headline": "Design Pressure and Design Temperature for Vessels and Lines",
+        "description": "Set design pressure and temperature for a vessel or line: margin rules, pump shut-off, static head, full vacuum, MDMT, PSV set pressure and hydrotest.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much margin should design pressure have over operating pressure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no code value; it is company or project practice. Common rules are the greater of 10 % or 1.7 bar (25 psi) above the maximum operating pressure, or 10 % with a 1 bar minimum. Towler and Sinnott suggest 5 to 10 % above the normal working pressure. The absolute minimum matters at low pressure, where 10 % is too small to keep a relief valve shut."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should design pressure cover pump shut-off pressure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually yes. Shut-off pressure is the maximum suction pressure plus the differential pressure at zero flow from the pump curve. If the equipment downstream is rated for it, a blocked outlet is not a relief case. If not, the relief valve must be sized for the pump flow at relieving pressure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are so many vessels designed for full vacuum?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because vacuum turns up in ordinary operation: steam-out followed by cooling, pumping out with a blocked vent, cooling hot solvent vapour, or a vacuum step in another product. A full vacuum rating costs some extra thickness or stiffening rings at purchase, which is far cheaper than a collapsed vessel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the relief valve set pressure compared with design pressure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The set pressure of a single relief valve is not more than the MAWP, and design pressure is often used as the MAWP. During relief, ASME Section VIII allows the pressure to rise 10 % (or 3 psi) above MAWP for one valve, 16 % (or 4 psi) for multiple valves and 21 % for external fire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the hydrotest pressure for a vessel and for piping?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For an ASME VIII Division 1 vessel, 1.3 times the MAWP times the lowest stress ratio (UG-99(b)). For ASME B31.3 process piping, 1.5 times the design pressure times the ratio of allowable stress at test temperature to that at design temperature, with the ratio capped at 6.5 (para. 345.4.2)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Design Pressure and Design Temperature"
+    url: /calculators/design-pressure-temperature/
+last_modified_at: 2026-12-12
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/design-pt.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Design Pressure and Design Temperature</h1>
+  <p>Enter the operating envelope of a vessel or line and the upset cases it can see. The calculator applies your margin rule, checks pump shut-off, static head, vacuum and steam-out, and gives the design pressure, design temperature, MDMT, relief set pressure and hydrotest pressures with the working shown and a DP-DT diagram.</p>
+  <ul class="ut-jump"><li><a href="#dpt">Calculator</a></li><li><a href="#margin">Margins</a></li><li><a href="#vacuum">Vacuum</a></li><li><a href="#mdmt">MDMT</a></li><li><a href="#example">Worked example</a></li><li><a href="#faq">FAQ</a></li></ul>
+</div>
+
+<div class="container ut-grid">
+  <p class="dpt-print-head">pharmacheme.in &middot; Design pressure and design temperature &middot; margins are company practice; check against your own design standard.</p>
+  <div class="ut-calc pk-calc" id="dpt" data-calc="dpt"></div>
+  <div class="dpt-printbar"><button type="button" id="dpt-print">Print or save as PDF (with diagram)</button><span>Prints the inputs, results, diagram and working only. "Download PDF" in the card gives the tables without the diagram.</span></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+  <p class="article-meta">Process Design &middot; Mechanical Basis &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Design pressure and design temperature are the two numbers the vessel maker and piping designer build everything else on. Process engineering owns them. Set them too low and a pump or a steam-out bends the vessel; set them too high and you pay for thickness, flanges and a bigger relief system for nothing. This page explains how they are chosen in practice and which parts come from codes.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#what">What the two numbers mean</a><span>Basics</span></li>
+    <li><a href="#margin">Choosing the pressure margin</a><span>Basics</span></li>
+    <li><a href="#shutoff">Pump shut-off and blocked outlet</a><span>Working level</span></li>
+    <li><a href="#vacuum">Steam-out and vacuum</a><span>Working level</span></li>
+    <li><a href="#static">Static head</a><span>Working level</span></li>
+    <li><a href="#temperature">Design temperature</a><span>Working level</span></li>
+    <li><a href="#mdmt">MDMT and low-temperature cases</a><span>Going deeper</span></li>
+    <li><a href="#diagram">The DP-DT diagram</a><span>Going deeper</span></li>
+    <li><a href="#relief">Relief set pressure and accumulation</a><span>Going deeper</span></li>
+    <li><a href="#hydrotest">Hydrotest pressure</a><span>Going deeper</span></li>
+    <li><a href="#mistakes">Common mistakes</a></li>
+    <li><a href="#example">Worked example</a></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="what">What the two numbers mean <span class="lvl l1">Basics</span></h2>
+  <p><b>Design pressure</b> is the pressure the equipment is designed for, at the top of the vessel in its normal position, together with the design temperature. The mechanical designer works out the wall thicknesses from it. Once thicknesses are rounded up to plate sizes, the vessel can usually take a bit more; that higher figure is the <b>MAWP</b> (maximum allowable working pressure). Many plants simply stamp the design pressure as the MAWP.</p>
+  <p><b>Design temperature</b> is the metal temperature at which the allowable stress is taken. ASME VIII-1 UG-20 asks for it to be not less than the mean metal temperature expected under operating conditions. Steel gets weaker as it gets hotter, so a higher design temperature means a lower allowable stress and a thicker wall.</p>
+  <p>Both sit above the operating values with a margin. Operating conditions belong to the process; design conditions belong to the equipment and stay the same when the process changes. That is why a multi-product batch plant cares so much about them: the next product may run hotter or under vacuum in the same reactor.</p>
+
+  <h2 id="margin">Choosing the pressure margin <span class="lvl l1">Basics</span></h2>
+  <p>No code tells you how far above operating pressure to set the design pressure. ASME tells you how to design for a given pressure and how far the relief valve may let it rise. The margin itself is company or project practice. The common versions are:</p>
+  <div class="ut-table-wrap"><table class="ut-table">
+    <tr><th>Practice</th><th>Rule</th><th>Where you see it</th></tr>
+    <tr><td>Percentage with a floor</td><td>Max operating + the greater of 10 % or 1.7 bar (25 psi)</td><td>Many refinery and EPC design standards</td></tr>
+    <tr><td>Percentage with a smaller floor</td><td>Max operating + the greater of 10 % or 1.0 bar</td><td>Smaller plants, low-pressure batch equipment</td></tr>
+    <tr><td>Tiered</td><td>Below 10 barg: + 1 bar (3.5 barg minimum); 10 to 35 barg: + 10 %; 35 to 70 barg: + 3.5 bar; above 70 barg: + 5 %</td><td>One published oil and gas table (Baron et al., JPT 2018)</td></tr>
+    <tr><td>Textbook</td><td>Design pressure = relief set pressure, about 5 to 10 % above normal working pressure</td><td>Towler &amp; Sinnott</td></tr>
+  </table></div>
+  <p>Why the absolute floor? A vessel running at 0.5 barg with a 10 % margin would get a relief valve set at 0.55 barg. A spring-loaded valve cannot sit tight 0.05 bar below its set point, and a nitrogen regulator drifts more than that. The 1.0 or 1.7 bar floor keeps the valve shut through normal swings. Use your company standard if it has one; the calculator lets you pick the rule and shows which one governs.</p>
+  <p>Many batch plants also buy reactors and receivers to a standard rating, for example full vacuum to 6 barg, so equipment can move between products. In that case the job is to check that every product fits inside the standard rating, not to work out a fresh number.</p>
+
+  <h2 id="shutoff">Pump shut-off and blocked outlet <span class="lvl l2">Working level</span></h2>
+  <p>A centrifugal pump against a closed valve makes its shut-off head. The pressure it can push into the equipment downstream is:</p>
+  <div class="formula-box">P<sub>shut-off</sub> = P<sub>suction, max</sub> + &Delta;P<sub>at zero flow</sub></div>
+  <p>Take the maximum suction pressure as the source vessel at its relief set pressure plus its highest liquid level. Read the zero-flow differential from the pump curve for the largest impeller the casing can take and the densest liquid it will pump. If the downstream equipment and piping are rated for this pressure, a blocked outlet stops being a relief case. If not, the relief valve must pass the pump flow at the relieving pressure, read from the curve. Rating for shut-off is usually cheaper on small batch equipment. See <a href="{{ '/calculators/pump-head-calculator/' | relative_url }}">pump head</a> and <a href="{{ '/articles/pump-curves-and-system-curves/' | relative_url }}">pump curves</a>.</p>
+  <p>Positive displacement pumps have no shut-off head. Pressure keeps rising until something gives, so they always need a relief valve on the discharge.</p>
+  <p>The same thinking applies to a control valve fed from a higher-pressure system. If the valve fails open, or the upstream vessel loses its liquid level and gas blows through, the downstream side sees the upstream pressure. API 521 lists these cases. Either rate for the upstream pressure or relieve the full flow. For heat exchangers, API 521 does not treat tube rupture as a relief case when the low-pressure side, corrected for its hydrotest pressure, is at or above the design pressure of the high-pressure side. With a 1.3 test factor that is the familiar "10/13 rule".</p>
+
+  <h2 id="vacuum">Steam-out and vacuum <span class="lvl l2">Working level</span></h2>
+  <p>Vacuum shows up in ordinary plant work far more often than in the process description:</p>
+  <ul>
+    <li><b>Steam-out.</b> Vessels are steamed for cleaning or gas-freeing, often with 3 barg steam (about 144 °C). If the vent is shut and the vessel cools, the steam condenses. Steam at 100 °C and 1 atm takes about 1,600 times the volume of its condensate, so the pressure falls close to the vapour pressure of water at the wall temperature.</li>
+    <li><b>Pumping out</b> a vessel with a blocked or undersized vent or breather.</li>
+    <li><b>Cooling hot solvent vapour</b>, for example a reactor closed up after reflux and then crash-cooled with brine.</li>
+    <li><b>Vacuum service</b> in the next product: distillation, drying or solvent stripping in the same reactor.</li>
+  </ul>
+  <p>A thin vessel designed only for internal pressure can buckle at a small fraction of an atmosphere of vacuum. That is why process data sheets carry "FV" (full vacuum, 1.013 bar external) on almost every reactor and receiver in a batch plant. Full vacuum adds some thickness or stiffening rings at purchase. A partial vacuum rating is possible, but only if the lowest absolute pressure can be guaranteed, for example by a vacuum breaker you trust. Read more in <a href="{{ '/articles/vacuum-systems/' | relative_url }}">vacuum systems</a>.</p>
+
+  <h2 id="static">Static head <span class="lvl l2">Working level</span></h2>
+  <p>Design pressure is stated at the top. Lower parts see the top pressure plus the liquid head above them:</p>
+  <div class="formula-box">P<sub>bottom</sub> = P<sub>top</sub> + &rho; g h / 10<sup>5</sup> &nbsp; (bar, with &rho; in kg/m³ and h in m)</div>
+  <p>Water 6 m deep adds 1000 × 9.807 × 6 / 10<sup>5</sup> = 0.59 bar. That matters for tall columns, storage tanks and long vertical lines, and for any vessel that can be filled solid. Give the mechanical designer the maximum liquid level and density; the bottom head, lower shell courses and bottom nozzles are checked for the higher pressure.</p>
+
+  <h2 id="temperature">Design temperature <span class="lvl l2">Working level</span></h2>
+  <p>The usual rule is maximum operating temperature plus a margin. Again this is practice, not code. Margins of 15 to 30 °C are common: one published guide uses 15 to 20 °C above the maximum continuous operating temperature, others use 25 °C or 28 °C (50 °F). The calculator lets you choose 15, 20, 25 or 30 °C.</p>
+  <p>The margin is not the whole story. The design temperature must also cover:</p>
+  <ul>
+    <li><b>Steam-out.</b> The calculator works out the saturation temperature of the steam (3 barg gives 143.7 °C) and takes it if it is higher.</li>
+    <li><b>Heating media.</b> A shell jacketed with 6 barg steam can reach about 165 °C at the wall, even if the batch is at 80 °C.</li>
+    <li><b>Lining limits.</b> Glass-lined and PTFE-lined equipment have their own temperature and thermal shock limits from the maker, often tighter than the steel.</li>
+  </ul>
+  <p>Short upsets such as steam-out can also be shown as a second design condition with a lower coincident pressure (for example 0.5 barg at 150 °C). That can save thickness on high-pressure equipment, but in batch plants a single envelope is simpler and more common.</p>
+
+  <h2 id="mdmt">MDMT and low-temperature cases <span class="lvl l3">Going deeper</span></h2>
+  <p>The <b>minimum design metal temperature</b> (MDMT) is the coldest metal temperature at which the vessel may see its design pressure. Take the lowest of:</p>
+  <ul>
+    <li>minimum operating temperature (brine or chilled-glycol cooling, often −10 to −20 °C in pharma plants);</li>
+    <li>lowest site ambient temperature;</li>
+    <li>autorefrigeration: a liquefied gas or flashing liquid that loses pressure cools to its boiling point at the new pressure. Liquid ammonia depressured to atmosphere goes to −33 °C, chlorine to −34 °C and propane to −42 °C, and the shell cools with it.</li>
+  </ul>
+  <p>The worry is brittle fracture of carbon steel. ASME VIII-1 UCS-66 gives impact test exemption curves by material group and thickness, and UG-20(f) lets thin P-No. 1 carbon steel skip impact testing down to −29 °C within its thickness limits. Below that, or with thick plate, expect impact testing or a change of material. Austenitic stainless steels keep their toughness at low temperature. Hydrotest water should also be well above the MDMT: UG-99 recommends a metal temperature at least 17 °C (30 °F) above it. See <a href="{{ '/articles/materials-of-construction/' | relative_url }}">materials of construction</a>.</p>
+
+  <h2 id="diagram">The DP-DT diagram <span class="lvl l3">Going deeper</span></h2>
+  <p>A DP-DT diagram plots pressure against temperature. Every operating and upset point goes on it: normal, maximum, minimum, start-up, steam-out, regeneration, pump shut-off, autorefrigeration. The design envelope is drawn as a box from MDMT to design temperature and from full vacuum (or 0 barg) to design pressure. Any point outside the box needs a higher rating, a second design condition, or a protective layer such as a relief valve or an interlock.</p>
+  <p>Its real value is in a review meeting. People argue about a single number; a picture with every case on it shows straight away which case governs and whether a coincident pair, such as high pressure at low temperature, has been missed. The calculator draws one from your inputs and marks points outside the envelope in red.</p>
+
+  <h2 id="relief">Relief set pressure and accumulation <span class="lvl l3">Going deeper</span></h2>
+  <p>A single relief valve is set at or below the MAWP. With design pressure used as the MAWP, the set pressure equals the design pressure. While the valve is relieving, the pressure may rise above MAWP by the allowed overpressure (accumulation):</p>
+  <div class="ut-table-wrap"><table class="ut-table">
+    <tr><th>Case (ASME VIII-1)</th><th>Maximum accumulation above MAWP</th><th>Set pressure limit</th></tr>
+    <tr><td>Single device</td><td>10 % or 3 psi (0.2 bar), whichever is greater</td><td>Not above MAWP</td></tr>
+    <tr><td>Multiple devices</td><td>16 % or 4 psi (0.3 bar), whichever is greater</td><td>One at MAWP, others up to 105 %</td></tr>
+    <tr><td>External fire</td><td>21 %</td><td>Supplementary fire valves up to 110 %</td></tr>
+  </table></div>
+  <p>These were UG-125 and UG-134. From the 2021 edition the relief device rules moved to ASME Section XIII, with the vessel-side requirements in UG-150 to UG-156; the limits are unchanged.</p>
+  <p>The other half is the <b>operating margin</b>. A spring-loaded valve starts to leak at about 92 to 95 % of its set pressure (Crowl and Tipler, CEP 2013), so keep the maximum operating pressure at or below about 90 % of set. Pilot-operated valves stay tight closer to set; use the maker's figure. This check is the main reason for the absolute margin floor at low pressures. Size the valve with the <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">relief valve sizing calculator</a>.</p>
+
+  <h2 id="hydrotest">Hydrotest pressure <span class="lvl l3">Going deeper</span></h2>
+  <div class="formula-box">Vessel, ASME VIII-1 UG-99(b): P<sub>T</sub> = 1.3 × MAWP × LSR<br>Piping, ASME B31.3 345.4.2: P<sub>T</sub> = 1.5 × P × S<sub>T</sub>/S, with S<sub>T</sub>/S &le; 6.5</div>
+  <p>LSR is the lowest ratio, over all the pressure parts, of allowable stress at test temperature to allowable stress at design temperature. It is 1.0 when the design temperature is low enough that the stress has not dropped yet, and above 1.0 at higher design temperatures. The vessel test pressure is at the top; lower parts see the water head on top of it. Vessels built before the 1999 addenda used 1.5 times; the factor came down when the design margin on tensile strength went from 4 to 3.5. For piping, B31.3 also requires the test pressure to be reduced if it would take the pipe past yield. Statutory testing in Indian plants is covered in <a href="{{ '/articles/lifting-equipment-and-pressure-vessel-testing/' | relative_url }}">pressure vessel testing</a>.</p>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <ul>
+    <li>Taking 10 % on a low pressure and ending up with a relief valve that simmers all day.</li>
+    <li>Forgetting the pump shut-off, or reading it at the rated impeller instead of the largest one.</li>
+    <li>No vacuum rating on a vessel that gets steamed out "only during shutdown".</li>
+    <li>Design temperature set from the process side when the jacket steam is hotter.</li>
+    <li>MDMT taken from ambient, missing the brine cooling or the autorefrigeration of a liquefied gas.</li>
+    <li>Static head missed on a tall column, so the bottom shell is underrated.</li>
+    <li>Changing a product in a multi-product plant without checking the new envelope against the old nameplate.</li>
+  </ul>
+
+  <h2 id="example">Worked example</h2>
+  <p>Reactor R-101, stainless steel, 2 m liquid height, liquid density 1,100 kg/m³. It runs at 0.5 barg and 65 °C, goes up to 2.0 barg and 80 °C during nitrogen transfer, is brine-cooled to −10 °C, and runs vacuum distillation at −0.95 barg. It is steamed out with 3.0 barg steam. Feed pump P-101 has a maximum suction pressure of 0.5 barg and a shut-off differential of 3.5 bar, and the reactor is to be rated for it. The margin rule is the greater of 10 % or 1.7 bar; the temperature margin 25 °C. Site minimum ambient is 2 °C. Press <b>Worked example</b> in the calculator to load these values.</p>
+  <div class="ut-table-wrap"><table class="ut-table">
+    <tr><th>Step</th><th>Working</th><th>Result</th></tr>
+    <tr><td>Margin rule</td><td>2.0 + max(0.20, 1.7) = 2.0 + 1.7</td><td>3.7 barg</td></tr>
+    <tr><td>Pump shut-off</td><td>0.5 + 3.5</td><td>4.0 barg (governs)</td></tr>
+    <tr><td>Design pressure, top</td><td>Larger of 3.7 and 4.0</td><td>4.0 barg</td></tr>
+    <tr><td>Static head</td><td>1100 × 9.807 × 2.0 / 10<sup>5</sup> = 0.216 bar; 4.216 rounded up</td><td>4.3 barg at bottom</td></tr>
+    <tr><td>External pressure</td><td>Vacuum operation and steam-out</td><td>Full vacuum</td></tr>
+    <tr><td>Design temperature</td><td>80 + 25 = 105 °C; steam at 3.0 barg = 143.7 °C (governs); rounded up to 5 °C</td><td>145 °C</td></tr>
+    <tr><td>MDMT</td><td>Lowest of −10 (operating) and 2 (ambient)</td><td>−10 °C</td></tr>
+    <tr><td>Relief valve set pressure</td><td>= design pressure</td><td>4.0 barg</td></tr>
+    <tr><td>Operating margin</td><td>2.0 / 4.0 = 50 % of set</td><td>OK (limit 90 %)</td></tr>
+    <tr><td>Accumulation</td><td>Single valve 4.0 + 0.4; fire 4.0 × 1.21</td><td>4.40 / 4.84 barg</td></tr>
+    <tr><td>Vessel hydrotest</td><td>1.3 × 4.0 × 1.0 (LSR taken as 1.0 for this example)</td><td>5.2 barg at top</td></tr>
+    <tr><td>Piping hydrotest</td><td>1.5 × 4.0 × 1.0</td><td>6.0 barg</td></tr>
+  </table></div>
+  <p>Result for the data sheet: <b>4.0 barg and full vacuum at 145 °C, MDMT −10 °C</b>. Without the pump check, the margin rule alone gives 3.7 barg and the pump could lift the relief valve every time someone closes the reactor inlet against it. For real stainless steel at 145 °C the stress ratio is above 1.0, so take LSR from ASME Section II Part D; the test pressure will be a little higher. In practice this reactor would also fit a standard full vacuum to 6 barg rating, which is what many plants would buy.</p>
+
+  <div class="art-note"><b>Limits of this calculator</b><p>It sets the process design basis, not the mechanical design. Wall thickness, MAWP, flange ratings, nozzle loads and impact testing are for the vessel designer under the applicable code; see the <a href="{{ '/calculators/vessel-thickness-calculator/' | relative_url }}">vessel thickness calculator</a> for a first check. Reactors that can run away need a separate relief study.</p></div>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How much margin should design pressure have over operating pressure?</h3>
+  <p>There is no code value; it is company or project practice. Common rules are the greater of 10 % or 1.7 bar (25 psi) above the maximum operating pressure, or 10 % with a 1 bar minimum. Towler and Sinnott suggest 5 to 10 % above the normal working pressure. The absolute minimum matters at low pressure, where 10 % is too small to keep a relief valve shut.</p>
+  <h3>Should design pressure cover pump shut-off pressure?</h3>
+  <p>Usually yes. Shut-off pressure is the maximum suction pressure plus the differential pressure at zero flow from the pump curve. If the equipment downstream is rated for it, a blocked outlet is not a relief case. If not, the relief valve must be sized for the pump flow at relieving pressure.</p>
+  <h3>Why are so many vessels designed for full vacuum?</h3>
+  <p>Because vacuum turns up in ordinary operation: steam-out followed by cooling, pumping out with a blocked vent, cooling hot solvent vapour, or a vacuum step in another product. A full vacuum rating costs some extra thickness or stiffening rings at purchase, which is far cheaper than a collapsed vessel.</p>
+  <h3>What is the relief valve set pressure compared with design pressure?</h3>
+  <p>The set pressure of a single relief valve is not more than the MAWP, and design pressure is often used as the MAWP. During relief, ASME Section VIII allows the pressure to rise 10 % (or 3 psi) above MAWP for one valve, 16 % (or 4 psi) for multiple valves and 21 % for external fire.</p>
+  <h3>What is the hydrotest pressure for a vessel and for piping?</h3>
+  <p>For an ASME VIII Division 1 vessel, 1.3 times the MAWP times the lowest stress ratio (UG-99(b)). For ASME B31.3 process piping, 1.5 times the design pressure times the ratio of allowable stress at test temperature to that at design temperature, with the ratio capped at 6.5 (para. 345.4.2).</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>ASME Boiler and Pressure Vessel Code, Section VIII Division 1: UG-20, UG-99, UCS-66, UG-125 and UG-134 (UG-150 to UG-156 and Section XIII from the 2021 edition).</li>
+    <li>ASME B31.3 Process Piping, para. 345.4.2 (hydrostatic leak test).</li>
+    <li>API Standard 521, Pressure-relieving and Depressuring Systems; API 520 Part I, Sizing and Selection.</li>
+    <li>Towler G. and Sinnott R., Chemical Engineering Design, Butterworth-Heinemann (pressure vessel design chapter).</li>
+    <li><a href="https://www.aiche.org/sites/default/files/cep/20131068.pdf" rel="noopener">Crowl D.A. and Tipler S.A., "Sizing Pressure-Relief Devices", CEP, October 2013</a></li>
+    <li><a href="https://jpt.spe.org/static-equipment-look-inside-how-and-why-specification" rel="noopener">Baron H. et al., "Static Equipment: A Look Inside the How and Why of Specification", JPT, December 2018</a></li>
+    <li>IAPWS-IF97, Industrial Formulation for the Thermodynamic Properties of Water and Steam (saturation temperature).</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">Relief valve sizing (API 520 and 521)</a>
+    <a href="{{ '/calculators/vessel-thickness-calculator/' | relative_url }}">Vessel thickness and MAWP</a>
+    <a href="{{ '/calculators/steam-tables/' | relative_url }}">Steam tables</a>
+    <a href="{{ '/process-safety/emergency-relief-vent-sizing/' | relative_url }}">Relief and vent sizing (lesson)</a>
+    <a href="{{ '/articles/how-to-read-a-pid/' | relative_url }}">How to read a P&amp;ID</a>
+    <a href="{{ '/articles/process-engineering-deliverables/' | relative_url }}">What process engineering delivers</a>
+    <a href="{{ '/articles/hazop-made-practical/' | relative_url }}">HAZOP made practical</a>
+    <a href="{{ '/design-tools/urs-builder/' | relative_url }}">URS builder</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/design-pressure-temperature.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>
+(function () {
+  var b = document.getElementById('dpt-print'); if (!b) return;
+  b.addEventListener('click', function () { document.body.classList.add('dpt-pc'); window.print(); });
+  window.addEventListener('afterprint', function () { document.body.classList.remove('dpt-pc'); });
+})();
+</script>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

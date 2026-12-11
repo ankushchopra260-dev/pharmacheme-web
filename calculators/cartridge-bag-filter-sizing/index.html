@@ -1,0 +1,180 @@
+---
+layout: default
+title: "Cartridge and Bag Filter Sizing Calculator for Liquids"
+seo_title: "Cartridge and Bag Filter Sizing Calculator | PharmaChemE"
+description: "Size liquid cartridge and bag filters: number of elements from flow, viscosity and micron rating, clean pressure drop, change-out point and duplex housings."
+keywords: "cartridge filter sizing, bag filter sizing, number of filter cartridges, filter flow per 10 inch, bag filter flow rate, filter viscosity correction, filter change out pressure, duplex filter housing"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Cartridge and Bag Filter Sizing",
+        "url": "https://www.pharmacheme.in/calculators/cartridge-bag-filter-sizing/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "description": "Size liquid cartridge and bag filters: number of elements from flow, viscosity and micron rating, clean pressure drop, change-out point and duplex housings.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many cartridges do I need for a given flow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the flow by the allowable flow per element. A common maker-neutral figure for 2.5 inch OD depth cartridges at 1 cP is about 1.1 m³/h (5 US gpm) per 10 inch of length at 10 micron, less for finer grades. Divide that by the viscosity in cP for thicker liquids, multiply by the element length in 10 inch units, and round the count up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does viscosity affect filter sizing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flow through a filter medium is laminar, so the pressure drop rises in proportion to viscosity. A liquid at 5 cP gives five times the pressure drop of water at the same flow, so you need about five times the filter area for the same clean pressure drop. Bag pressure drop rises more slowly because part of it is in the housing; bag makers publish correction factors such as 4.5 at 50 cP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What flow can a size 2 filter bag take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Single housings for size #2 bags (about 7 by 32 inches) are commonly rated at 100 to 180 US gpm, roughly 23 to 41 m³/h of water. For reasonable bag life a design flow of about 20 m³/h per bag at 1 cP is a sensible start, lower for fine felt grades or viscous liquids."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should a cartridge or bag filter be changed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the change-out pressure drop. Typical values are 1.0 to 2.5 bar for cartridges and 0.35 to 1.0 bar for bags, and always below the element's maximum pressure drop at the operating temperature. Fit a pressure gauge or transmitter across the housing so the operator can see the rise."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use a duplex filter housing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A duplex set has two housings with a changeover valve, each sized for the full flow. One side runs while the other is drained, opened and re-elemented, so a continuous process does not stop for a filter change. For batch transfers a single housing changed between batches is usually enough."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Cartridge and Bag Filter Sizing"
+    url: /calculators/cartridge-bag-filter-sizing/
+last_modified_at: 2026-12-12
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<style>.pk-calc[data-calc="filter-size"] .pk-extra .ut-table td:last-child { white-space: normal; min-width: 12em; }</style>
+
+<div class="container ut-head">
+  <h1>Cartridge and Bag Filter Sizing</h1>
+  <p>How many cartridges or bags a liquid filter needs for your flow, viscosity and micron rating, the clean pressure drop, and when to change them.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="filter-size" data-calc="filter-size"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+<h2 id="how">How the calculator sizes a filter</h2>
+  <p>Cartridge and bag filters in plant service are sized on flow per element. Too much flow per element gives a high clean pressure drop and fills the element with dirt quickly. The calculator starts from a typical flow at 1 cP, corrects it for viscosity and the allowable clean pressure drop, and counts the elements.</p>
+  <div class="formula-box">q<sub>element</sub> = q<sub>ref</sub> &times; (L / 10 in) &divide; f(&mu;) &times; min(1, &Delta;P<sub>allowed</sub> / &Delta;P<sub>ref</sub>), &nbsp; n = Q / q<sub>element</sub> rounded up
+    <small>q<sub>ref</sub> is the flow per 10 inch of cartridge (or per bag) at 1 cP in m³/h; f(&mu;) is the viscosity factor; &Delta;P<sub>ref</sub> is the clean pressure drop of housing and element at q<sub>ref</sub>.</small></div>
+  <h3>Typical flows at 1 cP</h3>
+  <p>These are maker-neutral figures read from published data sheets. Use them for a first count, then replace them with the figure for the element you will buy.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Filter type</th><th>Typical flow at 1 cP</th><th>Usual maximum</th></tr></thead>
+    <tbody>
+      <tr><td>Depth cartridge, 2.5" OD (melt-blown or wound)</td><td>Per 10 inch: 0.23 m³/h at 1 &micro;m, 0.9 at 5 &micro;m, 1.1 at 10 &micro;m, 1.4 at 25 &micro;m and coarser</td><td>2.3 m³/h (10 gpm) per 10 inch</td></tr>
+      <tr><td>Pleated cartridge, 2.5" OD</td><td>About 1.1 m³/h per 10 inch</td><td>2.3 m³/h per 10 inch</td></tr>
+      <tr><td>High-flow pleated cartridge, about 6" OD</td><td>About 6.8 m³/h per 10 inch of length (60 to 100 gpm per 20 inch element is published)</td><td>About 11 m³/h per 10 inch</td></tr>
+      <tr><td>Filter bag size #1 (7" &times; 16")</td><td>About 10 m³/h per bag</td><td>About 20 m³/h (90 gpm) per housing</td></tr>
+      <tr><td>Filter bag size #2 (7" &times; 32")</td><td>About 20 m³/h per bag</td><td>23 to 41 m³/h (100 to 180 gpm) per housing</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Viscosity</h3>
+  <p>Liquid moves through the filter medium in laminar flow, so by Darcy&rsquo;s law the pressure drop is proportional to viscosity. For cartridges the calculator divides the flow per element by the viscosity in cP. Below 1 cP it takes no credit, because a thin solvent still loads the element with dirt and the maker&rsquo;s maximum still applies. For bags it uses the correction published by bag makers, which rises more slowly than viscosity (4.5 at 50 cP, 8.3 at 100 cP, 56 at 1,000 cP).</p>
+  <h3>Clean and change-out pressure drop</h3>
+  <p>Bag makers suggest a clean pressure drop of 2 psi (0.14 bar) or less for housing and bag on a new installation. Elements are changed when the pressure drop reaches the change-out value: typically 1.0 to 2.5 bar for cartridges and 0.35 to 1.0 bar for bags. The larger the gap between clean and change-out pressure drop, the more dirt each set of elements holds. Polypropylene cartridges lose strength when hot; their maximum pressure drop can fall from about 4 bar at 21 &deg;C to well under 1 bar near 90 &deg;C, so check the rating at your temperature.</p>
+  <h3>Choosing the type</h3>
+  <ul>
+    <li><b>Bags</b> for higher solids loads and coarser ratings, often as a pre-filter. Cheap to change, but they can bypass at the seal ring.</li>
+    <li><b>Depth cartridges</b> for general clarification at 1 to 100 &micro;m. They hold dirt through their thickness.</li>
+    <li><b>Pleated cartridges</b> for finer, more consistent ratings with more area per element.</li>
+    <li><b>High-flow cartridges</b> where the flow is large and a housing of many 2.5 inch elements would be big.</li>
+  </ul>
+  <p>For continuous duty fit a duplex set: two housings with a changeover valve, each for the full flow. Fit vents and drains on both sides and a pressure gauge or transmitter across each housing.</p>
+
+  <h2 id="example">Worked example</h2>
+  <p>A mother liquor at 12 m³/h and 5 cP must be clarified with 10 &micro;m depth cartridges, 40 inch long, on a continuous line. Reference flow 1.14 m³/h per 10 inch (5 gpm), reference clean pressure drop 0.1 bar, allowable clean pressure drop 0.14 bar, change-out 2.0 bar. Press <b>Worked example</b> in the calculator to load it.</p>
+  <ol>
+    <li><b>Flow per element at 1 cP.</b> 1.14 &times; 4 = 4.56 m³/h for a 40 inch cartridge.</li>
+    <li><b>Viscosity.</b> f = 5, so 4.56 / 5 = 0.912 m³/h per cartridge. The allowed clean pressure drop (0.14 bar) is above the reference (0.1 bar), so no further cut.</li>
+    <li><b>Count.</b> 12 / 0.912 = 13.2, so 14 cartridges of 40 inch. The same total length is 27 of 20 inch or 53 of 10 inch, so a 40 inch housing is the compact choice.</li>
+    <li><b>Clean pressure drop.</b> Flow per cartridge 12 / 14 = 0.857 m³/h. 0.1 &times; (0.857 / 4.56) &times; 5 = 0.094 bar.</li>
+    <li><b>Housing.</b> A duplex set of two housings, each taking at least 14 cartridges of 40 inch. Change-out at 2.0 bar is about 21 times the clean value, which leaves room for dirt.</li>
+  </ol>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
+    <li>The flows are typical, not a guarantee. The maker&rsquo;s pressure-drop curve for your element, liquid and temperature always wins.</li>
+    <li>Element life depends on the solids load, which this calculator does not know. For heavy loads run a trial or use a bag pre-filter.</li>
+    <li>Gels, crystallising liquids and slurries blind filters far faster than clean liquids.</li>
+    <li>Check the seals and the medium for chemical compatibility with the liquid and any cleaning agent; see <a href="{{ '/calculators/materials-compatibility/' | relative_url }}">materials compatibility</a>.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How many cartridges do I need for a given flow?</h3>
+  <p>Divide the flow by the allowable flow per element. A common maker-neutral figure for 2.5 inch OD depth cartridges at 1 cP is about 1.1 m³/h (5 US gpm) per 10 inch of length at 10 micron, less for finer grades. Divide that by the viscosity in cP for thicker liquids, multiply by the element length in 10 inch units, and round the count up.</p>
+  <h3>How does viscosity affect filter sizing?</h3>
+  <p>Flow through a filter medium is laminar, so the pressure drop rises in proportion to viscosity. A liquid at 5 cP gives five times the pressure drop of water at the same flow, so you need about five times the filter area for the same clean pressure drop. Bag pressure drop rises more slowly because part of it is in the housing; bag makers publish correction factors such as 4.5 at 50 cP.</p>
+  <h3>What flow can a size 2 filter bag take?</h3>
+  <p>Single housings for size #2 bags (about 7 by 32 inches) are commonly rated at 100 to 180 US gpm, roughly 23 to 41 m³/h of water. For reasonable bag life a design flow of about 20 m³/h per bag at 1 cP is a sensible start, lower for fine felt grades or viscous liquids.</p>
+  <h3>When should a cartridge or bag filter be changed?</h3>
+  <p>At the change-out pressure drop. Typical values are 1.0 to 2.5 bar for cartridges and 0.35 to 1.0 bar for bags, and always below the element's maximum pressure drop at the operating temperature. Fit a pressure gauge or transmitter across the housing so the operator can see the rise.</p>
+  <h3>Why use a duplex filter housing?</h3>
+  <p>A duplex set has two housings with a changeover valve, each sized for the full flow. One side runs while the other is drained, opened and re-elemented, so a continuous process does not stop for a filter change. For batch transfers a single housing changed between batches is usually enough.</p>
+
+  <h2 id="sources">Sources</h2>
+  <ul class="art-sources">
+    <li><i>Perry&rsquo;s Chemical Engineers&rsquo; Handbook</i>, McGraw-Hill, section on liquid&ndash;solid operations and equipment (cartridge and bag filtration, Darcy flow through filter media).</li>
+    <li>Published cartridge filter data sheets (depth and pleated, 2.5 inch OD; high-flow pleated): recommended flow per 10 inch by micron rating, maximum 10 gpm per 10 inch, change-out about 35 psid (2.4 bar), maximum differential pressure against temperature.</li>
+    <li>Published filter bag and bag housing data: size #1 and #2 flow ratings, clean pressure drop of 2 psi or less for new systems, change-out at 5 to 15 psi, viscosity correction factors for bag pressure drop.</li>
+    <li>Coulson and Richardson&rsquo;s <i>Chemical Engineering</i>, Volume 2, filtration theory (pressure drop proportional to viscosity for flow through a porous medium).</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/filtration-calculator/' | relative_url }}">Filtration calculator</a>
+    <a href="{{ '/articles/filtration-calculation/' | relative_url }}">Filtration calculation (article)</a>
+    <a href="{{ '/calculators/pipe-pressure-drop/' | relative_url }}">Pipe pressure drop</a>
+    <a href="{{ '/calculators/solvent-mixture-density-viscosity-calculator/' | relative_url }}">Solvent mixture density and viscosity</a>
+    <a href="{{ '/design-tools/line-sizing/' | relative_url }}">Line sizing</a>
+    <a href="{{ '/articles/how-to-read-a-pid/' | relative_url }}">How to read a P&amp;ID</a>
+    <a href="{{ '/articles/rules-of-thumb-myths-and-facts/' | relative_url }}">Rules of thumb: myths and facts</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/filter-sizing.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -1,0 +1,206 @@
+---
+layout: default
+title: "PRDS Calculator: Pressure Reducing and Desuperheating Station"
+seo_title: "PRDS and Desuperheater Spray Water Calculator | PharmaChemE"
+description: "Desuperheater spray water flow for a PRDS from IAPWS-IF97 steam properties: temperature after the PRV, outlet set point and spray water pressure checks."
+keywords: "PRDS calculation, desuperheater spray water calculation, pressure reducing and desuperheating station, desuperheater water flow, steam temperature after PRV, superheat after pressure reducing valve"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PRDS: Pressure Reducing and Desuperheating Station",
+        "url": "https://www.pharmacheme.in/calculators/prds-desuperheater/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "description": "Desuperheater spray water flow for a PRDS from IAPWS-IF97 steam properties: temperature after the PRV, outlet set point and spray water pressure checks.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate desuperheater spray water flow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "From an energy balance: water flow = outlet steam flow × (h1 − h2) / (h1 − hw), where h1 is the inlet steam enthalpy, h2 the enthalpy at the outlet pressure and set temperature, and hw the spray water enthalpy. If you know the inlet steam flow instead, water flow = inlet flow × (h1 − h2) / (h2 − hw)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does steam temperature drop across a pressure reducing valve?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It drops, but less than the saturation temperature does. Throttling keeps enthalpy constant, so dry saturated steam becomes superheated at the lower pressure. Dry saturated steam at 17.5 barg (208.5 °C) reduced to 3.5 barg comes out at about 171 °C, which is 23 °C above the 148 °C saturation temperature."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How close to saturation can a desuperheater control?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most designs are set at least 3 °C above saturation. Simple spray-nozzle desuperheaters usually hold about 8 to 10 °C above saturation, while venturi and variable-orifice types can reach about 3 °C. A set point of saturation plus 5 °C is a sensible default for process heating."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What spray water pressure does a desuperheater need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The water must always be above the steam pressure at the injection point. Spray-nozzle types typically need about 3.5 bar or more above the steam pressure for good atomisation, plus the pressure drop across the water control valve. Some variable-orifice designs work with less than 1 bar. Follow the desuperheater data sheet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why desuperheat steam used for process heating?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Superheated steam gives up its superheat at a gas-like heat transfer coefficient, far lower than condensing steam, so the first part of a jacket or exchanger works poorly. Steam close to saturation condenses at once, at a steady temperature set by its pressure, which makes heating faster and temperature control easier."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "PRDS: Pressure Reducing and Desuperheating Station"
+    url: /calculators/prds-desuperheater/
+last_modified_at: 2026-12-12
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<style>
+  .cp-print { margin: 10px 0 0; }
+  .pk-extra .ut-table td:last-child { white-space: normal; }
+  .ut-res dd { overflow-wrap: anywhere; }
+  @media print {
+    .site-nav, .site-footer, .crumb-bar, .pk-tools, .pk-meta, .pk-refs summary, .cp-print, .related-box, .share-row, .xl-offer, .art-toc { display: none !important; }
+    body, .ut-card, .ut-card *, .article-body, .article-body * { color: #000 !important; background: #fff !important; border-color: #999 !important; box-shadow: none !important; }
+    .ut-grid { display: block; }
+    .ut-table-wrap { overflow: visible !important; }
+    .pk-extra .ut-table td, .pk-extra .ut-table th { white-space: normal !important; font-size: 9pt; padding: 3px 5px; }
+    h2, h3 { break-after: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<div class="container ut-head">
+  <h1>PRDS: Pressure Reducing and Desuperheating Station</h1>
+  <p>Spray water flow for a desuperheater after a pressure reducing valve, the steam temperature after the valve, and checks on the outlet set point and the spray water pressure. Steam and water properties are calculated from IAPWS-IF97.</p>
+  <p class="cp-print"><button type="button" class="pk-b" id="cp-print">Print this page</button></p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="prds" data-calc="prds"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+  <nav class="art-toc" aria-label="On this page"><b>On this page</b><ol>
+    <li><a href="#how">How a PRDS works</a></li>
+    <li><a href="#example">Worked example: 17.5 barg boiler steam to a 3.5 barg header</a></li>
+    <li><a href="#setpoint">Choosing the outlet set point</a></li>
+    <li><a href="#water">Spray water: quality and pressure</a></li>
+    <li><a href="#limits">Limits of this calculator</a></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="how">How a PRDS works</h2>
+  <p>A pressure reducing and desuperheating station has two parts. The pressure reducing valve (PRV) drops the pressure. It does no work and loses almost no heat, so the enthalpy of the steam stays the same. At the lower pressure the saturation temperature is lower, and the steam comes out superheated. The desuperheater then sprays water into the steam. The water takes heat from the steam to warm up and evaporate, and the steam cools towards saturation.</p>
+  <div class="formula-box">Across the PRV: h<sub>after</sub> = h<sub>1</sub> (throttling)<br>
+    Outlet flow known: m<sub>w</sub> = m<sub>out</sub> &middot; (h<sub>1</sub> &minus; h<sub>2</sub>) / (h<sub>1</sub> &minus; h<sub>w</sub>), &nbsp; m<sub>in</sub> = m<sub>out</sub> &minus; m<sub>w</sub><br>
+    Inlet flow known: m<sub>w</sub> = m<sub>in</sub> &middot; (h<sub>1</sub> &minus; h<sub>2</sub>) / (h<sub>2</sub> &minus; h<sub>w</sub>), &nbsp; m<sub>out</sub> = m<sub>in</sub> + m<sub>w</sub>
+    <small>h<sub>1</sub>: inlet steam; h<sub>2</sub>: steam at outlet pressure and set temperature; h<sub>w</sub>: spray water at its own pressure and temperature. All from IAPWS-IF97 (the same code as our <a href="{{ '/calculators/steam-tables/' | relative_url }}">steam tables</a>). 1 kcal = 4.1868 kJ.</small></div>
+  <p>The temperature after the PRV is found by solving h(T, P<sub>2</sub>) = h<sub>1</sub> in the superheated region. If h<sub>1</sub> is below the saturated vapour enthalpy at the outlet pressure, the steam comes out wet and there is nothing to desuperheat. This happens with wet inlet steam, or when saturated steam is throttled between two high pressures (both above about 30 bar abs), where h<sub>g</sub> falls as pressure rises.</p>
+
+  <h2 id="example">Worked example: 17.5 barg boiler steam to a 3.5 barg header</h2>
+  <p>A boiler makes dry saturated steam at 17.5 barg. The reactor jackets need 3.5 barg. PRV-201 drops the pressure, and DSH-201 sprays condensate at 90 °C from a pump at 8 barg. Outlet steam needed: 5,000 kg/h. Set point: saturation plus 5 °C.</p>
+  <ol>
+    <li>Inlet: 18.513 bar abs, saturated at 208.5 °C. h<sub>1</sub> = h<sub>g</sub> = 2,796.7 kJ/kg = 668.0 kcal/kg.</li>
+    <li>After the PRV: 4.513 bar abs, h still 2,796.7 kJ/kg. h<sub>g</sub> at this pressure is 2,743.5 kJ/kg, so the steam is superheated. Solving for temperature gives 171.4 °C. Saturation at 4.513 bar abs is 148.0 °C, so there is 23.4 °C of superheat.</li>
+    <li>Outlet target: 148.0 + 5 = 153.0 °C. h<sub>2</sub> = 2,755.3 kJ/kg = 658.1 kcal/kg.</li>
+    <li>Spray water: 90 °C at 9.013 bar abs. h<sub>w</sub> = 377.6 kJ/kg = 90.2 kcal/kg.</li>
+    <li>Water flow: 5,000 &times; (2,796.7 &minus; 2,755.3) / (2,796.7 &minus; 377.6) = 5,000 &times; 41.4 / 2,419.1 = 85.6 kg/h.</li>
+    <li>Inlet steam: 5,000 &minus; 85.6 = 4,914 kg/h. Water per kg of inlet steam: 0.0174 kg/kg (1.7 % of the outlet flow).</li>
+    <li>Water pressure margin: 8 &minus; 3.5 = 4.5 bar, above the 3.5 bar that spray nozzles typically need.</li>
+  </ol>
+  <p>We checked these values against a separate IAPWS-IF97 implementation; they agree to 0.1 kJ/kg and 0.1 kg/h. In kcal: 4,914 &times; 668.0 + 85.6 &times; 90.2 = 5,000 &times; 658.1 within rounding.</p>
+  <p>Two things stand out. First, the water flow is small, under 2 %. A small error in the water control valve size gives a large swing in outlet temperature, so this valve needs good rangeability. Second, the 23 °C of superheat depends on the boiler steam really being dry. With 2 % wetness (dryness 0.98) the steam after the PRV is only 154.4 °C, about 6 °C of superheat. At 3 % wetness it is already wet at 3.5 barg. Many plant PRV stations show "superheat" on paper that never appears in the pipe. Measure before you buy a desuperheater.</p>
+  <p>For a bigger case, press <b>Worked example</b> on the calculator: 10,000 kg/h of 10 barg steam made from 40 barg, 400 °C turbine-bypass steam with feed water at 105 °C. The water flow there is 1,511 kg/h, 15 % of the outlet steam.</p>
+
+  <h2 id="setpoint">Choosing the outlet set point</h2>
+  <p>The calculator defaults to <b>saturation plus 5 °C</b>. The reasoning:</p>
+  <ul>
+    <li>Steam cannot be sprayed below saturation. Extra water just stays as liquid in the line, which means wet steam, water hammer and erosion.</li>
+    <li>A temperature sensor cannot tell dry steam at saturation from wet steam at saturation. The controller needs a few degrees of superheat to see. Most designs are set at least 3 °C above saturation.</li>
+    <li>Simple spray-nozzle desuperheaters only hold about 8 to 10 °C above saturation. Venturi, steam-atomising and variable-orifice types get closer, down to about 3 °C.</li>
+    <li>For jacket and exchanger heating, 5 °C of superheat is a few kcal/kg of sensible heat. It costs almost nothing in heat transfer and keeps the steam dry.</li>
+  </ul>
+  <p>The calculator warns at 3 °C or less, refuses a set point below saturation, and reminds you about nozzle types below 8 °C. Use a higher set point if the steam has a long run to the user, so that heat loss in the line does not make it wet.</p>
+
+  <h2 id="water">Spray water: quality and pressure</h2>
+  <p>Use boiler feed water or clean condensate. Any dissolved solids in the spray stay in the steam as it evaporates and deposit on the pipe, the control valve and the user's heat transfer surface. Raw or softened water is not suitable.</p>
+  <p>The water must be at a higher pressure than the steam at the injection point, or it will not go in. Spray-nozzle types typically need at least about 3.5 bar above the steam for good atomisation, plus the pressure drop across the water control valve at full flow. Some variable-orifice designs need less than 1 bar. The calculator flags anything below 3.5 bar as a point to check with the desuperheater data sheet. Water hotter than its own boiling point at the supply pressure would flash in the line, so the calculator also checks that the spray water is liquid.</p>
+
+  <h2 id="limits">Limits of this calculator</h2>
+  <ul>
+    <li>Steady state, no heat loss from the station. Add a little margin to the water valve.</li>
+    <li>The PRV is treated as pure throttling (constant enthalpy). Real valves come very close to this.</li>
+    <li>It does not size the PRV, the water control valve or the desuperheater itself. Use the <a href="{{ '/calculators/control-valve-sizing/' | relative_url }}">control valve calculator</a> for the valves and the maker's data for the desuperheater.</li>
+    <li>It assumes all the spray evaporates. That needs enough straight pipe after the desuperheater and enough steam velocity, as the maker specifies. Put the temperature sensor where the maker says, not right after the nozzle.</li>
+    <li>Steam properties from IAPWS-IF97 regions 1, 2 and 4: up to about 164 barg and 800 °C, outside the near-critical region.</li>
+    <li>A PRDS usually needs a relief valve on the low-pressure side, sized for the PRV failing open. See <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">relief valve sizing</a>.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How do you calculate desuperheater spray water flow?</h3>
+  <p>From an energy balance: water flow = outlet steam flow × (h1 − h2) / (h1 − hw), where h1 is the inlet steam enthalpy, h2 the enthalpy at the outlet pressure and set temperature, and hw the spray water enthalpy. If you know the inlet steam flow instead, water flow = inlet flow × (h1 − h2) / (h2 − hw).</p>
+  <h3>Does steam temperature drop across a pressure reducing valve?</h3>
+  <p>It drops, but less than the saturation temperature does. Throttling keeps enthalpy constant, so dry saturated steam becomes superheated at the lower pressure. Dry saturated steam at 17.5 barg (208.5 °C) reduced to 3.5 barg comes out at about 171 °C, which is 23 °C above the 148 °C saturation temperature.</p>
+  <h3>How close to saturation can a desuperheater control?</h3>
+  <p>Most designs are set at least 3 °C above saturation. Simple spray-nozzle desuperheaters usually hold about 8 to 10 °C above saturation, while venturi and variable-orifice types can reach about 3 °C. A set point of saturation plus 5 °C is a sensible default for process heating.</p>
+  <h3>What spray water pressure does a desuperheater need?</h3>
+  <p>The water must always be above the steam pressure at the injection point. Spray-nozzle types typically need about 3.5 bar or more above the steam pressure for good atomisation, plus the pressure drop across the water control valve. Some variable-orifice designs work with less than 1 bar. Follow the desuperheater data sheet.</p>
+  <h3>Why desuperheat steam used for process heating?</h3>
+  <p>Superheated steam gives up its superheat at a gas-like heat transfer coefficient, far lower than condensing steam, so the first part of a jacket or exchanger works poorly. Steam close to saturation condenses at once, at a steady temperature set by its pressure, which makes heating faster and temperature control easier.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>IAPWS, <i>Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam</i> (IAPWS-IF97), 2007.</li>
+    <li>US Department of Energy, <i>Improving Steam System Performance: A Sourcebook for Industry</i>, 2nd ed., 2012, and the DOE steam tip sheet <i>Steam Pressure Reduction: Opportunities and Issues</i>.</li>
+    <li>Bureau of Energy Efficiency, India, <i>Energy Efficiency in Thermal Utilities</i> (Guide Book 2), Chapter 3: Steam System.</li>
+    <li><i>Perry's Chemical Engineers' Handbook</i>, 9th ed., Section 2 (thermodynamic properties of water and steam) and Section 4 (throttling processes).</li>
+    <li>Manufacturers' published desuperheater design guidance on approach to saturation, turndown and spray water pressure (venturi, spray-nozzle and variable-orifice types).</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/steam-tables/' | relative_url }}">Steam tables (IAPWS-IF97)</a>
+    <a href="{{ '/calculators/steam-heating-calculator/' | relative_url }}">Steam heating calculator</a>
+    <a href="{{ '/articles/steam-system-efficiency/' | relative_url }}">Steam system efficiency</a>
+    <a href="{{ '/articles/steam-energy-and-condenser-selection/' | relative_url }}">Steam energy and condenser selection</a>
+    <a href="{{ '/calculators/control-valve-sizing/' | relative_url }}">Control valve sizing</a>
+    <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">Relief valve sizing</a>
+    <a href="{{ '/design-tools/line-sizing/' | relative_url }}">Steam line sizing</a>
+    <a href="{{ '/calculators/insulation-heat-loss/' | relative_url }}">Insulation heat loss</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/if97.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/prds-desuperheater.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>document.getElementById('cp-print').addEventListener('click', function () { window.print(); });</script>

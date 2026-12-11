@@ -1,0 +1,185 @@
+---
+layout: default
+title: "Electric Heater Sizing Calculator: kW, Elements and Watt Density"
+seo_title: "Electric Heater Sizing (kW, Watt Density) | PharmaChemE"
+description: "Size an electric process or immersion heater: kW from m·cp·ΔT with losses and margin, heat-up time, elements per phase, line current and watt density."
+keywords: "electric heater sizing, immersion heater kW calculation, watt density heater, heater element calculation, three phase heater current, tank heating time electric, hazardous area heater T class"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Electric Heater Sizing",
+        "url": "https://www.pharmacheme.in/calculators/electric-heater-sizing/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "description": "Size an electric process or immersion heater: kW from m·cp·ΔT with losses and margin, heat-up time, elements per phase, line current and watt density.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I calculate the kW rating of an electric heater?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Work out the heat duty as mass flow times specific heat times temperature rise (m cp ΔT) in kcal/h, or for a batch the mass times cp times ΔT divided by the heat-up time. Divide by 860 to get kW. Add the heat losses, divide by the efficiency, add a design margin of 10 to 20 percent and round up to a whole number of elements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is watt density and why does it matter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Watt density is the heater power divided by the heated surface of the sheath, in W/cm² or W/in². The higher it is, the hotter the sheath runs above the liquid. Too high a watt density boils water at the surface and scales the element, cracks and cokes oils, and shortens element life. Published tables give about 7 W/cm² (45 W/in²) for clean water, 3.6 W/cm² for light oils and 1 W/cm² for heavy oils."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should the number of heater elements be a multiple of three?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A three-phase supply should be loaded equally on each phase. With elements in multiples of three, each phase carries the same kW and the same current, and the neutral carries little or no current in a star connection. Unbalanced heater loads heat up cables and transformers unevenly and can trip protection."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the current of a three-phase heater calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Line current I = P / (√3 × V × power factor), with P in watts and V the line voltage. Resistance heaters have a power factor of 1. A 126 kW heater on 415 V draws 1,26,000 / (1.732 × 415) = 175 A per line."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an electric heater be used in a Zone 1 or Zone 2 area?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, if the heater, its terminal box and its temperature limiter are certified for the zone, gas group and temperature class. The hottest surface, usually the sheath when it runs dry or with low flow, must stay below the temperature class limit, for example 200 °C for T3. In India such equipment also needs PESO approval."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Electric Heater Sizing"
+    url: /calculators/electric-heater-sizing/
+last_modified_at: 2026-12-12
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<style>.pk-calc[data-calc="eheater"] .pk-extra .ut-table td:last-child { white-space: normal; min-width: 12em; }</style>
+
+<div class="container ut-head">
+  <h1>Electric Heater Sizing</h1>
+  <p>Heater kW for a flowing liquid or gas or for heating a batch in a set time, with the number of elements for a balanced three-phase load, line current, watt density and sheath temperature checks.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="eheater" data-calc="eheater"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+<h2 id="how">How an electric heater is sized</h2>
+  <p>Start with the heat the process needs, add what is lost to the surroundings, and convert to kW. Then split the load into elements, check how hard each element is being worked (watt density), and check the supply current.</p>
+  <div class="formula-box">Flow: Q = m c<sub>p</sub> &Delta;T &nbsp; | &nbsp; Batch: Q = M c<sub>p</sub> &Delta;T / t<br>P = (Q + losses) / 860 / &eta; &times; (1 + margin) &nbsp; kW<br>Watt density = P<sub>element</sub> / (&pi; d L<sub>heated</sub>) &nbsp; | &nbsp; I = P / (&radic;3 V cos&phi;)
+    <small>Q in kcal/h, m in kg/h, M in kg, c<sub>p</sub> in kcal/kg&middot;&deg;C, t in h. 1 kW = 860 kcal/h. d is the sheath diameter and L<sub>heated</sub> the heated length of one element, without cold ends.</small></div>
+  <p>Electric resistance heating turns all of the power into heat, so the efficiency is close to 100 %. What matters is where the heat goes: losses from an uninsulated tank or heater shell can be a large share of the duty. Estimate them with the <a href="{{ '/calculators/insulation-heat-loss/' | relative_url }}">insulation heat loss calculator</a>, or use an allowance of 10 % for a well-insulated tank.</p>
+  <h3>Watt density by fluid</h3>
+  <p>The sheath runs hotter than the fluid by the watt density divided by the film coefficient. Fluids that boil, scale, crack or char need a low watt density. These are typical maximum values from published immersion heater selection tables; the heater maker&rsquo;s figure for your design wins.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Fluid</th><th>W/in²</th><th>W/cm²</th></tr></thead>
+    <tbody>
+      <tr><td>Clean process water, demineralised water</td><td>45 (up to 60 for process water)</td><td>7.0 (up to 9.3)</td></tr>
+      <tr><td>Mildly corrosive solutions (5 to 15 %)</td><td>23</td><td>3.6</td></tr>
+      <tr><td>Severely corrosive solutions</td><td>15</td><td>2.3</td></tr>
+      <tr><td>Low-viscosity oil</td><td>23</td><td>3.6</td></tr>
+      <tr><td>Medium-viscosity oil</td><td>15</td><td>2.3</td></tr>
+      <tr><td>High-viscosity (heavy) oil</td><td>6.5</td><td>1.0</td></tr>
+      <tr><td>Heat transfer oil, forced flow</td><td>about 22</td><td>3.4</td></tr>
+      <tr><td>Air and gases, forced flow</td><td>23</td><td>3.6</td></tr>
+    </tbody>
+  </table></div>
+  <p>For air and gas heaters the allowable watt density depends strongly on gas velocity over the elements and on the outlet temperature. For thermal fluid heaters the oil maker also sets a maximum film temperature; exceed it and the oil cracks and fouls the sheath.</p>
+  <h3>Sheath temperature and hazardous areas</h3>
+  <p>In a Zone 1 or Zone 2 area the heater must be certified for the zone, gas group and temperature class. The temperature class sets the highest surface temperature allowed anywhere on the equipment, and for a heater that is the sheath, especially if it runs dry or with low flow.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Class</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th></tr></thead>
+    <tbody><tr><td>Maximum surface temperature, &deg;C</td><td>450</td><td>300</td><td>200</td><td>135</td><td>100</td><td>85</td></tr></tbody>
+  </table></div>
+  <p>The class needed comes from the lowest auto-ignition temperature of the materials that can be present. If you enter a film coefficient, the calculator estimates the sheath temperature as the fluid outlet temperature plus watt density divided by the film coefficient, and compares it with the class. A certified heater has an independent over-temperature cut-out on the sheath or element. In India, flameproof and other Ex equipment also needs approval from PESO. See <a href="{{ '/articles/electrical-safety-cea-regulations/' | relative_url }}">electrical safety and CEA regulations</a> and <a href="{{ '/articles/peso-licensing-for-chemical-plants/' | relative_url }}">PESO licensing</a>.</p>
+  <h3>Three-phase balancing</h3>
+  <p>The calculator rounds the element count up to a multiple of three so each phase carries the same load. In a delta connection each element sees the line voltage (415 V); in a star connection it sees the phase voltage (240 V). Order elements rated for the connection you will use. Large heaters are split into steps, switched by contactors or a thyristor controller, so the temperature can be held without cycling the whole load.</p>
+
+  <h2 id="example">Worked example</h2>
+  <p>A 3,000 kg batch of process water must be heated from 25 &deg;C to 80 &deg;C in 2 hours with an immersion heater of 6 kW elements, 11 mm sheath and 3,000 mm heated length each, on a 415 V supply. Heat loss allowance 10 %, design margin 10 %. Press <b>Worked example</b> in the calculator to load it.</p>
+  <ol>
+    <li><b>Duty.</b> 3,000 &times; 1.0 &times; 55 = 1,65,000 kcal per batch. Over 2 h that is 82,500 kcal/h, or 82,500 / 860 = 95.9 kW.</li>
+    <li><b>Losses and margin.</b> 95.9 &times; 1.10 = 105.5 kW; &times; 1.10 margin = 116.1 kW.</li>
+    <li><b>Elements.</b> 116.1 / 6 = 19.4, so 20 elements would do; 21 are used for three equal phases. Installed 126 kW, 42 kW and 7 elements per phase.</li>
+    <li><b>Current.</b> 1,26,000 / (1.732 &times; 415 &times; 1) = 175 A per line.</li>
+    <li><b>Watt density.</b> Sheath area per element &pi; &times; 1.1 cm &times; 300 cm = 1,037 cm². 6,000 / 1,037 = 5.8 W/cm², within the 7 W/cm² for clean water. The shortest heated length that meets 7 W/cm² is 2,480 mm.</li>
+    <li><b>Actual heat-up time.</b> With 126 kW installed and 8,250 kcal/h of losses: 1,65,000 / (126 &times; 860 &minus; 8,250) = 1.65 h, about 99 minutes.</li>
+  </ol>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
+    <li>Sensible heat only. To boil or evaporate, add the latent heat to the duty.</li>
+    <li>Heat-up time assumes a constant loss. Real losses grow as the tank gets hotter, so the true time is a little longer.</li>
+    <li>c<sub>p</sub> is taken as constant over the temperature range; use an average value.</li>
+    <li>The watt density limits are typical. Sludge, scale or low flow over the element lowers them.</li>
+    <li>For steam heating instead, see the <a href="{{ '/calculators/steam-heating-calculator/' | relative_url }}">steam heating calculator</a>; for a jacketed reactor see <a href="{{ '/calculators/jacketed-vessel-heat-transfer/' | relative_url }}">jacketed vessel heat transfer</a>.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How do I calculate the kW rating of an electric heater?</h3>
+  <p>Work out the heat duty as mass flow times specific heat times temperature rise (m cp ΔT) in kcal/h, or for a batch the mass times cp times ΔT divided by the heat-up time. Divide by 860 to get kW. Add the heat losses, divide by the efficiency, add a design margin of 10 to 20 percent and round up to a whole number of elements.</p>
+  <h3>What is watt density and why does it matter?</h3>
+  <p>Watt density is the heater power divided by the heated surface of the sheath, in W/cm² or W/in². The higher it is, the hotter the sheath runs above the liquid. Too high a watt density boils water at the surface and scales the element, cracks and cokes oils, and shortens element life. Published tables give about 7 W/cm² (45 W/in²) for clean water, 3.6 W/cm² for light oils and 1 W/cm² for heavy oils.</p>
+  <h3>Why should the number of heater elements be a multiple of three?</h3>
+  <p>A three-phase supply should be loaded equally on each phase. With elements in multiples of three, each phase carries the same kW and the same current, and the neutral carries little or no current in a star connection. Unbalanced heater loads heat up cables and transformers unevenly and can trip protection.</p>
+  <h3>How is the current of a three-phase heater calculated?</h3>
+  <p>Line current I = P / (√3 × V × power factor), with P in watts and V the line voltage. Resistance heaters have a power factor of 1. A 126 kW heater on 415 V draws 1,26,000 / (1.732 × 415) = 175 A per line.</p>
+  <h3>Can an electric heater be used in a Zone 1 or Zone 2 area?</h3>
+  <p>Yes, if the heater, its terminal box and its temperature limiter are certified for the zone, gas group and temperature class. The hottest surface, usually the sheath when it runs dry or with low flow, must stay below the temperature class limit, for example 200 °C for T3. In India such equipment also needs PESO approval.</p>
+
+  <h2 id="sources">Sources</h2>
+  <ul class="art-sources">
+    <li><i>Perry&rsquo;s Chemical Engineers&rsquo; Handbook</i>, McGraw-Hill: heat balance and specific heats; 1 kW = 859.85 kcal/h.</li>
+    <li>Published immersion and process heater selection tables: maximum sheath watt density by fluid (water, corrosive solutions, oils, heat transfer oils, air and gases), maximum sheath temperature and terminal enclosure ratings.</li>
+    <li>IEC 60079-0, <i>Explosive atmospheres, Part 0: Equipment, General requirements</i> (temperature classes T1 to T6); IEC 60079-14, <i>Electrical installations design, selection and erection</i>. Adopted in India as IS/IEC 60079.</li>
+    <li>Petroleum and Explosives Safety Organisation (PESO), approval of electrical equipment for hazardous areas under the Petroleum Rules, 2002.</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/heat-load-calculator/' | relative_url }}">Heat load calculator</a>
+    <a href="{{ '/calculators/insulation-heat-loss/' | relative_url }}">Insulation heat loss</a>
+    <a href="{{ '/calculators/steam-heating-calculator/' | relative_url }}">Steam heating calculator</a>
+    <a href="{{ '/calculators/jacketed-vessel-heat-transfer/' | relative_url }}">Jacketed vessel heat transfer</a>
+    <a href="{{ '/articles/heat-load-calculation/' | relative_url }}">Heat load calculation (article)</a>
+    <a href="{{ '/articles/electrical-safety-cea-regulations/' | relative_url }}">Electrical safety and CEA regulations</a>
+    <a href="{{ '/articles/peso-licensing-for-chemical-plants/' | relative_url }}">PESO licensing for chemical plants</a>
+    <a href="{{ '/articles/rules-of-thumb-myths-and-facts/' | relative_url }}">Rules of thumb: myths and facts</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/electric-heater.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -1,0 +1,300 @@
+---
+layout: default
+title: "EPC, EPCM, LSTK and Cost-plus: Project Types Explained for Process Engineers"
+seo_title: "EPC vs EPCM vs LSTK vs Cost-plus Contracts | PharmaChemE"
+description: "EPC, LSTK, EPCM, cost-plus and unit-rate contracts explained for process engineers: who carries the risk, how payment works and what process hands over."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: "EPC, EPCM, LSTK and Cost-plus"
+    url: /articles/epc-epcm-lstk-project-types/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "EPC, EPCM, LSTK and Cost-plus: Project Types Explained for Process Engineers",
+        "description": "EPC, LSTK, EPCM, cost-plus and unit-rate contracts explained for process engineers: who carries the risk, how payment works and what process hands over.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between EPC and EPCM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In EPC one contractor designs, buys and builds the plant, usually for a lump-sum price, and carries the cost and schedule risk. In EPCM the contractor provides engineering, procurement services and construction management as the owner's agent; the owner places the purchase orders and construction contracts and carries the cost risk."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is LSTK the same as EPC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LSTK (lump-sum turnkey) is an EPC contract at a fixed price where the contractor also commissions the plant and hands it over ready to run, usually with performance guarantees and liquidated damages for delay or shortfall. Every LSTK is an EPC, but not every EPC contract is turnkey."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is FEED and why does it matter for a lump-sum contract?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FEED (front-end engineering design) develops the basic engineering package into a design firm enough to price: PFDs, heat and material balance, P&IDs at an early issue, equipment data sheets, plot plan and specifications. A lump-sum contractor can only price what is defined, so a weak FEED leads to change orders later."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who carries the risk in a cost-plus contract?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The owner. The contractor is paid its actual costs plus a fee, so overruns are paid by the owner. A target-cost version with a pain/gain share puts part of the overrun or saving on the contractor, for example 50:50 on the difference from the target."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a process engineer hand over to other disciplines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "To piping: PFDs, P&IDs, line list and special routing needs. To mechanical: equipment process data sheets with design pressure and temperature. To instrumentation: instrument process data, control philosophy and the cause and effect chart. To electrical: motor loads and inputs for hazardous area classification. To civil: elevations, dyke and pit volumes. To HSE: HAZOP inputs, relief loads and effluent and emission quantities."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-12
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>EPC, EPCM, LSTK and Cost-plus: Project Types Explained for Process Engineers</h1>
+  <p class="article-meta">Projects &middot; Contracts &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">The contract type decides who pays when a pump has to be changed, who approves the P&amp;ID, and how hard it is to add one more nozzle after the order is placed. Process engineers often join a project after the contract is signed and learn these rules by getting them wrong. This article explains the common project types, who carries which risk, and what the process engineer actually does on the owner side and on the contractor side.</p>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#front">Front end: basic engineering and FEED</a><span>Basics</span></li>
+    <li><a href="#types">The contract types</a><span>Basics</span></li>
+    <li><a href="#compare">Comparison table</a><span>Basics</span></li>
+    <li><a href="#risk">Risk and payment, with numbers</a><span>Working level</span></li>
+    <li><a href="#docs">Typical contract documents</a><span>Working level</span></li>
+    <li><a href="#role">What the process engineer does</a><span>Working level</span></li>
+    <li><a href="#interfaces">Interfaces with other disciplines</a><span>Going deeper</span></li>
+    <li><a href="#changes">Change orders and scope creep</a><span>Going deeper</span></li>
+    <li><a href="#india">How it looks in Indian pharma and chemical projects</a><span>Going deeper</span></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <figure class="art-fig" style="margin:18px 0 24px;">
+    <svg viewBox="0 0 720 130" width="100%" role="img" aria-labelledby="epc-title epc-desc" style="max-width:720px;color:currentColor;display:block;">
+      <title id="epc-title">Cost risk moves from owner to contractor</title>
+      <desc id="epc-desc">A scale from owner carries the cost risk on the left to contractor carries the cost risk on the right. In order: cost-plus, EPCM, unit rate, target cost, EPC lump sum, LSTK.</desc>
+      <defs><marker id="epc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+      <line x1="20" y1="70" x2="700" y2="70" stroke="currentColor" stroke-width="2" marker-start="url(#epc-arrow)" marker-end="url(#epc-arrow)"/>
+      <g fill="currentColor">
+        <circle cx="70" cy="70" r="6"/><circle cx="180" cy="70" r="6"/><circle cx="295" cy="70" r="6"/>
+        <circle cx="415" cy="70" r="6"/><circle cx="535" cy="70" r="6"/><circle cx="645" cy="70" r="6"/>
+      </g>
+      <g font-family="system-ui, sans-serif" fill="currentColor" text-anchor="middle" font-size="13" font-weight="700">
+        <text x="70" y="52">Cost-plus</text><text x="180" y="52">EPCM</text><text x="295" y="52">Unit rate</text>
+        <text x="415" y="52">Target cost</text><text x="535" y="52">EPC lump sum</text><text x="645" y="52">LSTK</text>
+      </g>
+      <g font-family="system-ui, sans-serif" fill="currentColor" font-size="12">
+        <text x="20" y="100">Owner carries cost risk,</text><text x="20" y="116">more control, easy changes</text>
+        <text x="700" y="100" text-anchor="end">Contractor carries cost risk,</text><text x="700" y="116" text-anchor="end">less control, costly changes</text>
+      </g>
+    </svg>
+    <figcaption style="font-size:.9em;opacity:.8;margin-top:6px;">A rough ordering. The actual split depends on the clauses, not the name on the cover page.</figcaption>
+  </figure>
+
+  <h2 id="front">Front end: basic engineering and FEED <span class="lvl l1">Basics</span></h2>
+  <p>Every contract type depends on how well the plant is defined when it is signed. The front end usually goes in this order:</p>
+  <ul>
+    <li><strong>Concept or feasibility study:</strong> route, capacity, block flow diagram, rough cost. Decides whether to go ahead.</li>
+    <li><strong>Basic engineering package (BEP)</strong>, also called a process design package: process description, design basis, PFDs, heat and material balance, preliminary P&amp;IDs, equipment process data sheets, utility summary, effluent and emission summary, safety philosophy. For a licensed process the licensor supplies this. In a pharma or agrochemical company it usually comes from the owner's process and technology transfer team. See <a href="{{ '/articles/process-engineering-deliverables/' | relative_url }}">process engineering deliverables</a>.</li>
+    <li><strong>FEED (front-end engineering design):</strong> takes the BEP to the point where a contractor can price it firmly. P&amp;IDs issued for design, plot plan, equipment list with mechanical data sheets, line list, instrument index, electrical load list, specifications and a cost estimate much tighter than the concept one.</li>
+    <li><strong>Detailed engineering:</strong> everything needed to buy and build: isometrics, GA drawings, structural and civil drawings, cable schedules, loop drawings, vendor drawing review.</li>
+  </ul>
+  <p>A useful rule: the more fixed the price you want, the more complete the FEED must be before you ask for it. A lump-sum bid on a half-finished FEED is not a fixed price; it is the start of a long change-order negotiation.</p>
+
+  <h2 id="types">The contract types <span class="lvl l1">Basics</span></h2>
+  <h3>EPC (engineering, procurement, construction)</h3>
+  <p>One contractor designs the plant (detailed engineering, often FEED too), buys all equipment and materials in its own name, and builds it. Usually priced as a lump sum against the owner's requirements, with milestone payments. The contractor carries most of the cost and schedule risk and decides how to meet the requirements. The owner reviews and comments but does not direct the design in detail. In the international model forms, the FIDIC &ldquo;Silver Book&rdquo; is written for EPC and turnkey projects, and the &ldquo;Yellow Book&rdquo; for plant and design-build work where the contractor designs to the employer's requirements.</p>
+
+  <h3>LSTK (lump-sum turnkey)</h3>
+  <p>An EPC contract at a fixed price where the contractor also commissions the plant and hands it over ready to run: the owner only has to &ldquo;turn the key&rdquo;. LSTK contracts normally carry <strong>performance guarantees</strong> (capacity, yield, consumption of steam, power and solvent, product quality, emissions) proved in a performance test run, and <strong>liquidated damages (LDs)</strong>: pre-agreed deductions for late completion or for shortfall in guaranteed performance, each usually capped. Every LSTK is an EPC; not every EPC is turnkey.</p>
+
+  <h3>EPCM (engineering, procurement and construction management)</h3>
+  <p>The EPCM contractor does the engineering, runs procurement and manages construction, but as the <strong>owner's agent</strong>. Purchase orders and construction contracts are placed in the owner's name. The EPCM firm is paid for its services, usually on reimbursable man-hours or a fee, and does not take the risk on equipment or construction cost. The owner gets control and visibility of every package and carries the cost overrun if there is one.</p>
+
+  <h3>Cost-plus or reimbursable</h3>
+  <p>The contractor is paid its actual costs (man-hours at agreed rates, materials at cost) plus a fee, either a fixed sum or a percentage. Used when scope is unclear, when speed matters more than price, or for revamps inside a running plant where nobody can define the work fully in advance. Variants that put some risk back on the contractor:</p>
+  <ul>
+    <li><strong>Target cost with pain/gain share:</strong> a target is agreed; overruns and savings are shared in an agreed ratio.</li>
+    <li><strong>Guaranteed maximum price (GMP):</strong> reimbursable up to a ceiling; above it the contractor pays.</li>
+  </ul>
+
+  <h3>Unit rate (item rate, remeasurement)</h3>
+  <p>The owner's design and a bill of quantities (BOQ) are issued; the contractor quotes a rate per unit: per m&sup3; of concrete, per tonne of structural steel, per inch-dia of piping (number of welded joints times nominal size in inches), per m&sup2; of insulation. Actual quantities are measured and paid. The contractor carries the rate risk; the owner carries the quantity risk. The FIDIC &ldquo;Red Book&rdquo; is the model form for this, with the employer doing the design.</p>
+
+  <h3>Design-build, owner's engineer and PMC</h3>
+  <p>In <strong>design-bid-build</strong> the owner (or its consultant) designs, then tenders construction. In <strong>design-build</strong> one party does both, which is the idea behind EPC. When the owner does not have a big enough projects team, it hires help on its own side:</p>
+  <ul>
+    <li><strong>Owner's engineer:</strong> a consultant who reviews the contractor's design, witnesses tests and advises the owner. Does not design the plant.</li>
+    <li><strong>PMC (project management consultant):</strong> manages the project on the owner's behalf: schedule, cost, contracts, interfaces, site supervision. On large projects a PMC may also do FEED and then supervise the EPC contractor.</li>
+  </ul>
+  <p>Their services are usually bought under a consultancy agreement; the FIDIC &ldquo;White Book&rdquo; is the model client&ndash;consultant form.</p>
+
+  <h2 id="compare">Comparison table <span class="lvl l1">Basics</span></h2>
+  <div class="art-table-wrap" tabindex="0" role="region" aria-label="Comparison of contract types (scrolls sideways on small screens)"><table class="art-table">
+    <thead><tr><th scope="col">Type</th><th scope="col">Who designs</th><th scope="col">Who buys</th><th scope="col">Payment basis</th><th scope="col">Cost risk</th><th scope="col">Owner control</th><th scope="col">Suits</th></tr></thead>
+    <tbody>
+      <tr><td>EPC lump sum</td><td>Contractor, to owner's requirements</td><td>Contractor</td><td>Fixed price, milestones</td><td>Contractor</td><td>Low; review and approve</td><td>Well-defined scope after a good FEED</td></tr>
+      <tr><td>LSTK</td><td>Contractor</td><td>Contractor</td><td>Fixed price, milestones, final payment after performance test</td><td>Contractor, plus performance risk</td><td>Lowest</td><td>Standard units, utility plants, skids with guarantees</td></tr>
+      <tr><td>EPCM</td><td>EPCM firm</td><td>Owner, managed by EPCM firm</td><td>Man-hours or fee for services; packages paid by owner</td><td>Owner</td><td>High</td><td>Large or phased projects with a capable owner</td></tr>
+      <tr><td>Cost-plus</td><td>Contractor or owner</td><td>Contractor, recharged at cost</td><td>Actual cost plus fee</td><td>Owner</td><td>High; open books</td><td>Unclear scope, urgent work, revamps</td></tr>
+      <tr><td>Target cost / GMP</td><td>Contractor</td><td>Contractor</td><td>Cost plus fee, adjusted by share or capped</td><td>Shared</td><td>Medium to high</td><td>Scope fairly clear, some unknowns</td></tr>
+      <tr><td>Unit rate</td><td>Owner or its consultant</td><td>Owner (free issue) or contractor</td><td>Rate &times; measured quantity</td><td>Owner on quantity, contractor on rate</td><td>High</td><td>Civil, structural, piping and electrical erection</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="risk">Risk and payment, with numbers <span class="lvl l2">Working level</span></h2>
+  <p>The figures below are made up for illustration; real rates vary by region, size and year.</p>
+  <h3>Unit rate: who pays for the extra pipe</h3>
+  <p>A piping erection package is tendered on 6,000 inch-dia at &#8377;450 per inch-dia, so the tender value is &#8377;27.0 lakh. During detailed engineering, two more reactors' worth of utility lines get added and the measured quantity comes to 7,200 inch-dia. The bill is 7,200 &times; 450 = &#8377;32.4 lakh. The extra &#8377;5.4 lakh is the owner's, because the quantity grew. If the contractor's welders are slow and the job costs more per joint than it quoted, that is the contractor's problem, because the rate is fixed.</p>
+  <h3>Target cost: pain and gain</h3>
+  <p>A target cost of &#8377;20 crore is agreed, with a fixed fee of &#8377;1.6 crore and a 50:50 share of any overrun or saving. The actual cost comes to &#8377;22 crore.</p>
+  <ol>
+    <li>Overrun = 22 &minus; 20 = &#8377;2 crore; contractor's share = 50% &times; 2 = &#8377;1 crore.</li>
+    <li>Contractor's fee falls to 1.6 &minus; 1.0 = &#8377;0.6 crore.</li>
+    <li>Owner pays 22 + 0.6 = &#8377;22.6 crore, against 22 + 1.6 = &#8377;23.6 crore under plain cost-plus.</li>
+  </ol>
+  <p>If the actual cost had been &#8377;19 crore, the saving of &#8377;1 crore would be shared and the contractor would earn 1.6 + 0.5 = &#8377;2.1 crore. Contracts often cap the pain at the fee, so the contractor never works at a loss; check the clause.</p>
+  <h3>Payment basis in practice</h3>
+  <p>Lump-sum contracts are paid by milestones (design approval, order of long-lead items, delivery, mechanical completion, performance test). Unit-rate and reimbursable contracts are paid by monthly running account (RA) bills against measured work or timesheets. Most contracts in India also have an advance against an advance bank guarantee, a performance bank guarantee, and a retention, typically 5 to 10% of each bill, released after the defects liability period.</p>
+
+  <h2 id="docs">Typical contract documents <span class="lvl l2">Working level</span></h2>
+  <ul>
+    <li>Form of agreement and the general and particular (special) conditions of contract.</li>
+    <li>Scope of work and battery limits, with a terminal point list: every line, cable and signal crossing the boundary, with size, flange rating and conditions.</li>
+    <li>Employer's requirements or technical specifications, including the process design basis and the basic engineering package.</li>
+    <li>Price schedule or BOQ, rates for variations, and the payment schedule.</li>
+    <li>Project schedule with key milestones and the LD clause.</li>
+    <li>Performance guarantees and the performance test procedure (LSTK).</li>
+    <li>Approved makes list (vendor list), inspection and test plan, and quality requirements.</li>
+    <li>HSE requirements, site rules and permit-to-work system.</li>
+    <li>Document list and distribution matrix: which documents the owner reviews, approves or just receives.</li>
+    <li>Responsibility matrix: who supplies what (owner, contractor, vendor) for every item, from foundations to first fill of chemicals.</li>
+  </ul>
+  <p>For the process engineer the scope of work, the design basis, the guarantees and the responsibility matrix matter most. Read them before the kick-off meeting, not after the first dispute. A clear user requirement specification helps on every type; see <a href="{{ '/design-tools/urs-builder/' | relative_url }}">the URS builder</a>.</p>
+
+  <h2 id="role">What the process engineer does <span class="lvl l2">Working level</span></h2>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th scope="col">Contract</th><th scope="col">Owner-side process engineer</th><th scope="col">Contractor-side process engineer</th></tr></thead>
+    <tbody>
+      <tr><td>EPC / LSTK</td><td>Writes or checks the basic engineering package and requirements. Reviews P&amp;IDs and data sheets against them. Sits in HAZOP. Witnesses water trials and the performance test. Pushes back on changes that weaken guarantees.</td><td>Owns the process design: sizing, P&amp;IDs, data sheets, relief study. Defends the guarantees. Keeps scope inside the contract and raises a change request for anything outside it.</td></tr>
+      <tr><td>EPCM</td><td>Takes design decisions with the EPCM firm, approves P&amp;IDs, joins technical bid evaluation for each package.</td><td>Does the process design as a service, prepares enquiry specifications and technical bid evaluations, supports the owner's decisions.</td></tr>
+      <tr><td>Cost-plus</td><td>Controls the scope tightly, because every extra hour is paid for.</td><td>Does the work requested; records every instruction in writing.</td></tr>
+      <tr><td>Unit rate</td><td>Often does the process design in-house or with a consultant. Checks the measured quantities make sense.</td><td>Usually little process work; erection to drawings.</td></tr>
+    </tbody>
+  </table></div>
+  <p>On the owner side your main tool is the design basis. If it says the reactor must cool from 80 &deg;C to 5 &deg;C in four hours with brine at &minus;10 &deg;C, the contractor has to prove it. If the design basis says &ldquo;suitable cooling&rdquo;, you get what was cheapest.</p>
+
+  <h2 id="interfaces">Interfaces with other disciplines <span class="lvl l3">Going deeper</span></h2>
+  <p>Whatever the contract, process is upstream of every other discipline. What process hands over, and when, sets their schedule.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th scope="col">Discipline</th><th scope="col">What process hands over</th></tr></thead>
+    <tbody>
+      <tr><td>Piping</td><td>PFDs and P&amp;IDs, line list (size, fluid, operating and design pressure and temperature, insulation, MOC class), special needs: slope for gravity lines, no pockets, two-phase flow, short suction lines, straight lengths for flow meters. Line sizing in <a href="{{ '/design-tools/line-sizing/' | relative_url }}">the line sizing tool</a>.</td></tr>
+      <tr><td>Mechanical / equipment</td><td>Equipment process data sheets: capacity, duty, design pressure and temperature, MOC, nozzle list, agitator duty, jacket and coil duty, relief requirements.</td></tr>
+      <tr><td>Instrumentation</td><td>Instrument process data (range, normal and maximum flow, density, viscosity), control philosophy, alarm and trip setpoints, cause and effect chart, control valve data. See <a href="{{ '/calculators/control-valve-sizing/' | relative_url }}">control valve sizing</a>.</td></tr>
+      <tr><td>Electrical</td><td>Motor list with absorbed power, which drives need variable speed, essential loads for DG backup, and material data for hazardous area classification (flash point, auto-ignition temperature, gas group).</td></tr>
+      <tr><td>Civil and structural</td><td>Equipment elevations needed for NPSH and gravity flow, operating weights (via mechanical), dyke volumes, effluent pits and drain segregation.</td></tr>
+      <tr><td>HSE</td><td>HAZOP nodes and design intent, relief and flare/scrubber loads, hazardous material inventory, effluent and emission quantities, fire water and detection inputs.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The P&amp;ID freeze date matters more than any other process milestone. After it, every change ripples through piping isometrics, instrument indexes, cable schedules and procurement. See <a href="{{ '/articles/how-to-read-a-pid/' | relative_url }}">how to read a P&amp;ID</a> and <a href="{{ '/articles/hazop-made-practical/' | relative_url }}">HAZOP made practical</a>.</p>
+
+  <h2 id="changes">Change orders and scope creep <span class="lvl l3">Going deeper</span></h2>
+  <p>A change order (variation) is a formal change to scope, price or time. In a lump-sum contract it is the only way the price moves, so contractors track them closely. Owners often don't.</p>
+  <ul>
+    <li><strong>Raise changes early.</strong> The same extra nozzle costs little at FEED, more after the vessel drawing is approved, and a lot after the shell is rolled.</li>
+    <li><strong>One channel.</strong> Instructions from the owner's process engineer in a site meeting can become a valid change claim. Send technical comments through the agreed document route, and mark whether a comment is a correction to meet the contract or a new requirement.</li>
+    <li><strong>Price it before it is done</strong>, with the effect on schedule, guarantees and other packages.</li>
+    <li><strong>Scope creep</strong> is the slow growth of small additions: another sampling point, a spare nozzle, an upgraded MOC, a bigger receiver. Each is reasonable; together they eat the contingency. Keep a register and review it monthly against the budget.</li>
+  </ul>
+  <p>Changes to a running plant during the project go through <a href="{{ '/articles/management-of-change/' | relative_url }}">management of change</a> as well as through the contract.</p>
+
+  <h2 id="india">How it looks in Indian pharma and chemical projects <span class="lvl l3">Going deeper</span></h2>
+  <p>Large refinery and fertiliser projects use the textbook models: LSTK for process units, EPCM or PMC for the overall complex. A new API or intermediate block in India looks different. The owner usually runs the project with its own projects, process and engineering teams, and splits it into many smaller packages:</p>
+  <ul>
+    <li>A detailed engineering consultant on a lump-sum or man-hour fee, working from the owner's basic engineering.</li>
+    <li>Civil and pre-engineered building structure on unit rates.</li>
+    <li>Reactors, receivers, condensers and filters bought directly by the owner from fabricators, against owner data sheets.</li>
+    <li>Piping, mechanical erection, insulation and electrical on unit rates, often with free-issue material from the owner.</li>
+    <li>Cleanroom and HVAC on design-build.</li>
+    <li>Skid packages on LSTK terms with guarantees: chiller, nitrogen generator, purified water system, solvent recovery column, agitated thin film dryer, scrubber, effluent stripper.</li>
+  </ul>
+  <p>In effect the owner is its own EPCM contractor. That gives control and lower cost, but the owner carries every interface. The interfaces are where things go wrong: the terminal point of a skid (who supplies the last isolation valve, the flange rating, the instrument signal type), the utility the skid vendor assumed versus what the plant supplies (cooling water at 32 &deg;C, not 30 &deg;C), and who commissions what. A one-page terminal point list and a responsibility matrix for each skid save weeks at site. The overall flow from URS to handover is described in <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}">project execution from URS to handover</a>, and commissioning in <a href="{{ '/articles/pre-commissioning-and-commissioning/' | relative_url }}">pre-commissioning and commissioning</a>.</p>
+
+  <div class="art-note"><b>On the plant</b><p>For every skid vendor, write down the guaranteed figures (capacity, outlet purity, power, steam, cooling water at stated inlet temperature) and the test that will prove them, before the order is placed. After delivery, a vendor will test at the conditions that suit the skid.</p></div>
+
+  <h2>Mistakes I see most often</h2>
+  <ul>
+    <li>Asking for a lump-sum price on an incomplete FEED, then paying for the gaps as change orders.</li>
+    <li>Performance guarantees without a written test procedure and test conditions.</li>
+    <li>Process changes after P&amp;ID freeze passed on verbally at site.</li>
+    <li>Skid terminal points not defined, so the last metre of pipe and cable belongs to nobody.</li>
+    <li>Owner's engineers redesigning the contractor's work in an EPC contract, which transfers the risk back to the owner.</li>
+    <li>Treating unit-rate quantities in the tender as fixed, then being surprised by the final bill.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What is the difference between EPC and EPCM?</h3>
+  <p>In EPC one contractor designs, buys and builds the plant, usually for a lump-sum price, and carries the cost and schedule risk. In EPCM the contractor provides engineering, procurement services and construction management as the owner's agent; the owner places the purchase orders and construction contracts and carries the cost risk.</p>
+  <h3>Is LSTK the same as EPC?</h3>
+  <p>LSTK (lump-sum turnkey) is an EPC contract at a fixed price where the contractor also commissions the plant and hands it over ready to run, usually with performance guarantees and liquidated damages for delay or shortfall. Every LSTK is an EPC, but not every EPC contract is turnkey.</p>
+  <h3>What is FEED and why does it matter for a lump-sum contract?</h3>
+  <p>FEED (front-end engineering design) develops the basic engineering package into a design firm enough to price: PFDs, heat and material balance, P&amp;IDs at an early issue, equipment data sheets, plot plan and specifications. A lump-sum contractor can only price what is defined, so a weak FEED leads to change orders later.</p>
+  <h3>Who carries the risk in a cost-plus contract?</h3>
+  <p>The owner. The contractor is paid its actual costs plus a fee, so overruns are paid by the owner. A target-cost version with a pain/gain share puts part of the overrun or saving on the contractor, for example 50:50 on the difference from the target.</p>
+  <h3>What does a process engineer hand over to other disciplines?</h3>
+  <p>To piping: PFDs, P&amp;IDs, line list and special routing needs. To mechanical: equipment process data sheets with design pressure and temperature. To instrumentation: instrument process data, control philosophy and the cause and effect chart. To electrical: motor loads and inputs for hazardous area classification. To civil: elevations, dyke and pit volumes. To HSE: HAZOP inputs, relief loads and effluent and emission quantities.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>FIDIC model conditions of contract, 2017 editions: Conditions of Contract for Construction (Red Book), for Plant and Design-Build (Yellow Book), for EPC/Turnkey Projects (Silver Book); Client/Consultant Model Services Agreement (White Book)</li>
+    <li>Towler &amp; Sinnott, <i>Chemical Engineering Design</i>, 2nd ed., Butterworth-Heinemann, 2012: chapters on the organisation of design projects and capital cost estimating</li>
+    <li>Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., McGraw-Hill, 2003</li>
+    <li>Construction Industry Institute (CII): front end planning research and the Project Definition Rating Index (PDRI) for industrial projects</li>
+    <li>Merrow, <i>Industrial Megaprojects</i>, Wiley, 2011 (front-end definition and contracting strategy)</li>
+    <li>AACE International, Recommended Practice 18R-97, cost estimate classification for the process industries</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}">Project execution from URS to handover</a>
+    <a href="{{ '/articles/pre-commissioning-and-commissioning/' | relative_url }}">Pre-commissioning and commissioning checklist</a>
+    <a href="{{ '/articles/process-engineering-deliverables/' | relative_url }}">What process engineering delivers</a>
+    <a href="{{ '/articles/life-cycle-cost-plant-equipment/' | relative_url }}">Life cycle cost of plant equipment</a>
+    <a href="{{ '/design-tools/urs-builder/' | relative_url }}">URS builder</a>
+    <a href="{{ '/design-tools/project-planner/' | relative_url }}">Project planner</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

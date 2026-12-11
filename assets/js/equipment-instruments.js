@@ -129,6 +129,89 @@ aerate:svg(220,150,
 condenser:svg(220,150,
  '<rect class="ei-st" x="70" y="14" width="46" height="110" rx="10"/><path class="ei-st ei-ac" d="M82 20 v98 M92 20 v98 M102 20 v98"/>'+
  arr('M92 2 V14')+arr('M92 124 V148')+arr('M30 100 H70',true)+arr('M116 40 H160',true)+'<text class="ei-txt" x="100" y="12">vapour</text><text class="ei-txt" x="100" y="144">condensate</text>'),
+furnace:svg(220,150,
+ '<rect class="ei-st" x="100" y="4" width="20" height="34"/><path class="ei-st" d="M72 38 h76 v30 h-76z"/>'+
+ '<circle class="ei-st ei-ac" cx="86" cy="48" r="4"/><circle class="ei-st ei-ac" cx="102" cy="48" r="4"/><circle class="ei-st ei-ac" cx="118" cy="48" r="4"/><circle class="ei-st ei-ac" cx="134" cy="48" r="4"/>'+
+ '<circle class="ei-st ei-ac" cx="86" cy="60" r="4"/><circle class="ei-st ei-ac" cx="102" cy="60" r="4"/><circle class="ei-st ei-ac" cx="118" cy="60" r="4"/><circle class="ei-st ei-ac" cx="134" cy="60" r="4"/>'+
+ '<path class="ei-st" d="M72 68 L52 80 V136 H168 V80 L148 68"/><path class="ei-st ei-ac" d="M60 86 V130 M66 86 V130 M154 86 V130 M160 86 V130"/>'+
+ '<path class="ei-st ei-hot" d="M88 136 q-8 -16 0 -30 q6 12 10 6 q6 14 -4 24z"/><path class="ei-st ei-hot" d="M122 136 q-8 -16 0 -30 q6 12 10 6 q6 14 -4 24z"/>'+
+ arr('M2 52 H72')+arr('M168 124 H216',true)+arr('M110 34 V2',true)+
+ '<text class="ei-txt" x="2" y="44">feed</text><text class="ei-txt" x="124" y="16">stack</text><text class="ei-txt" x="152" y="56">convection</text>'+
+ '<text class="ei-txt" x="88" y="96">radiant</text><text class="ei-txt" x="174" y="116" style="fill:var(--accent2)">outlet</text><text class="ei-txt" x="76" y="148">burners</text>'),
+eheater:svg(220,150,
+ '<rect class="ei-st" x="44" y="46" width="146" height="56" rx="12"/><rect class="ei-st" x="36" y="40" width="8" height="68"/><rect class="ei-st" x="8" y="56" width="28" height="36" rx="3"/>'+
+ '<path class="ei-st ei-hot" d="M44 58 H170 q8 0 8 7 q0 7 -8 7 H44"/><path class="ei-st ei-hot" d="M44 78 H170 q8 0 8 7 q0 7 -8 7 H44"/>'+
+ arr('M70 146 V102')+arr('M168 46 V6',true)+
+ '<text class="ei-txt" x="2" y="32">terminal box</text><text class="ei-txt" x="78" y="140">in</text><text class="ei-txt" x="176" y="16" style="fill:var(--accent2)">out</text><text class="ei-txt" x="96" y="118">elements</text>'),
+hsep:svg(220,150,
+ '<rect class="ei-st" x="16" y="42" width="188" height="70" rx="35"/><path class="ei-fl" d="M20 86 H200 q-2 20 -36 22 H56 q-34 -2 -36 -22z"/>'+
+ '<line class="ei-st ei-ac" x1="22" y1="86" x2="198" y2="86" stroke-dasharray="5 3"/><path class="ei-st" d="M36 52 L52 66"/>'+
+ '<rect class="ei-st ei-ac" x="166" y="48" width="10" height="26"/><path class="ei-st ei-ac" d="M166 54 h10 M166 60 h10 M166 66 h10"/>'+
+ '<path class="ei-st" d="M144 112 V124 M156 112 V124"/><path class="ei-st" d="M140 106 h20"/>'+
+ arr('M44 4 V44')+arr('M186 44 V4')+arr('M150 124 V148')+
+ '<text class="ei-txt" x="52" y="16">feed</text><text class="ei-txt" x="152" y="16">gas</text><text class="ei-txt" x="104" y="38">mist pad</text><text class="ei-txt" x="160" y="144">liquid</text><text class="ei-txt" x="60" y="100">liquid level</text>'),
+gascomp:svg(220,150,
+ '<path class="ei-st" d="M12 56 L50 66 V94 L12 104z"/><rect class="ei-st" x="62" y="64" width="30" height="32" rx="4"/><path class="ei-st ei-ac" d="M66 80 l4 -8 l4 16 l4 -16 l4 16 l4 -8"/>'+
+ '<rect class="ei-st" x="104" y="56" width="18" height="48" rx="7"/><path class="ei-fl" d="M106 92 h14 v6 q0 4 -7 4 q-7 0 -7 -4z"/>'+
+ '<path class="ei-st" d="M134 60 L172 68 V92 L134 100z"/>'+
+ '<path class="ei-st ei-ac" d="M186 80 V128 H20 V104" stroke-dasharray="5 4"/>'+
+ arr('M2 80 H12')+arr('M50 80 H62')+arr('M92 80 H104')+arr('M122 80 H134')+arr('M172 80 H216')+
+ '<text class="ei-txt" x="6" y="48">stage 1</text><text class="ei-txt" x="56" y="58">cooler</text><text class="ei-txt" x="102" y="48">KO</text><text class="ei-txt" x="134" y="52">stage 2</text>'+
+ '<text class="ei-txt" x="180" y="72">out</text><text class="ei-txt" x="44" y="144">anti-surge recycle</text>'),
+nozzle:svg(220,150,
+ '<path class="ei-st" d="M14 22 H206"/><path class="ei-st" d="M14 28 H206"/>'+
+ '<rect class="ei-st" x="42" y="28" width="16" height="10" rx="2"/><rect class="ei-st" x="102" y="28" width="16" height="10" rx="2"/><rect class="ei-st" x="162" y="28" width="16" height="10" rx="2"/>'+
+ '<path class="ei-fl" d="M50 40 L22 118 H78z"/><path class="ei-st ei-ac" d="M50 40 L22 118 M50 40 L78 118"/>'+
+ '<path class="ei-st ei-ac" d="M110 40 L84 118 M110 40 L136 118"/><ellipse class="ei-st ei-ac" cx="110" cy="118" rx="26" ry="5"/>'+
+ '<path class="ei-st ei-ac" d="M170 40 L146 118 M170 40 L194 118 M170 40 L158 118 M170 40 L182 118"/>'+
+ arr('M2 25 H14')+
+ '<text class="ei-txt" x="20" y="136">full cone</text><text class="ei-txt" x="76" y="136">hollow cone</text><text class="ei-txt" x="148" y="136">flat fan</text><text class="ei-txt" x="70" y="14">liquid header</text>'),
+vortex:svg(220,150,
+ '<path class="ei-st" d="M40 14 V92 q0 30 70 30 q70 0 70 -30 V14"/><path class="ei-fl" d="M42 58 V92 q0 28 68 28 q68 0 68 -28 V58z"/>'+
+ '<path class="ei-st" d="M102 121 V146 M118 121 V146"/><rect class="ei-st ei-ac" x="90" y="102" width="40" height="5"/><path class="ei-st ei-ac" d="M96 107 V118 M124 107 V118"/>'+
+ '<path class="ei-st ei-hot" d="M62 70 q8 -6 16 0 q-6 8 -12 4" stroke-dasharray="3 3"/>'+
+ arr('M110 128 V148')+
+ '<text class="ei-txt" x="134" y="98">breaker</text><text class="ei-txt" x="124" y="142">to pump</text><text class="ei-txt" x="52" y="52">liquid</text>'),
+flare:svg(220,150,
+ '<rect class="ei-st" x="18" y="104" width="62" height="26" rx="13"/><path class="ei-fl" d="M22 120 h54 v2 q0 6 -12 6 h-30 q-12 0 -12 -6z"/>'+
+ '<rect class="ei-st" x="98" y="98" width="28" height="34" rx="6"/><path class="ei-fl" d="M100 112 h24 v16 q0 2 -2 2 h-20 q-2 0 -2 -2z"/>'+
+ '<path class="ei-st" d="M80 110 H108 V124"/><path class="ei-st" d="M126 106 H156"/>'+
+ '<rect class="ei-st" x="156" y="34" width="10" height="106"/><path class="ei-st ei-hot" d="M161 32 q-12 -12 -2 -28 q4 12 10 8 q6 12 -8 20z"/>'+
+ '<path class="ei-st ei-ac" d="M200 140 V40 H166" stroke-dasharray="5 4"/>'+
+ arr('M2 112 H18')+
+ '<text class="ei-txt" x="2" y="100">header</text><text class="ei-txt" x="20" y="146">KO drum</text><text class="ei-txt" x="96" y="92">seal drum</text><text class="ei-txt" x="104" y="60">stack</text><text class="ei-txt" x="172" y="36" style="fill:var(--accent)">steam</text>'),
+prds:svg(220,150,
+ '<path class="ei-st" d="M2 64 H50 M2 76 H50"/><path class="ei-st" d="M50 58 L62 70 L50 82z M74 58 L62 70 L74 82z"/><path class="ei-st" d="M62 70 V50"/><path class="ei-st" d="M50 50 q12 -16 24 0z"/>'+
+ '<path class="ei-st" d="M74 60 H216 M74 80 H216"/>'+
+ '<path class="ei-st ei-ac" d="M118 70 l-8 -6 M118 70 l8 -6 M118 70 l-8 6 M118 70 l8 6"/>'+
+ '<circle class="ei-st" cx="96" cy="30" r="11"/><circle class="ei-st" cx="176" cy="30" r="11"/><path class="ei-st" d="M96 41 V60 M176 41 V60" stroke-dasharray="3 3"/>'+
+ arr('M118 130 V82')+arr('M4 70 H48',true)+arr('M140 70 H216')+
+ '<text class="ei-txt" x="88" y="34">PT</text><text class="ei-txt" x="169" y="34">TT</text>'+
+ '<text class="ei-txt" x="2" y="98" style="fill:var(--accent2)">HP steam</text><text class="ei-txt" x="124" y="128">spray water</text><text class="ei-txt" x="166" y="100">LP steam</text><text class="ei-txt" x="20" y="44">PRV</text>'),
+steamturb:svg(220,150,
+ '<path class="ei-st" d="M56 56 L136 36 V114 L56 94z"/><path class="ei-st ei-ac" d="M76 54 V96 M96 48 V102 M116 42 V108"/>'+
+ '<path class="ei-st" d="M136 75 H160"/><rect class="ei-st" x="160" y="56" width="44" height="38" rx="5"/>'+
+ arr('M66 4 V54',true)+arr('M110 108 V148')+
+ '<text class="ei-txt" x="74" y="16" style="fill:var(--accent2)">HP steam in</text><text class="ei-txt" x="118" y="128">exhaust to process</text><text class="ei-txt" x="118" y="140">or condenser</text><text class="ei-txt" x="166" y="79">gen</text>'),
+gasturb:svg(220,150,
+ '<path class="ei-st" d="M14 52 L52 62 V98 L14 108z"/><rect class="ei-st" x="60" y="64" width="26" height="32" rx="6"/><path class="ei-st ei-hot" d="M70 90 q-4 -8 2 -16 q2 6 6 4 q2 8 -6 12z"/>'+
+ '<path class="ei-st" d="M94 62 L132 52 V108 L94 98z"/><path class="ei-st" d="M14 80 H132" stroke-dasharray="2 4"/>'+
+ '<rect class="ei-st" x="150" y="34" width="56" height="88" rx="4"/><path class="ei-st ei-ac" d="M158 50 h40 M158 62 h40 M158 74 h40 M158 86 h40 M158 98 h40"/>'+
+ arr('M2 80 H14')+arr('M52 80 H60')+arr('M86 80 H94')+arr('M132 80 H150',true)+arr('M73 140 V96',true)+arr('M178 34 V4')+
+ '<text class="ei-txt" x="2" y="44">compressor</text><text class="ei-txt" x="90" y="44">turbine</text><text class="ei-txt" x="80" y="140">fuel</text><text class="ei-txt" x="160" y="136">HRSG</text><text class="ei-txt" x="186" y="14">stack</text>'),
+incin:svg(220,150,
+ '<rect class="ei-st" x="12" y="70" width="58" height="42" rx="6"/><rect class="ei-st" x="78" y="40" width="42" height="72" rx="6"/><path class="ei-st" d="M70 90 H78"/>'+
+ '<path class="ei-st ei-hot" d="M30 106 q-6 -12 2 -24 q4 10 8 4 q6 12 -4 20z"/><path class="ei-st ei-hot" d="M94 106 q-6 -14 2 -28 q4 12 8 4 q6 14 -4 24z"/>'+
+ '<rect class="ei-st" x="130" y="40" width="20" height="72" rx="4"/><path class="ei-st ei-ac" d="M134 48 l-3 6 M140 48 v8 M146 48 l3 6"/>'+
+ '<rect class="ei-st" x="162" y="30" width="28" height="82" rx="6"/><path class="ei-st ei-ac" d="M166 64 h20 M166 72 h20 M166 80 h20"/><path class="ei-st" d="M120 50 H130 M150 104 H162"/>'+
+ arr('M2 92 H12',true)+arr('M176 30 V2')+
+ '<text class="ei-txt" x="6" y="64">waste</text><text class="ei-txt" x="76" y="130">1,100 °C, 2 s</text><text class="ei-txt" x="122" y="146">quench</text><text class="ei-txt" x="160" y="130">scrubber</text><text class="ei-txt" x="186" y="14">stack</text>'),
+pond:svg(220,150,
+ '<path class="ei-st" d="M2 78 H38 L58 122 H162 L182 78 H218"/><path class="ei-st ei-ac" d="M40 82 L60 126 H160 L180 82" stroke-dasharray="5 3"/>'+
+ '<path class="ei-fl" d="M46 92 L58 120 H162 L174 92z"/><path class="ei-st ei-ac" d="M74 112 h18 M120 114 h22"/>'+
+ '<circle class="ei-st ei-hot" cx="192" cy="24" r="10"/><path class="ei-st ei-hot" d="M192 6 v4 M192 38 v4 M174 24 h4 M206 24 h4 M180 12 l3 3 M204 12 l-3 3"/>'+
+ arr('M90 90 V44')+arr('M130 90 V44')+arr('M2 70 H44')+
+ '<text class="ei-txt" x="2" y="64">brine in</text><text class="ei-txt" x="136" y="56">vapour</text><text class="ei-txt" x="76" y="142">HDPE liner</text><text class="ei-txt" x="70" y="106">salt</text>'),
 generic:svg(220,150,'<rect class="ei-st" x="56" y="36" width="108" height="78" rx="12"/><path class="ei-st ei-ac" d="M80 60 h60 M80 76 h60 M80 92 h40"/>'+arr('M6 75 H56')+arr('M164 75 H214'))
 };
 
@@ -292,6 +375,18 @@ E('Heat Transfer','Mechanical Vapour Recompression (MVR) Evaporator','mvr',
  ['The compressor supplies only the small lift; the latent heat is recycled. At a 100 \u00b0C boiling point and an 8 \u00b0C lift, the ideal compression work is about 49 kJ/kg of vapour, roughly 18 kWh per tonne of water at 75 % efficiency, against about 539 kcal/kg (627 kWh per tonne) of latent heat recycled. Plants typically use about 15 to 35 kWh per tonne of water evaporated on low-BPE liquors; salt-crystallising ZLD brines often need 35 to 60.','Boiling point elevation (BPE) uses up part of the temperature lift. If the liquor boils 6 \u00b0C above pure water and the fan gives 8 \u00b0C, only about 2 \u00b0C drives heat transfer, so the area becomes huge. High-BPE brines need two fans in series, a higher-ratio compressor, or a hybrid with a final steam-heated MEE or forced-circulation crystalliser.','Compressed vapour leaves superheated (about 15 to 20 \u00b0C at an 8 \u00b0C lift). A condensate spray at the compressor or in the duct (desuperheater) brings it close to saturation; this adds a little vapour and avoids hot, dry spots where the vapour enters.','Compressor types: single-stage high-speed fans (pressure ratio about 1.2 to 1.4) for large flows, multi-stage centrifugal compressors for higher lifts, and lobe (roots) blowers for small units. Speed is set by a VFD to hold evaporation rate.','The heat balance is tight, so feed preheating, insulation and non-condensable venting decide whether the plant runs without live steam.','A common larger layout, as in the diagram: two forced-circulation stages (calandria, separator and recirculation pump each) in series on the liquid side, both heated by the same compressed vapour, with two compressors in series for the lift. Vapour from both separators passes one demister; condensate preheats the feed.'],
  'Droplet carryover eroding the compressor impeller (check the demister), compressor surge at low load, rising BPE as the liquor concentrates, scaling of the tubes, non-condensable gas blanketing the heating side, and volatile solvents or ammonia in the feed, which go over with the vapour into the compressor and the condensate (strip them out upstream).',
  'ZLD and ETP reject concentration (RO reject), salt and sodium sulphate crystallisation, dairy and juice concentration, recovery of condensate for reuse.');
+E('Heat Transfer','Fired Heater (Process Furnace)','furnace',
+ 'A refractory-lined box where burners heat a process fluid flowing inside tubes. It is used when the fluid must be heated above what steam or hot oil can give.',
+ ['Process fluid enters the convection section near the top and picks up heat from flue gas flowing across banks of plain or finned tubes.','It then passes to the radiant section, where tubes line the walls of the firebox and take most of their heat directly from the flame by radiation.','Burners on the floor or walls fire fuel gas or fuel oil with air. Flue gas leaves the radiant box, crosses the convection tubes and goes up the stack.','Draft moves the flue gas. In natural draft the hot stack alone does it. Forced draft adds an air fan. Balanced draft uses an air fan and an induced draft fan, usually with an air preheater.','The outlet temperature controller sets the fuel flow, and air is adjusted to hold a target excess oxygen in the flue gas.'],
+ ['The radiant section usually takes more than half the duty, often 60 to 70 %, and the convection section the rest. Average radiant heat flux in general service is often about 25,000 to 33,000 kcal/h per m2 of tube surface. Fouling and coking services are designed lower.','Efficiency = heat absorbed by the process / heat released by the fuel (LHV basis). Natural draft heaters without air preheat are typically 75 to 85 %; with an air preheater 88 to 92 % is common. Stack loss is the biggest loss: roughly 1 % of efficiency for every 20 to 22 \u00b0C of stack temperature.','Worked example: a heater must absorb 2.0 Gcal/h at 85 % efficiency. Fired duty = 2.0 / 0.85 = 2.35 Gcal/h. With furnace oil of LHV about 9,800 kcal/kg, fuel = 2,350,000 / 9,800 = 240 kg/h.','Excess air: gas firing usually runs at about 2 to 3 % O2 in the flue gas, oil firing at about 3 to 4 %. Too little air gives CO and smoke. Too much heats extra air and sends it up the stack.','Draft is measured in mm water column below atmospheric. The firebox must stay slightly negative everywhere. The least negative point is the arch (top of the radiant box), where about -2.5 mm WC is a common target. Positive pressure there pushes hot gas out through peepholes and damages the casing.','Tube metal (skin) temperature limits tube life. It sits above the fluid temperature by the inside film and wall drops, plus any coke or scale inside. Skin thermocouples and infrared surveys track it. Tubes are designed to API 530, commonly for 100,000 h of creep life at the design metal temperature.','Troubleshooting guide. Flame impingement on tubes: long lazy flames from worn or dirty burner tips, too little air or high fuel pressure; it gives local hot spots. High tube skin temperature: low process flow, coke or scale inside, poor flame pattern. Low O2 with CO: air-starved burners, closed registers, low draft. High O2 with high stack temperature: air leaks through open peepholes and casing, fouled convection tubes.','Safety: a burner management system with flame scanners, low fuel pressure and low process flow trips, and a timed purge of the firebox before every light-off. Lighting a firebox that has not been purged is a known cause of furnace explosions.'],
+ 'Running with too little excess air to save fuel, which gives CO and afterburning in the convection section. Ignoring positive draft at the arch. Pushing throughput above design so that tube skin temperature creeps up. Relighting a hot firebox without a full purge. Cutting process flow while burners stay at high firing.',
+ 'High-temperature process heating, hot oil and column reboiler duties on large plants, cracking and reforming furnaces in refineries and petrochemicals. Smaller pharma and chemical plants meet the same principles in thermic fluid heaters and liquid incinerators.');
+E('Heat Transfer','Electric Process Heater (Immersion / Circulation)','eheater',
+ 'Heats a liquid or gas with electric resistance elements, either dipped in a tank or packed in a small vessel that the fluid flows through.',
+ ['Sheathed elements (resistance wire packed in magnesium oxide inside a metal tube) are mounted on a flange or screw plug.','In an immersion heater the elements sit directly in a tank. In a circulation heater the fluid flows through a small baffled vessel packed with elements.','Current through the wire produces heat, which passes through the sheath into the fluid.','A thyristor (SCR) controller or switched contactor steps vary the power to hold the outlet temperature.','Independent over-temperature cut-outs on the sheath and on the outlet switch the power off.'],
+ ['Power: P (kW) = m x Cp x dT / 860, with m in kg/h, Cp in kcal/kg \u00b0C and dT in \u00b0C. Worked example: 1,000 kg/h of water from 30 to 80 \u00b0C needs 1,000 x 1 x 50 = 50,000 kcal/h = 58.1 kW. Allowing about 10 % for losses and element ageing, choose about 65 kW.','Watt density (surface heat flux on the sheath, W/cm2) sets sheath temperature and element life. Typical vendor limits are about 8 to 15 W/cm2 for water, 3 to 4 for light oils and 1.5 to 3 for heavy oils and thermic fluid. Too high a watt density cokes oils and burns out elements.','Electric heating is close to 100 % efficient at the point of use, but power usually costs several times more per kcal than steam from a solid-fuel boiler. It suits small duties, remote users, start-up heaters and trace heating.','In a hazardous area the heater must be certified for the zone and gas group (for example an Ex d flameproof terminal box), and its hottest surface must stay below the temperature class: T3 is 200 \u00b0C, T4 is 135 \u00b0C. The sheath over-temperature cut-out is part of that protection.','Low flow is the main hazard in a circulation heater: elements can overheat in seconds. Interlock the power with a flow switch and a high sheath-temperature trip. In a tank, a low-level trip keeps elements covered.','A circulation heater that can be blocked in full of liquid needs a relief valve, because thermal expansion of the trapped liquid can over-pressure it.'],
+ 'Running with low or no flow, or with an element uncovered in a tank at low level. Choosing too high a watt density for oils. Bypassing the over-temperature cut-out after nuisance trips. Wrong Ex rating for the area. Energising elements after a long idle period without checking insulation resistance, as the magnesium oxide absorbs moisture.',
+ 'Small hot water and thermic fluid duties, nitrogen and air heaters for drying and bed regeneration, tank heating, start-up heaters, pilot plants, and places with no steam.');
 
 /* Separation */
 E('Separation','Distillation Column (Tray / Packed)','column',
@@ -360,6 +455,12 @@ E('Separation','Activated Carbon Adsorber','adsorb',
  ['Capacity follows an isotherm (Langmuir or Freundlich).','The mass-transfer zone moves down the bed. Lead-lag arrangements use the bed fully.','Contact time (EBCT) governs removal.'],
  'Early breakthrough, bed channelling and fire risk with solvent-laden carbon.',
  'Colour removal, solvent vapour capture, wastewater polishing.');
+E('Separation','Two-phase Horizontal Separator','hsep',
+ 'A horizontal drum that separates a gas-liquid mixture by gravity. Liquid collects at the bottom and gas leaves from the top through a mist eliminator.',
+ ['The mixed stream hits an inlet device (diverter plate, half-pipe or vane inlet) that absorbs its momentum and does the bulk separation.','Liquid falls to the bottom and is held long enough for gas bubbles to rise out of it.','Gas flows along the drum above the liquid, and droplets settle out as they travel.','A mesh pad or vane pack near the gas outlet catches the remaining fine droplets.','A level controller holds the liquid level. Liquid leaves through a bottom nozzle fitted with a vortex breaker.'],
+ ['Gas capacity comes from the Souders-Brown equation: V max = K x sqrt((rho L - rho G) / rho G). For a vertical drum with a mesh pad K is about 0.1 m/s (GPSA). A horizontal drum can take a higher K, because droplets only have to fall across the gas space instead of against the gas flow; GPSA scales K with drum length.','Worked example: liquid 750 kg/m3, gas 5 kg/m3, K = 0.1 m/s. V max = 0.1 x sqrt(745 / 5) = 0.1 x 12.2 = 1.22 m/s.','Liquid hold-up is set as time between levels, usually a few minutes between normal and low level so the pump and the controller have time to act. Length to diameter ratio is typically 3 to 5.','Check the gas area at high-high level, not at normal level. Above half full the gas area shrinks fast and the mesh pad can flood.','Horizontal drums suit high liquid loads, foaming liquids and slug flow. Vertical drums suit high gas-to-liquid ratios and small plot areas, and are covered by the knock-out pot calculator.'],
+ 'Sizing gas velocity at normal level and forgetting that the gas area shrinks at high level. No inlet device, so the feed jet re-entrains liquid. Tight level control that swings the downstream unit. A mesh pad in fouling or waxy service with no way to wash it. Running above design gas flow, which shows up as liquid carryover to a compressor or flare.',
+ 'Compressor suction drums, flash drums, reflux drums, flare knock-out drums, steam separators, and gas-liquid separation in refining and gas processing.');
 
 /* Drying */
 E('Drying','Tray Dryer','fbd',
@@ -462,6 +563,18 @@ E('Fluid Movers & Vacuum','Roots Blower','compressor',
  ['Used for low-pressure, high-flow air service. Allowable differential pressure is model and manufacturer specific, and excessive differential pressure causes heating and mechanical stress.','Flow is nearly proportional to speed. Needs a relief valve.','Pulsation and noise are handled with silencers.'],
  'Overheating at high differential pressure and dead-heading.',
  'Aeration in ETP, pneumatic conveying, low vacuum.');
+E('Fluid Movers & Vacuum','Process Gas Compressor (Centrifugal / Reciprocating)','gascomp',
+ 'Raises the pressure of a process gas such as hydrogen, nitrogen, hydrocarbons or recycle gas, usually in stages with cooling between them.',
+ ['Gas from the suction drum, free of liquid, enters the first stage.','A reciprocating compressor traps gas in a cylinder and pushes it out with a piston. A centrifugal compressor speeds the gas up with an impeller and turns that speed into pressure in the diffuser.','Compression heats the gas, so an intercooler cools it and a knock-out drum removes condensed liquid before the next stage.','After the last stage an aftercooler brings the gas to the temperature the process needs.','Capacity is controlled by speed, inlet guide vanes or suction throttling (centrifugal), valve unloaders or clearance pockets (reciprocating), or recycle.'],
+ ['Discharge temperature for ideal compression: T2 = T1 x (P2 / P1)^((k-1)/k), with absolute temperatures. Nitrogen (k = 1.4) at 35 \u00b0C compressed from 1.0 to 7.0 bara in one stage reaches about 264 \u00b0C before efficiency losses. In two stages of 2.65 each, with intercooling back to 35 \u00b0C, each stage reaches about 134 \u00b0C.','API 618 limits the predicted discharge temperature of reciprocating compressors to 150 \u00b0C (135 \u00b0C for hydrogen-rich gas). With rod load, this usually holds the ratio per stage to about 3 to 4.','Ideal-gas isentropic power: W = n x R x T1 x k/(k-1) x [(P2/P1)^((k-1)/k) - 1]. Worked example: 1,000 Nm3/h of nitrogen is 44.6 kmol/h. One stage from 1 to 7 bara needs 82.6 kW isentropic. Two stages with intercooling need 71.2 kW, about 14 % less. At 75 % isentropic efficiency the two-stage machine needs about 95 kW at the shaft.','Centrifugal compressors have a surge limit: below a minimum flow at a given head, flow reverses in violent cycles that damage seals and bearings. An anti-surge controller opens a cooled recycle valve to keep the machine away from the surge line.','Liquid in the suction is the biggest threat to a reciprocating compressor. Liquid does not compress and can break valves, piston rods or the crosshead. A suction drum with a high-level trip protects it.','Seals: dry gas seals on centrifugal machines, rod packing with vent and purge on reciprocating machines. Seal leakage of toxic or flammable gas goes to a safe vent or flare. Standards: API 617 (centrifugal), API 618 (reciprocating), API 619 (screw).'],
+ 'Liquid in the suction from a poor knock-out drum or a cold, uninsulated suction line. Running a centrifugal machine at low flow with the anti-surge recycle in manual. Using air compressor rules of thumb for hydrogen or heavy gases. Ignoring a slow rise in discharge temperature, which points to leaking valves on a reciprocating machine. Starting without purging air out of a flammable gas system.',
+ 'Hydrogen supply and recycle for hydrogenation, nitrogen boosting, refrigeration and ammonia, recovered solvent vapour, natural gas boosting, process off-gas and biogas.');
+E('Fluid Movers & Vacuum','Spray Nozzle','nozzle',
+ 'A small shaped orifice that breaks a liquid into droplets in a set pattern, for scrubbing, cooling, cleaning, desuperheating and drying.',
+ ['Liquid under pressure enters the nozzle body.','An internal vane, swirl chamber or shaped orifice sets the pattern.','The liquid leaves as a sheet or jet that breaks up into droplets.','The pressure drop across the nozzle sets the flow, the droplet size and, to a degree, the spray angle.'],
+ ['Pattern types: full cone (even coverage of a round area, used in scrubbers and quench), hollow cone (a ring of finer drops, used for gas cooling and desuperheating), flat fan (a line of spray for washing), solid stream (cleaning), and two-fluid air- or steam-atomising nozzles for very fine drops or viscous liquids.','Flow varies with the square root of pressure drop: Q2 = Q1 x sqrt(dP2 / dP1). Worked example: a nozzle passes 10 L/min at 2 bar. At 4 bar it passes 10 x sqrt(4 / 2) = 14.1 L/min. Doubling the flow needs four times the pressure drop.','Droplet size falls as pressure rises, and rises with nozzle size and liquid viscosity.','Spray angle is quoted at a rated pressure. Theoretical coverage width at distance H is 2 x H x tan(angle / 2): a 90\u00b0 nozzle at 0.5 m covers about 1.0 m. Real coverage is a little less because the spray bends inward with distance.','Materials: SS 316 is common, PVDF or PP for HCl scrubbers, ceramic or tungsten carbide for abrasive slurries. Wear enlarges the orifice, which raises flow and drop size at the same pressure.'],
+ 'No strainer, or a strainer coarser than the free passage of the nozzle, so nozzles plug. Judging flow from pressure after the nozzles have worn. Running at too low a pressure, which gives coarse, dripping sprays. Mixing nozzle sizes or types on one header.',
+ 'Scrubbers and absorbers, quench and gas cooling, desuperheaters, cooling tower distribution, spray dryers, tank cleaning (CIP) and dust suppression.');
 
 /* Storage & safety */
 E('Storage & Safety','Atmospheric Storage Tank','tank',
@@ -482,6 +595,18 @@ E('Storage & Safety','Flame Arrestor and Breather Valve','tank',
  ['Set pressure and vacuum are defined from the tank design limits.','Arrestor elements can foul. Check pressure drop and inspect regularly.','Size for normal breathing only. Fire-case emergency venting needs a separate emergency vent.'],
  'Blocked elements, frozen or stuck pallets.',
  'Solvent storage tanks and vent lines.');
+E('Storage & Safety','Vortex Breaker','vortex',
+ 'A plate or cross of plates fitted at a vessel outlet nozzle to stop a swirling vortex from pulling gas or vapour into the outlet line.',
+ ['Liquid draining from a vessel speeds up as it approaches the outlet nozzle.','Any swirl in the liquid spins faster near the nozzle, like water draining from a sink. At low level an air or vapour core can reach the outlet.','The breaker splits the flow into straight paths (cross type) or covers the nozzle so liquid has to enter from the side (plate type). This kills the swirl.','The pump downstream receives liquid without entrained gas.'],
+ ['Common types: cross (two flat bars on edge across the nozzle), flat plate (a disc on short legs above the nozzle, often about twice the nozzle diameter) and grating for large outlets.','Gas drawn into a pump suction cuts head and flow, makes a noise like cavitation and can make the pump lose prime. It also upsets flow and level readings downstream.','Rough submergence check, using the Hydraulic Institute intake rule (ANSI/HI 9.8): S / D = 1 + 2.3 Fr, with Fr = V / sqrt(g x D). For a 100 mm outlet at 1.5 m/s, Fr = 1.5 / sqrt(9.81 x 0.1) = 1.52, so S = 0.1 x (1 + 2.3 x 1.52) = 0.45 m. Low-level trips are often set closer than this to the nozzle, which is why breakers are fitted.','Fit breakers on outlets that feed pumps, on column bottoms and reboiler draw-offs, and on drums handling liquid near its boiling point.','The breaker must be fixed well enough not to come loose and travel to the pump, and must not trap solids or block cleaning.'],
+ 'Leaving it out on pump suction nozzles from boiling or flashing liquids. Setting the low-level trip too close to the nozzle. A plate set so close to the nozzle that it adds a large pressure drop. Loose breakers ending up in the pump.',
+ 'Column bottoms, reboiler draw-offs, reflux drums, receivers and tanks feeding pumps, knock-out drums and separators.');
+E('Storage & Safety','Flare System (Elevated / Ground)','flare',
+ 'A system that burns gas released from relief valves, depressuring and vents, safely and away from people and equipment.',
+ ['Relief valves and vents discharge into the flare header.','A knock-out drum at the base of the system slows the gas so that liquid droplets drop out. The liquid is pumped back to process or to slop.','A water seal drum, or a molecular seal in the stack, stops air from flowing back into the header and stops a flame from travelling back.','Gas rises up the stack and burns at the tip, lit by pilot flames that burn all the time. A small purge gas flow keeps air from entering at the top.','Steam or air injected at the tip mixes air into the flame so that heavier gases burn without smoke.'],
+ ['Elevated flares handle very large relief loads and use height to keep radiation at grade within limits. Ground (enclosed) flares burn the gas inside a refractory-lined enclosure with many burners: no visible flame and less noise, but limited capacity.','Radiation limits (API 521): about 1.58 kW/m2 where people may be exposed continuously in suitable clothing, 4.73 kW/m2 where emergency action lasting 2 to 3 minutes may be needed, and 6.31 kW/m2 for action of up to about 30 seconds. Solar radiation may need to be added when checking these limits.','The knock-out drum is sized so that droplets of roughly 300 to 600 micron settle out (API 521 guidance), and to hold the liquid from the largest credible release. The knock-out pot calculator covers the settling check.','Smokeless burning needs enough assist steam or air for the gas being flared. Heavier and unsaturated gases need more. Too much steam makes noise and can put the flame out.','Purge gas (fuel gas or nitrogen) keeps oxygen out of the stack. A molecular or velocity seal near the tip reduces the purge needed. Many units monitor oxygen in the header.','Back-pressure built up in the header must stay within what every connected relief valve can tolerate, so header sizing and relief valve design are checked together.','Full flare systems are common in refineries, petrochemicals and gas processing. In most Indian batch pharma and agrochemical plants, vents go to condensers, scrubbers or a thermal oxidiser instead.'],
+ 'Pilots going out unnoticed (check the pilot thermocouples). Liquid carryover from an overfilled knock-out drum, giving burning liquid rain. Low water level in the seal drum. Too little purge, letting air into the header and forming a flammable mixture. Black smoke from too little steam, or noise and flame-out from too much. Routing incompatible streams (oxidisers, or wet acid gas into carbon steel) into a common header.',
+ 'Refineries, petrochemical and fertiliser plants, gas processing, LPG terminals, and large solvent or hydrogen plants with big relief loads.');
 
 /* Utilities & ETP */
 E('Utilities & ETP','Nitrogen Generator (PSA)','adsorb',
@@ -514,6 +639,36 @@ E('Utilities & ETP','Activated Sludge (Aeration) Tank','aerate',
  ['Key parameters: F/M ratio, MLSS, SRT and dissolved oxygen (typically about 1.5-2 mg/L).','Toxic shocks (high TDS, solvents) can kill the culture.','Nutrients (N and P) must be balanced.'],
  'Foaming, sludge bulking and loss of biomass from shock loads.',
  'Biological treatment of pharma and chemical effluent.');
+E('Utilities & ETP','PRDS (Pressure Reducing and Desuperheating Station)','prds',
+ 'Reduces high-pressure steam to a lower header pressure and sprays in water so that the outlet steam is close to saturation.',
+ ['High-pressure superheated steam passes a pressure reducing valve. Throttling lowers the pressure but keeps the enthalpy almost the same, so the steam leaves with more superheat relative to its new saturation temperature.','Downstream, a desuperheater sprays water (boiler feed water or clean condensate) into the steam.','The water evaporates and takes heat from the steam, bringing it down to a set temperature a few degrees above saturation.','A pressure controller sets the reducing valve. A temperature controller further downstream sets the spray water valve.','A safety valve on the low-pressure side protects the downstream header if the reducing valve fails open.'],
+ ['Spray water comes from an energy balance: water = steam x (h steam in - h steam out) / (h steam out - h water). The outlet is the steam plus the water, so a PRDS delivers more kg of low-pressure steam than it receives.','Worked example (steam tables, IAPWS-IF97): 10 t/h at 40 barg and 400 \u00b0C (767.3 kcal/kg) is reduced to 10 barg, where saturation is 184 \u00b0C, and desuperheated to 195 \u00b0C (671.0 kcal/kg) with water at 105 \u00b0C (105.4 kcal/kg). Water = 10,000 x (767.3 - 671.0) / (671.0 - 105.4) = 1,700 kg/h. Outlet = 11.7 t/h.','Why desuperheat: jackets, reboilers and exchangers heat best with steam close to saturation, because superheated vapour has a poor heat-transfer coefficient until it cools to saturation. Superheat can also take equipment above its design temperature.','Do not aim for exact saturation. Hold about 5 to 10 \u00b0C of superheat, because the temperature element cannot see wetness. Water sprayed beyond saturation stays as droplets and causes water hammer and erosion.','The temperature element must be far enough downstream for the water to evaporate fully. Use the desuperheater supplier\'s distance, not a guess.','Spray water needs a pressure margin above the steam pressure at the injection point and must be clean, demineralised water, or the nozzles plug and solids go into the steam.','Turndown is the usual weakness. A spray nozzle that atomises well at full steam flow may not at 10 % flow. Variable-area or steam-atomised desuperheaters cover wider ranges.','A back-pressure steam turbine can replace a PRDS, or run in parallel with it, to recover power from the same pressure drop (see the steam turbine card).'],
+ 'Spraying raw water or poor condensate, which plugs nozzles and carries hardness into the steam. A temperature element too close to the spray, so the controller floods the line with water. No drain trap after the desuperheater. A low-pressure safety valve sized for normal flow instead of for the reducing valve failing fully open. Spraying when steam flow is near zero.',
+ 'Between boiler and process steam headers, at back-pressure turbine exhausts, as a turbine bypass during trips, and for steam to jackets, dryers and reboilers.');
+E('Utilities & ETP','Steam Turbine (Back-pressure / Condensing)','steamturb',
+ 'A machine that expands steam through rows of nozzles and blades to turn a shaft that drives a generator, pump or compressor.',
+ ['High-pressure steam passes the trip-and-throttle valve and the governor valves into the casing.','Fixed nozzles turn the pressure drop into high-velocity jets that push on rotating blades and turn the shaft.','In a back-pressure turbine the exhaust leaves at a pressure the plant can use, for example 3 to 10 barg process steam.','In a condensing turbine the exhaust goes to a surface condenser under vacuum (about 0.1 bara). Much more work is taken from each kg of steam, but its latent heat goes to the cooling water.','The governor holds speed, or holds the exhaust header pressure when a back-pressure set feeds process users.'],
+ ['Cogeneration logic: a plant that reduces 40 barg boiler steam to 4 barg through a PRDS throws away the pressure energy. A back-pressure turbine across the same drop makes power, and its exhaust still goes to process. The PRDS stays as standby and tops up when process demand exceeds turbine flow.','Worked example (steam tables, IAPWS-IF97): steam at 40 barg and 400 \u00b0C has h = 767 kcal/kg. Isentropic expansion to 4 barg ends at about 650 kcal/kg, a drop of 117 kcal/kg. At 70 % isentropic efficiency the real drop is 82 kcal/kg, which is about 95 kW per t/h of steam. So 10 t/h gives roughly 950 kW at the shaft and about 900 kW at the generator, and the exhaust leaves at about 206 \u00b0C, slightly superheated.','Small back-pressure sets therefore use about 10 to 15 kg of steam per kWh. That is acceptable because the exhaust steam is still used. A condensing turbine on the same inlet steam needs only about 4.5 to 5.5 kg/kWh, but sends most of the heat to the cooling tower.','Extraction-condensing turbines bleed steam at one or two process pressures and condense the rest. They suit plants where power demand is steady but process steam demand swings.','Protection: overspeed trip (commonly about 110 % of rated speed), low lube oil pressure, high vibration and axial displacement trips, and high exhaust pressure on back-pressure sets. Test the trip valve to the plant procedure.','Steam purity matters. Silica and sodium carried over from the boiler deposit on the blades and cut output. Wet steam erodes the last-stage blades of condensing turbines.'],
+ 'Starting without proper warm-up and draining of the casing and steam lines, which causes water slugs and rubs. Running a back-pressure set with no process load to take the exhaust. Skipping trip valve tests. Ignoring a slow fall in output, which points to blade deposits. Letting the PRDS and turbine controllers fight over the same header pressure.',
+ 'Captive power and cogeneration in sugar, paper, chemical and fertiliser plants, drives for boiler feed pumps, fans and compressors, and a power-producing alternative to a PRDS between steam headers.');
+E('Utilities & ETP','Gas Turbine (Open Cycle / with HRSG)','gasturb',
+ 'An engine that compresses air, burns fuel in it and expands the hot gas through a turbine. Its hot exhaust can raise steam in a heat recovery steam generator (HRSG).',
+ ['An axial or centrifugal compressor draws in filtered air and raises its pressure.','Fuel (natural gas or liquid fuel) burns in the combustor at nearly constant pressure.','The hot gas expands through the turbine. Part of the turbine work drives the compressor and the rest drives the generator.','In open (simple) cycle the exhaust, typically 450 to 600 \u00b0C, goes straight to the stack.','In cogeneration the exhaust passes through an HRSG that raises process steam. Duct burners can add more steam, because the exhaust still holds plenty of oxygen.'],
+ ['Simple-cycle electrical efficiency of industrial machines is roughly 25 to 40 %, higher for larger units. With an HRSG raising process steam, total useful output (power plus heat) of 70 to 85 % of the fuel is typical.','Output and efficiency fall on hot days, because the compressor takes in a smaller mass of thinner air. Inlet air cooling (evaporative or chilled) recovers part of the loss.','Exhaust oxygen is high, about 13 to 16 % by volume, because the machine runs with a lot of excess air to keep the turbine inlet temperature within blade limits. That is why duct firing needs no extra air.','HRSG design is set by the pinch point (smallest gap between gas and boiling water, often about 8 to 15 \u00b0C) and the economiser approach. Stack temperature after the HRSG is usually 100 to 180 \u00b0C.','Fuel gas must be supplied well above combustor pressure, so a fuel gas booster compressor is common where the pipeline pressure is low.','Gas turbine cogeneration suits a steady power load with steady steam demand around the clock. Where steam demand is large and power demand small, a boiler with a back-pressure steam turbine usually fits better.'],
+ 'Choosing a machine for peak power when steam demand is low, so exhaust bypasses the HRSG and the economics collapse. Dirty inlet filters that cut output. Compressor fouling from poor air quality, with no wash routine. Liquids in the fuel gas or poor fuel pressure control. Relighting without purging the HRSG after a trip.',
+ 'Captive power with process steam in large chemical, fertiliser, refinery, textile and pharma sites with piped natural gas, standby and peak power, and pipeline compressor drives.');
+E('Utilities & ETP','Incinerator / Thermal Oxidiser (Liquid and Vent)','incin',
+ 'Destroys organic waste liquids or vent gases by burning them at high temperature, then cleans the flue gas before the stack.',
+ ['Waste liquid is atomised through a burner nozzle, or vent gas is fed into the burner zone, with support fuel and air.','The primary chamber burns the bulk of the waste.','The secondary chamber holds the gas at high temperature long enough, with good mixing, to destroy what is left. This is the 3T rule: time, temperature and turbulence.','The hot flue gas is cooled quickly in a quench (sometimes after a waste heat boiler) to get it below about 200 \u00b0C fast.','A scrubber, usually with caustic, removes HCl, HF and SO2, and the cleaned gas goes up the stack.'],
+ ['Indian norms for hazardous waste incinerators (Environment (Protection) Rules, Schedule I, 2008 amendment, and CPCB guidelines for common hazardous waste incinerators): waste with more than 1 % halogenated organics by weight may be burnt only in a twin-chamber incinerator, with the secondary chamber at a minimum of 1,100 \u00b0C and at least 2 s gas residence time. Below 1 % halogenated organics the secondary chamber minimum is 950 \u00b0C, still with 2 s.','The same notification sets emission limits that include particulate 50, HCl 50, CO 100, total organic carbon 20 and NOx 400 mg/Nm3, and dioxins and furans 0.1 ng TEQ/Nm3, corrected to 11 % O2 on a dry basis. Bottom ash must have TOC below 3 % or loss on ignition below 5 %. Check the current notification and your consent, because limits are revised.','Residence time check: a secondary chamber of 1.6 m internal diameter and 6 m length holds 12.1 m3. 4,000 Nm3/h of flue gas at 1,100 \u00b0C is 4,000 x 1,373 / 273 = 20,100 m3/h, or 5.6 m3/s. Residence time = 12.1 / 5.6 = 2.2 s, which just meets 2 s.','Dioxins and furans can re-form when flue gas lingers between about 500 and 200 \u00b0C with dust and chlorine present. That is why the quench must be fast, and why a waste heat boiler on chlorinated service needs care.','Thermal oxidisers for VOC vents: direct-fired and recuperative units usually run at about 750 to 870 \u00b0C, higher for halogenated or hard-to-burn compounds. Regenerative units (RTO) recover heat in ceramic beds and need little fuel at normal VOC loads. Halogenated vents need corrosion-resistant construction and a scrubber.','Vent streams near or inside the flammable range must not be sent straight to a burner. Dilute with air to stay below about 25 % of LEL (or inert with nitrogen), fit flame arrestors and monitor LEL.','Interlocks stop the waste feed on low secondary chamber temperature, flame failure, loss of quench water, high flue gas temperature after the quench, or positive pressure in the chambers.'],
+ 'Feeding waste before the secondary chamber is at temperature. Letting the chambers run under positive pressure, so hot gas leaks out. Poor atomisation (worn nozzles, viscous waste, solids), which leaves carbon and CO. A slow quench on chlorinated waste. Feeding a vent stream that is inside its flammable range. Letting the scrubber caustic run out, which sends acid gas up the stack.',
+ 'Spent solvent residues, distillation bottoms and mother liquors in pharma and agrochemical plants, VOC-laden process vents, common hazardous waste treatment facilities and odour control.');
+E('Utilities & ETP','Solar / Forced Evaporation Pond','pond',
+ 'A lined, shallow pond where effluent or brine loses water to the air by sun and wind. Forced systems spray the liquid into the air to speed this up.',
+ ['Treated effluent, RO reject or brine is pumped into a lined, bunded pond.','Sun and wind evaporate water from the surface. The salts concentrate and slowly crystallise.','Forced (mechanical) evaporation throws the brine into the air as fine drops with a fan or high-pressure nozzles, which adds a large surface area.','Salt and sludge left behind are removed and sent for disposal as hazardous waste, usually to a secured landfill (TSDF).'],
+ ['A pond evaporates less than the standard pan. Multiply pan evaporation by a pan coefficient of about 0.7, then reduce further for salinity: strong brines evaporate noticeably slower than fresh water. Rain falling on the pond is subtracted.','Worked example: annual pan evaporation 2,000 mm, pan coefficient 0.7, salinity factor 0.8 gives 1,120 mm per year. Less 600 mm of rain, the net is 520 mm per year. Removing 10 m3/day (3,650 m3/year) then needs about 3,650 / 0.52 = 7,000 m2 of water surface. That is why ponds suit only small flows in dry regions.','In the monsoon a pond can gain water instead of losing it. Freeboard, a rain cover or a roof, and a holding tank for diverted feed are needed. An overflowing effluent pond is an unauthorised discharge.','The liner, commonly HDPE geomembrane and often double with a leak detection layer between, protects groundwater. Leaks are hard to find once salt has built up.','A pond is not a zero liquid discharge (ZLD) system on its own. Whether one may be used at all, and how it is built, is decided in the consent to establish and operate from the State Pollution Control Board. Most ZLD schemes for chemical and pharma units are built around MEE and ATFD instead. Check the consent before planning a pond.','Forced evaporators can raise the rate several times over a plain pond, but salty drift onto nearby land, buildings and electrical equipment has to be controlled with wind-speed cut-outs and buffer distances.'],
+ 'Sizing on annual averages and forgetting the monsoon. Liner punctures during salt removal. Volatile solvents in the feed, which move from the water into the air. Spray drift in wind. Using the pond as permanent storage, with no disposal route for the salt and sludge.',
+ 'Small RO reject and brine streams in dry regions, salt works, mining, and some textile and chemical clusters where the consent allows it.');
 
 /* ============ DATA: INSTRUMENTS ============ */
 var IN=[];
@@ -928,7 +1083,8 @@ var QFRAW=[
 'Mills (Multi-mill / Pulveriser / Jet Mill)|Size reduction|Bond energy','Vibro Sifter|Screening|Mesh','Blenders (Ribbon / Double Cone / V)|Powder mixing|Blend RSD',
 'Centrifugal Pump|Rotodynamic|Head and NPSH','Diaphragm Pump (AODD)|Positive displacement|Handles solids','Gear Pump (Positive Displacement)|Positive displacement|Viscous','Liquid-ring Vacuum Pump|Vacuum|Sealing liquid','Dry Screw Vacuum Pump|Dry vacuum|Solvent service','Steam Ejector|No moving parts|Vacuum','Agitators and Impellers|Mixing|Power number','Air Compressor (Screw / Reciprocating)|Utility|Instrument air','Roots Blower|Low pressure|Aeration',
 'Atmospheric Storage Tank|Storage|Vent','Pressure Vessel / Receiver|Code design|Relief','Flame Arrestor and Breather Valve|Safety|Tank vent',
-'Nitrogen Generator (PSA)|Utility|Inerting','Steam Trap and Condensate System|Condensate|Utility','DM Plant (Ion Exchange)|Ion exchange|Water','ETP Clarifier / Primary Settling|Settling|Overflow rate','Activated Sludge (Aeration) Tank|Biological|F/M and DO'
+'Nitrogen Generator (PSA)|Utility|Inerting','Steam Trap and Condensate System|Condensate|Utility','DM Plant (Ion Exchange)|Ion exchange|Water','ETP Clarifier / Primary Settling|Settling|Overflow rate','Activated Sludge (Aeration) Tank|Biological|F/M and DO',
+'Fired Heater (Process Furnace)|Fired|Tube skin temp','Electric Process Heater (Immersion / Circulation)|Electric|Watt density','Two-phase Horizontal Separator|Gas-liquid|Souders-Brown','Process Gas Compressor (Centrifugal / Reciprocating)|Process gas|Surge and stages','Spray Nozzle|Atomising|Q ~ sqrt(dP)','Vortex Breaker|Vessel outlet|Stops gas pull-in','Flare System (Elevated / Ground)|Relief disposal|Radiation','PRDS (Pressure Reducing and Desuperheating Station)|Steam|Energy balance','Steam Turbine (Back-pressure / Condensing)|Cogeneration|Back-pressure','Gas Turbine (Open Cycle / with HRSG)|Cogeneration|HRSG','Incinerator / Thermal Oxidiser (Liquid and Vent)|Destruction|3T: 1,100 \u00b0C, 2 s','Solar / Forced Evaporation Pond|Brine|Net evaporation'
 ];
 var IQFRAW=[
 'Thermocouple|Seebeck|mV signal','RTD (Pt100)|Pt100|Resistance','Temperature Transmitter|4-20 mA|HART','Dial Thermometer (Bimetal)|Local|Bimetal','Thermowell|Protection|Response time','Temperature Switch|Alarm / trip|Deadband',
@@ -944,6 +1100,18 @@ QFRAW.concat(IQFRAW).forEach(function(l){var p=l.split('|');QF[p[0]]=[p[1],p[2]]
 
 var KW={
 'Mechanical Vapour Recompression (MVR) Evaporator':'mvr mechanical vapor vapour recompression compressor fan blower turbo roots lobe zld rejects ro reject evaporator kwh electricity boiling point elevation bpe desuperheater tvr steam economy',
+'Fired Heater (Process Furnace)':'fired heater furnace process heater burner radiant convection draft natural forced balanced induced tube skin temperature tmt api 560 api 530 excess air o2 co flame impingement stack efficiency bridgewall arch',
+'Electric Process Heater (Immersion / Circulation)':'electric heater immersion heater circulation heater flanged heater element watt density sheath scr thyristor kw flameproof ex d temperature class t3 t4',
+'Two-phase Horizontal Separator':'separator horizontal separator two phase gas liquid flash drum knock out souders brown k value mesh pad demister mist eliminator hold up gpsa',
+'Process Gas Compressor (Centrifugal / Reciprocating)':'compressor gas compressor process gas hydrogen nitrogen centrifugal reciprocating screw surge anti-surge intercooler stage discharge temperature api 617 api 618 api 619 polytropic isentropic',
+'Spray Nozzle':'spray nozzle nozzle full cone hollow cone flat fan atomising atomizing droplet spray angle scrubber quench cip',
+'Vortex Breaker':'vortex breaker vortex pump suction submergence nozzle outlet gas entrainment',
+'Flare System (Elevated / Ground)':'flare flare stack ground flare enclosed flare knock out drum seal drum water seal molecular seal purge pilot smokeless steam assist radiation api 521 relief header',
+'PRDS (Pressure Reducing and Desuperheating Station)':'prds pressure reducing desuperheating desuperheater steam attemperator spray water superheat header prv',
+'Steam Turbine (Back-pressure / Condensing)':'steam turbine back pressure condensing extraction cogeneration captive power cpp specific steam consumption governor overspeed',
+'Gas Turbine (Open Cycle / with HRSG)':'gas turbine hrsg heat recovery steam generator cogeneration combined cycle open cycle exhaust duct firing natural gas captive power',
+'Incinerator / Thermal Oxidiser (Liquid and Vent)':'incinerator thermal oxidiser oxidizer rto vent incineration 3t time temperature turbulence quench scrubber dioxin cpcb hazardous waste halogenated',
+'Solar / Forced Evaporation Pond':'evaporation pond solar evaporation forced evaporation zld brine ro reject hdpe liner monsoon spcb consent',
 'Centrifugal Pump':'pump head npsh cavitation bep affinity laws impeller volute seal dead head suction discharge efficiency',
 'Diaphragm Pump (AODD)':'pump aodd air operated double diaphragm slurry pulsation',
 'Gear Pump (Positive Displacement)':'pump pd viscous metering relief valve',
@@ -1012,6 +1180,15 @@ var LK={
  run:['Runaway! Stoessel Challenge','/games/runaway/','Game'],
  hazard:['Stop the Hazard','/games/stop-the-hazard/','Game'],
  ts:['PharmaChemE Troubleshooter','/games/troubleshooter/','Game'],
+ prds:['PRDS / Desuperheater Calculator','/calculators/prds-desuperheater/','Calculator'],
+ eheat:['Electric Heater Sizing','/calculators/electric-heater-sizing/','Calculator'],
+ hsep:['Horizontal Separator Sizing','/calculators/horizontal-separator-sizing/','Calculator'],
+ comp:['Compressor Power Calculator','/calculators/compressor-power/','Calculator'],
+ cfilt:['Cartridge & Bag Filter Sizing','/calculators/cartridge-bag-filter-sizing/','Calculator'],
+ dpt:['Design Pressure & Temperature','/calculators/design-pressure-temperature/','Calculator'],
+ steamt:['Steam Tables','/calculators/steam-tables/','Calculator'],
+ kop:['Knock-out Pot Sizing','/calculators/knock-out-pot-sizing/','Calculator'],
+ psv:['Relief Valve Sizing','/calculators/relief-valve-sizing/','Calculator'],
  safe:['Process Safety','/process-safety/','Lessons']
 };
 var RELRULES=[
@@ -1023,11 +1200,20 @@ var RELRULES=[
  [/Distillation|Condenser|Reboiler|Evaporator/,['solv','aSolv','heat']],
  [/Shell and Tube|Plate Heat|Jacket/,['heat']],
  [/Centrifuge/,['cent','filt']],
+ [/^Cartridge/,['cfilt','filt']],
  [/Filter|Nutsche/,['filt']],
  [/Centrifugal Pump|Diaphragm Pump|Gear Pump/,['pump','aPump']],
  [/Liquid-ring|Dry Screw|Steam Ejector/,['solv']],
+ [/Pressure Vessel/,['dpt','psv']],
  [/Atmospheric Storage|Pressure Vessel|Flame Arrestor/,['safe','hazard','mat']],
  [/Diaphragm \(Chemical\) Seal|Magnetic Flowmeter/,['mat']],
+ [/^PRDS|^Steam Turbine/,['prds','steamt']],
+ [/^Electric Process Heater/,['eheat','heat']],
+ [/^Two-phase Horizontal Separator/,['hsep','kop']],
+ [/^Process Gas Compressor/,['comp','kop']],
+ [/^Flare System/,['kop','psv','safe']],
+ [/^Fired Heater|^Incinerator/,['safe']],
+ [/^Vortex Breaker/,['pump','aPump']],
  [/Pressure Safety Valve|Rupture Disc|Safety Instrumented|Solenoid|On\/Off/,['safe','hazard']]
 ];
 function relFor(type,it){
@@ -1049,6 +1235,90 @@ var TS={
     ['Stop at once for a full chemical clean',false,'Scaling also cuts capacity, but it does not make the heating side run below its saturation temperature. Check the vent first: it takes minutes.'],
     ['Replace the compressor VFD',false,'The drive is reaching full speed, so it is doing its job.']],
  n:'After venting, compare the heating-side temperature with the saturation temperature again. If capacity is still low with a clean vent, trend the overall heat-transfer coefficient (duty divided by area times temperature difference) to judge scaling, and check the boiling point elevation of the concentrate.'},
+'Fired Heater (Process Furnace)':{q:'A natural-draft heater shows flue gas O2 at 0.8 % and CO rising on the analyser. The draft at the arch has gone from -2.5 to -0.5 mm WC. Process outlet temperature is falling and the controller is calling for more fuel. What do you do first?',
+ o:[['Put the fuel controller in manual and cut firing to a safe level, then open the stack damper and air registers to restore air and draft',true,'Low O2 with CO means the burners are short of air. Adding fuel now puts unburnt fuel into a hot box, and it can ignite suddenly in the convection section. Reduce fuel first, then restore air and draft.'],
+    ['Raise the fuel flow to recover the outlet temperature',false,'More fuel with no spare air makes more CO and unburnt fuel. This is how afterburning and firebox explosions start.'],
+    ['Reduce process flow so the outlet temperature recovers',false,'Lower flow with burners firing hard raises tube skin temperature. It hides the real problem.'],
+    ['Recalibrate the O2 analyser before acting',false,'The low draft and the CO reading agree with the analyser. Treat the reading as real until proved otherwise.'],
+    ['Close all peepholes and wait',false,'Closed peepholes are good practice, but they do not supply the missing air.']],
+ n:'Once O2 and draft are back, find the cause: a stack damper that has drifted shut, fouled convection tubes adding draft loss, burner registers closed during a round, or a fuel with a higher heating value than before. Bring firing back slowly with O2 above about 2 %.'},
+'Electric Process Heater (Immersion / Circulation)':{q:'A 60 kW circulation heater on a thermic fluid loop keeps tripping on high sheath temperature, although the outlet temperature is below setpoint. Loop flow reads lower than last month. What do you check first?',
+ o:[['Loop flow: pump, strainer and valve line-up',true,'Heat leaves the sheath only as fast as the fluid carries it away. At low flow the sheath gets hot while the outlet is still below setpoint.'],
+    ['Raise the sheath trip setting',false,'The trip protects the element and the fluid. Raising it leads to coking and element burnout.'],
+    ['Increase the controller output',false,'More power at low flow makes the sheath hotter still.'],
+    ['Replace the outlet temperature sensor',false,'The outlet reading fits the low-flow picture. The sensor is not the problem.'],
+    ['Top up the expansion tank',false,'A low expansion tank level shows as pump trouble. Check the flow first.']],
+ n:'If the flow is normal, check the fluid for degradation (carbon on the elements raises sheath temperature) and compare the element watt density with the vendor limit for that fluid.'},
+'Two-phase Horizontal Separator':{q:'A horizontal suction drum ahead of a gas compressor is carrying liquid over. Gas flow is at design. The level transmitter shows a steady 60 %, but the gauge glass shows 85 %. What do you do first?',
+ o:[['Go by the gauge glass, bring the level down by hand, then check the transmitter (impulse lines, density setting, zero)',true,'The two readings disagree, and the carryover agrees with the gauge glass. At 85 % the gas space is much smaller, so the gas velocity is far above design.'],
+    ['Raise the compressor speed',false,'More gas through a smaller gas space makes carryover worse.'],
+    ['Replace the mesh pad',false,'The pad may be fine. It is being flooded by the high level.'],
+    ['Change the design K value',false,'That is a redesign. The immediate problem is the level.'],
+    ['Open the drum vent to atmosphere',false,'Venting a process gas drum is unsafe and does not fix the level.']],
+ n:'Confirm that the high-high level trip works independently of the faulty transmitter. Liquid slugs can wreck a compressor.'},
+'Process Gas Compressor (Centrifugal / Reciprocating)':{q:'On a two-stage reciprocating hydrogen compressor, first-stage discharge temperature has risen from 120 to 145 \u00b0C over two weeks and the interstage pressure has fallen. Suction conditions and final discharge pressure are unchanged. What is most likely?',
+ o:[['Leaking first-stage suction or discharge valves: check valve cover temperatures and plan a valve change',true,'A leaking valve lets compressed gas flow back and be compressed again. That heats the stage and cuts its delivery, which is why the interstage pressure falls.'],
+    ['Fouled intercooler',false,'A fouled intercooler raises the second-stage suction temperature, not the first-stage discharge temperature.'],
+    ['Leaking second-stage valves',false,'That usually raises the interstage pressure and heats the second stage.'],
+    ['Heavier gas',false,'The hydrogen composition has not changed, and a heavier gas would not lower the interstage pressure.'],
+    ['Motor overload',false,'The motor follows the load. It does not cause the temperature rise.']],
+ n:'Valve cover temperatures (infrared gun or fixed sensors) show which valve is leaking. API 618 sets 135 \u00b0C as the predicted discharge temperature limit for hydrogen-rich service, so this stage is already above it.'},
+'Spray Nozzle':{q:'On a scrubber, the spray header pressure has risen from 1.5 to 2.4 bar at the same pump speed, the liquor flow meter shows less flow, and scrubbing efficiency has fallen. What do you check first?',
+ o:[['Plugged nozzles or a blocked header strainer',true,'Higher pressure with less flow means more resistance at the nozzles. Plugged nozzles also leave dry zones, so efficiency drops.'],
+    ['Worn nozzles',false,'Wear enlarges the orifice, so pressure would fall and flow would rise.'],
+    ['Worn pump impeller',false,'A worn impeller lowers header pressure. Here it rose.'],
+    ['Increase pump speed',false,'This raises pressure further and does not clear the blockage.'],
+    ['Raise the gas flow to the scrubber',false,'More gas with less liquor makes efficiency worse.']],
+ n:'Compare the strainer mesh with the nozzle free passage. Salt crystallising from strong liquor (for example sodium chloride in a caustic HCl scrubber) is a common cause; control liquor strength with blowdown.'},
+'Vortex Breaker':{q:'A pump taking suction from a reflux drum runs smoothly at normal level, but whenever the drum level falls near the low-level alarm its discharge pressure swings and it makes a crackling noise. NPSH available at that level is still well above NPSH required. What is the most likely cause?',
+ o:[['A vortex is drawing vapour into the suction: check that the outlet has a vortex breaker and that it is intact',true,'Noise and pressure swings only at low level, with ample NPSH, point to gas drawn in by a vortex rather than cavitation.'],
+    ['Worn impeller',false,'A worn impeller loses head at every level.'],
+    ['Motor running in reverse',false,'Reverse rotation gives low head all the time, not only at low level.'],
+    ['Too much NPSH available',false,'Extra NPSH does no harm.'],
+    ['Blocked suction strainer',false,'A blocked strainer causes trouble at every level and shows as low suction pressure.']],
+ n:'Short term, raise the low-level alarm and trip settings. At the next shutdown, fit or repair the breaker and check the low-level setting against a submergence rule.'},
+'Flare System (Elevated / Ground)':{q:'During a planned depressuring of a hydrocarbon system, the flare tip is giving heavy black smoke. The pilots are lit. What do you check first?',
+ o:[['Assist steam (or air) to the tip: is the steam valve open and following the gas flow, and is the steam pressure normal?',true,'Smoke means the flame is short of mixed air. Assist steam provides that mixing. A closed or lagging steam valve, wet steam or low steam pressure is the usual cause.'],
+    ['Increase the purge gas flow',false,'Purge is a small flow to keep air out of the stack. It does nothing for smoke.'],
+    ['Drain the seal drum',false,'Never drain the seal. It protects the header from air ingress and flashback.'],
+    ['Close relief valve isolation valves',false,'Isolating relief paths removes protection and is not done without a formal procedure.'],
+    ['Raise the knock-out drum level',false,'A higher level risks liquid carryover to the tip, which makes things worse.']],
+ n:'If steam is flowing and smoke continues, the gas may be heavier than the design case or the release rate may be above the smokeless capacity of the tip. Record the event and review the steam control and tip design.'},
+'PRDS (Pressure Reducing and Desuperheating Station)':{q:'Users downstream of a PRDS report water hammer and wet steam. The outlet temperature reads steady at setpoint, 2 \u00b0C above saturation. Steam flow is only 25 % of design. What is the most likely cause?',
+ o:[['The spray is not atomising and evaporating at low steam flow, while the element reads the steam rather than the droplets. Raise the superheat setpoint and check desuperheater turndown and element distance.',true,'At low flow the steam velocity is too low to break up and evaporate the water. Droplets run along the pipe while the sensor sees a temperature near setpoint. A setpoint 2 \u00b0C above saturation leaves no margin.'],
+    ['The reducing valve is passing too much steam',false,'Downstream pressure would rise and the safety valve might lift. It does not explain wet steam at setpoint temperature.'],
+    ['High boiler drum level',false,'Boiler carryover would affect all users at all flows, including those upstream of the PRDS.'],
+    ['Close the downstream drain traps to keep the steam in',false,'Closing drains makes water hammer worse.'],
+    ['Increase spray water pressure',false,'This pushes more water into steam that cannot already evaporate it.']],
+ n:'Also check whether the spray valve passes when closed. A leaking spray valve at low steam flow floods the line even when the controller asks for no water.'},
+'Steam Turbine (Back-pressure / Condensing)':{q:'A back-pressure turbine feeding the 4 barg header has lost about 12 % of its power over three months at the same inlet steam flow, pressure and temperature. Exhaust temperature has risen a little. What do you check first?',
+ o:[['Blade and nozzle deposits from poor steam purity: check silica and sodium in the steam and the first-stage pressure trend',true,'Same flow and conditions, less power and a hotter exhaust mean less work per kg: the turbine efficiency has fallen. Deposits are the usual slow cause, and a rising first-stage pressure at the same flow points the same way.'],
+    ['Generator winding fault',false,'An electrical fault shows on generator protection and does not raise exhaust temperature.'],
+    ['The PRDS is passing too much steam',false,'The PRDS bypasses the turbine. It would change turbine flow, which here is unchanged.'],
+    ['Overspeed trip setting',false,'The trip setting does not affect output while running.'],
+    ['Low cooling water to the condenser',false,'A back-pressure set has no condenser. Its exhaust goes to the process header.']],
+ n:'Confirm with an efficiency check: actual enthalpy drop from measured inlet and exhaust conditions against the isentropic drop from steam tables. Then review boiler water treatment and carryover. Washing or an overhaul removes deposits; better steam purity stops them coming back.'},
+'Gas Turbine (Open Cycle / with HRSG)':{q:'Over six weeks a gas turbine has lost about 6 % of its power at the same exhaust temperature limit and the same ambient conditions. Compressor discharge pressure has dropped. Inlet filter differential pressure is normal. What do you check first?',
+ o:[['Compressor fouling: plan a compressor wash and compare performance before and after',true,'Lower compressor discharge pressure at the same conditions, with a clean inlet filter, points to fouled compressor blades. A wash often recovers most of the loss.'],
+    ['Replace the inlet filters',false,'Their differential pressure is normal, so they are not the cause.'],
+    ['Raise the exhaust temperature limit',false,'The limit protects the hot section. Raising it shortens blade life and hides the cause.'],
+    ['Check the HRSG pinch point',false,'The HRSG sits after the turbine. It does not change compressor discharge pressure.'],
+    ['Increase fuel gas pressure',false,'Fuel pressure does not explain a falling compressor discharge pressure.']],
+ n:'Correct the data to the same ambient temperature and pressure before comparing. If a wash does not recover the loss, look at inlet air quality (cooling tower drift, dust, oil mist) and inspect the blades at the next borescope check.'},
+'Incinerator / Thermal Oxidiser (Liquid and Vent)':{q:'A liquid waste incinerator shows stack CO rising past 100 mg/Nm3. Secondary chamber temperature is steady at 1,120 \u00b0C. Stack O2 has fallen to 3 % from its usual 6 to 8 %. The waste feed rate is unchanged, but a new waste batch was started an hour ago. What do you check first?',
+ o:[['The heating value and composition of the new batch, which may need more combustion air than is being supplied',true,'Low O2 and rising CO at a steady feed rate mean the burner is short of air for this waste. A batch richer in organics needs more air. Cut the waste feed and raise the air while you check the analysis.'],
+    ['Raise the secondary chamber temperature',false,'The temperature is already above the minimum. The CO here comes from too little oxygen, not too little heat.'],
+    ['Increase scrubber caustic flow',false,'The scrubber removes acid gases, not CO.'],
+    ['Push the gas through faster',false,'Less residence time can only make destruction worse.'],
+    ['Wait for the 30-minute average',false,'A rising CO trend is an early sign of poor burning and needs action now.']],
+ n:'Keep a waste acceptance check on every batch (calorific value, halogens, water, solids, viscosity) and set the air-to-waste ratio from it. If CO stays high with normal O2, check atomisation and the burner air register.'},
+'Solar / Forced Evaporation Pond':{q:'In July the level in an effluent evaporation pond rose 30 cm in two weeks, even though the feed to it was cut by half. Freeboard is now down to 20 cm. What do you do first?',
+ o:[['Stop the feed to the pond, divert the effluent to a holding tank or the evaporator, and protect the freeboard',true,'In the monsoon, rain on the pond is more than the evaporation, so any feed adds to the level. An overflow is an unauthorised discharge, so the freeboard comes first.'],
+    ['Check the liner for leaks',false,'A leak would lower the level, not raise it. Check the liner later, but it is not the urgent issue.'],
+    ['Pump the excess to the storm water drain',false,'That is an unauthorised discharge of effluent.'],
+    ['Increase feed so the salts stay dissolved',false,'More feed raises the level further.'],
+    ['Wait for the sun to return',false,'More rain may come before it does. Act on the freeboard now.']],
+ n:'Size ponds on monthly water balances, including the wettest months, and keep a diversion route for the monsoon.'},
 'Centrifugal Pump':{q:'Discharge pressure and flow have dropped on a pump that was fine yesterday. It now makes a rattling, gravel-like noise. What do you check first?',
  o:[['Suction side: strainer, suction valve, tank level and liquid temperature',true,'Gravel-like noise with falling flow is the classic sign of cavitation. Cavitation starts on the suction side when NPSH available falls below NPSH required.'],
     ['Mechanical seal leakage',false,'A leaking seal shows as a leak, not as noise and loss of head.'],
@@ -1164,6 +1434,10 @@ var CMP=[
 {id:'vac',title:'Vacuum sources',cols:['Liquid ring','Dry screw','Steam ejector'],open:['Liquid-ring Vacuum Pump','Dry Screw Vacuum Pump','Steam Ejector'],
  rows:[['Condensable vapours','Handled well','Must stay above dew point inside the pump','Handled with intercondensers'],['Process contamination','Gas contacts the sealing liquid','None (dry)','Steam mixes with the gas'],['Effluent','Seal-liquid effluent unless recirculated','Little','Steam condensate'],['Utilities','Seal liquid, power','Power, cooling','Motive steam, cooling water'],['Moving parts','Yes','Yes','None']],
  choose:['Liquid ring: rugged, copes with wet vapours, lower capital cost.','Dry screw: solvent recovery and clean effluent.','Steam ejector: deep vacuum where steam is available and maintenance must be minimal.']}
+,
+{id:'steam',title:'Steam pressure reduction: PRDS or back-pressure turbine',cols:['PRDS','Back-pressure turbine'],open:['PRDS (Pressure Reducing and Desuperheating Station)','Steam Turbine (Back-pressure / Condensing)'],
+ rows:[['Power produced','None','About 95 kW per t/h for 40 to 4 barg at 70 % efficiency'],['Outlet steam','Near saturation after spray; more kg out than in','Exhaust, often slightly superheated; same kg out'],['Capital cost','Low','High: turbine, gearbox, generator, controls'],['Turndown','Wide, if the desuperheater is chosen for it','Efficiency falls at part load; a PRDS is still needed as bypass'],['Maintenance','Valves and spray nozzles','Rotating machine, lube oil, trips and overhauls']],
+ choose:['PRDS: small or uncertain steam flows, standby duty, and every turbine bypass.','Back-pressure turbine: steady process steam demand of several t/h across a large pressure drop, where power has value.']}
 ];
 
 var FLOWS=[
@@ -1256,7 +1530,7 @@ function renderGrid(type){
 }
 function list(arr,tag){return '<'+tag+'>'+arr.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</'+tag+'>';}
 function sentences(s){return String(s).split(/\.\s+/).map(function(x){return x.replace(/\.$/,'').trim();}).filter(Boolean).map(function(x){return x+'.';});}
-function isSafetyCritical(it){return it.cat==='Final Control & Safety'||/Pressure Vessel|Flame Arrestor|Boiler|Hydrogenator|Thermic Fluid/.test(it.name);}
+function isSafetyCritical(it){return it.cat==='Final Control & Safety'||/Pressure Vessel|Flame Arrestor|Boiler|Hydrogenator|Thermic Fluid|Fired Heater|Flare System|Incinerator|^PRDS|Steam Turbine|Gas Turbine|Process Gas Compressor|Electric Process Heater/.test(it.name);}
 
 function tsHtml(it){
   var s=TS[it.name];

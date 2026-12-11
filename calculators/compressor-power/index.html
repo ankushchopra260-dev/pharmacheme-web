@@ -1,0 +1,206 @@
+---
+layout: default
+title: "Gas Compressor Power and Discharge Temperature Calculator"
+seo_title: "Compressor Power and Discharge Temperature | PharmaChemE"
+description: "Compressor power for air and process gases: stages, discharge temperature, isentropic or polytropic head, shaft power, motor size and intercooler duty."
+keywords: "compressor power calculation, compressor discharge temperature, isentropic head, polytropic head, multistage compressor intercooling, air compressor specific power, compressor motor sizing"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Gas Compressor Power and Discharge Temperature",
+        "url": "https://www.pharmacheme.in/calculators/compressor-power/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "description": "Compressor power for air and process gases: stages, discharge temperature, isentropic or polytropic head, shaft power, motor size and intercooler duty.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you calculate the power of a gas compressor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Find the isentropic head H = Z R T1 (k/(k-1)) ((P2/P1)^((k-1)/k) - 1) in kJ/kg, multiply by the mass flow in kg/s and divide by the isentropic efficiency to get gas power in kW. Divide by the mechanical efficiency for shaft power. For several stages, work out each stage at its own suction temperature and add them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many stages does a compressor need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the smallest number of stages that keeps the pressure ratio per stage at about 3 to 4 for a reciprocating machine and the discharge temperature below the limit, 150 °C under API 618 (135 °C for hydrogen-rich gas). Plant air at 7 barg is usually two-stage in a reciprocating machine and single-stage in an oil-injected screw."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between isentropic and polytropic efficiency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Isentropic efficiency compares the actual work with ideal reversible adiabatic work over the whole pressure ratio. Polytropic efficiency is the efficiency of each small step of compression and does not change with pressure ratio, so it is used for centrifugal compressors. For the same machine the polytropic value is a little higher than the isentropic one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a good specific power for a plant air compressor at 7 barg?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Package data sheets for screw compressors at about 7 barg usually show 16 to 20 kW per 100 cfm. That is about 5.7 to 7.1 kW per m³/min of free air, or roughly 10 to 13 kW per 100 Nm³/h. Shaft power alone is a little lower because the package figure includes motor and fan losses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much margin should the compressor motor have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "API 617 asks for a driver rated for at least 110 % of the maximum power the compressor needs, and the same 10 % is a common rule for other compressors. Take the shaft power at the worst case (highest flow, lowest suction pressure, highest suction temperature), add 10 % and pick the next standard IEC motor rating."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Gas Compressor Power and Discharge Temperature"
+    url: /calculators/compressor-power/
+last_modified_at: 2026-12-12
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<style>
+  .cp-print { margin: 10px 0 0; }
+  .pk-extra .ut-table-wrap { max-width: 100%; }
+  .pk-extra .ut-table td:last-child { white-space: normal; }
+  @media print {
+    .site-nav, .site-footer, .crumb-bar, .pk-tools, .pk-meta, .pk-refs summary, .cp-print, .related-box, .share-row, .xl-offer, .art-toc { display: none !important; }
+    body, .ut-card, .ut-card *, .article-body, .article-body * { color: #000 !important; background: #fff !important; border-color: #999 !important; box-shadow: none !important; }
+    .ut-grid { display: block; }
+    .ut-table-wrap { overflow: visible !important; }
+    .pk-extra .ut-table td, .pk-extra .ut-table th { white-space: normal !important; font-size: 9pt; padding: 3px 5px; }
+    h2, h3 { break-after: avoid; }
+    tr { break-inside: avoid; }
+  }
+</style>
+
+<div class="container ut-head">
+  <h1>Gas Compressor Power and Discharge Temperature</h1>
+  <p>Shaft power, discharge temperature, head, number of stages, motor size and intercooler duty for air, nitrogen and process gases, with the working shown step by step.</p>
+  <p class="cp-print"><button type="button" class="pk-b" id="cp-print">Print this page</button></p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="compressor-power" data-calc="compressor-power"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+  <nav class="art-toc" aria-label="On this page"><b>On this page</b><ol>
+    <li><a href="#how">How the calculation works</a></li>
+    <li><a href="#example">Worked example: plant air at 7 barg</a></li>
+    <li><a href="#stages">Stages, efficiency and the motor</a></li>
+    <li><a href="#specific">Checking specific power</a></li>
+    <li><a href="#limits">Limits of this method</a></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="how">How the calculation works</h2>
+  <p>The calculator treats the gas as ideal with an average k (cp/cv) and an average compressibility Z, the short-cut method in the GPSA Engineering Data Book and Perry's Handbook. The overall pressure ratio is split equally between stages, and the gas is cooled back to the set temperature after each stage.</p>
+  <div class="formula-box">Ratio per stage: r = (P<sub>2</sub>/P<sub>1</sub>)<sup>1/n</sup><br>
+    Isentropic head: H<sub>is</sub> = Z R T<sub>1</sub> &middot; k/(k&minus;1) &middot; [r<sup>(k&minus;1)/k</sup> &minus; 1]<br>
+    Gas power: W = m &middot; H<sub>is</sub> / &eta;<sub>is</sub> &nbsp; (reciprocating and screw)<br>
+    Centrifugal: (n&minus;1)/n = (k&minus;1)/(k &eta;<sub>p</sub>), &nbsp; H<sub>p</sub> = Z R T<sub>1</sub> &middot; n/(n&minus;1) &middot; [r<sup>(n&minus;1)/n</sup> &minus; 1], &nbsp; W = m H<sub>p</sub>/&eta;<sub>p</sub><br>
+    Discharge temperature: T<sub>2s</sub> = T<sub>1</sub> r<sup>(k&minus;1)/k</sup>, &nbsp; T<sub>2</sub> = T<sub>1</sub> + (T<sub>2s</sub> &minus; T<sub>1</sub>)/&eta;<sub>is</sub><br>
+    Shaft power = &Sigma;W / &eta;<sub>m</sub>; &nbsp; cooler duty = m c<sub>p</sub> (T<sub>2</sub> &minus; T<sub>cooled</sub>)
+    <small>R = 8.3145/M kJ/kg&middot;K, T in K, m in kg/s, H in kJ/kg, W in kW. 1 kW = 859.85 kcal/h. Normal m³ at 0 °C and 1.01325 bar (22.414 Nm³/kmol). Head in metres = H &times; 1000 / 9.807.</small></div>
+  <p>The power is the same equation you would write for <a href="{{ '/calculators/pump-power-calculator/' | relative_url }}">pump power</a>, mass flow times head divided by efficiency. The difference is that a gas heats up as it is compressed, so the head depends on the suction temperature and rises steeply with ratio. That is why we cool between stages.</p>
+
+  <h2 id="example">Worked example: plant air at 7 barg</h2>
+  <p>A reciprocating air compressor C-101 takes 500 Nm³/h of air at 1.013 bara and 35 °C and delivers it at 7 barg (8.013 bara). Two stages, intercooler and after-cooler to 40 °C, isentropic efficiency 80 %, mechanical efficiency 95 %. Air: k = 1.40, M = 28.96.</p>
+  <ol>
+    <li>Mass flow: 500 / 22.414 &times; 28.96 = 646.0 kg/h = 0.1795 kg/s. R = 8.3145 / 28.96 = 0.2871 kJ/kg&middot;K.</li>
+    <li>Ratio per stage: (8.013 / 1.013)<sup>1/2</sup> = 7.910<sup>0.5</sup> = 2.8125. Exponent (k&minus;1)/k = 0.2857, and 2.8125<sup>0.2857</sup> = 1.3437.</li>
+    <li>Stage 1, suction 308.15 K: T<sub>2s</sub> = 308.15 &times; 1.3437 = 414.1 K = 140.9 °C. With 80 % efficiency, T<sub>2</sub> = 308.15 + 105.9/0.80 = 440.6 K = 167.4 °C.</li>
+    <li>Stage 1 head: 0.2871 &times; 308.15 / 0.2857 &times; 0.3437 = 106.4 kJ/kg (about 10,850 m).</li>
+    <li>Stage 2, suction 40 °C (313.15 K): head = 108.2 kJ/kg, T<sub>2s</sub> = 147.6 °C, T<sub>2</sub> = 174.5 °C.</li>
+    <li>Gas power: 0.1795 &times; (106.4 + 108.2) / 0.80 = 48.1 kW. Shaft power: 48.1 / 0.95 = 50.7 kW.</li>
+    <li>Motor: 50.7 &times; 1.10 = 55.7 kW. That is just over 55 kW, so the next IEC rating is 75 kW. In a real purchase, check the vendor's shaft power first; if it is below 50 kW a 55 kW motor will do.</li>
+    <li>Intercooler: c<sub>p</sub> = 3.5 &times; 0.2871 = 1.0049 kJ/kg&middot;K. Duty = 0.1795 &times; 1.0049 &times; (167.4 &minus; 40) = 22.97 kW = 19,750 kcal/h. After-cooler: 0.1795 &times; 1.0049 &times; (174.5 &minus; 40) = 24.26 kW = 20,860 kcal/h, before any heat from condensing moisture.</li>
+    <li>Specific power: 50.7 / 500 &times; 100 = 10.1 kW per 100 Nm³/h. Suction volume is 564 m³/h = 9.40 m³/min, so 5.39 kW per m³/min.</li>
+  </ol>
+  <p>Both isentropic discharge temperatures (140.9 and 147.6 °C) are under the 150 °C limit, so two stages are enough. A single stage at a ratio of 7.9 would give an isentropic discharge temperature of 283 °C, which is why plant-air reciprocating machines at this pressure are two-stage. Press <b>Worked example</b> on the calculator to load these inputs.</p>
+
+  <h2 id="stages">Stages, efficiency and the motor</h2>
+  <p><b>Stages.</b> The calculator picks the smallest number of stages that keeps the ratio per stage under the limit you set (about 3 to 4 for reciprocating machines) and the discharge temperature under the temperature limit. API 618 limits the predicted discharge temperature of reciprocating compressors to 150 °C, and 135 °C in hydrogen-rich service; these are the defaults. For a reciprocating machine the check uses the isentropic temperature, the way GPSA estimates it. Jacket-cooled cylinders run between the isentropic value and the "with efficiency" value. Equal ratios per stage give close to the least total power when every stage is cooled to the same temperature.</p>
+  <p><b>Efficiency.</b> The defaults are typical, not guaranteed: isentropic 80 % for reciprocating, 75 % for oil-injected screw, and polytropic 78 % for centrifugal. Reciprocating machines with poor valves, small screws and small centrifugals can be well below these. Change them to the vendor's figure as soon as you have one.</p>
+  <p><b>Oil-injected screws</b> are a special case. The injected oil takes most of the heat of compression, so the air&ndash;oil mixture usually leaves at about 80 to 100 °C even though the dry adiabatic temperature at 7 barg is over 280 °C. One stage is normal up to about 13 barg. The heat goes to the oil cooler, which the calculator works out from the energy balance.</p>
+  <p><b>Motor.</b> API 617 asks for a driver rated for at least 110 % of the maximum power the compressor needs. The calculator adds your margin (default 10 %) to the shaft power and picks the next common IEC 60072-1 rating. Use the worst case: lowest suction pressure, highest suction temperature and highest flow.</p>
+
+  <h2 id="specific">Checking specific power</h2>
+  <p>Compressed-air data sheets to ISO 1217 quote package input power in kW per 100 cfm, with flow as free air at inlet conditions (normally 1 bar abs and 20 °C). Typical screw packages at about 7 barg show 16 to 20 kW per 100 cfm. Since 100 cfm is 2.83 m³/min, that is 5.7 to 7.1 kW per m³/min, or about 10 to 13 kW per 100 Nm³/h. The often-quoted "16 to 20" is per 100 cfm, not per 100 Nm³/h.</p>
+  <p>The worked example gives 5.39 kW per m³/min at the shaft. Dividing by a motor efficiency of about 94 % gives 5.7 kW per m³/min at the terminals, at the good end of the published range, as you would expect for a two-stage machine. If a running compressor on your site is well above 7 kW per m³/min at 7 barg, look for leaks, unloaded running, a pressure set higher than the users need, or hot suction air. The <a href="{{ '/articles/compressed-air-and-nitrogen/' | relative_url }}">compressed air and nitrogen</a> article covers these checks.</p>
+
+  <h2 id="limits">Limits of this method</h2>
+  <ul>
+    <li><b>Ideal gas with average k and Z.</b> Good for air, nitrogen and hydrogen at plant pressures. For CO₂, ammonia, hydrocarbons near their dew point or any gas above about 30 to 50 bar, k and Z change along the compression and the short-cut can be off by several percent. Use an equation of state or the vendor's run.</li>
+    <li><b>No pressure drop between stages.</b> Intercoolers, separators and pulsation dampers each take a little pressure, which adds a few percent to the power.</li>
+    <li><b>Moisture.</b> Water condensing in air coolers adds latent heat to the cooler duty. The calculator gives sensible heat only.</li>
+    <li><b>Centrifugals.</b> The polytropic method gives the power at the duty point only. A centrifugal has a surge limit at low flow and a choke limit at high flow, and its head changes with flow along the curve. Check turndown against the vendor's performance map and the anti-surge arrangement.</li>
+    <li><b>Reciprocating discharge temperature.</b> The real value depends on cylinder cooling and valve condition. A stage running hotter than its usual reading is a common first sign of a leaking valve on that stage.</li>
+  </ul>
+  <p>This is a sizing and checking tool for budget estimates, utility load lists and troubleshooting. Final motor and cooler sizes come from the vendor's guaranteed data.</p>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How do you calculate the power of a gas compressor?</h3>
+  <p>Find the isentropic head H = Z R T1 (k/(k-1)) ((P2/P1)^((k-1)/k) - 1) in kJ/kg, multiply by the mass flow in kg/s and divide by the isentropic efficiency to get gas power in kW. Divide by the mechanical efficiency for shaft power. For several stages, work out each stage at its own suction temperature and add them.</p>
+  <h3>How many stages does a compressor need?</h3>
+  <p>Use the smallest number of stages that keeps the pressure ratio per stage at about 3 to 4 for a reciprocating machine and the discharge temperature below the limit, 150 °C under API 618 (135 °C for hydrogen-rich gas). Plant air at 7 barg is usually two-stage in a reciprocating machine and single-stage in an oil-injected screw.</p>
+  <h3>What is the difference between isentropic and polytropic efficiency?</h3>
+  <p>Isentropic efficiency compares the actual work with ideal reversible adiabatic work over the whole pressure ratio. Polytropic efficiency is the efficiency of each small step of compression and does not change with pressure ratio, so it is used for centrifugal compressors. For the same machine the polytropic value is a little higher than the isentropic one.</p>
+  <h3>What is a good specific power for a plant air compressor at 7 barg?</h3>
+  <p>Package data sheets for screw compressors at about 7 barg usually show 16 to 20 kW per 100 cfm. That is about 5.7 to 7.1 kW per m³/min of free air, or roughly 10 to 13 kW per 100 Nm³/h. Shaft power alone is a little lower because the package figure includes motor and fan losses.</p>
+  <h3>How much margin should the compressor motor have?</h3>
+  <p>API 617 asks for a driver rated for at least 110 % of the maximum power the compressor needs, and the same 10 % is a common rule for other compressors. Take the shaft power at the worst case (highest flow, lowest suction pressure, highest suction temperature), add 10 % and pick the next standard IEC motor rating.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Gas Processors Suppliers Association, <i>Engineering Data Book</i>, Section 13: Compressors and Expanders (isentropic and polytropic head, discharge temperature, staging).</li>
+    <li>Green D.W., Southard M.Z. (eds), <i>Perry's Chemical Engineers' Handbook</i>, 9th ed., McGraw-Hill, Section 10: compression of gases.</li>
+    <li>Towler G., Sinnott R., <i>Chemical Engineering Design</i>, Chapter on transport of fluids: compressor power and multistage compression.</li>
+    <li>API Standard 618, <i>Reciprocating Compressors for Petroleum, Chemical, and Gas Industry Services</i> (discharge temperature limits).</li>
+    <li>API Standard 617, <i>Axial and Centrifugal Compressors and Expander-compressors</i> (driver rating of at least 110 % of maximum power).</li>
+    <li>ISO 1217, <i>Displacement compressors: acceptance tests</i>, and CAGI performance data sheets (specific package power in kW per 100 cfm).</li>
+    <li>IEC 60072-1, dimensions and output series for rotating electrical machines.</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/compressed-air-and-nitrogen/' | relative_url }}">Compressed air and nitrogen in a plant</a>
+    <a href="{{ '/articles/energy-saving-opportunities-by-utility/' | relative_url }}">Energy saving opportunities by utility</a>
+    <a href="{{ '/articles/utility-load-estimation/' | relative_url }}">Utility load estimation for a new block</a>
+    <a href="{{ '/calculators/pump-power-calculator/' | relative_url }}">Pump power calculator</a>
+    <a href="{{ '/calculators/knock-out-pot-sizing/' | relative_url }}">Knock-out pot sizing (compressor suction scrubber)</a>
+    <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">Relief valve sizing</a>
+    <a href="{{ '/design-tools/line-sizing/' | relative_url }}">Line sizing</a>
+    <a href="{{ '/articles/rules-of-thumb-myths-and-facts/' | relative_url }}">Rules of thumb: myths and facts</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/compressor-power.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>document.getElementById('cp-print').addEventListener('click', function () { window.print(); });</script>

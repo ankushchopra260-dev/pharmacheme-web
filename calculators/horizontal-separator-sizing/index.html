@@ -1,0 +1,196 @@
+---
+layout: default
+title: "Horizontal Separator Sizing Calculator (Two-Phase, Souders–Brown)"
+seo_title: "Horizontal Separator Sizing (Two-Phase) | PharmaChemE"
+description: "Size a two-phase horizontal separator: Souders–Brown K, hold-up and surge levels, diameter and length, inlet nozzle momentum and vortex breaker check."
+keywords: "horizontal separator sizing, two phase separator design, horizontal knock out drum, Souders Brown horizontal K, separator level settings, LLLL LLL NLL HLL HHLL, inlet momentum rho v2, vortex breaker"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Two-Phase Horizontal Separator Sizing",
+        "url": "https://www.pharmacheme.in/calculators/horizontal-separator-sizing/",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "description": "Size a two-phase horizontal separator: Souders–Brown K, hold-up and surge levels, diameter and length, inlet nozzle momentum and vortex breaker check.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What K value should I use for a horizontal separator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A common starting point is 1.25 times the GPSA vertical K, which gives about 0.134 m/s with a wire-mesh pad up to 7 barg. GPSA also gives 0.40 to 0.50 ft/s (0.122 to 0.152 m/s) for a 10 ft horizontal drum, raised by (L/10)^0.56 for longer drums. Halve K if there is no mist eliminator, and use the mist eliminator maker's K once the pad or vane pack is chosen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What L/D ratio is normal for a horizontal separator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "L/D of 3 to 5 is typical, and low-pressure drums are sometimes as short as 2.5. High-pressure drums are made longer and thinner because shell thickness grows with diameter. The calculator tries every length in the range you give and reports the smallest diameter that works."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between hold-up time and surge time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hold-up time is the liquid volume between the normal level and the low level alarm, divided by the liquid flow. It is the time the operator has if the inflow stops or the outlet runs too fast. Surge time is the volume between the normal level and the high level alarm, kept free to absorb slugs and upsets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does a separator liquid outlet need a vortex breaker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When the liquid above the outlet at the lowest level is less than the submergence needed to stop a vortex. The ANSI/HI 9.8 rule gives S = d (1 + 2.3 Fr), with Fr the Froude number at the nozzle. In practice most design guides fit a vortex breaker on every separator liquid outlet, because a vortex pulls gas into the liquid line and pump."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What inlet momentum is allowed on a separator inlet nozzle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Commonly published limits for the mixed-phase inlet are about 1,400 Pa (ρv²) with no inlet device, 2,100 Pa with a half-open pipe and 6,000 to 8,000 Pa with a vane-type inlet. Above these the incoming jet breaks liquid into fine droplets and stirs the liquid surface, which loads the mist eliminator."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Two-Phase Horizontal Separator Sizing"
+    url: /calculators/horizontal-separator-sizing/
+last_modified_at: 2026-12-12
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<style>.pk-calc[data-calc="hsep"] .pk-extra .ut-table td:last-child { white-space: normal; min-width: 12em; }</style>
+
+<div class="container ut-head">
+  <h1>Two-Phase Horizontal Separator Sizing</h1>
+  <p>Diameter and length of a horizontal gas&ndash;liquid separator from the Souders&ndash;Brown gas velocity and the liquid hold-up, with level settings, inlet and outlet nozzles and the vortex check. For a vertical drum use the <a href="{{ '/calculators/knock-out-pot-sizing/' | relative_url }}">knock-out pot calculator</a>.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="hsep" data-calc="hsep"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+<h2 id="how">How a horizontal separator is sized</h2>
+  <p>In a horizontal drum the gas flows along the vessel above the liquid. Droplets fall across the gas space while the gas travels from the inlet to the outlet. Liquid collects below and the level control keeps it between set heights. So two things fix the size: the gas area above the highest liquid level, and the liquid volume between the levels.</p>
+  <div class="formula-box">v<sub>allow</sub> = K &radic;((&rho;<sub>L</sub> &minus; &rho;<sub>G</sub>) / &rho;<sub>G</sub>), &nbsp; v<sub>gas</sub> = Q<sub>gas</sub> / A<sub>gas above HHLL</sub> &le; v<sub>allow</sub>
+    <small>&rho;<sub>L</sub>, &rho;<sub>G</sub> in kg/m³ at operating conditions; K in m/s; Q in actual m³/s. A<sub>gas</sub> is the cross-section of the drum above the high-high level.</small></div>
+  <h3>The K value for a horizontal drum</h3>
+  <p>The GPSA Engineering Data Book gives K = 0.107 m/s for vertical drums with a wire-mesh pad up to 7 barg, falling at higher pressure, and about half that without a pad. Gas in a horizontal drum moves across the falling droplets rather than against them, so a higher K is allowed. Svrcek and Monnery take the horizontal K as 1.25 times the vertical value; this is the calculator default (0.134 m/s with a mesh pad up to 7 barg).</p>
+  <p>GPSA also lists 0.40 to 0.50 ft/s (0.122 to 0.152 m/s) for a horizontal drum 10 ft (3.05 m) long, multiplied by (L/10)<sup>0.56</sup> for longer drums. The correction grows fast: a 9 m drum gets K about 1.8 times the 10 ft value. The calculator offers this basis at the low end of the range, but check the result against the 1.25 &times; vertical figure before you rely on it.</p>
+  <h3>Liquid levels</h3>
+  <p>Five levels are set from the bottom of the shell. Each band holds a volume equal to the liquid flow times a time you choose.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Level</th><th>Purpose</th><th>Band below it</th></tr></thead>
+    <tbody>
+      <tr><td>LLLL</td><td>Low-low trip. Keeps the outlet covered so gas cannot blow through to the liquid line.</td><td>Fixed height above the bottom</td></tr>
+      <tr><td>LLL</td><td>Low level alarm</td><td>Alarm-to-trip time</td></tr>
+      <tr><td>NLL</td><td>Normal operating level</td><td>Hold-up time</td></tr>
+      <tr><td>HLL</td><td>High level alarm</td><td>Surge time</td></tr>
+      <tr><td>HHLL</td><td>High-high trip. Stops the feed before liquid reaches the mist eliminator.</td><td>Alarm-to-trip time</td></tr>
+    </tbody>
+  </table></div>
+  <p>Typical times come from the downstream unit. Branan lists 5 minutes for reflux drums and column bottoms and 10 minutes or more for drums that feed a fired heater. The defaults here are 5 minutes hold-up, 3 minutes surge and 1 minute for each alarm band. Where the band is thinner than your minimum gap (100 mm default) the gap is used, because a level transmitter cannot separate two set points a few millimetres apart.</p>
+  <p>Above HHLL the drum needs a clear gas space. Svrcek and Monnery give 20 % of the diameter or 12 inches (300 mm), whichever is larger. The calculator checks the gas velocity in this space, at HHLL, which is the worst case before the trip acts.</p>
+  <h3>Nozzles</h3>
+  <p>The inlet nozzle is sized on momentum, &rho;<sub>m</sub>v², using the mixed density of the gas and liquid together. A fast jet shatters the liquid into fine mist and whips up the liquid surface.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Inlet device</th><th>Typical maximum &rho;v², Pa</th></tr></thead>
+    <tbody>
+      <tr><td>None (plain nozzle)</td><td>1,400</td></tr>
+      <tr><td>Half-open pipe</td><td>2,100</td></tr>
+      <tr><td>Vane-type inlet</td><td>6,000 (published limits up to about 8,000 to 9,000)</td></tr>
+    </tbody>
+  </table></div>
+  <p>The liquid outlet is sized for about 1 m/s. The gas outlet is sized like any gas line; use <a href="{{ '/design-tools/line-sizing/' | relative_url }}">line sizing</a>.</p>
+  <h3>Vortex breaker</h3>
+  <p>When liquid drains through a bottom nozzle with little liquid above it, a vortex forms and drags gas into the outlet. The pump downstream then cavitates or loses suction, and the level reading becomes noisy. ANSI/HI 9.8 gives the submergence needed to avoid a vortex as S = d (1 + 2.3 Fr), where d is the outlet bore and Fr = v / &radic;(g d). If LLLL gives less liquid than S above the outlet, a vortex breaker (a cross plate or grating over the nozzle) is needed. Most separator design guides fit one on every liquid outlet anyway.</p>
+  <h3>Mist eliminator</h3>
+  <p>A wire-mesh pad catches fine droplets, down to a few microns, but floods at high liquid load and plugs with solids or sticky material. A vane pack (chevron plates) handles more liquid and dirt and usually takes a higher K, but lets finer droplets through. In a horizontal drum the pad lies flat near the top of the shell or stands as a vertical panel in front of the gas outlet. Once the type is chosen, ask the maker for its K at your pressure and enter it as your own K.</p>
+
+  <h2 id="example">Worked example</h2>
+  <p>A drum after a vent condenser takes nitrogen-rich gas (MW 28) and condensed solvent at 3 barg and 40 &deg;C: 2,500 kg/h of gas and 12,000 kg/h of liquid with density 850 kg/m³. It has a mesh pad and a half-open pipe inlet. Hold-up 5 min, surge 3 min, alarm bands 1 min, LLLL 200 mm above the bottom. Press <b>Worked example</b> in the calculator to load it.</p>
+  <ol>
+    <li><b>Gas density.</b> &rho;<sub>G</sub> = 401.3 kPa &times; 28 / (8.314 &times; 313.15) = 4.32 kg/m³. Gas flow 2,500 / 4.32 = 579 m³/h (0.161 m³/s). Liquid flow 12,000 / 850 = 14.1 m³/h.</li>
+    <li><b>Allowable velocity.</b> K = 1.25 &times; 0.107 = 0.134 m/s. v<sub>allow</sub> = 0.134 &times; &radic;((850 &minus; 4.32) / 4.32) = 1.87 m/s.</li>
+    <li><b>Liquid volumes.</b> Hold-up 14.1 &times; 5 / 60 = 1.18 m³. Surge 0.71 m³. Each alarm band 0.235 m³.</li>
+    <li><b>Levels in a 1,100 mm ID &times; 4,400 mm T/T drum.</b> LLLL at 200 mm holds 0.52 m³. One more minute would put LLL at 260 mm, but the 100 mm minimum gap sets it at 300 mm. NLL then comes to 552 mm, HLL to 700 mm and HHLL to 800 mm. That leaves 300 mm of gas space, exactly the minimum.</li>
+    <li><b>Gas check.</b> Area above 800 mm in a 1.1 m circle = 0.210 m². Gas velocity 0.161 / 0.210 = 0.77 m/s, only 41 % of the allowable. Liquid hold-up sets the size of this drum, not the gas.</li>
+    <li><b>Residence time.</b> 2.10 m³ to NLL / 14.1 m³/h = 8.9 min.</li>
+    <li><b>Inlet nozzle.</b> Mixed density (2,500 + 12,000) / (579 + 14.1) = 24.4 kg/m³. v<sub>max</sub> = &radic;(2,100 / 24.4) = 9.3 m/s. Bore &radic;(4 &times; 0.165 / (&pi; &times; 9.3)) = 150 mm, so a 6 inch nozzle (Sch 40 bore 154 mm, &rho;v² about 1,900 Pa).</li>
+    <li><b>Liquid outlet and vortex.</b> At 1 m/s the bore is 71 mm, so 3 inch (77.9 mm, 0.82 m/s). Fr = 0.82 / &radic;(9.81 &times; 0.0779) = 0.94, so S = 77.9 &times; (1 + 2.3 &times; 0.94) = 247 mm. LLLL gives only 200 mm: fit a vortex breaker.</li>
+  </ol>
+  <p>The calculator also lists other drums that work. Here a 1,200 &times; 3,300 mm drum (L/D 2.75) holds the same levels in 3.7 m³ of shell against 4.2 m³ for the 1,100 mm drum. Compare the shell and head weights before you choose.</p>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
+    <li>Two-phase gas&ndash;liquid only. A drum that must also separate water from a solvent needs a settling check for the liquid&ndash;liquid interface and usually a boot or weir.</li>
+    <li>Foaming liquids, heavy slugging and very viscous liquids need longer times, a lower K or special internals.</li>
+    <li>The dished heads are not counted in the liquid volume. Nozzle zones at each end shorten the effective settling length.</li>
+    <li>For a vertical knock-out pot use the <a href="{{ '/calculators/knock-out-pot-sizing/' | relative_url }}">knock-out pot sizing calculator</a>.</li>
+    <li>This is a process sizing check. The mechanical design, internals and level instruments are confirmed by the vessel designer and the internals maker.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What K value should I use for a horizontal separator?</h3>
+  <p>A common starting point is 1.25 times the GPSA vertical K, which gives about 0.134 m/s with a wire-mesh pad up to 7 barg. GPSA also gives 0.40 to 0.50 ft/s (0.122 to 0.152 m/s) for a 10 ft horizontal drum, raised by (L/10)^0.56 for longer drums. Halve K if there is no mist eliminator, and use the mist eliminator maker's K once the pad or vane pack is chosen.</p>
+  <h3>What L/D ratio is normal for a horizontal separator?</h3>
+  <p>L/D of 3 to 5 is typical, and low-pressure drums are sometimes as short as 2.5. High-pressure drums are made longer and thinner because shell thickness grows with diameter. The calculator tries every length in the range you give and reports the smallest diameter that works.</p>
+  <h3>What is the difference between hold-up time and surge time?</h3>
+  <p>Hold-up time is the liquid volume between the normal level and the low level alarm, divided by the liquid flow. It is the time the operator has if the inflow stops or the outlet runs too fast. Surge time is the volume between the normal level and the high level alarm, kept free to absorb slugs and upsets.</p>
+  <h3>When does a separator liquid outlet need a vortex breaker?</h3>
+  <p>When the liquid above the outlet at the lowest level is less than the submergence needed to stop a vortex. The ANSI/HI 9.8 rule gives S = d (1 + 2.3 Fr), with Fr the Froude number at the nozzle. In practice most design guides fit a vortex breaker on every separator liquid outlet, because a vortex pulls gas into the liquid line and pump.</p>
+  <h3>What inlet momentum is allowed on a separator inlet nozzle?</h3>
+  <p>Commonly published limits for the mixed-phase inlet are about 1,400 Pa (ρv²) with no inlet device, 2,100 Pa with a half-open pipe and 6,000 to 8,000 Pa with a vane-type inlet. Above these the incoming jet breaks liquid into fine droplets and stirs the liquid surface, which loads the mist eliminator.</p>
+
+  <h2 id="sources">Sources</h2>
+  <ul class="art-sources">
+    <li>Gas Processors Suppliers Association, <i>Engineering Data Book</i>, Section 7, Separation Equipment (Souders&ndash;Brown K values for vertical and horizontal separators, mesh pad and service factors).</li>
+    <li>Svrcek W.Y. and Monnery W.D., &ldquo;Design two-phase separators within the right limits&rdquo;, <i>Chemical Engineering Progress</i>, October 1993.</li>
+    <li>Branan C.R., <i>Rules of Thumb for Chemical Engineers</i>, Gulf Professional Publishing (separator and drum residence times).</li>
+    <li>ANSI/HI 9.8, <i>Rotodynamic Pumps for Pump Intake Design</i>, Hydraulic Institute (minimum submergence).</li>
+    <li>SPE PetroWiki, &ldquo;Separator sizing&rdquo; and &ldquo;Inlet&rdquo; (L/D range, inlet device momentum ranges, vortex breakers on liquid outlets).</li>
+    <li>Souders M. and Brown G.G., &ldquo;Design of fractionating columns: entrainment and capacity&rdquo;, <i>Industrial and Engineering Chemistry</i> 26 (1934) 98&ndash;103.</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/knock-out-pot-sizing/' | relative_url }}">Knock-out pot and vertical separator sizing</a>
+    <a href="{{ '/design-tools/line-sizing/' | relative_url }}">Line sizing</a>
+    <a href="{{ '/calculators/vessel-volume-calculator/' | relative_url }}">Vessel volume calculator</a>
+    <a href="{{ '/calculators/vessel-thickness-calculator/' | relative_url }}">Vessel shell and head thickness</a>
+    <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">Relief valve sizing</a>
+    <a href="{{ '/articles/how-to-read-a-pid/' | relative_url }}">How to read a P&amp;ID</a>
+    <a href="{{ '/articles/rules-of-thumb-myths-and-facts/' | relative_url }}">Rules of thumb: myths and facts</a>
+    <a href="{{ '/articles/process-engineering-deliverables/' | relative_url }}">What process engineering delivers</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/horizontal-separator.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
