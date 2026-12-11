@@ -85,3 +85,22 @@
 .pid-rules td:first-child, .pid-rules td:last-child { white-space: nowrap; }
 .pid-rules .pr-m { display: none; }
 @media (max-width: 640px) { .pid-rules th:last-child, .pid-rules td.pr-c { display: none; } .pid-rules .pr-m { display: block; font-size: .78rem; color: var(--muted); white-space: normal; margin-top: 4px; } .pid-rules td:first-child { white-space: normal; } }
+/* rules of thumb: myths and facts */
+.rt-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .88rem; color: var(--muted); margin: 6px 0 12px; }
+.rt-badge { display: inline-block; flex: none; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.rt-hold { color: #6fcf97; border-color: #6fcf97; }
+.rt-limit { color: #f2c94c; border-color: #f2c94c; }
+.rt-myth { color: #ff8a80; border-color: #ff8a80; }
+.rt-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.rt-filter button { font: inherit; font-size: .88rem; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--grid-line); background: var(--panel); color: var(--paper); cursor: pointer; }
+.rt-filter button[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); }
+.rt-card { border: 1px solid var(--grid-line); border-left: 4px solid var(--grid-line); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 14px; background: var(--panel); scroll-margin-top: 80px; }
+.rt-c-hold { border-left-color: #6fcf97; } .rt-c-limit { border-left-color: #f2c94c; } .rt-c-myth { border-left-color: #ff8a80; }
+.rt-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.rt-rule { font-family: var(--f-display); font-size: 1.08rem; color: var(--paper); margin: 0 0 6px; }
+.rt-short { font-weight: 600; color: var(--paper); }
+.rt-chk, .rt-brk { font-size: .92rem; }
+.rt-chk b, .rt-brk b { display: block; font-size: .78rem; color: var(--brass); margin-bottom: 2px; }
+.rt-more { font-size: .88rem; margin-bottom: 0; }
+.rt-more a { color: var(--brass); }
+@media (max-width: 560px) { .rt-top { flex-direction: column; gap: 4px; } }
