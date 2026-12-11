@@ -19,7 +19,8 @@
     inputs: [
       { type: 'head', label: 'Inlet steam' },
       { k: 'p1', label: 'Inlet steam pressure', unit: 'barg', v: 17.5 },
-      { k: 'c1', label: 'Inlet steam condition', type: 'sel', v: 'sat', opts: [['sat', 'Dry saturated'], ['sh', 'Superheated']] },
+      { k: 'c1', label: 'Inlet steam condition', type: 'sel', v: 'sat', opts: [['sat', 'Dry saturated'], ['sh', 'Superheated'], ['wet', 'Wet (enter dryness fraction)']] },
+      { k: 'x1', label: 'Dryness fraction of inlet steam', v: 0.98, step: 0.01, show: function (v) { return v.c1 === 'wet'; }, help: '1 = dry saturated; 0.98 means 2 % water by mass' },
       { k: 't1', label: 'Inlet steam temperature', unit: '°C', v: 300, show: function (v) { return v.c1 === 'sh'; } },
       { type: 'head', label: 'Outlet steam' },
       { k: 'p2', label: 'Outlet steam pressure', unit: 'barg', v: 3.5 },
@@ -39,6 +40,10 @@
       if (!(P2 > 0.0062) || P1 > 16.5) return { rows: [], notes: [['Pressures must be between vacuum (above 0.06 bar abs) and about 164 barg for this calculator.', 'bad']] };
       var s1 = W.sat(P1), s2 = W.sat(P2), h1, T1, notes = [];
       if (v.c1 === 'sat') { h1 = s1.V.h; T1 = s1.T; }
+      else if (v.c1 === 'wet') {
+        if (!(v.x1 > 0 && v.x1 <= 1)) return { rows: [], notes: [['Dryness fraction must be above 0 and not more than 1.', 'bad']] };
+        h1 = s1.L.h + v.x1 * (s1.V.h - s1.L.h); T1 = s1.T;
+      }
       else {
         if (!(v.t1 + TK > s1.T + 0.05)) return { rows: [], notes: [['At ' + v.p1 + ' barg steam saturates at ' + F(s1.T - TK, 1) + ' °C. Enter a higher temperature or choose dry saturated.', 'bad']] };
         var r1 = W.pt(v.t1 + TK, P1); if (!r1 || r1.region !== 2) return { rows: [], notes: [['Inlet condition is outside the range covered (up to 800 °C).', 'bad']] };
@@ -50,12 +55,11 @@
       var T2 = v.tm === 'dt' ? Ts2 + v.dt : v.t2 + TK, sup = T2 - Ts2;
       if (sup < -0.05) return { rows: [['Saturation temperature at outlet', F(Ts2 - TK, 1), '°C']], notes: [['The target ' + F(T2 - TK, 1) + ' °C is below the saturation temperature at ' + v.p2 + ' barg (' + F(Ts2 - TK, 1) + ' °C). Spray water cannot cool steam below saturation: the extra water stays as liquid and runs down the line. Set at least saturation + 3 °C.', 'bad']] };
       var h2 = Math.abs(sup) <= 0.05 ? hg2 : W.region2(T2, P2).h;
-      if (!(h1 >= hg2)) notes.push(['Throttling this steam to ' + v.p2 + ' barg gives wet steam (dryness ' + F(xthr, 3) + '). No desuperheating is needed; fit a separator and trap instead.', 'bad']);
-      else if (T2 >= Tthr - 0.05) return { rows: [['Temperature after the pressure reducing valve', F(Tthr - TK, 1), '°C'], ['Saturation temperature at outlet', F(Ts2 - TK, 1), '°C']], notes: [['Steam after the pressure reducing valve is already at ' + F(Tthr - TK, 1) + ' °C, at or below the target of ' + F(T2 - TK, 1) + ' °C. No spray water is needed.', 'good']] };
+      if (!(h1 >= hg2)) return { rows: [['Steam dryness after the pressure reducing valve', F(xthr, 3), ''], ['Saturation temperature at outlet', F(Ts2 - TK, 1), '°C']], notes: [['Throttling this steam to ' + v.p2 + ' barg gives wet steam (dryness ' + F(xthr, 3) + '). No desuperheating is needed; fit a separator and trap instead.', 'bad']] };
+      if (T2 >= Tthr - 0.05) return { rows: [['Temperature after the pressure reducing valve', F(Tthr - TK, 1), '°C'], ['Saturation temperature at outlet', F(Ts2 - TK, 1), '°C']], notes: [['Steam after the pressure reducing valve is already at ' + F(Tthr - TK, 1) + ' °C, at or below the target of ' + F(T2 - TK, 1) + ' °C. No spray water is needed.', 'good']] };
       var rw = W.pt(v.tw + TK, Pw), sw = W.sat(Math.min(Pw, 16.5));
       if (!rw || rw.region !== 1) return { rows: [], notes: [['Spray water at ' + v.tw + ' °C and ' + v.pw + ' barg is not liquid (it boils at ' + (sw ? F(sw.T - TK, 1) : '–') + ' °C). Lower its temperature or raise its pressure.', 'bad']] };
       var hw = rw.h;
-      if (!(h1 >= hg2)) return { rows: [['Steam dryness after the pressure reducing valve', F(xthr, 3), ''], ['Saturation temperature at outlet', F(Ts2 - TK, 1), '°C']], notes: notes };
       var mw, mi, mo;
       if (v.fb === 'out') { mo = v.m; mw = mo * (h1 - h2) / (h1 - hw); mi = mo - mw; }
       else { mi = v.m; mw = mi * (h2 > hw ? (h1 - h2) / (h2 - hw) : NaN); mo = mi + mw; }
@@ -68,15 +72,16 @@
         ['Inlet saturation temperature', F(s1.T - TK, 1), '°C'], ['Spray water pressure above outlet steam', F(dP, 1), 'bar']];
       notes.unshift(['Energy balance over the desuperheater: m<sub>w</sub> = m<sub>out</sub> (h<sub>1</sub> − h<sub>2</sub>)/(h<sub>1</sub> − h<sub>w</sub>) = m<sub>in</sub> (h<sub>1</sub> − h<sub>2</sub>)/(h<sub>2</sub> − h<sub>w</sub>). The pressure reducing valve keeps h constant (throttling), so h<sub>1</sub> is also the enthalpy just before the spray.', 'lead']);
       if (Math.abs(sup) <= 0.05) notes.push(['Target is exactly saturation. On paper this gives dry saturated steam, but in practice any extra water stays as liquid. Desuperheaters are normally set at least 3 °C above saturation.', 'bad']);
-      else if (sup <= 3) notes.push(['Only ' + F(sup, 1) + ' °C above saturation. Below about 3 °C the controller cannot tell dry steam from wet, and water carries over. Most spray desuperheaters hold 5 to 10 °C above saturation; only venturi or variable-orifice types reach about 3 °C.', 'warn']);
-      else if (sup < 8) notes.push(['Set point ' + F(sup, 1) + ' °C above saturation. Fine for venturi, steam-atomising or variable-orifice desuperheaters. Simple spray-nozzle types usually hold about 8 to 10 °C above saturation; check the data sheet.']);
+      else if (sup <= 3) notes.push(['Only ' + F(sup, 1) + ' °C above saturation. Below about 3 °C the controller cannot tell dry steam from wet, and water carries over. Approach to saturation by type: variable-orifice about 2.5 to 3 °C, venturi about 3 °C, steam-atomising about 6 °C, simple spray nozzle 8 to 10 °C.', 'warn']);
+      else if (sup < 8) notes.push(['Set point ' + F(sup, 1) + ' °C above saturation. Reachable with variable-orifice (about 2.5 to 3 °C) and venturi (about 3 °C) types' + (sup >= 6 ? ' and steam-atomising types (about 6 °C)' : '; steam-atomising types reach about 6 °C') + '. Simple spray nozzles usually hold 8 to 10 °C above saturation; check the data sheet.']);
       if (dP <= 0) notes.push(['Spray water pressure is not above the steam pressure. Water will not enter the line.', 'bad']);
-      else if (dP < 3.5) notes.push(['Water is only ' + F(dP, 1) + ' bar above the steam. Spray-nozzle desuperheaters typically need about 3.5 bar or more above the steam pressure for atomisation, plus the drop across the water control valve. Variable-orifice types work with less. Check the data sheet.', 'warn']);
-      else notes.push(['Water pressure is ' + F(dP, 1) + ' bar above the steam. Typical practice for spray nozzles is at least about 3.5 bar above, plus the drop across the water control valve.', 'good']);
+      else if (dP < 3.5) notes.push(['Water is ' + F(dP, 1) + ' bar above the steam, below the conservative 3.5 bar flag used here. Spring-assisted spray nozzles often need 3.5 bar or more above the steam pressure; simpler fixed nozzles 1 to 2 bar, plus the drop across the water control valve. Variable-orifice designs work with less than 1 bar. Check the data sheet.', 'warn']);
+      else notes.push(['Water pressure is ' + F(dP, 1) + ' bar above the steam, above the conservative 3.5 bar flag (spring-assisted spray nozzles often need 3.5 bar or more). Allow for the drop across the water control valve too.', 'good']);
       if (Tthr - TK > 0 && T2 - Ts2 > 0 && (Tthr - Ts2) < 10) notes.push(['Only ' + F(Tthr - Ts2, 1) + ' °C of superheat after the PRV. The water flow is small and a desuperheater may not be worth it.']);
       notes.push(['Water must evaporate before the temperature sensor: keep the straight pipe length and sensor distance after the desuperheater that its maker asks for, and fit a drain pocket with a trap downstream.']);
       var steps = [
-        ['1. Inlet', v.c1 === 'sat' ? 'Dry saturated at ' + F(P1 * 10, 3) + ' bar abs: T = ' + F(T1 - TK, 2) + ' °C, h₁ = h_g = ' + F(h1, 1) + ' kJ/kg = ' + F(h1 / KJ, 1) + ' kcal/kg'
+ ['1. Inlet', v.c1 === 'wet' ? 'Wet steam at ' + F(P1 * 10, 3) + ' bar abs, dryness ' + v.x1 + ': h₁ = h_f + x·h_fg = ' + F(s1.L.h, 1) + ' + ' + v.x1 + ' × ' + F(s1.V.h - s1.L.h, 1) + ' = ' + F(h1, 1) + ' kJ/kg = ' + F(h1 / KJ, 1) + ' kcal/kg'
+          : v.c1 === 'sat' ? 'Dry saturated at ' + F(P1 * 10, 3) + ' bar abs: T = ' + F(T1 - TK, 2) + ' °C, h₁ = h_g = ' + F(h1, 1) + ' kJ/kg = ' + F(h1 / KJ, 1) + ' kcal/kg'
           : F(v.t1, 1) + ' °C at ' + F(P1 * 10, 3) + ' bar abs (T_sat ' + F(s1.T - TK, 1) + ' °C): h₁ = ' + F(h1, 1) + ' kJ/kg = ' + F(h1 / KJ, 1) + ' kcal/kg'],
         ['2. After the PRV', 'h stays ' + F(h1, 1) + ' kJ/kg at ' + F(P2 * 10, 3) + ' bar abs; h_g there is ' + F(hg2, 1) + ' kJ/kg, so the steam is superheated; solving h(T) = h₁ gives T = ' + F(Tthr - TK, 1) + ' °C'],
         ['3. Outlet target', 'T_sat at ' + F(P2 * 10, 3) + ' bar abs = ' + F(Ts2 - TK, 2) + ' °C; set point ' + F(T2 - TK, 2) + ' °C; h₂ = ' + F(h2, 1) + ' kJ/kg = ' + F(h2 / KJ, 1) + ' kcal/kg'],

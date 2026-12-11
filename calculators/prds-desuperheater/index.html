@@ -51,7 +51,7 @@ structured_data: |
             "name": "How close to saturation can a desuperheater control?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Most designs are set at least 3 °C above saturation. Simple spray-nozzle desuperheaters usually hold about 8 to 10 °C above saturation, while venturi and variable-orifice types can reach about 3 °C. A set point of saturation plus 5 °C is a sensible default for process heating."
+              "text": "Most designs are set at least 3 °C above saturation. Typical approach by type: variable-orifice about 2.5 to 3 °C, venturi about 3 °C, steam-atomising about 6 °C, and simple spray nozzles 8 to 10 °C. A set point of saturation plus 5 °C is a sensible default for process heating with a close-approach type."
             }
           },
           {
@@ -59,7 +59,7 @@ structured_data: |
             "name": "What spray water pressure does a desuperheater need?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The water must always be above the steam pressure at the injection point. Spray-nozzle types typically need about 3.5 bar or more above the steam pressure for good atomisation, plus the pressure drop across the water control valve. Some variable-orifice designs work with less than 1 bar. Follow the desuperheater data sheet."
+              "text": "The water must always be above the steam pressure at the injection point. Spring-assisted spray nozzles often need 3.5 bar or more above the steam pressure; simpler fixed nozzles 1 to 2 bar, plus the drop across the water control valve. Variable-orifice designs work with less than 1 bar. Follow the desuperheater data sheet."
             }
           },
           {
@@ -67,7 +67,7 @@ structured_data: |
             "name": "Why desuperheat steam used for process heating?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Superheated steam gives up its superheat at a gas-like heat transfer coefficient, far lower than condensing steam, so the first part of a jacket or exchanger works poorly. Steam close to saturation condenses at once, at a steady temperature set by its pressure, which makes heating faster and temperature control easier."
+              "text": "Superheated steam gives up its superheat at a gas-like heat transfer coefficient, far lower than condensing steam, so the first part of a jacket or exchanger transfers heat less well. Steam close to saturation condenses at once, at a steady temperature set by its pressure, which makes heating faster and temperature control easier."
             }
           }
         ]
@@ -136,10 +136,10 @@ last_modified_at: 2026-12-12
     <li>Spray water: 90 °C at 9.013 bar abs. h<sub>w</sub> = 377.6 kJ/kg = 90.2 kcal/kg.</li>
     <li>Water flow: 5,000 &times; (2,796.7 &minus; 2,755.3) / (2,796.7 &minus; 377.6) = 5,000 &times; 41.4 / 2,419.1 = 85.6 kg/h.</li>
     <li>Inlet steam: 5,000 &minus; 85.6 = 4,914 kg/h. Water per kg of inlet steam: 0.0174 kg/kg (1.7 % of the outlet flow).</li>
-    <li>Water pressure margin: 8 &minus; 3.5 = 4.5 bar, above the 3.5 bar that spray nozzles typically need.</li>
+    <li>Water pressure margin: 8 &minus; 3.5 = 4.5 bar, above the conservative 3.5 bar flag that covers spring-assisted spray nozzles.</li>
   </ol>
   <p>We checked these values against a separate IAPWS-IF97 implementation; they agree to 0.1 kJ/kg and 0.1 kg/h. In kcal: 4,914 &times; 668.0 + 85.6 &times; 90.2 = 5,000 &times; 658.1 within rounding.</p>
-  <p>Two things stand out. First, the water flow is small, under 2 %. A small error in the water control valve size gives a large swing in outlet temperature, so this valve needs good rangeability. Second, the 23 °C of superheat depends on the boiler steam really being dry. With 2 % wetness (dryness 0.98) the steam after the PRV is only 154.4 °C, about 6 °C of superheat. At 3 % wetness it is already wet at 3.5 barg. Many plant PRV stations show "superheat" on paper that never appears in the pipe. Measure before you buy a desuperheater.</p>
+  <p>Two things stand out. First, the water flow is small, under 2 %. A small error in the water control valve size gives a large swing in outlet temperature, so this valve needs good rangeability. Second, the 23 °C of superheat depends on the boiler steam really being dry. With 2 % wetness (dryness 0.98) the steam after the PRV is only 154.4 °C, about 6 °C of superheat, and the spray water drops to about 7 kg/h. At 3 % wetness it is already wet at 3.5 barg. Choose <b>Wet</b> as the inlet condition on the calculator to try this. Many plant PRV stations show "superheat" on paper that never appears in the pipe. Measure before you buy a desuperheater.</p>
   <p>For a bigger case, press <b>Worked example</b> on the calculator: 10,000 kg/h of 10 barg steam made from 40 barg, 400 °C turbine-bypass steam with feed water at 105 °C. The water flow there is 1,511 kg/h, 15 % of the outlet steam.</p>
 
   <h2 id="setpoint">Choosing the outlet set point</h2>
@@ -147,14 +147,14 @@ last_modified_at: 2026-12-12
   <ul>
     <li>Steam cannot be sprayed below saturation. Extra water just stays as liquid in the line, which means wet steam, water hammer and erosion.</li>
     <li>A temperature sensor cannot tell dry steam at saturation from wet steam at saturation. The controller needs a few degrees of superheat to see. Most designs are set at least 3 °C above saturation.</li>
-    <li>Simple spray-nozzle desuperheaters only hold about 8 to 10 °C above saturation. Venturi, steam-atomising and variable-orifice types get closer, down to about 3 °C.</li>
+    <li>How close you can get depends on the type: variable-orifice about 2.5 to 3 °C, venturi about 3 °C, steam-atomising about 6 °C, and simple spray nozzles only 8 to 10 °C above saturation. The 5 °C default assumes a venturi or variable-orifice unit; with a simple spray nozzle set 8 to 10 °C.</li>
     <li>For jacket and exchanger heating, 5 °C of superheat is a few kcal/kg of sensible heat. It costs almost nothing in heat transfer and keeps the steam dry.</li>
   </ul>
-  <p>The calculator warns at 3 °C or less, refuses a set point below saturation, and reminds you about nozzle types below 8 °C. Use a higher set point if the steam has a long run to the user, so that heat loss in the line does not make it wet.</p>
+  <p>The calculator warns at 3 °C or less, refuses a set point below saturation, and below 8 °C tells you which desuperheater types can reach your set point. Use a higher set point if the steam has a long run to the user, so that heat loss in the line does not make it wet.</p>
 
   <h2 id="water">Spray water: quality and pressure</h2>
   <p>Use boiler feed water or clean condensate. Any dissolved solids in the spray stay in the steam as it evaporates and deposit on the pipe, the control valve and the user's heat transfer surface. Raw or softened water is not suitable.</p>
-  <p>The water must be at a higher pressure than the steam at the injection point, or it will not go in. Spray-nozzle types typically need at least about 3.5 bar above the steam for good atomisation, plus the pressure drop across the water control valve at full flow. Some variable-orifice designs need less than 1 bar. The calculator flags anything below 3.5 bar as a point to check with the desuperheater data sheet. Water hotter than its own boiling point at the supply pressure would flash in the line, so the calculator also checks that the spray water is liquid.</p>
+  <p>The water must be at a higher pressure than the steam at the injection point, or it will not go in. Spring-assisted spray nozzles often need 3.5 bar or more above the steam pressure; simpler fixed nozzles 1 to 2 bar, plus the drop across the water control valve at full flow. Variable-orifice designs work with less than 1 bar. The calculator uses 3.5 bar only as a conservative flag: below it, you get a note to check the desuperheater data sheet, not an error. Water hotter than its own boiling point at the supply pressure would flash in the line, so the calculator also checks that the spray water is liquid.</p>
 
   <h2 id="limits">Limits of this calculator</h2>
   <ul>
@@ -172,11 +172,11 @@ last_modified_at: 2026-12-12
   <h3>Does steam temperature drop across a pressure reducing valve?</h3>
   <p>It drops, but less than the saturation temperature does. Throttling keeps enthalpy constant, so dry saturated steam becomes superheated at the lower pressure. Dry saturated steam at 17.5 barg (208.5 °C) reduced to 3.5 barg comes out at about 171 °C, which is 23 °C above the 148 °C saturation temperature.</p>
   <h3>How close to saturation can a desuperheater control?</h3>
-  <p>Most designs are set at least 3 °C above saturation. Simple spray-nozzle desuperheaters usually hold about 8 to 10 °C above saturation, while venturi and variable-orifice types can reach about 3 °C. A set point of saturation plus 5 °C is a sensible default for process heating.</p>
+  <p>Most designs are set at least 3 °C above saturation. Typical approach by type: variable-orifice about 2.5 to 3 °C, venturi about 3 °C, steam-atomising about 6 °C, and simple spray nozzles 8 to 10 °C. A set point of saturation plus 5 °C is a sensible default for process heating with a close-approach type.</p>
   <h3>What spray water pressure does a desuperheater need?</h3>
-  <p>The water must always be above the steam pressure at the injection point. Spray-nozzle types typically need about 3.5 bar or more above the steam pressure for good atomisation, plus the pressure drop across the water control valve. Some variable-orifice designs work with less than 1 bar. Follow the desuperheater data sheet.</p>
+  <p>The water must always be above the steam pressure at the injection point. Spring-assisted spray nozzles often need 3.5 bar or more above the steam pressure; simpler fixed nozzles 1 to 2 bar, plus the drop across the water control valve. Variable-orifice designs work with less than 1 bar. Follow the desuperheater data sheet.</p>
   <h3>Why desuperheat steam used for process heating?</h3>
-  <p>Superheated steam gives up its superheat at a gas-like heat transfer coefficient, far lower than condensing steam, so the first part of a jacket or exchanger works poorly. Steam close to saturation condenses at once, at a steady temperature set by its pressure, which makes heating faster and temperature control easier.</p>
+  <p>Superheated steam gives up its superheat at a gas-like heat transfer coefficient, far lower than condensing steam, so the first part of a jacket or exchanger transfers heat less well. Steam close to saturation condenses at once, at a steady temperature set by its pressure, which makes heating faster and temperature control easier.</p>
 
   <h2>Sources</h2>
   <ul>

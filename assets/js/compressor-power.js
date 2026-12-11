@@ -12,6 +12,11 @@
   var TYPE = { recip: ['Reciprocating', 80, 3.5], screw: ['Screw, oil-injected', 75, 15], cent: ['Centrifugal', 78, 3] };
   /* common IEC 60072-1 motor output ratings, kW */
   var IEC = [0.37, 0.55, 0.75, 1.1, 1.5, 2.2, 3, 4, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132, 160, 200, 250, 315, 355, 400, 450, 500, 560, 630, 710, 800, 900, 1000];
+  /* saturation pressure (bar abs) for gases that can condense in coolers: ln P = A − B/(T + C), T in °C. Fitted to NIST saturation data
+     (NH3 −33 to 132 °C, CO2 −40 to 31 °C), within about 1 %. Tc = critical temperature, °C */
+  var VAP = { nh3: { A: 11.1176, B: 2502.11, C: 258.797, Tc: 132.4 }, co2: { A: 11.1990, B: 2188.14, C: 286.121, Tc: 31.0 } };
+  function psat(g, T) { var c = VAP[g]; return Math.exp(c.A - c.B / (T + c.C)); }
+  var mtxt = function (kw) { return F(kw, kw < 1 ? 2 : kw < 10 ? 1 : 0); };
   function motor(kw) { for (var i = 0; i < IEC.length; i++) if (IEC[i] >= kw - 1e-9) return IEC[i]; return Math.ceil(kw / 100) * 100; }
 
   /* one compressor case. v in page units; returns stages and totals */
@@ -20,7 +25,7 @@
     var m; // kg/s
     if (v.qu === 'nm3h') m = v.Q / VN * M / 3600;
     else if (v.qu === 'kgh') m = v.Q / 3600;
-    else m = v.Q / 3600 * v.P1 * 100 / (Z * R * T1);
+    else m = v.Q / 3600 * v.P1 * 100 / ((v.Z1 > 0 ? v.Z1 : Z) * R * T1);
     var cent = v.type === 'cent', eta = (cent ? v.etaP : v.etaIs) / 100, ek = (k - 1) / k, en = ek / eta; // (n-1)/n for the polytropic path
     var cp = k / (k - 1) * R, st = [], P = v.P1;
     for (var i = 0; i < n; i++) {
@@ -62,6 +67,7 @@
       { type: 'head', label: 'Flow and pressures' },
       { k: 'Q', label: 'Gas flow', v: 500 },
       { k: 'qu', label: 'Flow unit', type: 'sel', v: 'nm3h', opts: [['nm3h', 'Nm³/h (0 °C, 1.01325 bar)'], ['kgh', 'kg/h'], ['am3h', 'm³/h actual at suction']] },
+      { k: 'Z1', label: 'Compressibility Z at suction (for the actual flow)', v: 1, show: function (v) { return v.qu === 'am3h'; } },
       { k: 'P1', label: 'Suction pressure', unit: 'bara', v: 1.013 },
       { k: 'T1', label: 'Suction temperature', unit: '°C', v: 35 },
       { k: 'P2', label: 'Discharge pressure', unit: 'bara', v: 8.013, help: '7 barg = 8.013 bara' },
@@ -72,13 +78,13 @@
       { k: 'etaM', label: 'Mechanical efficiency (bearings, seals, gearbox or belts)', unit: '%', v: 95 },
       { k: 'nst', label: 'Number of stages', type: 'sel', v: 'auto', opts: [['auto', 'Suggest for me'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6']] },
       { k: 'rmax', label: 'Largest pressure ratio per stage', v: 3.5, show: auto, help: 'Used only for the suggestion. About 3 to 4 for reciprocating, about 3 per cooled section for centrifugal' },
-      { k: 'Tlim', label: 'Discharge temperature limit', unit: '°C', v: 150, show: function (v) { return auto(v) && v.type !== 'screw'; }, help: 'API 618 limits predicted discharge temperature to 150 °C (135 °C for hydrogen-rich gas)' },
+      { k: 'Tlim', label: 'Discharge temperature limit', unit: '°C', v: 150, show: function (v) { return auto(v) && v.type !== 'screw'; }, help: 'Reciprocating: API 618 limits predicted discharge temperature to 150 °C (135 °C for hydrogen-rich gas). Centrifugal: API 617 has no fixed limit; use the vendor\'s limit for seals and materials.' },
       { k: 'Tic', label: 'Gas temperature after each intercooler', unit: '°C', v: 40, help: 'Cooling water inlet plus about 8 to 10 °C approach' },
       { k: 'ac', label: 'After-cooler on the last stage (to the same temperature)', type: 'sel', v: 'y', opts: [['y', 'Yes'], ['n', 'No']] },
       { k: 'mg', label: 'Motor margin over shaft power', unit: '%', v: 10 }
     ],
     onSel: function (k, val, v) {
-      if (k === 'gas' && GAS[val]) return { k: GAS[val][1], M: GAS[val][2], Z: 1, Tlim: val === 'h2' ? 135 : 150 };
+      if (k === 'gas' && GAS[val]) return { k: GAS[val][1], M: GAS[val][2], Z: 1, Z1: 1, Tlim: val === 'h2' ? 135 : 150 };
       if (k === 'type') { var t = TYPE[val], o = { rmax: t[2] }; if (val === 'cent') o.etaP = t[1]; else o.etaIs = t[1]; return o; }
       return null;
     },
@@ -98,7 +104,7 @@
       var s = solve(v, n), rt = v.P2 / v.P1, mot = motor(s.Ws * (1 + v.mg / 100));
       var spN = s.Ws / s.Nm3h * 100, spA = s.Ws / (s.Qa1 / 60);
       var C = function (T) { return F(T - TN, 0); };
-      var rows = [['Shaft power', G(s.Ws, 3), 'kW'], ['Suggested motor (next IEC rating, ' + F(v.mg, 0) + ' % margin)', F(mot, mot < 10 ? 1 : 0), 'kW'],
+      var rows = [['Shaft power', G(s.Ws, 3), 'kW'], [(mot > 1000 ? 'Suggested motor (rounded up to the next 100 kW, ' : 'Suggested motor (next IEC rating, ') + F(v.mg, 0) + ' % margin)', mtxt(mot), 'kW'],
         ['Number of stages' + (v.nst === 'auto' ? ' (suggested)' : ''), String(n), ''], ['Pressure ratio per stage', F(s.r, 3), '(overall ' + F(rt, 2) + ')'],
         ['Gas power (sum of stages)', G(s.Wg, 3), 'kW'],
         ['Discharge temperature of stage 1' + (cent ? ' (polytropic)' : v.type === 'screw' ? ' (dry, without oil)' : ' (with efficiency)'), C(s.st[0].T2), '°C'],
@@ -127,7 +133,7 @@
       var x1 = s.st[0], steps = [
         ['1. Mass flow', v.qu === 'nm3h' ? 'm = ' + G(v.Q, 4) + ' Nm³/h ÷ 22.414 × ' + v.M + ' = ' + G(s.m * 3600, 4) + ' kg/h = ' + G(s.m, 4) + ' kg/s'
           : v.qu === 'kgh' ? 'm = ' + G(v.Q, 4) + ' kg/h = ' + G(s.m, 4) + ' kg/s'
-          : 'm = P₁·Q/(Z·R·T₁) = ' + v.P1 + '×100 × ' + G(v.Q, 4) + '/3600 ÷ (' + v.Z + ' × ' + G(s.R, 4) + ' × ' + F(s.T1, 2) + ') = ' + G(s.m, 4) + ' kg/s'],
+          : 'm = P₁·Q/(Z₁·R·T₁) = ' + v.P1 + '×100 × ' + G(v.Q, 4) + '/3600 ÷ (' + (v.Z1 > 0 ? v.Z1 : v.Z) + ' × ' + G(s.R, 4) + ' × ' + F(s.T1, 2) + ') = ' + G(s.m, 4) + ' kg/s'],
         ['2. Gas constant', 'R = 8.3145 / M = 8.3145 / ' + v.M + ' = ' + G(s.R, 4) + ' kJ/kg·K'],
         ['3. Ratio per stage', 'r = (P₂/P₁)^(1/n) = (' + v.P2 + '/' + v.P1 + ')^(1/' + n + ') = ' + F(s.r, 4)],
         ['4. Exponent', cent ? '(n−1)/n = (k−1)/(k·ηp) = ' + F(s.ek, 4) + ' / ' + F(s.eta, 3) + ' = ' + F(s.en, 4) : '(k−1)/k = (' + v.k + '−1)/' + v.k + ' = ' + F(s.ek, 4)],
@@ -137,7 +143,7 @@
         cent ? ['7. Stage 1 polytropic head', 'Hp = Z·R·T₁·(n/(n−1))·(r^((n−1)/n) − 1) = ' + v.Z + ' × ' + G(s.R, 4) + ' × ' + F(x1.Ti, 2) + ' / ' + F(s.en, 4) + ' × (' + F(Math.pow(s.r, s.en), 4) + ' − 1) = ' + F(x1.Hp, 2) + ' kJ/kg']
           : ['7. Stage 1 isentropic head', 'His = Z·R·T₁·(k/(k−1))·(r^((k−1)/k) − 1) = ' + v.Z + ' × ' + G(s.R, 4) + ' × ' + F(x1.Ti, 2) + ' / ' + F(s.ek, 4) + ' × (' + F(Math.pow(s.r, s.ek), 4) + ' − 1) = ' + F(x1.His, 2) + ' kJ/kg'],
         ['8. Stage 1 gas power', 'W = m·H/η = ' + G(s.m, 4) + ' × ' + F(cent ? x1.Hp : x1.His, 2) + ' / ' + F(s.eta, 3) + ' = ' + G(x1.Wg, 4) + ' kW'],
-        ['9. All stages and shaft', 'Gas power ' + G(s.Wg, 4) + ' kW ÷ ηm ' + F(v.etaM / 100, 3) + ' = ' + G(s.Ws, 4) + ' kW; × ' + F(1 + v.mg / 100, 2) + ' = ' + G(s.Ws * (1 + v.mg / 100), 4) + ' kW → ' + F(mot, mot < 10 ? 1 : 0) + ' kW motor'],
+        ['9. All stages and shaft', 'Gas power ' + G(s.Wg, 4) + ' kW ÷ ηm ' + F(v.etaM / 100, 3) + ' = ' + G(s.Ws, 4) + ' kW; × ' + F(1 + v.mg / 100, 2) + ' = ' + G(s.Ws * (1 + v.mg / 100), 4) + ' kW → ' + mtxt(mot) + ' kW motor' + (mot > 1000 ? ' (rounded up; above the IEC list)' : '')],
         v.type !== 'screw' ? ['10. Cooler duty', 'Q = m·cp·(T₂ − T_cooled), cp = k/(k−1)·R = ' + F(s.cp, 4) + ' kJ/kg·K; stage 1: ' + G(s.m, 4) + ' × ' + F(s.cp, 4) + ' × (' + F(x1.T2 - TN, 1) + ' − ' + F(x1.Tout - TN, 1) + ') = ' + G(x1.cool, 4) + ' kW × 859.85 = ' + F(x1.cool * KCAL, 0) + ' kcal/h']
           : ['10. Oil cooler', 'Heat removed ≈ gas power − m·cp·(T_delivered − T₁) = ' + G(s.Wg, 4) + ' − ' + G(s.m, 4) + ' × ' + F(s.cp, 4) + ' × (' + F((v.ac === 'y' ? v.Tic : 90) - v.T1, 1) + ') = ' + G(Math.max(0, s.Wg - s.m * s.cp * ((v.ac === 'y' ? v.Tic : 90) - v.T1)), 4) + ' kW × 859.85 = ' + F(Math.max(0, s.Wg - s.m * s.cp * ((v.ac === 'y' ? v.Tic : 90) - v.T1)) * KCAL, 0) + ' kcal/h'],
         ['11. Specific power', G(s.Ws, 4) + ' kW ÷ ' + G(s.Nm3h, 4) + ' Nm³/h × 100 = ' + F(spN, 2) + ' kW per 100 Nm³/h']
@@ -148,12 +154,20 @@
       if (v.type === 'recip') notes.push(['Reciprocating: GPSA estimates discharge temperature with the isentropic relation; with jacket-cooled cylinders the measured value is usually between the isentropic and the "with efficiency" column. The stage suggestion checks the isentropic value against the limit.']);
       if (v.type === 'screw') notes.push(['Oil-injected screw: the oil takes up most of the heat of compression, so the air–oil mixture usually leaves the element at about 80 to 100 °C. The temperature in the table is the dry value without oil and is only for reference. These machines are normally single-stage up to about 13 barg.', 'warn']);
       var hot = s.st.filter(function (x) { return isFinite(x.Tchk) && x.Tchk - TN > v.Tlim + 1e-9; });
-      if (v.type !== 'screw' && hot.length) notes.push(['Stage ' + hot.map(function (x) { return x.i; }).join(', ') + ' exceeds the ' + v.Tlim + ' °C discharge temperature limit. Add a stage or cool harder between stages.', 'bad']);
+      if (hot.length && v.type === 'recip') notes.push([(hot.length > 1 ? 'Stages ' : 'Stage ') + hot.map(function (x) { return x.i; }).join(', ') + (hot.length > 1 ? ' exceed' : ' exceeds') + ' the ' + v.Tlim + ' °C discharge temperature limit (API 618: 150 °C, 135 °C for hydrogen-rich gas). Add a stage or cool harder between stages.', 'bad']);
+      if (hot.length && cent) notes.push([(hot.length > 1 ? 'Stages ' : 'Stage ') + hot.map(function (x) { return x.i; }).join(', ') + (hot.length > 1 ? ' are' : ' is') + ' above the ' + v.Tlim + ' °C limit you set. API 617 has no fixed discharge temperature limit; check the vendor\'s limit for seals and materials.', 'warn']);
       if (v.type !== 'screw' && s.r > (v.type === 'cent' ? 3.5 : 4.5)) notes.push(['Ratio per stage ' + F(s.r, 2) + ' is high for a ' + (cent ? 'centrifugal section' : 'reciprocating cylinder') + '. Check with the vendor.', 'warn']);
+      if (v.type === 'screw') notes.push(['Oil-injected screw: no discharge temperature limit is applied here; the oil temperature limit is set by the vendor.']);
+      if (cent && v.M < 10) { var Hpt = s.st.reduce(function (a, x) { return a + x.Hp; }, 0), nimp = Math.ceil(Hpt / 30);
+        if (nimp > 8) notes.push(['Low molecular weight gas: total polytropic head ' + F(Hpt, 0) + ' kJ/kg (' + F(Hpt * 1000 / g0, 0) + ' m). One impeller gives only about 30 kJ/kg (3,000 m, the GPSA guide figure), so this needs about ' + nimp + ' impellers. Hydrogen-rich duties like this usually go to reciprocating machines.', 'warn']); }
       if (v.type === 'screw' && s.r > 15) notes.push(['Ratio above about 15 in one oil-injected screw stage is unusual. Check with the vendor.', 'warn']);
       if (v.Tic < v.T1 && n > 1) notes.push(['Intercooler outlet is colder than the suction gas. Check cooling water temperature.', 'warn']);
-      if (v.gas === 'air') notes.push(['For air, moisture condenses in the intercoolers and after-cooler. Its latent heat is not included in the cooler duty; fit drain traps on each cooler.']);
-      if (v.gas === 'nh3' || v.gas === 'co2') notes.push(['Ammonia and CO₂ can condense at high pressure. Check that each cooler outlet stays above the dew point at its pressure.', 'warn']);
+      if (v.gas === 'air') notes.push([v.type === 'screw' ? 'For air, moisture condenses in the after-cooler. Its latent heat is not included; fit a drain trap on the after-cooler.' : 'For air, moisture condenses in the intercoolers and after-cooler. Its latent heat is not included in the cooler duty; fit drain traps on each cooler.']);
+      if (VAP[v.gas]) {
+        var cv = VAP[v.gas], cond = s.st.filter(function (x) { var cooled = x.i < n || v.ac === 'y'; var Tc = x.Tout - TN; return cooled && Tc < cv.Tc && x.Pd > psat(v.gas, Tc); });
+        if (cond.length) notes.push([GAS[v.gas][0] + ' condenses in the cooler after stage ' + cond.map(function (x) { return x.i + ' (' + F(x.Pd, 1) + ' bara, saturation pressure at ' + F(x.Tout - TN, 0) + ' °C is ' + F(psat(v.gas, x.Tout - TN), 1) + ' bara)'; }).join(', ') + '. A pure gas cooled below its saturation temperature condenses completely, so the cooler duty shown (sensible heat only) is far too low. Raise the cooler outlet temperature or size that cooler as a condenser.', 'bad']);
+        else notes.push([GAS[v.gas][0] + ': checked, no cooler outlet falls below the saturation temperature at its pressure' + (v.gas === 'co2' ? ' (CO₂ cannot condense above its critical temperature, 31.0 °C)' : '') + '.', 'good']);
+      }
       if (cent) notes.push(['Centrifugals have a surge limit at low flow. The power here is for the duty point only; check turndown on the vendor\'s performance curve.', 'warn']);
       if (v.Z < 0.9 || v.Z > 1.05) notes.push(['Z far from 1: the average-Z method gets rough. For high-pressure or non-ideal gases, use an equation of state and the vendor\'s performance curve.', 'warn']);
       notes.push(['Not included: pressure drop in intercoolers, separators and pulsation dampers (each adds a little power) and motor losses. Motor input power = shaft power ÷ motor efficiency.']);

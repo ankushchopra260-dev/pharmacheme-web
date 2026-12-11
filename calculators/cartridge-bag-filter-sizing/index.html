@@ -35,7 +35,7 @@ structured_data: |
             "name": "How many cartridges do I need for a given flow?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Divide the flow by the allowable flow per element. A common maker-neutral figure for 2.5 inch OD depth cartridges at 1 cP is about 1.1 m³/h (5 US gpm) per 10 inch of length at 10 micron, less for finer grades. Divide that by the viscosity in cP for thicker liquids, multiply by the element length in 10 inch units, and round the count up."
+              "text": "Divide the flow by the allowable flow per element and round up. A common maker-neutral figure for 2.5 inch OD depth cartridges at 1 cP is about 1.1 m³/h (5 US gpm) per 10 inch of length at 10 micron, less for finer grades. Multiply by the element length in 10 inch units. For thicker liquids, cut the flow per element until the clean pressure drop of housing plus elements is within your allowable value."
             }
           },
           {
@@ -43,7 +43,7 @@ structured_data: |
             "name": "How does viscosity affect filter sizing?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Flow through a filter medium is laminar, so the pressure drop rises in proportion to viscosity. A liquid at 5 cP gives five times the pressure drop of water at the same flow, so you need about five times the filter area for the same clean pressure drop. Bag pressure drop rises more slowly because part of it is in the housing; bag makers publish correction factors such as 4.5 at 50 cP."
+              "text": "Flow through a filter medium is laminar, so the medium pressure drop rises in proportion to viscosity: at 5 cP it is five times the water value at the same flow. The housing loss does not rise this way. For viscous liquids the allowable clean pressure drop is usually set higher, often several tenths of a bar; confirm with the maker's viscous-flow curve. Bag makers publish their own correction factors, such as 4.5 at 50 cP."
             }
           },
           {
@@ -98,9 +98,9 @@ last_modified_at: 2026-12-12
 
 <div class="container article-body" id="guide" style="margin-top:28px;">
 <h2 id="how">How the calculator sizes a filter</h2>
-  <p>Cartridge and bag filters in plant service are sized on flow per element. Too much flow per element gives a high clean pressure drop and fills the element with dirt quickly. The calculator starts from a typical flow at 1 cP, corrects it for viscosity and the allowable clean pressure drop, and counts the elements.</p>
-  <div class="formula-box">q<sub>element</sub> = q<sub>ref</sub> &times; (L / 10 in) &divide; f(&mu;) &times; min(1, &Delta;P<sub>allowed</sub> / &Delta;P<sub>ref</sub>), &nbsp; n = Q / q<sub>element</sub> rounded up
-    <small>q<sub>ref</sub> is the flow per 10 inch of cartridge (or per bag) at 1 cP in m³/h; f(&mu;) is the viscosity factor; &Delta;P<sub>ref</sub> is the clean pressure drop of housing and element at q<sub>ref</sub>.</small></div>
+  <p>Cartridge and bag filters in plant service are sized on flow per element. Too much flow per element gives a high clean pressure drop and fills the element with dirt quickly. The calculator starts from a typical flow at 1 cP, which limits dirt loading, then cuts it further if the clean pressure drop of housing plus elements would exceed the allowable value, and counts the elements.</p>
+  <div class="formula-box">q<sub>element</sub> = q<sub>ref</sub> &times; (L / 10 in) &times; min(1, (&Delta;P<sub>allowed</sub> &minus; &Delta;P<sub>housing</sub>) / (&Delta;P<sub>element</sub> &times; f(&mu;))), &nbsp; n = Q / q<sub>element</sub> rounded up<br>Clean &Delta;P = &Delta;P<sub>housing</sub> + &Delta;P<sub>element</sub> &times; (q / (q<sub>ref</sub> L/10)) &times; f(&mu;)
+    <small>q<sub>ref</sub> is the flow per 10 inch of cartridge (or per bag) at 1 cP in m³/h; f(&mu;) is the viscosity factor; &Delta;P<sub>element</sub> is the clean medium loss of one element at its 1 cP reference flow; &Delta;P<sub>housing</sub> is the housing loss at the design flow, which does not change with viscosity.</small></div>
   <h3>Typical flows at 1 cP</h3>
   <p>These are maker-neutral figures read from published data sheets. Use them for a first count, then replace them with the figure for the element you will buy.</p>
   <div class="art-table-wrap"><table class="art-table">
@@ -108,13 +108,13 @@ last_modified_at: 2026-12-12
     <tbody>
       <tr><td>Depth cartridge, 2.5" OD (melt-blown or wound)</td><td>Per 10 inch: 0.23 m³/h at 1 &micro;m, 0.9 at 5 &micro;m, 1.1 at 10 &micro;m, 1.4 at 25 &micro;m and coarser</td><td>2.3 m³/h (10 gpm) per 10 inch</td></tr>
       <tr><td>Pleated cartridge, 2.5" OD</td><td>About 1.1 m³/h per 10 inch</td><td>2.3 m³/h per 10 inch</td></tr>
-      <tr><td>High-flow pleated cartridge, about 6" OD</td><td>About 6.8 m³/h per 10 inch of length (60 to 100 gpm per 20 inch element is published)</td><td>About 11 m³/h per 10 inch</td></tr>
+      <tr><td>High-flow pleated cartridge, about 6" OD</td><td>About 6.8 m³/h (30 gpm) per 10 inch of length, a conservative design flow</td><td>About 19 m³/h per 10 inch (published maximum up to about 175 gpm per 20 inch element)</td></tr>
       <tr><td>Filter bag size #1 (7" &times; 16")</td><td>About 10 m³/h per bag</td><td>About 20 m³/h (90 gpm) per housing</td></tr>
       <tr><td>Filter bag size #2 (7" &times; 32")</td><td>About 20 m³/h per bag</td><td>23 to 41 m³/h (100 to 180 gpm) per housing</td></tr>
     </tbody>
   </table></div>
   <h3>Viscosity</h3>
-  <p>Liquid moves through the filter medium in laminar flow, so by Darcy&rsquo;s law the pressure drop is proportional to viscosity. For cartridges the calculator divides the flow per element by the viscosity in cP. Below 1 cP it takes no credit, because a thin solvent still loads the element with dirt and the maker&rsquo;s maximum still applies. For bags it uses the correction published by bag makers, which rises more slowly than viscosity (4.5 at 50 cP, 8.3 at 100 cP, 56 at 1,000 cP).</p>
+  <p>Liquid moves through the filter medium in laminar flow, so by Darcy&rsquo;s law the medium pressure drop is proportional to viscosity. The housing loss is mostly turbulent and does not scale this way, so the calculator applies the viscosity factor to the element only. For cartridges the factor is the viscosity in cP; below 1 cP no credit is taken, because a thin solvent still loads the element with dirt. For bags it uses the correction published by bag makers, which rises more slowly than viscosity (4.5 at 50 cP, 8.3 at 100 cP, 56 at 1,000 cP). With the default 0.14 bar allowable, a liquid above about 20 cP needs a very large number of elements. For viscous duty the allowable clean pressure drop is usually set higher, often several tenths of a bar; confirm with the maker&rsquo;s viscous-flow curve. Heating the liquid, or using bags or high-flow elements, also helps.</p>
   <h3>Clean and change-out pressure drop</h3>
   <p>Bag makers suggest a clean pressure drop of 2 psi (0.14 bar) or less for housing and bag on a new installation. Elements are changed when the pressure drop reaches the change-out value: typically 1.0 to 2.5 bar for cartridges and 0.35 to 1.0 bar for bags. The larger the gap between clean and change-out pressure drop, the more dirt each set of elements holds. Polypropylene cartridges lose strength when hot; their maximum pressure drop can fall from about 4 bar at 21 &deg;C to well under 1 bar near 90 &deg;C, so check the rating at your temperature.</p>
   <h3>Choosing the type</h3>
@@ -127,13 +127,14 @@ last_modified_at: 2026-12-12
   <p>For continuous duty fit a duplex set: two housings with a changeover valve, each for the full flow. Fit vents and drains on both sides and a pressure gauge or transmitter across each housing.</p>
 
   <h2 id="example">Worked example</h2>
-  <p>A mother liquor at 12 m³/h and 5 cP must be clarified with 10 &micro;m depth cartridges, 40 inch long, on a continuous line. Reference flow 1.14 m³/h per 10 inch (5 gpm), reference clean pressure drop 0.1 bar, allowable clean pressure drop 0.14 bar, change-out 2.0 bar. Press <b>Worked example</b> in the calculator to load it.</p>
+  <p>A mother liquor at 12 m³/h and 5 cP must be clarified with 10 &micro;m depth cartridges, 40 inch long, on a continuous line. Reference flow 1.14 m³/h per 10 inch (5 gpm), element clean pressure drop 0.07 bar (about 1 psi) at that flow and 1 cP, housing loss 0.05 bar, allowable clean pressure drop 0.14 bar, change-out 2.0 bar. Press <b>Worked example</b> in the calculator to load it.</p>
   <ol>
     <li><b>Flow per element at 1 cP.</b> 1.14 &times; 4 = 4.56 m³/h for a 40 inch cartridge.</li>
-    <li><b>Viscosity.</b> f = 5, so 4.56 / 5 = 0.912 m³/h per cartridge. The allowed clean pressure drop (0.14 bar) is above the reference (0.1 bar), so no further cut.</li>
-    <li><b>Count.</b> 12 / 0.912 = 13.2, so 14 cartridges of 40 inch. The same total length is 27 of 20 inch or 53 of 10 inch, so a 40 inch housing is the compact choice.</li>
-    <li><b>Clean pressure drop.</b> Flow per cartridge 12 / 14 = 0.857 m³/h. 0.1 &times; (0.857 / 4.56) &times; 5 = 0.094 bar.</li>
-    <li><b>Housing.</b> A duplex set of two housings, each taking at least 14 cartridges of 40 inch. Change-out at 2.0 bar is about 21 times the clean value, which leaves room for dirt.</li>
+    <li><b>Viscosity.</b> f = 5, so at 4.56 m³/h the element would lose 0.07 &times; 5 = 0.35 bar.</li>
+    <li><b>Allowable clean pressure drop.</b> The housing takes 0.05 bar, leaving 0.14 &minus; 0.05 = 0.09 bar for the element. 0.09 / 0.35 = 0.257, so the flow per cartridge is cut to 4.56 &times; 0.257 = 1.17 m³/h.</li>
+    <li><b>Count.</b> 12 / 1.17 = 10.2, so 11 cartridges of 40 inch. The same total length is 21 of 20 inch or 41 of 10 inch, so a 40 inch housing is the compact choice. The common rule of rated flow &divide; viscosity (4.56 / 5 = 0.91 m³/h) would give 14, so this is in the same range.</li>
+    <li><b>Clean pressure drop.</b> Flow per cartridge 12 / 11 = 1.09 m³/h. 0.05 + 0.07 &times; (1.09 / 4.56) &times; 5 = 0.13 bar.</li>
+    <li><b>Housing.</b> A duplex set of two housings, each taking at least 11 cartridges of 40 inch. Change-out at 2.0 bar is about 15 times the clean value, which leaves room for dirt.</li>
   </ol>
 
   <h2 id="limits">Limits</h2>
@@ -146,9 +147,9 @@ last_modified_at: 2026-12-12
 
   <h2 id="faq">Questions people ask</h2>
   <h3>How many cartridges do I need for a given flow?</h3>
-  <p>Divide the flow by the allowable flow per element. A common maker-neutral figure for 2.5 inch OD depth cartridges at 1 cP is about 1.1 m³/h (5 US gpm) per 10 inch of length at 10 micron, less for finer grades. Divide that by the viscosity in cP for thicker liquids, multiply by the element length in 10 inch units, and round the count up.</p>
+  <p>Divide the flow by the allowable flow per element and round up. A common maker-neutral figure for 2.5 inch OD depth cartridges at 1 cP is about 1.1 m³/h (5 US gpm) per 10 inch of length at 10 micron, less for finer grades. Multiply by the element length in 10 inch units. For thicker liquids, cut the flow per element until the clean pressure drop of housing plus elements is within your allowable value.</p>
   <h3>How does viscosity affect filter sizing?</h3>
-  <p>Flow through a filter medium is laminar, so the pressure drop rises in proportion to viscosity. A liquid at 5 cP gives five times the pressure drop of water at the same flow, so you need about five times the filter area for the same clean pressure drop. Bag pressure drop rises more slowly because part of it is in the housing; bag makers publish correction factors such as 4.5 at 50 cP.</p>
+  <p>Flow through a filter medium is laminar, so the medium pressure drop rises in proportion to viscosity: at 5 cP it is five times the water value at the same flow. The housing loss does not rise this way. For viscous liquids the allowable clean pressure drop is usually set higher, often several tenths of a bar; confirm with the maker's viscous-flow curve. Bag makers publish their own correction factors, such as 4.5 at 50 cP.</p>
   <h3>What flow can a size 2 filter bag take?</h3>
   <p>Single housings for size #2 bags (about 7 by 32 inches) are commonly rated at 100 to 180 US gpm, roughly 23 to 41 m³/h of water. For reasonable bag life a design flow of about 20 m³/h per bag at 1 cP is a sensible start, lower for fine felt grades or viscous liquids.</p>
   <h3>When should a cartridge or bag filter be changed?</h3>
@@ -159,7 +160,7 @@ last_modified_at: 2026-12-12
   <h2 id="sources">Sources</h2>
   <ul class="art-sources">
     <li><i>Perry&rsquo;s Chemical Engineers&rsquo; Handbook</i>, McGraw-Hill, section on liquid&ndash;solid operations and equipment (cartridge and bag filtration, Darcy flow through filter media).</li>
-    <li>Published cartridge filter data sheets (depth and pleated, 2.5 inch OD; high-flow pleated): recommended flow per 10 inch by micron rating, maximum 10 gpm per 10 inch, change-out about 35 psid (2.4 bar), maximum differential pressure against temperature.</li>
+    <li>Published cartridge filter data sheets (depth and pleated, 2.5 inch OD): recommended flow per 10 inch by micron rating, maximum 10 gpm per 10 inch, change-out about 35 psid (2.4 bar), maximum differential pressure against temperature. High-flow pleated cartridges: published maximum ratings up to about 175 gpm per 20 inch element.</li>
     <li>Published filter bag and bag housing data: size #1 and #2 flow ratings, clean pressure drop of 2 psi or less for new systems, change-out at 5 to 15 psi, viscosity correction factors for bag pressure drop.</li>
     <li>Coulson and Richardson&rsquo;s <i>Chemical Engineering</i>, Volume 2, filtration theory (pressure drop proportional to viscosity for flow through a porous medium).</li>
   </ul>
