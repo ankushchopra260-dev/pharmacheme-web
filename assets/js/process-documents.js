@@ -57,11 +57,11 @@
       hdr: { title: 'Equipment List', project: 'Toluene recovery and intermediate block', area: 'Block B', docno: 'PE-100-EL-001', rev: 'B', date: '2026-12-10', prep: 'AC', chk: 'RS', appr: 'MK' },
       rows: [
         { tag: 'R-101', desc: 'Reaction vessel', type: 'Agitated reactor', qw: '1', qs: '0', cap: '6.3 m³ gross', op_p: '0.5', op_t: '110', de_p: 'FV / 3.5', de_t: '-10 / 200', moc: 'MSGL (glass-lined CS)', dim: 'ID 1800 x 2200 T/T', kw: '11', rem: 'Jacket design 6 barg; services LP steam, CW, brine' },
-        { tag: 'E-102', desc: 'Reaction mass cooler', type: 'Shell & tube exchanger', qw: '1', qs: '0', cap: '90,000 kcal/h; 16.2 m²', op_p: 'S 2.0 / T 3.0', op_t: 'S 80-40 / T 32-37', de_p: '6 / 6', de_t: '120 / 65', moc: 'SS316L', dim: 'Shell ID 273, tubes 3000 L', kw: '', rem: 'TEMA BEM; reaction mass shell side' },
+        { tag: 'E-102', desc: 'Reaction mass cooler', type: 'Shell & tube exchanger', qw: '1', qs: '0', cap: '90,000 kcal/h; 16.2 m²', op_p: 'S 2.0 / T 3.0', op_t: 'S 80-40 / T 32-37', de_p: '6 / 6', de_t: '120 / 65', moc: 'SS316L', dim: 'Shell ID 305, tubes 3000 L', kw: '', rem: 'TEMA BEM; reaction mass shell side' },
         { tag: 'P-103A/B', desc: 'Recovered solvent transfer pump', type: 'Centrifugal pump', qw: '1', qs: '1', cap: '12 m³/h at 39 m', op_p: '0.2 / 3.5', op_t: '30', de_p: '10', de_t: '80', moc: 'SS316', dim: '', kw: '3.7', rem: 'Single mechanical seal; flameproof motor' },
         { tag: 'V-104', desc: 'Recovered toluene receiver', type: 'Vertical vessel', qw: '1', qs: '0', cap: '5.5 m³ gross', op_p: '0.05 (N₂ blanket)', op_t: '40', de_p: 'FV / 3.5', de_t: '80', moc: 'SS316L', dim: 'ID 1600 x 2200 T/T', kw: '', rem: '2:1 ellipsoidal heads; vent to E-114' },
-        { tag: 'C-105', desc: 'Solvent recovery column', type: 'Packed column', qw: '1', qs: '0', cap: '800 kg/h feed', op_p: '0.1', op_t: '111 top / 118 bottom', de_p: 'FV / 3.5', de_t: '150', moc: 'SS316L', dim: 'ID 400 x 10000 H; 8 m structured packing', kw: '', rem: '' },
-        { tag: 'E-106', desc: 'Column overhead condenser', type: 'Shell & tube exchanger', qw: '1', qs: '0', cap: '25 m²', op_p: 'S 0.1 / T 3.0', op_t: 'S 111 / T 32-37', de_p: 'FV / 3.5; 6', de_t: '150 / 65', moc: 'SS316L', dim: '', kw: '', rem: 'Vertical, vapour shell side' },
+        { tag: 'C-105', desc: 'Solvent recovery column', type: 'Packed column', qw: '1', qs: '0', cap: '800 kg/h feed', op_p: '0.1', op_t: '114 top / 118 bottom', de_p: 'FV / 3.5', de_t: '150', moc: 'SS316L', dim: 'ID 400 x 10000 H; 8 m structured packing', kw: '', rem: '' },
+        { tag: 'E-106', desc: 'Column overhead condenser', type: 'Shell & tube exchanger', qw: '1', qs: '0', cap: '25 m²', op_p: 'S 0.1 / T 3.0', op_t: 'S 114 / T 32-37', de_p: 'FV / 3.5; 6', de_t: '150 / 65', moc: 'SS316L', dim: '', kw: '', rem: 'Vertical, vapour shell side' },
         { tag: 'E-112', desc: 'Column reboiler', type: 'Shell & tube exchanger', qw: '1', qs: '0', cap: '15 m²', op_p: 'S 3.5 / T 0.1', op_t: '148 / 118', de_p: '7 / FV, 3.5', de_t: '185 / 150', moc: 'SS316L', dim: '', kw: '', rem: 'Thermosiphon; LP steam shell side' },
         { tag: 'K-109A/B', desc: 'Vacuum pump for R-101 distillation', type: 'Dry screw vacuum pump', qw: '1', qs: '1', cap: '250 m³/h', op_p: '-0.9', op_t: '40', de_p: 'FV / 3.5', de_t: '200', moc: 'SG iron, PTFE coated', dim: '', kw: '7.5', rem: 'N₂ purge on seals' },
         { tag: 'T-110', desc: 'Vent scrubber', type: 'Packed scrubber', qw: '1', qs: '0', cap: '150 Nm³/h gas', op_p: '0.02', op_t: '35', de_p: 'ATM + 0.1', de_t: '65', moc: 'PP', dim: 'ID 300 x 4000 H', kw: '', rem: 'Dilute caustic, recirculated' },
@@ -98,7 +98,7 @@
         { no: '80-PL-1001-A3S', size: '80', from: 'R-101', to: 'E-102 shell', fluid: 'Reaction mass (toluene)', ph: 'L', op_p: '2.0', op_t: '80', de_p: '6', de_t: '120', tp: '9', tm: 'Hydro', cls: 'A3S', ins: 'Personnel protection (PP)', ith: '40', tr: 'None', pid: 'PID-100-01' },
         { no: '100-CWS-1002-A1C', size: '100', from: 'CW header', to: 'E-102 tubes', fluid: 'Cooling water supply', ph: 'L', op_p: '3.0', op_t: '32', de_p: '6', de_t: '65', tp: '9', tm: 'Hydro', cls: 'A1C', ins: 'None', ith: '', tr: 'None', pid: 'PID-100-01' },
         { no: '100-CWR-1003-A1C', size: '100', from: 'E-102 tubes', to: 'CW return header', fluid: 'Cooling water return', ph: 'L', op_p: '2.5', op_t: '37', de_p: '6', de_t: '65', tp: '9', tm: 'Hydro', cls: 'A1C', ins: 'None', ith: '', tr: 'None', pid: 'PID-100-01' },
-        { no: '25-LS-1004-B1C', size: '25', from: 'LP steam header', to: 'R-101 jacket', fluid: 'LP steam', ph: 'V', op_p: '3.5', op_t: '148', de_p: '7', de_t: '185', tp: '10.5', tm: 'Hydro', cls: 'B1C', ins: 'Hot (H)', ith: '50', tr: 'None', pid: 'PID-100-01' },
+        { no: '50-LS-1004-B1C', size: '50', from: 'LP steam header', to: 'R-101 jacket', fluid: 'LP steam', ph: 'V', op_p: '3.5', op_t: '148', de_p: '7', de_t: '185', tp: '10.5', tm: 'Hydro', cls: 'B1C', ins: 'Hot (H)', ith: '50', tr: 'None', pid: 'PID-100-01' },
         { no: '50-SL-1005-A3S', size: '50', from: 'P-103A/B', to: 'V-104', fluid: 'Recovered toluene', ph: 'L', op_p: '3.5', op_t: '30', de_p: '10', de_t: '80', tp: '15', tm: 'Hydro', cls: 'A3S', ins: 'None', ith: '', tr: 'None', pid: 'PID-100-02' },
         { no: '25-N-1006-A3S', size: '25', from: 'N₂ header', to: 'V-104 blanketing', fluid: 'Nitrogen', ph: 'G', op_p: '4.0', op_t: '35', de_p: '10', de_t: '65', tp: '11', tm: 'Pneumatic', cls: 'A3S', ins: 'None', ith: '', tr: 'None', pid: 'PID-100-02' },
         { no: '50-VE-1007-A3S', size: '50', from: 'V-104', to: 'E-114 vent condenser', fluid: 'Toluene vapour in N₂', ph: 'G', op_p: '0.05', op_t: '40', de_p: '3.5', de_t: '80', tp: '5.25', tm: 'Hydro', cls: 'A3S', ins: 'None', ith: '', tr: 'None', pid: 'PID-100-02' },
@@ -204,7 +204,7 @@
     example: {
       hdr: { title: 'Tie-in List', project: 'Toluene recovery and intermediate block', area: 'Block B', docno: 'PE-100-TL-001', rev: 'A', date: '2026-12-10', prep: 'AC', chk: 'RS', appr: 'MK' },
       rows: [
-        { no: 'TI-01', loc: 'Pipe rack PR-2, grid C4', pid: 'PID-100-01', exist: '100 NB LP steam header', newl: '25-LS-1004-B1C', size: '25 on 100', rat: '150#', type: 'Valve-to-valve', sd: 'N', st: 'Surveyed', rem: 'Existing spare valved branch; check valve passing before connecting' },
+        { no: 'TI-01', loc: 'Pipe rack PR-2, grid C4', pid: 'PID-100-01', exist: '100 NB LP steam header', newl: '50-LS-1004-B1C', size: '50 on 100', rat: '150#', type: 'Valve-to-valve', sd: 'N', st: 'Surveyed', rem: 'Existing spare valved branch; check valve passing before connecting' },
         { no: 'TI-02', loc: 'Pipe rack PR-2, grid C5', pid: 'PID-100-01', exist: '200 NB CW supply header', newl: '100-CWS-1002-A1C', size: '100 on 200', rat: '150#', type: 'Hot tap', sd: 'N', st: 'Proposed', rem: 'Wall thickness survey needed before hot tap' },
         { no: 'TI-03', loc: 'Pipe rack PR-2, grid C5', pid: 'PID-100-01', exist: '200 NB CW return header', newl: '100-CWR-1003-A1C', size: '100 on 200', rat: '150#', type: 'Cold cut', sd: 'Y', st: 'Approved', rem: 'Take in annual shutdown' },
         { no: 'TI-04', loc: 'Block B ground floor', pid: 'PID-100-02', exist: '50 NB N₂ header, end blind flange', newl: '25-N-1006-A3S', size: '25 on 50', rat: '150#', type: 'Flanged', sd: 'Y', st: 'Approved', rem: 'Local isolation of header, about 2 h' },
@@ -237,7 +237,7 @@
         ['Performance', [['q', 'Rated flow', 'm³/h'], ['qn', 'Normal flow', 'm³/h'], ['qmin', 'Minimum continuous flow', 'm³/h'], ['ps', 'Suction pressure (rated)', 'barg'], ['pd', 'Discharge pressure (rated)', 'barg'], ['npsha', 'NPSH available', 'm'], ['eff', 'Pump efficiency (assumed or vendor)', '%']]],
         ['Construction and driver', [['seal', 'Shaft seal'], ['casing', 'MOC casing'], ['imp', 'MOC impeller'], ['de_p', 'Casing design pressure', 'barg'], ['de_t', 'Design temperature', '°C'], ['mkw', 'Motor rating', 'kW'], ['rpm', 'Speed', 'rpm']]]
       ],
-      example: { tag: 'P-103A/B', service: 'Recovered solvent transfer', qty: '1+1', type: 'Centrifugal, end suction', haz: 'Zone 1, IIA T3', fluid: 'Toluene', t: '30', rho: '860', mu: '0.53', pv: '0.05', sol: '0', q: '12', qn: '10', qmin: '3', ps: '0.2', pd: '3.5', npsha: '6.5', eff: '45', seal: 'Single mechanical seal, flush plan 11', casing: 'SS316', imp: 'SS316', de_p: '10', de_t: '80', mkw: '3.7', rpm: '2900' }
+      example: { tag: 'P-103A/B', service: 'Recovered solvent transfer', qty: '1+1', type: 'Centrifugal, end suction', haz: 'Zone 1, IIA T3', fluid: 'Toluene', t: '30', rho: '860', mu: '0.53', pv: '0.05', sol: '0', q: '12', qn: '10', qmin: '3', ps: '0.2', pd: '3.5', npsha: '13.8', eff: '45', seal: 'Single mechanical seal, flush plan 11', casing: 'SS316', imp: 'SS316', de_p: '10', de_t: '80', mkw: '3.7', rpm: '2900' }
     },
     hx: {
       name: 'Heat exchanger (shell & tube)',
@@ -273,7 +273,7 @@
       trow('doc', 'GA drawing and thermal design sheet with bid', 'Required', [['C', ''], ['C', ''], ['Q', 'GA only'], ['C', '']]),
       trow('doc', 'Material test certificates', 'EN 10204 type 3.1', [['C', ''], ['C', ''], ['C', ''], ['C', '']]),
       trow('dev', 'Thermal performance guarantee', 'Required', [['C', ''], ['C', ''], ['D', 'Not offered'], ['C', '']]),
-      trow('dev', 'Third-party inspection and hydrotest witness', 'Accepted at vendor works', [['Q', 'Charges extra'], ['C', ''], ['C', ''], ['C', '']])
+      trow('dev', 'Third-party inspection and hydrotest witness', 'Accepted at vendor works', [['Q', 'TPI excluded from scope'], ['C', ''], ['C', ''], ['C', '']])
     ],
     w: { proc: '30', mech: '20', moc: '15', inst: '10', doc: '10', dev: '15' },
     sc: { proc: ['8', '9', '6', '7'], mech: ['7', '8', '6', '9'], moc: ['9', '8', '7', '6'], inst: ['6', '8', '7', '5'], doc: ['8', '9', '5', '6'], dev: ['7', '8', '4', '9'] },
@@ -686,7 +686,7 @@
   function onField(e) {
     var t = e.target, s = state[cur], d = BYID[cur];
     if (!s || !root.contains(t)) return;
-    if (t.name === 'pd-kind') { s.kind = t.value; save(); render(); var r = root.querySelector('input[name="pd-kind"]:checked'); if (r) r.focus(); return; }
+    if (t.name === 'pd-kind') { s.kind = t.value; if (/^PE-100-DS-10[234]$/.test(s.hdr.docno || '')) s.hdr.docno = 'PE-100-DS-' + { vessel: '104', pump: '103', hx: '102' }[t.value]; save(); render(); var r = root.querySelector('input[name="pd-kind"]:checked'); if (r) r.focus(); return; }
     if (t.dataset.h) { s.hdr[t.dataset.h] = t.value; if (d.totals && t.dataset.h === 'div') totals(); save(); return; }
     if (t.dataset.notes) { s.notes = t.value; save(); return; }
     if (t.dataset.r != null && t.dataset.c != null && d.type === 'table') { var c = d.cols[+t.dataset.c]; s.rows[+t.dataset.r][c.k] = t.value; if (d.totals) totals(); save(); return; }
