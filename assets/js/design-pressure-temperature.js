@@ -85,7 +85,7 @@
       { k: 'ps', label: 'Steam pressure used for steam-out', unit: 'barg', v: 3.0, show: function (v) { return v.steam === 'y'; } },
       { type: 'head', label: 'Upstream pressure source' },
       { k: 'src', label: 'Source that can push pressure in', type: 'sel', v: 'none', opts: [['none', 'None'], ['pump', 'Centrifugal pump shut-off'], ['cv', 'Control valve failing open'], ['hp', 'Other source (N₂, utility)']] },
-      { k: 'psuc', neg: true, label: 'Pump maximum suction pressure', unit: 'barg', v: 0.5, show: function (v) { return v.src === 'pump'; }, help: 'Highest pressure at suction: source vessel at its relief set pressure plus maximum liquid head' },
+      { k: 'psuc', neg: true, label: 'Pump maximum suction pressure', unit: 'barg', v: 0.5, show: function (v) { return v.src === 'pump'; }, help: 'Highest pressure at suction: source vessel at its relief set pressure plus maximum liquid head. Some practices take the source at its relieving pressure (set + accumulation)' },
       { k: 'dpso', label: 'Pump shut-off differential pressure', unit: 'bar', v: 3.0, show: function (v) { return v.src === 'pump'; }, help: 'From the pump curve at zero flow, at the largest impeller and highest density. Head H m gives ρ g H / 10⁵ bar' },
       { k: 'pup', neg: true, label: 'Maximum pressure upstream of the valve', unit: 'barg', v: 6.0, show: function (v) { return v.src === 'cv'; } },
       { k: 'phs', neg: true, label: 'Maximum pressure of the source', unit: 'barg', v: 7.0, show: function (v) { return v.src === 'hp'; }, help: 'Normally the source relief valve set pressure or the regulator failure pressure' },
@@ -94,7 +94,7 @@
       { k: 'h', label: 'Liquid height above the bottom', unit: 'm', v: 0, help: 'Maximum liquid level above the lowest point, or vertical drop for a line' },
       { k: 'rho', label: 'Liquid density', unit: 'kg/m³', v: 1000 },
       { type: 'head', label: 'Margins (company practice)' },
-      { k: 'rule', label: 'Design pressure margin rule', type: 'sel', v: 'r10b', help: 'Margin above max operating pressure. Tiered: +1 bar below 10 barg (3.5 barg min), +10 % to 35 barg, +3.5 bar to 70 barg, +5 % above', opts: Object.keys(RULES).map(function (k) { return [k, RULES[k].t]; }) },
+      { k: 'rule', label: 'Design pressure margin rule', type: 'sel', v: 'r10b', help: 'Margin above max operating pressure. Tiered: +1 bar below 10 barg (3.5 barg min), +10 % to 35 barg, +3.5 bar to 70 barg, +5 % above. Above 35 barg these margins put operating at 91 to 95 % of set; they assume pilot-operated valves.', opts: Object.keys(RULES).map(function (k) { return [k, RULES[k].t]; }) },
       { k: 'cpct', label: 'Custom margin', unit: '%', v: 10, show: function (v) { return v.rule === 'cust'; } },
       { k: 'cbar', label: 'Custom minimum margin', unit: 'bar', v: 1.0, show: function (v) { return v.rule === 'cust'; } },
       { k: 'dpmin', label: 'Company minimum design pressure', unit: 'barg', v: 0, help: 'Leave 0 if your practice has none' },
@@ -123,7 +123,7 @@
       var r;
       if (v.rule === 'cust') { var m = Math.max(v.cpct / 100 * base, v.cbar); r = { dp: base + m, w: b2(base) + ' + max(' + F(v.cpct, 1) + ' % = ' + b2(v.cpct / 100 * base) + ', ' + b2(v.cbar) + ') = ' + b2(base) + ' + ' + b2(m) }; }
       else r = RULES[v.rule].f(base);
-      steps.push(['Margin rule', (v.pmax < 0 ? 'Max operating is vacuum, so the rule starts from 0 barg. ' : '') + r.w, b2(r.dp) + ' barg']);
+      steps.push(['Margin rule', (v.pmax < 0 ? 'Max operating is vacuum, so the rule starts from 0 barg; many practices use full vacuum plus a minimum positive design pressure (e.g. 3.5 barg in the tiered table). ' : '') + r.w, b2(r.dp) + ' barg']);
       var cands = [['margin rule', r.dp]];
       if (v.dpmin > 0) { cands.push(['company minimum', v.dpmin]); steps.push(['Company minimum', 'Practice value', b2(v.dpmin) + ' barg']); }
       /* upstream source */
@@ -177,10 +177,10 @@
       if (v.steam === 'y' && v.ps > DP) notes.push(['The steam supply (' + b2(v.ps) + ' barg) is above the design pressure. If the vent can be closed during steam-out, either rate for the steam pressure or treat steam as an overpressure case for the relief valve.', 'bad']);
       if (FV) notes.push(['Specify full vacuum (external pressure 1.013 bar) on the data sheet. It usually adds stiffening rings or thickness; a partial vacuum rating is possible only if the lowest absolute pressure is guaranteed.', 'warn']);
       if (v.pmax > 0 && ratio > lim && ratio <= lim + 0.02) notes.push(['Maximum operating pressure is ' + F(ratio * 100, 0) + ' % of the set pressure, just above the ' + F(lim * 100, 0) + ' % guideline (a plain 10 % margin gives 91 %). Acceptable for steady pressure; if the pressure swings, add margin.', 'warn']);
-      if (v.pmax > 0 && ratio > lim + 0.02) notes.push(['Maximum operating pressure is ' + F(ratio * 100, 0) + ' % of the set pressure. Spring-loaded valves start to leak at about 92 to 95 % of set; raise the design pressure or reduce the operating pressure.', 'bad']);
+      if (v.pmax > 0 && ratio > lim + 0.02) notes.push(['Maximum operating pressure is ' + F(ratio * 100, 0) + ' % of the set pressure. Spring-loaded valves start to leak at about 92 to 95 % of set; raise the design pressure or reduce the operating pressure, or use a pilot-operated valve (select it above).', 'bad']);
       if (v.pmax > 0 && set - v.pmax < 0.7 && ratio <= lim) notes.push(['Only ' + b2(set - v.pmax) + ' bar between operating and set pressure. Check that normal pressure swings (control overshoot, nitrogen regulator drift) stay below it.', 'warn']);
-      if (MDMT < -29) notes.push(['MDMT below −29 °C: carbon steel will need impact testing or a different material (ASME VIII-1 UG-20(f), UCS-66). Check with the mechanical designer.', 'bad']);
-      else if (MDMT < 0) notes.push(['MDMT below 0 °C: confirm the material and thickness against the UCS-66 impact test exemption curves for carbon steel.', 'warn']);
+      if (MDMT < -29) notes.push(['MDMT below −29 °C is outside the UG-20(f) exemption. Carbon steel will probably need impact testing or another material, unless the UCS-66(b) reduction for low coincident stress applies (common for autorefrigeration at low pressure).', 'bad']);
+      else if (MDMT < 50) notes.push(['For carbon steel, check material and thickness against the UCS-66 exemption curves. Thick Curve A plate can need impact testing even above 0 °C.']);
       if (v.ar === 'y' && v.tar < v.tmin) notes.push(['Autorefrigeration sets the MDMT. A liquefied gas that loses pressure cools to its boiling point at the new pressure, and the shell cools with it.', 'warn']);
       notes.push(['Hydrotest values use the design pressure as MAWP. If the vessel maker calculates a higher MAWP from the actual thicknesses, the test pressure rises with it. Test water adds its own head at the bottom.']);
 

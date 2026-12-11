@@ -11,7 +11,7 @@
   /* GPSA Engineering Data Book, vertical drums with a horizontal mesh pad: K (m/s) by gauge pressure (bar) */
   var KTAB = [[0, 0.107], [7, 0.107], [21, 0.101], [42, 0.092], [63, 0.083], [105, 0.065]];
   function kVert(pg) { if (pg + 1.01325 < 0.9) return 0.061; pg = Math.max(0, Math.min(105, pg)); var i = 0; while (i < KTAB.length - 2 && pg > KTAB[i + 1][0]) i++; var a = KTAB[i], b = KTAB[i + 1]; return a[1] + (b[1] - a[1]) * (pg - a[0]) / (b[0] - a[0]); }
-  /* GPSA horizontal drum, 10 ft long: K = 0.40 to 0.50 ft/s; longer drums x (L/10 ft)^0.56. The lower end is used. */
+  /* GPSA horizontal drum, 10 ft long: K = 0.40 to 0.50 ft/s; other lengths x (L/10 ft)^0.56. The lower end is used, derated with pressure (and under vacuum) in the same ratio as the vertical K. */
   var KH10 = 0.40 * FT;
   var LIM = { none: 1400, hop: 2100, vane: 6000 };
   /* Schedule 40 inside diameters, mm, for nominal sizes (inch) */
@@ -32,13 +32,13 @@
   }
 
   function tryDrum(D, L, c, v) {
-    var lv = levels(D, L, v, c.Ql), hh = lv[4][1], Hg = D - hh, Hmin = Math.max(0.2 * D, 0.3);
+    var lv = levels(D, L, v, c.Ql), hh = lv[4][1], Hg = D - hh, Hmin = Math.max(0.2 * D, c.dem ? 0.6 : 0.3);
     if (Hg < Hmin - 1e-9) return null;
     var Ag = Math.PI * D * D / 4 - seg(hh, D / 2), vg = c.Qg / Ag;
-    var Kh = c.kb === 'gpsa' ? KH10 * Math.max(1, Math.pow(L / (10 * FT), 0.56)) * c.mf * v.kf : c.kb === 'user' ? v.ku : 1.25 * c.kv * c.mf * v.kf;
+    var Kh = c.kb === 'gpsa' ? KH10 * (c.kv / 0.107) * Math.pow(L / (10 * FT), 0.56) * c.mf * v.kf : c.kb === 'user' ? v.ku : 1.25 * c.kv * c.mf * v.kf;
     var va = Kh * c.sq;
     if (vg > va) return null;
-    var vt = (c.kb === 'user' ? v.ku / 1.25 : c.kv * c.mf * v.kf) * c.sq, Lset = vg * Hg / vt;
+    var vt = 0.75 * (c.kb === 'user' ? v.ku / 1.25 : c.kv * c.mf * v.kf) * c.sq, Lset = vg * Hg / vt;
     if (L < Lset) return null;
     return { D: D, L: L, lv: lv, Hg: Hg, Hmin: Hmin, Ag: Ag, vg: vg, Kh: Kh, va: va, vt: vt, Lset: Lset };
   }
@@ -77,8 +77,8 @@
       { type: 'head', label: 'Liquid' },
       { k: 'wl', label: 'Liquid flow', unit: 'kg/h', v: 12000 }, { k: 'rl', label: 'Liquid density', unit: 'kg/m³', v: 850 },
       { type: 'head', label: 'Gas capacity (K)' },
-      { k: 'kb', label: 'K basis', type: 'sel', v: 'svr', opts: [['svr', '1.25 × GPSA vertical K (Svrcek and Monnery)'], ['gpsa', 'GPSA horizontal: 0.122 m/s × (L / 3.05 m)^0.56'], ['user', 'My own K']] },
-      { k: 'ku', label: 'K for horizontal gas flow', unit: 'm/s', v: 0.13, show: function (v) { return v.kb === 'user'; }, help: 'From the mist eliminator maker, for the pad or vane pack you will fit' },
+      { k: 'kb', label: 'K basis', type: 'sel', v: 'svr', opts: [['svr', '1.25 × GPSA vertical K (Svrcek and Monnery)'], ['gpsa', 'GPSA horizontal: 0.122 m/s × (L / 3.05 m)^0.56, derated with pressure'], ['user', 'My own K']] },
+      { k: 'ku', label: 'K for horizontal gas flow', unit: 'm/s', v: 0.13, show: function (v) { return v.kb === 'user'; }, help: 'From the mist eliminator maker, for the pad or vane pack you will fit. A mist eliminator is assumed for the gas space' },
       { k: 'mesh', label: 'Mist eliminator', type: 'sel', v: 'y', opts: [['y', 'Wire-mesh pad'], ['n', 'None (half the K)']], show: function (v) { return v.kb !== 'user'; } },
       { k: 'kf', label: 'Service factor on K', v: 1, show: function (v) { return v.kb !== 'user'; }, help: 'GPSA: 0.6 to 0.8 for glycol and amine solutions, 0.7 to 0.8 for compressor suction scrubbers, 1 otherwise' },
       { type: 'head', label: 'Liquid levels' },
@@ -89,7 +89,7 @@
       { k: 'gap', label: 'Minimum gap between two levels', unit: 'mm', v: 100, help: 'So the level transmitter can tell the alarms and trips apart. Use your company practice' },
       { k: 'ldmin', label: 'Smallest L/D to try', v: 2.5 }, { k: 'ldmax', label: 'Largest L/D to try', v: 5 },
       { type: 'head', label: 'Nozzles' },
-      { k: 'dev', label: 'Inlet device', type: 'sel', v: 'hop', opts: [['none', 'None (plain nozzle), ρv² ≤ 1,400 Pa'], ['hop', 'Half-open pipe, ρv² ≤ 2,100 Pa'], ['vane', 'Vane-type inlet, ρv² ≤ 6,000 Pa']] },
+      { k: 'dev', label: 'Inlet device', type: 'sel', v: 'hop', opts: [['none', 'None (plain nozzle), ρv² ≤ 1,400 Pa'], ['hop', 'Half-open pipe, ρv² ≤ 2,100 Pa'], ['vane', 'Vane-type inlet, ρv² ≤ 6,000 Pa (low end of 6,000 to 8,000)']] },
       { k: 'vlo', label: 'Liquid outlet velocity limit', unit: 'm/s', v: 1 }
     ],
     example: { v: { W: 2500, M: 28, p: 3, u: 'barg', t: 40, Z: 1, wl: 12000, rl: 850, kb: 'svr', mesh: 'y', kf: 1, th: 5, ts: 3, ta: 1, h0: 200, gap: 100, ldmin: 2.5, ldmax: 5, dev: 'hop', vlo: 1 } },
@@ -99,7 +99,7 @@
       if (!(v.ldmax >= v.ldmin) || !(v.ldmin > 0)) return { rows: [], notes: [['Enter a smallest L/D above zero and a largest L/D at least as big.', 'bad']] };
       if (v.kb === 'user' && !(v.ku > 0)) return { rows: [], notes: [['Enter a K value above zero.', 'bad']] };
       if (!(v.W > 0)) return { rows: [], notes: [['Enter a gas flow above zero.', 'bad']] };
-      var c = { Qg: v.W / 3600 / rg, Ql: v.wl / 3600 / v.rl, kb: v.kb, kv: kVert(pg), mf: v.mesh === 'n' ? 0.5 : 1, sq: Math.sqrt((v.rl - rg) / rg) };
+      var c = { Qg: v.W / 3600 / rg, Ql: v.wl / 3600 / v.rl, kb: v.kb, kv: kVert(pg), mf: v.mesh === 'n' ? 0.5 : 1, dem: v.kb === 'user' || v.mesh !== 'n', sq: Math.sqrt((v.rl - rg) / rg) };
       var s = solve(c, v), r = s.best;
       if (!r) return { rows: [], notes: [['No drum up to 6 m diameter meets these conditions within the L/D range. Widen the L/D range, shorten the times, or split the duty between two drums.', 'bad']] };
       var lv = r.lv, nll = lv[2], Vnll = nll[2], tres = c.Ql > 0 ? Vnll / c.Ql / 60 : NaN;
@@ -121,11 +121,12 @@
       }
       notes.push(['v<sub>allow</sub> = K &radic;((&rho;<sub>L</sub> − &rho;<sub>G</sub>)/&rho;<sub>G</sub>) on the gas area above HHLL. The diameter is stepped in 50 mm and the length in 100 mm; the result is the smallest diameter that works, at its shortest length. The dished heads are not counted: they are a small extra margin.', 'lead']);
       if (r.vg / r.va > 0.98 && r.Hg - r.Hmin < 0.06) notes.push(['Gas velocity and gas space are both close to their limits. Rounding the diameter up by 100 mm gives useful margin.']);
-      notes.push(['Droplet settling check: a droplet falling at the vertical Souders–Brown velocity (' + F(r.vt, 3) + ' m/s) from the top of the shell to HHLL needs ' + F(r.Lset * 1000, 0) + ' mm of length. The drum gives ' + F(r.L * 1000, 0) + ' mm, less the inlet and outlet nozzle zones.']);
+      notes.push(['Droplet settling check (Svrcek and Monnery): a droplet falling at 0.75 × the vertical Souders–Brown velocity (' + F(r.vt, 3) + ' m/s) from the top of the shell to HHLL needs ' + F(r.Lset * 1000, 0) + ' mm of length; the drum gives ' + F(r.L * 1000, 0) + ' mm, less the nozzle zones. With the gas velocity inside the K limit and L/D of 2.5 or more this check rarely governs.']);
       if (vort) notes.push(vort);
       if (rm * vinA * vinA > lim * 1.001) notes.push(['The inlet nozzle is at the largest size listed and still above the momentum limit. Use a better inlet device or two inlets.', 'warn']);
       notes.push(['Mist eliminator: a mesh pad in a horizontal drum is laid flat in the gas space or fitted as a vertical pad before the gas outlet. A vane pack takes more liquid and dirt and usually a higher K; use the maker’s K for either and enter it with “My own K”.']);
-      if (pg + 1.01325 < 0.9) notes.push(['Under vacuum the GPSA K for vapours (0.061 m/s vertical) is used as the base.', 'warn']);
+      if (pg + 1.01325 < 0.9) notes.push(['Under vacuum the GPSA K for vapours (0.061 m/s vertical) is used as the base' + (v.kb === 'gpsa' ? ', and the horizontal K is cut in the same ratio' : '') + '.', 'warn']);
+      if (v.kb === 'gpsa' && r.L < 10 * FT) notes.push(['The drum is shorter than 10 ft (3.05 m), so the GPSA length factor (' + F(Math.pow(r.L / (10 * FT), 0.56), 2) + ') lowers K.']);
       var tLev = { title: 'Level settings (height from the bottom of the shell)', head: ['Level', 'Height, mm', '% of ID', 'Liquid volume, m³', 'Minutes from NLL (− below)'],
         rows: lv.map(function (l) { return [l[0], F(l[1] * 1000, 0), F(l[1] / r.D * 100, 0), F(l[2], 3), c.Ql > 0 ? F((l[2] - Vnll) / c.Ql / 60, 1) : '–']; }) };
       var tAlt = { title: 'Other drums that also work (shortest length at each diameter)', head: ['ID, mm', 'T/T, mm', 'L/D', 'Gas velocity / allowable', 'Shell volume, m³'],
@@ -135,14 +136,14 @@
         ['2. Volumetric flows', 'Qg = ' + v.W + ' / ' + G(rg, 4) + ' = ' + G(c.Qg * 3600, 4) + ' m³/h; QL = ' + v.wl + ' / ' + v.rl + ' = ' + G(c.Ql * 3600, 4) + ' m³/h'],
         ['3. Allowable gas velocity', 'K = ' + F(r.Kh, 3) + ' m/s; v = ' + F(r.Kh, 3) + ' × √((' + v.rl + ' − ' + G(rg, 4) + ') / ' + G(rg, 4) + ') = ' + F(r.va, 3) + ' m/s'],
         ['4. Liquid volumes', 'Hold-up ' + G(c.Ql * v.th * 60, 3) + ' m³, surge ' + G(c.Ql * v.ts * 60, 3) + ' m³, each alarm band ' + G(c.Ql * v.ta * 60, 3) + ' m³'],
-        ['5. Levels in a ' + F(r.D * 1000, 0) + ' × ' + F(r.L * 1000, 0) + ' mm drum', 'HHLL at ' + F(lv[4][1] * 1000, 0) + ' mm leaves ' + F(r.Hg * 1000, 0) + ' mm of gas space (needs ≥ max(0.2 D, 300 mm) = ' + F(r.Hmin * 1000, 0) + ' mm)'],
+        ['5. Levels in a ' + F(r.D * 1000, 0) + ' × ' + F(r.L * 1000, 0) + ' mm drum', 'HHLL at ' + F(lv[4][1] * 1000, 0) + ' mm leaves ' + F(r.Hg * 1000, 0) + ' mm of gas space (needs ≥ max(0.2 D, ' + (c.dem ? '600' : '300') + ' mm) = ' + F(r.Hmin * 1000, 0) + ' mm)'],
         ['6. Gas velocity check', 'Gas area above HHLL ' + F(r.Ag, 4) + ' m²; v = ' + G(c.Qg, 4) + ' / ' + F(r.Ag, 4) + ' = ' + F(r.vg, 3) + ' m/s ≤ ' + F(r.va, 3) + ' m/s'],
         ['7. Inlet nozzle', 'ρm = ' + G(rm, 4) + ' kg/m³; v ≤ √(' + lim + ' / ρm) = ' + F(vin, 2) + ' m/s; d = √(4 × ' + G(Qm, 4) + ' / (π × ' + F(vin, 2) + ')) = ' + F(din, 0) + ' mm']] };
       return { rows: rows, svg: svg(r), tables: [steps, tLev, tAlt], notes: notes };
     },
-    refs: ['Gas Processors Suppliers Association, <i>Engineering Data Book</i>, Section 7, Separation Equipment: Souders–Brown K for vertical drums with mesh pads (0.107 m/s up to 7 barg, falling with pressure), horizontal drums (0.40 to 0.50 ft/s at 10 ft length, × (L/10)<sup>0.56</sup> for longer drums), half K without a mesh pad, service factors.',
-      'Svrcek W.Y., Monnery W.D., “Design two-phase separators within the right limits”, <i>Chem. Eng. Progress</i>, Oct. 1993: K for horizontal drums about 1.25 × the vertical K; minimum gas space 20 % of the diameter or 12 in (300 mm).',
-      'Inlet momentum limits ρv² for no inlet device (1,400 Pa), half-open pipe (2,100 Pa) and vane-type inlets (6,000 Pa used here; published limits run up to about 8,000 to 9,000 Pa) as commonly published in operator design practices; see also the SPE PetroWiki pages on separator inlets.',
+    refs: ['Gas Processors Suppliers Association, <i>Engineering Data Book</i>, Section 7, Separation Equipment: Souders–Brown K for vertical drums with mesh pads (0.107 m/s up to 7 barg, falling with pressure), horizontal drums (0.40 to 0.50 ft/s at 10 ft length, scaled by (L/10)<sup>0.56</sup> for other lengths), half K without a mesh pad, service factors.',
+      'Svrcek W.Y., Monnery W.D., “Design two-phase separators within the right limits”, <i>Chem. Eng. Progress</i>, Oct. 1993: K for horizontal drums about 1.25 × the vertical K; gas space above the highest level the larger of 20 % of the diameter or 2 ft (600 mm) with a mist eliminator, 1 ft (300 mm) without; droplet settling at 0.75 × the terminal velocity.',
+      'Inlet momentum limits ρv² for no inlet device (1,400 Pa), half-open pipe (2,100 Pa) and vane-type inlets (6,000 to 8,000 Pa; 6,000 used here) as commonly published in operator design practices; see also the SPE PetroWiki pages on separator inlets.',
       'ANSI/HI 9.8, Rotodynamic Pumps for Pump Intake Design: minimum submergence S = d (1 + 2.3 Fr) to avoid air-entraining vortices.',
       'Branan C.R., <i>Rules of Thumb for Chemical Engineers</i>: liquid residence times for drums (reflux drums and column bottoms 5 min, fired-heater feed drums 10 min or more).']
   });
