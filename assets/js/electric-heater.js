@@ -70,7 +70,7 @@
       if (isFinite(v.h) && v.h > 0) {
         var dTs = wd * 1e4 / (v.h * 1.163), Ts = v.T2 + dTs;
         rows.push(['Estimated sheath temperature', F(Ts, 0), '°C (' + F(v.T2, 0) + ' + ' + F(dTs, 0) + ')']);
-        if (Ts > 650) notes.push(['Estimated sheath temperature ' + F(Ts, 0) + ' °C is beyond the usual limit of stainless steel sheaths (about 650 °C); only high-nickel sheaths such as Incoloy 800 (typically about 815 to 870 °C) go higher. Lower the watt density.', 'bad']);
+        if (Ts > 650) notes.push(['Estimated sheath temperature ' + F(Ts, 0) + ' °C is beyond the usual limit of stainless steel sheaths (about 650 °C); only high-nickel sheaths such as Alloy 800 (typically about 815 to 870 °C) go higher. Lower the watt density.', 'bad']);
         if (v.zone !== 'safe') notes.push(Ts >= TC[v.tc] ? ['Estimated sheath temperature ' + F(Ts, 0) + ' °C is at or above the ' + v.tc + ' limit of ' + TC[v.tc] + ' °C. Lower the watt density. A higher-temperature class (T2 or T1) is acceptable only if the auto-ignition temperature of every flammable material in the area allows it.', 'bad']
           : ['Estimated sheath temperature ' + F(Ts, 0) + ' °C is below the ' + v.tc + ' limit of ' + TC[v.tc] + ' °C in normal operation. The certified design must also cover dry running and low flow.', 'good']);
       }
@@ -90,6 +90,6 @@
     refs: ['Duty from the sensible heat balance Q = m c<sub>p</sub> ΔT; 1 kW = 859.85 kcal/h (860 used).',
       'Typical maximum sheath watt densities from published immersion heater selection tables: clean or demineralised water 45 W/in², mildly corrosive solutions and low-viscosity oils 23 W/in², medium oils 15 W/in², heavy oils 6.5 W/in², heat transfer oils about 22 W/in², air and gases 23 W/in² (1 W/in² = 0.155 W/cm²). Process water heaters are often run at 45 to 60 W/in².',
       'IEC 60079-0, Explosive atmospheres, General requirements: temperature classes T1 450 °C, T2 300 °C, T3 200 °C, T4 135 °C, T5 100 °C, T6 85 °C (maximum surface temperature). IEC 60079-14 for selection and installation.',
-      'Three-phase power P = √3 V I cos φ; for resistance heaters cos φ = 1.', 'Typical maximum sheath temperatures from published tubular heater data: copper 177 °C, carbon steel 399 °C, 304 and 316 stainless steel 649 °C, Incoloy 800 about 815 to 870 °C.']
+      'Three-phase power P = √3 V I cos φ; for resistance heaters cos φ = 1.', 'Typical maximum sheath temperatures from published tubular heater data: copper 177 °C, carbon steel 399 °C, 304 and 316 stainless steel 649 °C, Alloy 800 about 815 to 870 °C.']
   });
 })();
