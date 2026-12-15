@@ -144,9 +144,9 @@ module.exports = [
     lab: [
       { cap: 'Charge triphenylphosphine in dichloromethane and cool to 0 °C.', level: 0.4, color: '#f0eee6', T: 0, cool: true },
       { cap: 'Dose carbon tetrabromide; the mixture turns yellow-orange as the bromophosphonium salt forms.', dose: { color: '#f5f2df', name: 'CBr₄' }, T: 5, color: '#e8b35a', level: 0.55, cool: true },
-      { cap: 'Dose the alcohol; bromoform separates as the reaction proceeds.', dose: { color: '#f5f5f5', name: 'Alcohol' }, T: 15, solid: '#f0e9c8', level: 0.65 },
+      { cap: 'Dose the alcohol slowly, keeping the mixture cold.', dose: { color: '#f5f5f5', name: 'Alcohol' }, T: 15, solid: '#f0e9c8', level: 0.65 },
       { cap: 'Warm to room temperature and stir to completion.', heat: true, T: 22 },
-      { cap: 'Filter off triphenylphosphine oxide and separate: the alkyl bromide in the organic layer.', layers: ['#eef1e3', '#d9ecf7'], solid: null, T: 20 }
+      { cap: 'Concentrate and add hexane so triphenylphosphine oxide crystallises; filter it off, and the alkyl bromide stays in the filtrate.', layers: ['#eef1e3', '#d9ecf7'], solid: null, T: 20 }
     ],
     gas: [], gasNote: 'None under normal operation',
     care: [
@@ -390,8 +390,8 @@ module.exports = [
     ],
     lab: [
       { cap: 'Charge sodium ethoxide in ethanol under nitrogen and cool.', level: 0.4, color: '#f0eee6', T: 0, n2: true, cool: true },
-      { cap: 'Dose ethyl chloroacetate; the enolate forms.', dose: { color: '#f5f2df', name: 'Ethyl chloroacetate' }, T: 5, level: 0.55, cool: true },
-      { cap: 'Dose the aldehyde slowly, keeping the mixture cold.', dose: { color: '#f5f5f5', name: 'Aldehyde' }, T: 10, level: 0.65, cool: true },
+      { cap: 'Dose a premixed solution of the aldehyde and ethyl chloroacetate slowly, keeping the mixture cold.', dose: { color: '#f5f2df', name: 'Aldehyde + ethyl chloroacetate' }, T: 5, level: 0.55, cool: true },
+      { cap: 'Hold cold to the end of the addition; the enolate forms and adds to the aldehyde as the feed goes in.', T: 10, level: 0.65, cool: true },
       { cap: 'Warm slowly to let ring closure complete, then hold.', heat: true, T: 25, solid: '#f0e9c8' },
       { cap: 'Quench, filter off sodium chloride, and separate: the glycidic ester in the organic layer.', solid: null, layers: ['#eef1e3', '#d9ecf7'], T: 20 }
     ],

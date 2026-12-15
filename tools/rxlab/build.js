@@ -7,6 +7,8 @@ const fs = require('fs'), path = require('path');
 const OCL = require('openchemlib');
 const ROOT = path.resolve(__dirname, '..', '..');
 const RX = require('./reactions.js').concat(require('./reactions-2.js'), require('./reactions-3.js'), require('./reactions-4.js'), require('./reactions-5.js'));
+const EXTRA = require('./rx-extra.js');
+RX.forEach((r) => Object.assign(r, EXTRA[r.slug] || {}));
 
 function mol(smi) {
   const m = OCL.Molecule.fromSmiles(smi);
@@ -77,6 +79,7 @@ function page(r, i) {
     [`What is the mechanism of ${lc(r.name)}?`, r.mech.filter((m) => m.ar && m.ar.length).map((m, k) => `Step ${k + 1}: ${m.cap}`).join(' ')],
     [`Is ${lc(r.short.replace(/ \(.*\)/, ''))} moisture sensitive?`, `${r.moist.lvl}. ${r.moist.txt}`]
   ];
+  if (r.faqx) r.faqx.forEach((x) => faq.push(x));
   if (r.gasT.length) faq.push([`What gas is released in ${lc(r.name)}?`, r.gasT.map((g) => `${g.n}: about ${fmt(g.kg, 1)} kg (${fmt(g.m3, 1)} m³ at 25 °C) per 100 kg of ${lc(r.subName)}${g.per ? ', ' + g.per : ''}. ${g.note}`).join(' ')]);
   const sd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'LearningResource', name: r.name, description: r.desc, learningResourceType: 'Interactive simulation', educationalLevel: 'Undergraduate and professional', inLanguage: 'en', isAccessibleForFree: true,
@@ -126,6 +129,8 @@ last_modified_at: 2026-11-14
     <section><h2>Moisture sensitivity: <span class="lv-${LVL[r.moist.lvl]}">${esc(r.moist.lvl)}</span></h2><p>${esc(r.moist.txt)}</p></section>
     <section><h2>Heat of reaction</h2><p>${esc(r.exo.txt)}</p></section>
     <section><h2>Plant tips</h2><ul>${r.plant.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section>
+    ${(r.more || []).map((m) => `<section><h2>${esc(m.h)}</h2>${(m.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${m.ul ? `<ul>${m.ul.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</section>`).join('')}
+    ${r.faqx ? `<section><h2>Questions people ask</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>` : ''}
   </div>
   <div class="related-box"><h3>Related</h3>${r.links.map(([u, t]) => `<a href="{{ '${u}' | relative_url }}">${esc(t)}</a>`).join('')}</div>
   <nav class="rl-nav" aria-label="Other reactions"><a href="{{ '/molecules/reaction-lab/${prev.slug}/' | relative_url }}">← ${esc(prev.short)}</a><a href="{{ '/molecules/reaction-lab/' | relative_url }}">All reactions</a><a href="{{ '/molecules/reaction-lab/${next.slug}/' | relative_url }}">${esc(next.short)} →</a></nav>
