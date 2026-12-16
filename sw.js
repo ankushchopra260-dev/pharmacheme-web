@@ -8,7 +8,7 @@ sitemap: false
 const VERSION = '{{ site.time | date: "%s" }}';
 const PAGES = 'pce-pages-v1', FILES = 'pce-files-v1';
 const OFFLINE = '/offline/';
-const SKIP = [/^\/admin\//, /^\/PCCPL-LALRU\//, /^\/get-test/];
+const SKIP = [/^\/admin(\/|$)/i, /^\/PCCPL-LALRU(\/|$)/i, /^\/get-test/];
 const MAX_PAGES = 80, MAX_FILES = 200;
 
 self.addEventListener('install', e => {
@@ -34,6 +34,8 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     // Always check with the server (cheap if unchanged), so a new deploy shows at once instead of after the browser's 10-minute cache.
     e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'include' }).then(res => {
+      // an address without the final slash comes back redirected; a page may not be answered with a redirected response, so send the browser to the final address instead
+      if (res.redirected) return Response.redirect(res.url, 301);
       if (res.ok) { const copy = res.clone(); caches.open(PAGES).then(c => c.put(req, copy)).then(() => trim(PAGES, MAX_PAGES)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match(OFFLINE))));
