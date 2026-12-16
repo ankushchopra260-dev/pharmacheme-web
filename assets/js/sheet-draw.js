@@ -44,6 +44,7 @@
   root.innerHTML = `
 <div class="sd-bar">
   <button type="button" id="sd-palbtn" title="Show or hide the symbol list">Symbols</button>
+  <button type="button" id="sd-txt" class="sd-txtbtn" title="Type the process in plain words and get the drawing">Write the process</button>
   <input class="sd-name" id="sd-name" aria-label="Drawing title">
   <span class="grp"><button type="button" id="sd-conn" aria-pressed="false" title="Line (L): click one item, then another">Line</button><button type="button" data-cmd="TEXT" title="Text (T)">Text</button></span>
   <span class="grp"><button type="button" data-cmd="MOVE" title="Move (M)">Move</button><button type="button" data-cmd="ROTATE" title="Rotate (RO)">Rotate</button><button type="button" data-cmd="ERASE" title="Delete (Delete key)">Delete</button></span>
@@ -75,6 +76,7 @@
     <div class="sd-pop sd-help" id="sd-help" hidden></div>
     <div class="sd-pop sd-how" id="sd-howp" hidden></div>
     <div class="sd-pop sd-tracep" id="sd-tracep" hidden></div>
+    <div class="sd-pop sd-textp" id="sd-textp" hidden></div>
     <div class="sd-pop sd-chkp" id="sd-chkp" hidden></div>
     <div class="sd-start" id="sd-start" hidden></div>
     <div class="sd-zoom"><button type="button" id="sd-zo" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="sd-fit" title="Fit drawing to screen (Z, E)">Fit</button><button type="button" id="sd-zi" aria-label="Zoom in" title="Zoom in">+</button></div>
@@ -454,7 +456,7 @@
   function closeMenus() { ['#sd-moremenu', '#sd-dlmenu'].forEach(s2 => { $(s2).hidden = true; }); ['#sd-more', '#sd-dl'].forEach(s2 => $(s2).setAttribute('aria-expanded', 'false')); }
   function openMenu(btn, menu) { const was = !$(menu).hidden; closeMenus(); if (was) return; hidePops(); const m = $(menu), r = $(btn).getBoundingClientRect(), rr = root.getBoundingClientRect(); m.hidden = false; m.style.top = (r.bottom - rr.top + 4) + 'px'; m.style.left = Math.max(6, Math.min(r.left - rr.left, rr.width - m.offsetWidth - 6)) + 'px'; $(btn).setAttribute('aria-expanded', 'true'); }
   function modeUI() { root.classList.toggle('simple', !opts.cad); root.classList.toggle('pal-hide', !!opts.palhide); $('#sd-cad').setAttribute('aria-pressed', String(!!opts.cad)); $('#sd-palbtn').setAttribute('aria-pressed', String(!opts.palhide)); }
-  function hidePops() { ['#sd-layers', '#sd-tb', '#sd-help', '#sd-howp', '#sd-tracep', '#sd-chkp'].forEach(s => { const e = $(s); if (e) e.hidden = true; }); }
+  function hidePops() { ['#sd-layers', '#sd-tb', '#sd-help', '#sd-howp', '#sd-tracep', '#sd-chkp', '#sd-textp'].forEach(s => { const e = $(s); if (e) e.hidden = true; }); }
   /* ---------- rule check ---------- */
   let chkOn = false;
   function runCheck(keepOpen) {
@@ -747,25 +749,64 @@
 
   /* ---------- start screen and templates ---------- */
   function fromTemplate(T) { const d = blank(); d.sheet = null; d.name = T.short; const prev = doc; doc = d; const id = {}, nz = {}, grp = {};
-    (T.eq || []).forEach(e => { const it = { id: nid('i'), sym: e.sym, x: e.x, y: e.y, name: e.name, cap: e.cap || '', moc: e.moc || '' }; doc.items.push(it); it.tag = nextTag(EQ[e.sym].pre); id[e.id] = it; });
+    (T.eq || []).forEach(e => { const it = { id: nid('i'), sym: e.sym, x: e.x, y: e.y, name: e.name, cap: e.cap || '', moc: e.moc || '' }; doc.items.push(it); it.tag = e.tag || nextTag(EQ[e.sym].pre); id[e.id] = it; });
     (T.ex || []).forEach(e => { const it = { id: nid('i'), sym: 'opc', x: e.x, y: e.y, name: e.name }; doc.items.push(it); id[e.id] = it; });
     (T.j || []).forEach(e => { const it = { id: nid('i'), sym: 'junction', x: e.x, y: e.y }; doc.items.push(it); id[e.id] = it; });
     (T.nz || []).forEach(z => nz[z.id] = { on: id[z.on], side: z.side, f: z.f || 0 });
-    const end = r => nz[r] ? [nz[r].on, { side: nz[r].side, f: nz[r].f }] : [id[r], { side: 'c', f: 0 }];
+    const end = r => nz[r] ? [nz[r].on, nz[r].side === 'auto' ? null : { side: nz[r].side, f: nz[r].f }] : [id[r], { side: 'c', f: 0 }];
     const process = (T.ln || []).some(l => SVC[l.s].pfd && l.s !== 'SLD'), lines = [];
-    (T.ln || []).forEach(l => { const [a, pa] = end(l.f), [b, pb] = end(l.t), ln = { id: nid('l'), a: a.id, b: b.id, pa, pb, r: l.route === 'h' ? '' : (l.route || ''), svc: l.s, no: '', autoNo: true, valves: [] };
+    (T.ln || []).forEach(l => { const [a, pa] = end(l.f), [b, pb] = end(l.t), ln = { id: nid('l'), a: a.id, b: b.id, pa, pb, r: l.route === 'h' ? '' : (l.route || ''), svc: l.s, no: '', autoNo: true, valves: [] }; if (!pa) delete ln.pa; if (!pb) delete ln.pb; if (l.route === 'auto') delete ln.r;
       lines.push(ln); if (PFD && process && !SVC[l.s].pfd) return; doc.lines.push(ln); ln.no = nextLineNo(l.s);
       (l.items || []).forEach(x => { const v = { id: nid('v'), k: x.k, t: x.t }; if (x.fail && !PFD) v.fail = x.fail; ln.valves.push(v); v.tag = x.tag ? x.tag : x.grp ? ((grp[x.grp] = grp[x.grp] || nextTag(x.pre)) + (x.sfx || '')) : x.pre ? nextTag(x.pre) + (x.sfx || '') : ''; }); });
     if (!PFD) (T.in || []).forEach(q => { const o = { id: nid('q'), k: q.k, tag: nextTag(q.k), mount: q.mount || 'field', dx: q.dx || 0, dy: q.dy != null ? q.dy : -46 }; if (q.set) o.set = q.set;
       if (/^line:/.test(q.on)) { o.on = lines[+q.on.slice(5)].id; o.t = q.t != null ? q.t : .5; } else { const tgt = nz[q.on] ? nz[q.on].on : id[q.on]; o.on = tgt.id; o.ax = q.ax || 0; } doc.inst.push(o); });
     if (PFD) { const used = new Set(); doc.lines.forEach(l => { used.add(l.a); used.add(l.b); }); doc.items = doc.items.filter(i => !(['opc', 'junction'].includes(i.sym) && !used.has(i.id))); }
     const out = doc; doc = prev; return out; }
+  /* ---------- write the process: plain sentences -> drawing (pid-text.js) ---------- */
+  const XKEY = 'pcme-pidtext-' + (PFD ? 'pfd' : 'pid');
+  function textDraw(txt) { const P = window.PCE_PIDTEXT; if (!P) return { ok: false, report: [], summary: 'The text reader did not load. Reload the page.' };
+    const r = P.parse(txt, { pfd: PFD }); if (!r.ok) return r;
+    snap(); doc = norm(fromTemplate(r.T)); doc.name = r.T.short; computeEnds(); const b = bounds();
+    if (b && r.T.note) doc.notes.push({ id: nid('n'), x: Math.round(b.x0), y: Math.round(b.y0 - 50), t: r.T.note, h: 12 });
+    computeEnds(); const bb = bounds(); doc.sheet = null;
+    /* smallest sheet that holds the drawing above the title block (about 320 units tall at the bottom) */
+    if (bb) { const w = bb.x1 - bb.x0 + 220, h = bb.y1 - bb.y0 + 110 + 360, size = ['A3', 'A2', 'A1'].find(z => w <= SHEETS[z][0] && h <= SHEETS[z][1]) || 'A1', [sw] = SHEETS[size];
+      doc.sheet = { size, x: Math.round(((bb.x0 + bb.x1) / 2 - sw / 2) / 10) * 10, y: Math.round((bb.y0 - 110) / 10) * 10 }; }
+    ensureSheet(); setSel([]); setTool('move'); changed(); requestAnimationFrame(() => { fit(); paint(); }); return r; }
+  function textPanel() { const p = $('#sd-textp'), P = window.PCE_PIDTEXT, ex = P ? P.EXAMPLES : [];
+    let saved = ''; try { saved = localStorage.getItem(XKEY) || ''; } catch (e) { /* storage off */ }
+    p.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h3>Write the process</h3>' +
+      '<p class="note">One step per line: the equipment with its tag and size, then where each stream goes. The tool draws the ' + (PFD ? 'PFD' : 'P&amp;ID') + ' and lists what it understood. It replaces the drawing on screen; Undo brings the old one back. Your text stays in this browser.</p>' +
+      '<label class="tx-ex">Start from an example<select id="tx-ex"><option value="">Choose…</option>' + ex.map((e, i) => '<option value="' + i + '">' + esc(e.n) + '</option>').join('') + '</select></label>' +
+      '<textarea id="tx-in" rows="11" spellcheck="false" aria-label="Process description" placeholder="Reactor R-101: 5 KL GLR, jacketed.\nCharge toluene from T-101 to R-101 by pump P-101.\nVapour from R-101 to condenser E-101 on cooling water, condensate to receiver V-101.">' + esc(saved) + '</textarea>' +
+      '<div class="tx-row"><button type="button" id="tx-go" class="tx-go">Draw it</button><button type="button" id="tx-clr">Clear</button></div>' +
+      '<div id="tx-out" class="tx-out" aria-live="polite"></div>' +
+      '<details class="tx-how"><summary>How to write it</summary><ul>' +
+      '<li><b>Equipment:</b> type, tag, size, material. <i>Reactor R-101: 5 KL GLR.</i> <i>Receiver V-101, 1 KL, SS316.</i></li>' +
+      '<li><b>Flows:</b> "from … to …". <i>Charge methanol from T-101 to R-101 by pump P-101.</i> Several on one line with commas: <i>vapour from R-101 to condenser E-101, condensate to V-101, reflux back to R-101.</i></li>' +
+      '<li><b>Streams</b> set the line type: vapour, condensate, reflux, vent, vacuum, nitrogen, hydrogen, slurry, mother liquor, wet cake, effluent, or a solvent name.</li>' +
+      '<li><b>Utilities</b> on a jacket or exchanger: steam, cooling water, chilled water, brine, hot water, thermic fluid. <i>R-101 jacket: steam and brine.</i> <i>Condenser E-101 on cooling water.</i></li>' +
+      '<li><b>Ends that are not equipment</b> become connectors: <i>to ETP</i>, <i>to safe location</i>, <i>from cylinder bank</i>, <i>to vacuum system</i>.</li>' +
+      '<li><b>Extras:</b> "by pump" adds a pump with strainer and check valve, "flow control" a control valve, "flowmeter" a meter, "by gravity" no pump.</li>' +
+      '<li>Tags work with a dash (R-101, CF-101A). A first line <i>Title: …</i> names the drawing.</li></ul></details>';
+    p.hidden = false; const ta = p.querySelector('#tx-in'), out = p.querySelector('#tx-out');
+    const keep = () => { try { localStorage.setItem(XKEY, ta.value); } catch (e) { /* storage off */ } };
+    p.querySelector('.x').onclick = () => { p.hidden = true; };
+    p.querySelector('#tx-ex').onchange = e => { const x = ex[+e.target.value]; if (!x) return; ta.value = x.t; keep(); e.target.value = ''; ta.focus(); };
+    ta.oninput = keep; p.querySelector('#tx-clr').onclick = () => { ta.value = ''; keep(); out.innerHTML = ''; ta.focus(); };
+    p.querySelector('#tx-go').onclick = () => { keep(); if (!ta.value.trim()) { out.innerHTML = '<p class="bad">Type the process first, or pick an example.</p>'; return; }
+      const r = textDraw(ta.value), bad = r.report.filter(x => !x.ok);
+      out.innerHTML = (r.ok ? '<p class="sum">Drawn: ' + esc(r.summary) + '.' + (bad.length ? ' ' + bad.length + ' line' + (bad.length === 1 ? '' : 's') + ' need a look.' : '') + '</p>' : '<p class="bad">Nothing drawn. ' + esc(r.summary) + '</p>') +
+        '<ol class="tx-rep">' + r.report.map(x => '<li class="' + (x.ok ? 'ok' : 'no') + '"><span>Line ' + x.line + '</span> ' + esc(x.msg) + '</li>').join('') + '</ol>' +
+        (r.ok ? '<p class="note">' + (PFD ? '' : 'Valves and instruments marked by the tool are suggestions. ') + 'Move items to tidy the layout, then run Check' + (PFD ? '' : ' and export') + '.</p>' : ''); }; }
+  $('#sd-txt').onclick = () => { const p = $('#sd-textp'); if (!p.hidden) { p.hidden = true; return; } hidePops(); $('#sd-start').hidden = true; textPanel(); };
+
   function thumb(T, c, w, h) { const d = fromTemplate(T), keep = doc; doc = d; computeEnds(); const b = bounds(); const z = Math.min(w / (b.x1 - b.x0 + 20), h / (b.y1 - b.y0 + 20));
     draw(c, w, h, { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2, z }, Object.assign({}, DARK, { grid: null }), 'thumb'); doc = keep; computeEnds(); }
   function startScreen() { const s = $('#sd-start');
-    s.innerHTML = '<h2>' + (PFD ? 'Start a PFD' : 'Start a P&amp;ID') + '</h2><p>Start blank, or from a ready setup that you can change.' + (doc.items.length ? ' Picking one replaces the drawing on screen (Undo brings it back). <button type="button" class="sd-startx" id="sd-startx">Back to my drawing</button>' : '') + '</p><div class="grid"><button type="button" class="tpl blank" data-k="">Blank sheet</button>' +
+    s.innerHTML = '<h2>' + (PFD ? 'Start a PFD' : 'Start a P&amp;ID') + '</h2><p>Start blank, or from a ready setup that you can change.' + (doc.items.length ? ' Picking one replaces the drawing on screen (Undo brings it back). <button type="button" class="sd-startx" id="sd-startx">Back to my drawing</button>' : '') + '</p><div class="grid"><button type="button" class="tpl blank" data-k="">Blank sheet</button><button type="button" class="tpl blank tpl-txt" id="sd-starttxt"><b>Write the process</b><span>Type the steps in plain words and get the drawing</span></button>' +
       Object.entries(S.TEMPLATES).map(([k, T]) => '<button type="button" class="tpl" data-k="' + k + '"><canvas width="440" height="250" aria-hidden="true"></canvas><b>' + esc(T.short) + '</b></button>').join('') + '</div>';
-    s.hidden = false; const bx = $('#sd-startx'); if (bx) bx.onclick = () => { s.hidden = true; }; $$('#sd-start .tpl').forEach(b => { const c = b.querySelector('canvas'); if (c) thumb(S.TEMPLATES[b.dataset.k], c.getContext('2d'), 440, 250);
+    s.hidden = false; const bx = $('#sd-startx'); if (bx) bx.onclick = () => { s.hidden = true; }; $('#sd-starttxt').onclick = () => { s.hidden = true; hidePops(); textPanel(); }; $$('#sd-start .tpl:not(.tpl-txt)').forEach(b => { const c = b.querySelector('canvas'); if (c) thumb(S.TEMPLATES[b.dataset.k], c.getContext('2d'), 440, 250);
       b.onclick = () => { if (b.dataset.k) { snap(); doc = norm(fromTemplate(S.TEMPLATES[b.dataset.k])); ensureSheet(); } s.hidden = true; setSel([]); setTool('move'); changed(); requestAnimationFrame(() => { fit(); paint(); }); let seen = false; try { seen = !!localStorage.getItem('pcme-cad-howto'); } catch (e) { seen = true; } if (!seen) howTo(); }; }); }
 
   /* ---------- refresh ---------- */
