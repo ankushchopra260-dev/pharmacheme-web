@@ -581,6 +581,7 @@
   document.addEventListener('keydown', e => { if (!root.isConnected) return; const ae = document.activeElement || {}, inCmd = ae === cin, inRoot = root.contains(ae) || (ae === document.body && (hot || root.classList.contains('full'))),
       typing = !inCmd && (ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || (ae.tagName === 'INPUT' && !/checkbox|radio|button/.test(ae.type || '')));
     if (!inRoot && ae.tagName) return;
+    if ((ae.tagName === 'BUTTON' || ae.tagName === 'SUMMARY' || ae.tagName === 'A') && (e.key === 'Enter' || e.key === ' ')) return;
     if (typing) { if (e.key === 'Escape' && root.contains(ae)) { ae.blur(); hidePops(); } return; }
     const k = e.key, mod = e.ctrlKey || e.metaKey, cmdEmpty = !inCmd || !cin.value;
     if (k === 'F3' || k === 'F7' || k === 'F8' || k === 'F9') { e.preventDefault(); toggle({ F3: 'osnap', F7: 'grid', F8: 'ortho', F9: 'snap' }[k]); return; }
@@ -765,14 +766,22 @@
   /* ---------- write the process: plain sentences -> drawing (pid-text.js) ---------- */
   const XKEY = 'pcme-pidtext-' + (PFD ? 'pfd' : 'pid');
   function textDraw(txt) { const P = window.PCE_PIDTEXT; if (!P) return { ok: false, report: [], summary: 'The text reader did not load. Reload the page.' };
-    const r = P.parse(txt, { pfd: PFD }); if (!r.ok) return r;
-    snap(); doc = norm(fromTemplate(r.T)); doc.name = r.T.short; computeEnds(); const b = bounds();
-    if (b && r.T.note) doc.notes.push({ id: nid('n'), x: Math.round(b.x0), y: Math.round(b.y0 - 50), t: r.T.note, h: 12 });
-    computeEnds(); const bb = bounds(); doc.sheet = null;
-    /* smallest sheet that holds the drawing above the title block (about 320 units tall at the bottom) */
-    if (bb) { const w = bb.x1 - bb.x0 + 220, h = bb.y1 - bb.y0 + 110 + 360, size = ['A3', 'A2', 'A1'].find(z => w <= SHEETS[z][0] && h <= SHEETS[z][1]) || 'A1', [sw] = SHEETS[size];
-      doc.sheet = { size, x: Math.round(((bb.x0 + bb.x1) / 2 - sw / 2) / 10) * 10, y: Math.round((bb.y0 - 110) / 10) * 10 }; }
-    ensureSheet(); setSel([]); setTool('move'); changed(); requestAnimationFrame(() => { fit(); paint(); }); return r; }
+    let r; try { r = P.parse(txt, { pfd: PFD }); } catch (e) { return { ok: false, report: [], summary: 'The text could not be read (' + e.message + ').' }; } if (!r.ok) return r;
+    const keepTb = doc.tb, keepHide = doc.hide;
+    snap(); doc = norm(fromTemplate(r.T)); doc.name = r.T.short; if (keepTb && Object.keys(keepTb).length) doc.tb = Object.assign({}, keepTb, { title: r.T.short }); if (keepHide) doc.hide = keepHide;
+    computeEnds(); let b = bounds();
+    if (b && r.T.note) doc.notes.push({ id: nid('n'), x: Math.round(b.x0 + 20), y: Math.round(PFD ? b.y0 - 30 : b.y1 + 10), t: r.T.note, h: 11 });
+    /* smallest sheet that holds the drawing (and the PFD stream table) clear of the border and the title block */
+    computeEnds(); b = bounds(); doc.sheet = null;
+    if (b) { const tbl = tableBox(), top = b.y0 - 4, bot = Math.max(b.y1, tbl ? tbl.y0 + tbl.h : -1e9) + 20, right = Math.max(b.x1, tbl ? tbl.x0 + tbl.w : -1e9);
+      const fits = (size, sx) => { const [sw, sh] = SHEETS[size], sy = Math.floor((top - 40) / 10) * 10, ix0 = sx + 80, ix1 = sx + sw - 40, iy1 = sy + sh - 40;
+        if (b.x0 < ix0 + 10 || right > ix1 - 10 || bot > iy1 - 10) return null;
+        const T0 = [ix1 - 730, iy1 - 320], hitTB = (x0, y0, x1, y1) => x1 > T0[0] && y1 > T0[1] && x0 < ix1 && y0 < iy1;
+        const its = doc.items.map(i => { const q = boxOf(i); return [i.x - q.w / 2 - 20, i.y - q.h / 2 - 20, i.x + q.w / 2 + 20, i.y + q.h / 2 + 30]; });
+        if (its.some(q => hitTB(...q)) || tbl && hitTB(tbl.x0, tbl.y0, tbl.x0 + tbl.w, tbl.y0 + tbl.h)) return null; return { size, x: Math.round(sx / 10) * 10, y: sy }; };
+      for (const size of ['A3', 'A2', 'A1']) { const sw = SHEETS[size][0]; doc.sheet = fits(size, (b.x0 + right) / 2 - sw / 2) || fits(size, b.x0 - 100); if (doc.sheet) break; }
+      if (!doc.sheet) { const [sw] = SHEETS.A1; doc.sheet = { size: 'A1', x: Math.round(((b.x0 + right) / 2 - sw / 2) / 10) * 10, y: Math.floor((top - 40) / 10) * 10 }; } }
+    ensureSheet(); setSel([]); setTool('move'); changed(); return r; }
   function textPanel() { const p = $('#sd-textp'), P = window.PCE_PIDTEXT, ex = P ? P.EXAMPLES : [];
     let saved = ''; try { saved = localStorage.getItem(XKEY) || ''; } catch (e) { /* storage off */ }
     p.innerHTML = '<button type="button" class="x" aria-label="Close">✕</button><h3>Write the process</h3>' +
@@ -795,10 +804,13 @@
     p.querySelector('#tx-ex').onchange = e => { const x = ex[+e.target.value]; if (!x) return; ta.value = x.t; keep(); e.target.value = ''; ta.focus(); };
     ta.oninput = keep; p.querySelector('#tx-clr').onclick = () => { ta.value = ''; keep(); out.innerHTML = ''; ta.focus(); };
     p.querySelector('#tx-go').onclick = () => { keep(); if (!ta.value.trim()) { out.innerHTML = '<p class="bad">Type the process first, or pick an example.</p>'; return; }
-      const r = textDraw(ta.value), bad = r.report.filter(x => !x.ok);
+      const r = textDraw(ta.value), bad = r.report.filter(x => !x.ok), narrow = root.getBoundingClientRect().width < 760;
       out.innerHTML = (r.ok ? '<p class="sum">Drawn: ' + esc(r.summary) + '.' + (bad.length ? ' ' + bad.length + ' line' + (bad.length === 1 ? '' : 's') + ' need a look.' : '') + '</p>' : '<p class="bad">Nothing drawn. ' + esc(r.summary) + '</p>') +
         '<ol class="tx-rep">' + r.report.map(x => '<li class="' + (x.ok ? 'ok' : 'no') + '"><span>Line ' + x.line + '</span> ' + esc(x.msg) + '</li>').join('') + '</ol>' +
-        (r.ok ? '<p class="note">' + (PFD ? '' : 'Valves and instruments marked by the tool are suggestions. ') + 'Move items to tidy the layout, then run Check' + (PFD ? '' : ' and export') + '.</p>' : ''); }; }
+        (r.ok ? '<p class="note">' + (PFD ? '' : 'Valves and instruments added by the tool are suggestions. ') + 'Move items to tidy the layout, then ' + (PFD ? 'fill in the streams and export' : 'run Check and export') + '.</p>' : '');
+      if (r.ok) { if (narrow) { p.hidden = true; msg('Drawn: ' + r.summary + '. Press Write the process to see what was understood' + (bad.length ? ' (' + bad.length + ' line' + (bad.length === 1 ? '' : 's') + ' need a look)' : '') + '.'); }
+        requestAnimationFrame(() => { fit(); if (!p.hidden) { const pw = p.getBoundingClientRect().width + 20; if (W - pw > 300) { view.z *= (W - pw) / W; view.x -= pw / 2 / view.z; userView = true; } } paint(); }); } };
+    requestAnimationFrame(() => ta.focus()); }
   $('#sd-txt').onclick = () => { const p = $('#sd-textp'); if (!p.hidden) { p.hidden = true; return; } hidePops(); $('#sd-start').hidden = true; textPanel(); };
 
   function thumb(T, c, w, h) { const d = fromTemplate(T), keep = doc; doc = d; computeEnds(); const b = bounds(); const z = Math.min(w / (b.x1 - b.x0 + 20), h / (b.y1 - b.y0 + 20));
