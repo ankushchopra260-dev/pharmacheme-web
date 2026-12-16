@@ -86,7 +86,7 @@
     [/\b(vent|vents|off-?gas|off gases|exhaust|non-?condensables?)\b/i, 'VNT'],
     [/\bvacuum\b/i, 'VAC'],
     [/\b(nitrogen|n2|n₂)\b/i, 'N2'],
-    [/\b(hydrogen|h2|h₂)\b/i, 'PV'],
+    [/\b(hydrogen|h2|h₂)\b/i, 'H2'],
     [/\b(vapou?rs?|overheads?|overhead vapou?r)\b/i, 'PV'],
     [/\b(wet cake|cake|solids?|powder|dry product|crystals)\b/i, 'SLD'],
     [/\b(mother liquors?|ml(?!\s+(?:tank|receiver|vessel))|filtrate|centrate)\b/i, 'ML'],
@@ -112,7 +112,7 @@
     'add added adding take taken vapour vapours vapor vapors condensate vent vents reflux distillate mother liquor filtrate slurry wet cake mass reaction gravity line lines one two three both ' +
     'heated cooled heating cooling jacket jacketed agitated agitator fitted provided connected having has have for as or no not small large big main common').split(' '));
 
-  const svcName = c => ({ PRC: 'process', SOL: 'solvent', ML: 'mother liquor', SLR: 'slurry', PV: 'vapour', SLD: 'solids', VNT: 'vent', VAC: 'vacuum', N2: 'nitrogen', EFF: 'effluent', PW: 'water', DMW: 'DM water', CND: 'condensate' })[c] || c;
+  const svcName = c => ({ PRC: 'process', SOL: 'solvent', ML: 'mother liquor', SLR: 'slurry', PV: 'vapour', SLD: 'solids', VNT: 'vent', VAC: 'vacuum', N2: 'nitrogen', H2: 'hydrogen', EFF: 'effluent', PW: 'water', DMW: 'DM water', CND: 'condensate' })[c] || c;
   const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
   const normTag = (p, n, s) => (p.toUpperCase() + '-' + n + (s || '').toUpperCase());
 
@@ -297,9 +297,9 @@
       if (svc === 'PW' && /\bdm water\b/i.test(c)) svc = 'DMW';
       if (svc === 'PRC' && /\bcondensate\b/i.test(c) && src.util && src.util.some(u => u.s === 'STM') && src.sym !== 'cond') svc = 'CND';
       const l = { a: src, b: dst, s: svc, pump: how.gravity || how.pressure || how.vacT ? null : pump, pk: pk || 'pump', cv: /\b(flow control|controlled|fcv|control valve)\b/i.test(c), fm: /\b(flow ?meter|flowmeter|mag ?meter|rotameter)\b/i.test(c) ? (/rotameter/i.test(c) ? 'rotameter' : 'fm') : '',
-        h2: /\bhydrogen\b|\bh2\b|h₂/i.test(c) && svc === 'PV', line, how };
+        line, how };
       if (!lines.some(q => q.a === src && q.b === dst && q.s === svc)) lines.push(l);
-      got.push((src.tag || src.name) + ' → ' + (dst.tag || dst.name) + ' (' + (l.h2 ? 'hydrogen' : svcName(svc)) + (l.pump ? ', pump' + (l.pump !== true ? ' ' + l.pump : '') : how.pressure ? ', pressure transfer' : how.vacT ? ', vacuum transfer' : how.gravity ? ', by gravity' : '') + ')'); }
+      got.push((src.tag || src.name) + ' → ' + (dst.tag || dst.name) + ' (' + svcName(svc) + (l.pump ? ', pump' + (l.pump !== true ? ' ' + l.pump : '') : how.pressure ? ', pressure transfer' : how.vacT ? ', vacuum transfer' : how.gravity ? ', by gravity' : '') + ')'); }
     function guessSvc(a, b) { const as = a.sym || '', bs = b.sym || '';
       if (b.opc && /vacuum/i.test(b.name)) return 'VAC'; if (b.opc && /vent|atmosphere|safe/i.test(b.name)) return 'VNT'; if (b.opc && /etp|effluent|waste/i.test(b.name)) return 'EFF';
       if (['cond', 'scrubber', 'lrvp', 'dryvac', 'ejector'].includes(bs) && ['reactor', 'semibatch', 'cstr', 'autoclave', 'column', 'pcolumn', 'rcvd', 'anfd', 'traydryer', 'ffe', 'atfe', 'mee', 'crystallizer', 'reboiler'].includes(as)) return bs === 'cond' ? 'PV' : bs === 'scrubber' ? 'VNT' : 'VAC';
@@ -365,14 +365,14 @@
     let nzN = 0; const topN = {}, TOPF = [-.36, -.2, -.42, -.1, -.28];
     const nz = (on, side, f) => { const id = 'n' + (nzN++); if (f === 'auto') { const i = topN[on.id + side] = (topN[on.id + side] || 0) + 1; f = TOPF[(i - 1) % TOPF.length]; } T.nz.push({ id, on: on.id, side, f }); return id; };
     const end = (n, other, out, s) => { if (n.opc) return n.id;
-      const gas = ['PV', 'VNT', 'VAC', 'N2'].includes(s);
+      const gas = ['PV', 'VNT', 'VAC', 'N2', 'H2'].includes(s);
       if (!out && n.sym === 'scrubber' && gas) return nz(n, 'l', .3);                       /* gas enters a scrubber low */
       if (!out && n.sym === 'scrubber' && LIQ.has(s)) return nz(n, 'r', -.3);               /* scrubbing liquor goes in at the top */
       if (!out && COLS.has(n.sym) && s === 'PV' && other.sym === 'reboiler') return nz(n, 'r', .3);   /* reboiler return, low on the column */
       if (!out && COLS.has(n.sym) && s === 'PV') return nz(n, 'l', .32);                               /* vapour from a still enters low */
       if (!out && COLS.has(n.sym) && LIQ.has(s) && ['hdrum', 'vessel', 'cond'].includes(other.sym) && rank.get(other) > rank.get(n)) return nz(n, 'r', -.38); /* reflux near the top */
       if (out && COLS.has(n.sym) && s === 'PV') return nz(n, 't', 0);
-      if (['VNT', 'VAC', 'N2'].includes(s) && !(out ? ['lrvp', 'dryvac', 'scrubber', 'ejector'] : ['lrvp', 'dryvac', 'ejector', 'cond']).includes(n.sym)) return nz(n, 't', 'auto');
+      if (['VNT', 'VAC', 'N2', 'H2'].includes(s) && !(out ? ['lrvp', 'dryvac', 'scrubber', 'ejector'] : ['lrvp', 'dryvac', 'ejector', 'cond']).includes(n.sym)) return nz(n, 't', 'auto');
       if (s === 'PV' && out && !['cond', 'hxn'].includes(n.sym)) return nz(n, 't', 'auto');
       if (out && LIQ.has(s) && VERT.has(n.sym) && n.sym !== 'cond' && GASIN.has(other.sym)) return nz(n, 'b', .25); /* liquid leaves from the bottom */
       return nz(n, 'auto', 0); };
@@ -382,7 +382,7 @@
       const bottomOut = LIQ.has(l.s) || l.s === 'SLR';
       if (l.pump) items = pumpSet(l.pump, l.pk);
       else if (l.s === 'N2') items = [{ k: 'ball', t: .2 }, { k: 'prv', t: .4, pre: 'PCV' }, { k: 'check', t: .6 }];
-      else if (l.s === 'PV' && l.h2) items = [{ k: 'ball', t: .2 }, { k: 'prv', t: .4, pre: 'PCV' }, { k: 'check', t: .6 }];
+      else if (l.s === 'H2') items = [{ k: 'ball', t: .2 }, { k: 'prv', t: .4, pre: 'PCV' }, { k: 'check', t: .6 }];
       else if (l.s === 'VNT' && l.b.opc && /atmosphere|safe/i.test(l.b.name)) items = [{ k: 'flamearr', t: .5 }];
       else if (l.s === 'PRC' && l.a.sym === 'cond') items = [{ k: 'sg', t: .4 }, { k: 'ball', t: .7 }];
       else if (['PV', 'VNT', 'SLD'].includes(l.s)) items = [];

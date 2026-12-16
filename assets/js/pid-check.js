@@ -11,7 +11,7 @@
   const HOLD = ['tank', 'sump', 'vessel', 'hdrum', 'reactor', 'semibatch', 'cstr', 'autoclave', 'jvessel', 'crystallizer', 'decanter'];
   const REACT = ['reactor', 'semibatch', 'cstr', 'autoclave', 'jvessel'];
   const PROCESS_EQ = ['tank', 'vessel', 'hdrum', 'reactor', 'semibatch', 'cstr', 'autoclave', 'jvessel', 'crystallizer', 'anfd', 'column', 'pcolumn', 'decanter', 'centrifuge', 'rcvd', 'extractor', 'scrubber'];
-  const UTIL_IN = ['N2', 'IA', 'PA', 'PW', 'DMW', 'RW'];
+  const UTIL_IN = ['N2', 'H2', 'IA', 'PA', 'PW', 'DMW', 'RW'];
   const NO_ISO = ['PV', 'VNT', 'SLD'];
   const LEVEL = ['LT', 'LG', 'LI', 'LIC', 'WT'], TEMP = ['TE', 'TT', 'TI', 'TIC', 'TW'], PRESS = ['PI', 'PT', 'PIC'], RELIEF = ['PSV', 'RD'];
   const NOTAG = ['opc', 'junction', 'header', 'user'];

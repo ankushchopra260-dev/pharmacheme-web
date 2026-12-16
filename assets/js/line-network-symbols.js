@@ -99,6 +99,7 @@
     DMW: { n: 'DM water', u: 'pw', col: '#6AD3E8', mat: 'ss', sch: '10S' },
     RW: { n: 'Raw water', u: 'pw', col: '#7FB3C8', mat: 'cs', sch: '40' },
     N2: { n: 'Nitrogen', u: 'n2', col: '#6FBF73', mat: 'ss', sch: '10S' },
+    H2: { n: 'Hydrogen', u: 'gas', col: '#E86FA0', mat: 'ss', sch: '40S', pfd: 1 },
     IA: { n: 'Instrument air', u: 'air', col: '#9BB0C1', mat: 'gi', sch: '40' },
     PA: { n: 'Plant air', u: 'air', col: '#7F96A8', mat: 'gi', sch: '40' },
     VAC: { n: 'Vacuum', u: 'air', col: '#A58BC9', mat: 'ss', sch: '10S' },
