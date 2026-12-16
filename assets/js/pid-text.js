@@ -118,7 +118,8 @@
 
   /* ---------- sentences and clauses ---------- */
   const ABBR = /(?:^|\s)(no|nos|approx|e\.g|i\.e|max|min|dia|ref|fig|vs|sr|qty|wt|vol|temp|cap|appx|abt|op)$/i;
-  function sentences(text) { const out = []; String(text || '').slice(0, 20000).replace(/\r/g, '').split('\n').forEach((raw, li) => {
+  const MAXC = 20000;
+  function sentences(text) { const out = []; let t = String(text || '').replace(/\r/g, ''); if (t.length > MAXC) { const cut = t.lastIndexOf('\n', MAXC); t = t.slice(0, cut > 0 ? cut : MAXC); out.cut = true; } t.split('\n').forEach((raw, li) => {
       raw = raw.replace(/^\s*(?:[-*•]|\(?\d{1,3}[.)]|step\s*\d+\s*[:.)-]?)\s+/i, '');
       let start = 0; const re = /[.;](?=\s|$)/g; let m;
       const push = t => { t = t.trim(); if (t && /[A-Za-z0-9]/.test(t)) out.push({ s: t, line: li + 1 }); };
@@ -139,6 +140,7 @@
   /* ---------- parse ---------- */
   function parse(text, opts) {
     opts = opts || {}; const sents = sentences(text), report = [], eqs = [], byTag = {}, lines = [];
+    if (sents.cut) report.push({ line: 0, ok: false, msg: 'The text is longer than ' + MAXC.toLocaleString('en-IN') + ' characters, so only the first part was read. Split the process into two drawings.' });
     let title = '', lastEq = null;
     const say = (line, ok, msg) => report.push({ line, ok, msg });
 
@@ -337,7 +339,7 @@
     const order = new Map(nodes.map((n, i) => [n, i])), rank = new Map(), back = new Set();
     const outs = n => flow.filter(l => l.a === n), seen = new Set(), stack = new Set();
     function dfs(n) { seen.add(n); stack.add(n); outs(n).forEach(l => { if (stack.has(l.b)) back.add(l); else if (!seen.has(l.b)) dfs(l.b); }); stack.delete(n); }
-    const starts = nodes.filter(n => !flow.some(l => l.b === n)).concat(nodes.filter(n => n.sym === 'tank' && outs(n).length), nodes.filter(n => outs(n).length), nodes);
+    const starts = nodes.filter(n => n.sym === 'tank' && outs(n).length).concat(nodes.filter(n => !flow.some(l => l.b === n)), nodes.filter(n => outs(n).length), nodes);
     starts.forEach(n => { if (!seen.has(n)) dfs(n); });
     const fwd = flow.filter(l => !back.has(l));
     nodes.forEach(n => rank.set(n, 0)); for (let it = 0; it < nodes.length; it++) fwd.forEach(l => { if (rank.get(l.b) < rank.get(l.a) + 1) rank.set(l.b, rank.get(l.a) + 1); });
@@ -367,6 +369,7 @@
       if (!out && n.sym === 'scrubber' && gas) return nz(n, 'l', .3);                       /* gas enters a scrubber low */
       if (!out && n.sym === 'scrubber' && LIQ.has(s)) return nz(n, 'r', -.3);               /* scrubbing liquor goes in at the top */
       if (!out && COLS.has(n.sym) && s === 'PV' && other.sym === 'reboiler') return nz(n, 'r', .3);   /* reboiler return, low on the column */
+      if (!out && COLS.has(n.sym) && s === 'PV') return nz(n, 'l', .32);                               /* vapour from a still enters low */
       if (!out && COLS.has(n.sym) && LIQ.has(s) && ['hdrum', 'vessel', 'cond'].includes(other.sym) && rank.get(other) > rank.get(n)) return nz(n, 'r', -.38); /* reflux near the top */
       if (out && COLS.has(n.sym) && s === 'PV') return nz(n, 't', 0);
       if (['VNT', 'VAC', 'N2'].includes(s) && !(out ? ['lrvp', 'dryvac', 'scrubber', 'ejector'] : ['lrvp', 'dryvac', 'ejector', 'cond']).includes(n.sym)) return nz(n, 't', 'auto');
@@ -407,11 +410,6 @@
     if (!opts.pfd) eqs.forEach(e => { if (!['tank', 'vessel', 'hdrum'].includes(e.sym) || lines.some(l => l.a === e && ['VNT', 'VAC'].includes(l.s))) return;
       const blanket = lines.some(l => l.b === e && l.s === 'N2'), id = 'V' + e.id; addEx({ id, sym: 'opc', name: blanket ? 'Vent to safe location (via PVRV)' : 'Vent to safe location' }, hang(e, true, 50));
       T.ln.push({ f: nz(e, 't', 'auto'), t: id, s: 'VNT', route: 'auto', items: [{ k: blanket ? 'breather' : 'flamearr', t: .5 }] }); e.vented = true; });
-    /* move connectors that land on each other or on equipment */
-    const boxes = () => T.eq.map(e => { const [w, h] = size(e); return [e.x - w / 2 - 14, e.y - h / 2 - 14, e.x + w / 2 + 14, e.y + h / 2 + 14]; }), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
-    const exBox = o => [o.x - 66, o.y - 15, o.x + 66, o.y + 15];
-    hung.forEach((o, i) => { for (let tries = 0; tries < 14; tries++) { const b = exBox(o); if (!boxes().some(q => hit(b, q)) && !T.ex.some(p => p !== o && hit(b, exBox(p)))) break; o.y += 36 * (o.dir || 1); } });
-    T.ex.forEach(o => { o.x = Math.round(o.x); o.y = Math.round(o.y); delete o.dir; });
     /* suggested instruments, ISA letters, by equipment type */
     const IN = { reactor: [['TT', -12, 'dcs'], ['PT', 12, 'dcs'], ['WT', -24, 'dcs'], ['RD', 22, 'field']], semibatch: [['TT', -12, 'dcs'], ['PT', 12, 'dcs'], ['WT', -24, 'dcs'], ['RD', 22, 'field']], cstr: [['TT', -12, 'dcs'], ['LT', 12, 'dcs'], ['PSV', 22, 'field']],
       autoclave: [['TT', -12, 'dcs'], ['PT', 12, 'dcs'], ['WT', -24, 'dcs'], ['PSV', 22, 'field']], jvessel: [['TT', -10, 'dcs'], ['PT', 10, 'dcs'], ['LT', -20, 'dcs']], crystallizer: [['TT', -12, 'dcs'], ['PT', 12, 'dcs'], ['WT', -24, 'dcs'], ['RD', 22, 'field']],
@@ -421,8 +419,15 @@
     eqs.forEach(e => { const list = (IN[e.sym] || []).slice();
       if (['vessel', 'hdrum'].includes(e.sym) && !e.vented) list.push(['PSV', 20, 'field']);                       /* closed receiver: relief */
       if (e.sym === 'tank' && lines.some(l => l.b === e && l.pump)) list.push(['LSH', 22, 'dcs']);                    /* pumped in: independent high level */
-      if (['vessel', 'hdrum', 'tank'].includes(e.sym) && lines.some(l => l.a === e && l.pump)) list.push(['LSL', -30, 'dcs']); /* pump suction: dry-run protection */
+      if (['vessel', 'hdrum', 'tank'].includes(e.sym) && lines.some(l => l.a === e && l.pump)) list.push(['LSL', -52, 'dcs']); /* pump suction: dry-run protection */
       const [, h] = size(e); list.forEach(([k, ax, mount], i) => T.in.push({ k, on: e.id, ax, dx: ax < 0 ? -42 - i * 8 : 42 + i * 8, dy: -h / 2 - 34 - (k === 'RD' || k === 'PSV' ? 0 : 10), mount })); });
+    /* move connectors that land on each other or on equipment */
+    const byId = {}; T.eq.forEach(e => byId[e.id] = e);
+    const instB = T.in.filter(q => byId[q.on]).map(q => { const e = byId[q.on], x = e.x + (q.ax || 0) + (q.dx || 0), y = e.y + (q.dy || 0); return [x - 18, y - 18, x + 18, y + 18]; });
+    const boxes = () => T.eq.map(e => { const [w, h] = size(e); return [e.x - w / 2 - 14, e.y - h / 2 - 14, e.x + w / 2 + 14, e.y + h / 2 + 14]; }).concat(instB), hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    const exBox = o => [o.x - 66, o.y - 15, o.x + 66, o.y + 15];
+    hung.forEach((o, i) => { for (let tries = 0; tries < 14; tries++) { const b = exBox(o); if (!boxes().some(q => hit(b, q)) && !T.ex.some(p => p !== o && hit(b, exBox(p)))) break; o.y += 36 * (o.dir || 1); } });
+    T.ex.forEach(o => { o.x = Math.round(o.x); o.y = Math.round(o.y); delete o.dir; });
     lineIdx.forEach(li => { const ln = T.ln[li], p = ln.items.find(x => ['pump', 'aodd', 'gear'].includes(x.k)); if (p) T.in.push({ k: 'PI', on: 'line:' + li, t: Math.min(.9, p.t + .17), dy: 40 }); });
     if (dropped.length) report.push({ line: 0, ok: true, msg: 'Left off the PFD (they belong on the P&ID): ' + dropped.map(l => (l.a.tag || l.a.name) + ' → ' + (l.b.tag || l.b.name) + ' (' + svcName(l.s) + ')').join('; ') + '.' });
     if (opts.pfd && eqs.some(e => e.util.length)) report.push({ line: 0, ok: true, msg: 'Utilities (steam, cooling water and the like) are drawn on the P&ID, not on the PFD.' });

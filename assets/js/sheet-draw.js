@@ -764,7 +764,7 @@
     if (PFD) { const used = new Set(); doc.lines.forEach(l => { used.add(l.a); used.add(l.b); }); doc.items = doc.items.filter(i => !(['opc', 'junction'].includes(i.sym) && !used.has(i.id))); }
     const out = doc; doc = prev; return out; }
   /* ---------- write the process: plain sentences -> drawing (pid-text.js) ---------- */
-  const XKEY = 'pcme-pidtext-' + (PFD ? 'pfd' : 'pid');
+  const XKEY = 'pcme-pidtext-' + (PFD ? 'pfd' : 'pid'); let txLast = '', txShift = false;
   function textDraw(txt) { const P = window.PCE_PIDTEXT; if (!P) return { ok: false, report: [], summary: 'The text reader did not load. Reload the page.' };
     let r; try { r = P.parse(txt, { pfd: PFD }); } catch (e) { return { ok: false, report: [], summary: 'The text could not be read (' + e.message + ').' }; } if (!r.ok) return r;
     const keepTb = doc.tb, keepHide = doc.hide;
@@ -789,7 +789,7 @@
       '<label class="tx-ex">Start from an example<select id="tx-ex"><option value="">Choose…</option>' + ex.map((e, i) => '<option value="' + i + '">' + esc(e.n) + '</option>').join('') + '</select></label>' +
       '<textarea id="tx-in" rows="11" spellcheck="false" aria-label="Process description" placeholder="Reactor R-101: 5 KL GLR, jacketed.\nCharge toluene from T-101 to R-101 by pump P-101.\nVapour from R-101 to condenser E-101 on cooling water, condensate to receiver V-101.">' + esc(saved) + '</textarea>' +
       '<div class="tx-row"><button type="button" id="tx-go" class="tx-go">Draw it</button><button type="button" id="tx-clr">Clear</button></div>' +
-      '<div id="tx-out" class="tx-out" aria-live="polite"></div>' +
+      '<div id="tx-out" class="tx-out" aria-live="polite">' + txLast + '</div>' +
       '<details class="tx-how"><summary>How to write it</summary><ul>' +
       '<li><b>Equipment:</b> type, tag, size, material. <i>Reactor R-101: 5 KL GLR.</i> <i>Receiver V-101, 1 KL, SS316.</i></li>' +
       '<li><b>Flows:</b> "from … to …". <i>Charge methanol from T-101 to R-101 by pump P-101.</i> Several on one line with commas: <i>vapour from R-101 to condenser E-101, condensate to V-101, reflux back to R-101.</i></li>' +
@@ -800,16 +800,17 @@
       '<li>Tags work with a dash (R-101, CF-101A). A first line <i>Title: …</i> names the drawing.</li></ul></details>';
     p.hidden = false; const ta = p.querySelector('#tx-in'), out = p.querySelector('#tx-out');
     const keep = () => { try { localStorage.setItem(XKEY, ta.value); } catch (e) { /* storage off */ } };
-    p.querySelector('.x').onclick = () => { p.hidden = true; };
+    p.querySelector('.x').onclick = () => { p.hidden = true; if (txShift) { txShift = false; userView = false; fit(); paint(); } };
     p.querySelector('#tx-ex').onchange = e => { const x = ex[+e.target.value]; if (!x) return; ta.value = x.t; keep(); e.target.value = ''; ta.focus(); };
-    ta.oninput = keep; p.querySelector('#tx-clr').onclick = () => { ta.value = ''; keep(); out.innerHTML = ''; ta.focus(); };
+    ta.oninput = keep; p.querySelector('#tx-clr').onclick = () => { ta.value = ''; keep(); out.innerHTML = txLast = ''; ta.focus(); };
     p.querySelector('#tx-go').onclick = () => { keep(); if (!ta.value.trim()) { out.innerHTML = '<p class="bad">Type the process first, or pick an example.</p>'; return; }
       const r = textDraw(ta.value), bad = r.report.filter(x => !x.ok), narrow = root.getBoundingClientRect().width < 760;
       out.innerHTML = (r.ok ? '<p class="sum">Drawn: ' + esc(r.summary) + '.' + (bad.length ? ' ' + bad.length + ' line' + (bad.length === 1 ? '' : 's') + ' need a look.' : '') + '</p>' : '<p class="bad">Nothing drawn. ' + esc(r.summary) + '</p>') +
-        '<ol class="tx-rep">' + r.report.map(x => '<li class="' + (x.ok ? 'ok' : 'no') + '"><span>Line ' + x.line + '</span> ' + esc(x.msg) + '</li>').join('') + '</ol>' +
+        '<ol class="tx-rep">' + r.report.map(x => '<li class="' + (x.ok ? 'ok' : 'no') + '">' + (x.line ? '<span>Line ' + x.line + '</span> ' : '') + esc(x.msg) + '</li>').join('') + '</ol>' +
         (r.ok ? '<p class="note">' + (PFD ? '' : 'Valves and instruments added by the tool are suggestions. ') + 'Move items to tidy the layout, then ' + (PFD ? 'fill in the streams and export' : 'run Check and export') + '.</p>' : '');
-      if (r.ok) { if (narrow) { p.hidden = true; msg('Drawn: ' + r.summary + '. Press Write the process to see what was understood' + (bad.length ? ' (' + bad.length + ' line' + (bad.length === 1 ? '' : 's') + ' need a look)' : '') + '.'); }
-        requestAnimationFrame(() => { fit(); if (!p.hidden) { const pw = p.getBoundingClientRect().width + 20; if (W - pw > 300) { view.z *= (W - pw) / W; view.x -= pw / 2 / view.z; userView = true; } } paint(); }); } };
+      txLast = out.innerHTML;
+      if (r.ok) { if (narrow && !bad.length) { p.hidden = true; msg('Drawn: ' + r.summary + '. Press Write the process to see what was understood' + (bad.length ? ' (' + bad.length + ' line' + (bad.length === 1 ? '' : 's') + ' need a look)' : '') + '.'); }
+        requestAnimationFrame(() => { fit(); if (!p.hidden) { const pw = p.getBoundingClientRect().width + 20; if (W - pw > 300) { view.z *= (W - pw) / W; view.x -= pw / 2 / view.z; userView = true; txShift = true; } } paint(); }); } };
     requestAnimationFrame(() => ta.focus()); }
   $('#sd-txt').onclick = () => { const p = $('#sd-textp'); if (!p.hidden) { p.hidden = true; return; } hidePops(); $('#sd-start').hidden = true; textPanel(); };
 
