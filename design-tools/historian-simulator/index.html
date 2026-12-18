@@ -1,0 +1,82 @@
+---
+layout: default
+title: "Historian Simulator: Plant Data with Hidden Faults for Training"
+seo_title: "Process Historian Data Simulator with Hidden Faults | PharmaChemE"
+description: "Free plant historian data simulator: boiler, distillation column or batch reactor data with hidden faults, trends, CSV download and an answer key."
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Historian Simulator",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "publisher": { "@type": "Organization", "@id": "https://www.pharmacheme.in/#organization", "name": "PharmaChemE", "url": "https://www.pharmacheme.in/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where can I get process historian data to practise fault finding?",
+            "acceptedAnswer": { "@type": "Answer", "text": "This simulator makes up to 90 days of plant data for a steam boiler, a continuous distillation column or a jacketed batch reactor, with up to three hidden faults such as meter drift, fouling, a frozen transmitter or a leak. You can look at the trends on the page or download the CSV, and check your answers against the answer key." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you tell a drifting flow meter from a real loss?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Look at the other measurements that depend on the same flow. If a steam meter reads low but feed water, blowdown and fuel per tonne of water have not changed, the meter drifted. If feed water goes up while steam and blowdown stay the same and fuel and stack temperature rise a little, water is really being lost, for example through a tube leak." }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: Design Tools
+    url: /design-tools/
+  - label: "Historian Simulator"
+    url: /design-tools/historian-simulator/
+last_modified_at: 2026-12-18
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/plant-data.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container st-head">
+  <h1>Historian Simulator</h1>
+  <p>Make plant data with faults hidden in it, find them on the trends, and check yourself against the answer key.</p>
+</div>
+<div class="container">
+  <div class="pd" id="hs-app"></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+  <h2>What this is for</h2>
+  <p>Most fault finding on a plant starts with a trend screen: something drifted, stepped or went flat, and someone has to work out what and when. Real data with a known answer is hard to come by, so this page makes it. Pick a unit, how many days and how many faults, and the page writes a historian-style data set with the faults hidden at random times. The same seed always gives the same data, so a trainer can give one data set to a whole batch of graduate engineers and compare answers.</p>
+  <p>Use it to practise reading trends, to set a fault-finding exercise in an interview, or to test a spreadsheet, a <a href="/articles/pca-fault-detection-explained/">PCA model</a> or an AI assistant on data where you know the right answer. The CSV opens in Excel, Python or any historian import tool.</p>
+
+  <h2>The three units</h2>
+  <table>
+    <thead><tr><th>Unit</th><th>Tags</th><th>Faults it can hide</th></tr></thead>
+    <tbody>
+      <tr><td>Steam boiler, 10 TPH at 10.5 barg (PNG, furnace oil or briquette)</td><td>Steam, feed water, blowdown and fuel flow; drum pressure and level; stack temperature; flue gas O₂; feed water temperature</td><td>Fire-side or economiser fouling; excess air creeping up; steam meter drifting low; feed water meter reading high; water lost through a tube leak; drum level transmitter frozen</td></tr>
+      <tr><td>Continuous distillation column, methanol from water</td><td>Feed, distillate, bottoms, reflux and reboiler steam flow; top and bottom temperature; column ΔP; condenser cooling water outlet; reflux drum level</td><td>Feed meter reading high; reboiler fouling; flooding at high feed; fouled condenser; product lost through a leak or vent; top temperature transmitter stuck</td></tr>
+      <tr><td>Jacketed batch reactor, 6 KL, steam and brine</td><td>Level; batch, jacket inlet and outlet temperature; steam and brine valve opening; agitator current; charge flow; pressure</td><td>Jacket fouling; steam valve sticking; agitator problem; warm brine from the chiller; batch temperature transmitter drifting high</td></tr>
+    </tbody>
+  </table>
+  <p>The models are simple but they hang together. In the boiler, fuel follows steam, feed water temperature and efficiency, and efficiency falls about 1 % for every 20 °C on the stack. In the column, distillate and bottoms add up to the feed, steam follows boil-up, and ΔP rises with the square of the vapour rate. In the reactor, every batch is heated, held at 80 °C, cooled and drained, with the jacket heat balance deciding how long each step takes.</p>
+
+  <h2>How to look for a fault</h2>
+  <ol>
+    <li><strong>Start with the balances.</strong> Do the flows in and out still add up? A balance that opens in one step points at a meter or a real loss that started at that moment. Try the <a href="/design-tools/mass-balance-checker/">Mass Balance Checker</a> on the boiler or column data.</li>
+    <li><strong>Compare ratios, not raw values.</strong> Fuel per tonne of steam, steam per kg of reflux, heat-up minutes per batch. Load changes move the raw numbers every hour; a fault moves the ratio.</li>
+    <li><strong>Look for readings that stopped moving.</strong> A real measurement always wanders a little. A flat line while everything around it changes is a frozen or stuck transmitter.</li>
+    <li><strong>Ask which tags moved together.</strong> Fouling moves temperature and energy use together. A meter drift moves one tag on its own. Flooding comes and goes with high feed.</li>
+  </ol>
+  <p>More on this in <a href="/articles/reading-process-trends-to-find-faults/">reading process trends to find faults</a>, <a href="/articles/fault-detection-methods-compared/">fault detection methods compared</a> and <a href="/articles/process-historian-basics/">process historian basics</a>.</p>
+  <p style="color:var(--muted);font-size:.92rem;">Simulated data for training. The numbers are realistic in size but the models are simplified, so use them to practise finding faults, not to size equipment.</p>
+</div>
+
+<script src="{{ '/assets/js/historian-sim.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/historian-sim-ui.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/pdf-export.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

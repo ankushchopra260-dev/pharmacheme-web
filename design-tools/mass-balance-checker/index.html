@@ -1,0 +1,75 @@
+---
+layout: default
+title: "Mass Balance Checker for Plant Historian Data"
+seo_title: "Mass Balance Checker: Historian Data and Meter Drift | PharmaChemE"
+description: "Free mass balance checker: upload historian CSV data, see if in and out flows close within meter accuracy, when the balance shifted and which meter to suspect."
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Mass Balance Checker",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "publisher": { "@type": "Organization", "@id": "https://www.pharmacheme.in/#organization", "name": "PharmaChemE", "url": "https://www.pharmacheme.in/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How close should a plant mass balance close?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Within the combined accuracy of the meters. Each meter's error is its accuracy times its reading; the combined error is the square root of the sum of their squares. Three meters of ±2 % on flows of 100, 60 and 40 allow about ±2.5 % of the flow in. A balance that stays outside that band, or moves in a step, needs looking into." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you know if a flow meter is drifting or material is being lost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Find when the balance changed, then compare each flow with the load and with tags that follow the same material, such as fuel, steam or valve position. A meter that changes on its own while everything that depends on it stays the same has drifted. If related tags move too, or no meter changes at all while the balance opens, material is really going somewhere the meters do not see." }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: Design Tools
+    url: /design-tools/
+  - label: "Mass Balance Checker"
+    url: /design-tools/mass-balance-checker/
+last_modified_at: 2026-12-18
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/plant-data.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container st-head">
+  <h1>Mass Balance Checker</h1>
+  <p>Load historian data, mark the flows in and out, and see whether the balance closes, when it changed and which meter to suspect.</p>
+</div>
+<div class="container">
+  <div class="pd" id="mb-app"></div>
+</div>
+
+<div class="container article-body" style="margin-top:28px;">
+  <h2>What it checks</h2>
+  <ol>
+    <li><strong>Does the balance close?</strong> In minus out, as a % of the flow in, against the tolerance the meters allow. Each meter's error is its accuracy times its reading, and the combined tolerance is the square root of the sum of their squares. Three ±2 % meters on flows of 100, 60 and 40 allow about ±2.5 % of the flow in.</li>
+    <li><strong>When did it change?</strong> The tool averages the data (by day for a month or more, by shift or hour for shorter files) and finds the single step or the start of a gradual drift that explains the imbalance best. A step is then placed to the hour from the raw data.</li>
+    <li><strong>Which meter, or is it real?</strong> Each flow is compared with the total load before and after the change. A meter that moves on its own while the others keep pace is the first suspect. The watch tags you add (fuel, temperatures, valve positions, conductivity) show whether the process itself changed at the same moment.</li>
+  </ol>
+  <h2>Getting the file right</h2>
+  <ul>
+    <li>Time in the first column, one tag per column, one row per reading. Formats like <code>2026-12-01 14:05</code>, <code>01-12-2026 14:05</code> and Excel date numbers are read. Commas, semicolons or tabs all work.</li>
+    <li>Put all flows in the same unit. Use the × factor to convert, for example m³/h × 0.79 for methanol in t/h, or kg/h × 0.001 for t/h.</li>
+    <li>Use readings at a steady interval (1 to 15 minutes is ideal). Rows where any flow in the balance is missing are left out of the balance.</li>
+    <li>Give each meter's accuracy as ± % of reading: about 0.2 % for Coriolis, 0.5 % for magnetic, 1 to 2 % for vortex and orifice meters in good condition, more for an orifice at low flow.</li>
+  </ul>
+  <h2>Reading the result</h2>
+  <p>A balance that is off by a steady amount from the first day often means a meter was never right, or a flow is missing from the list. One that jumps in a step points to a meter fault, a change in the line-up (a drain or bypass opened) or a leak that started that day. One that drifts slowly is usually a meter drifting or a deposit growing. The tool tells you where to look; the plant walk and a meter check confirm it.</p>
+  <p>No data to hand? The sample data comes from the <a href="/design-tools/historian-simulator/">Historian Simulator</a>, with meter drifts and losses hidden in it, so you can see how each one shows up. More on finding faults in <a href="/articles/reading-process-trends-to-find-faults/">reading process trends</a> and <a href="/articles/fault-detection-methods-compared/">fault detection methods compared</a>.</p>
+  <p style="color:var(--muted);font-size:.92rem;">Your file is read in your browser and is not uploaded. Results are a guide for investigation, not a reconciliation for custody transfer or accounting.</p>
+</div>
+
+<script src="{{ '/assets/js/historian-sim.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/mass-balance.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/pdf-export.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

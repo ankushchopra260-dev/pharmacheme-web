@@ -826,6 +826,7 @@
       '<li><b>Utilities</b> on a jacket or exchanger: steam, cooling water, chilled water, brine, hot water, thermic fluid. <i>R-101 jacket: steam and brine.</i> <i>Condenser E-101 on cooling water.</i></li>' +
       '<li><b>Ends that are not equipment</b> become connectors: <i>to ETP</i>, <i>to safe location</i>, <i>from cylinder bank</i>, <i>to vacuum system</i>.</li>' +
       '<li><b>Extras:</b> "by pump" adds a pump with strainer and check valve, "flow control" a control valve, "flowmeter" a meter, "by gravity" no pump.</li>' +
+      '<li><b>Control loops:</b> "level control", "temperature control" or "pressure control" on a vessel, or LIC, TIC, PIC. <i>V-101 with level control on the outlet.</i> <i>R-101 temperature control on the jacket.</i> The tool adds the transmitter, controller, control valve and signal lines.</li>' +
       '<li>Tags work with a dash (R-101, CF-101A). A first line <i>Title: …</i> names the drawing.</li></ul></details>';
     p.hidden = false; const ta = p.querySelector('#tx-in'), out = p.querySelector('#tx-out');
     const keep = () => { try { localStorage.setItem(XKEY, ta.value); } catch (e) { /* storage off */ } };

@@ -1,0 +1,46 @@
+/* PharmaChemE plant-data tools: historian simulator and mass-balance checker */
+.pd { background: var(--panel); border: 1px solid var(--grid-line); border-radius: 10px; padding: 16px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; }
+.pd-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; align-content: start; }
+.pd-f { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+.pd-f > span:first-child { font-weight: 600; }
+.pd select, .pd input { font: 500 15px var(--f-sans); color: var(--paper); background: var(--bg-deep); border: 1px solid #2C4C6C; border-radius: 6px; padding: 8px 10px; width: 100%; box-sizing: border-box; }
+.pd input[type="number"] { font-family: var(--f-mono); }
+.pd select:focus-visible, .pd input:focus-visible, .pd button:focus-visible { outline: 2px solid var(--brass); outline-offset: 1px; }
+.pd-row { display: flex; gap: 8px; } .pd-row > * { flex: 1; }
+.pd button { font: 600 14px var(--f-sans); border-radius: 6px; padding: 9px 12px; cursor: pointer; border: 1px solid #2C4C6C; background: var(--bg-deep); color: var(--paper); }
+.pd button.go { background: var(--brass); border-color: var(--brass); color: #0B1622; }
+.pd button:disabled { opacity: .5; cursor: default; }
+.pd-note { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.5; }
+.pd-main { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.pd-sum { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13.5px; color: var(--muted); }
+.pd-sum b { color: var(--paper); font-weight: 600; }
+.pd-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd-trends { position: relative; background: var(--bg-deep); border: 1px solid var(--grid-line); border-radius: 8px; padding: 6px 0; }
+.pd-trends canvas { display: block; width: 100%; touch-action: pan-y; }
+.pd-read { position: absolute; top: 6px; right: 8px; font: 500 12px var(--f-mono); color: var(--paper); background: rgba(11,22,34,.9); border: 1px solid #2C4C6C; border-radius: 6px; padding: 6px 8px; pointer-events: none; max-width: 70%; }
+.pd-read[hidden] { display: none; }
+.pd-tags { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pd-tags th, .pd-tags td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid-line); }
+.pd-tags th { color: var(--muted); font-weight: 600; }
+.pd-tags td:first-child { font-family: var(--f-mono); color: var(--brass); white-space: nowrap; }
+.pd-quiz { border: 1px solid var(--grid-line); border-radius: 8px; padding: 12px 14px; background: var(--bg-deep); display: grid; gap: 10px; }
+.pd-quiz h3, .pd-key h3 { margin: 0; font-size: 16px; color: var(--paper); }
+.pd-qrow { display: grid; grid-template-columns: 1fr 120px; gap: 8px; align-items: end; }
+.pd-key { border: 1px solid var(--brass); border-radius: 8px; padding: 12px 14px; display: grid; gap: 10px; }
+.pd-key ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; line-height: 1.5; }
+.pd-key li b { color: var(--paper); } .pd-key li span { color: var(--muted); }
+.pd-score { font-weight: 600; color: var(--paper); }
+.pd-ok { color: #7fd1a8; } .pd-no { color: #f0a08f; }
+.pd-map { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pd-map th, .pd-map td { padding: 5px 6px; border-bottom: 1px solid var(--grid-line); text-align: left; }
+.pd-map td:first-child { font-family: var(--f-mono); color: var(--paper); word-break: break-all; }
+.pd-map select, .pd-map input { padding: 5px 6px; font-size: 13px; }
+.pd-map input { width: 80px; }
+.pd-verdict { border-left: 4px solid var(--brass); padding: 10px 14px; background: var(--bg-deep); border-radius: 0 8px 8px 0; font-size: 14.5px; line-height: 1.55; }
+.pd-verdict.bad { border-color: #e8642c; } .pd-verdict.good { border-color: #5c9e6e; }
+.pd-verdict p { margin: 0 0 6px; } .pd-verdict p:last-child { margin: 0; }
+.pd-drop { border: 2px dashed #2C4C6C; border-radius: 8px; padding: 14px; text-align: center; color: var(--muted); font-size: 13.5px; }
+.pd-drop.over { border-color: var(--brass); color: var(--paper); }
+.pd-err { color: #f0a08f; font-size: 13.5px; margin: 0; }
+@media (max-width: 820px) { .pd { grid-template-columns: minmax(0, 1fr); padding: 12px; } .pd-tags, .pd-map { display: block; overflow-x: auto; white-space: nowrap; } .pd-map input { width: 64px; } .pd-map select { width: auto; } .pd-qrow { grid-template-columns: 1fr 90px; } .pd select, .pd input { font-size: 16px; } }
+.pd [hidden] { display: none !important; }
