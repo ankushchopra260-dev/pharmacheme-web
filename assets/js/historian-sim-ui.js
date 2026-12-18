@@ -4,7 +4,8 @@
   const H = window.PCE_HISTSIM, box = document.getElementById('hs-app'); if (!H || !box) return;
   const $ = s => box.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const P = new URLSearchParams(location.search);
-  const st = { unit: H.UNITS[P.get('unit')] ? P.get('unit') : 'boiler', days: +P.get('days') || 30, interval: +P.get('int') || 5, faults: P.get('faults') != null ? +P.get('faults') : 2, fuel: H.FUELS[P.get('fuel')] ? P.get('fuel') : 'png', seed: +P.get('seed') || Math.floor(Math.random() * 90000) + 10000 };
+  const st = { unit: H.UNITS[P.get('unit')] ? P.get('unit') : 'boiler', days: Math.max(3, Math.min(90, Math.round(+P.get('days') || 30))), interval: [1, 5, 15, 60].includes(+P.get('int')) ? +P.get('int') : 5, faults: [0, 1, 2, 3].includes(+P.get('faults')) && P.get('faults') != null ? +P.get('faults') : 2, fuel: H.FUELS[P.get('fuel')] ? P.get('fuel') : 'png', seed: +P.get('seed') || Math.floor(Math.random() * 90000) + 10000 };
+  if (st.interval === 1 && st.days > 30) st.days = 30;
   let res = null, shown = false, view = null;
   const COLORS = ['#4f9bd4', '#e0a82e', '#7fd1a8', '#c792ea', '#f07178', '#89ddff', '#ffcb6b', '#c3e88d', '#f78c6c', '#82aaff'];
 
@@ -34,8 +35,8 @@
   $('#hs-new').onclick = () => { st.seed = Math.floor(Math.random() * 900000) + 1000; $('#hs-seed').value = st.seed; make(); };
   form.onsubmit = e => { e.preventDefault(); make(); };
 
-  function read() { st.unit = $('#hs-unit').value; st.fuel = $('#hs-fuel').value; st.days = Math.max(3, Math.min(90, Math.round(+$('#hs-days').value || 30))); st.interval = +$('#hs-int').value;
-    if (st.interval === 1 && st.days > 30) { st.days = 30; } st.faults = +$('#hs-faults').value; st.seed = Math.max(1, Math.round(+$('#hs-seed').value || 1)); sync(); }
+  function read() { st.unit = $('#hs-unit').value; st.fuel = $('#hs-fuel').value; st.days = Math.max(3, Math.min(90, Math.round(+$('#hs-days').value || 30))); st.interval = [1, 5, 15, 60].includes(+$('#hs-int').value) ? +$('#hs-int').value : 5;
+    if (st.interval === 1 && st.days > 30) { st.days = 30; } st.faults = Math.max(0, Math.min(3, +$('#hs-faults').value || 0)); st.seed = Math.max(1, Math.round(+$('#hs-seed').value || 1)); sync(); }
   function make() { read(); shown = false;
     try { res = H.generate({ unit: st.unit, days: st.days, interval: st.interval, faults: st.faults, seed: st.seed, fuel: st.fuel }); } catch (e) { $('#hs-sum').innerHTML = '<p class="pd-err">' + esc(e.message) + '</p>'; return; }
     const q = new URLSearchParams({ unit: st.unit, days: st.days, int: st.interval, faults: st.faults, seed: st.seed }); if (st.unit === 'boiler') q.set('fuel', st.fuel);

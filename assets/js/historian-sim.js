@@ -24,11 +24,11 @@
     boiler: { n: 'Steam boiler (10 TPH, 10.5 barg)', short: 'Steam boiler',
       tags: [['FT-101', 'Steam flow', 't/h', 'out'], ['FT-102', 'Feed water flow', 't/h', 'in'], ['FT-103', 'Blowdown flow', 't/h', 'out'], ['FT-104', 'Fuel flow', 'fuel', 'watch'],
         ['PT-101', 'Drum pressure', 'barg', 'watch'], ['LT-101', 'Drum level', '%', 'watch'], ['TT-101', 'Flue gas temperature at stack', '°C', 'watch'], ['AT-101', 'Oxygen in flue gas', '% v/v dry', 'watch'], ['TT-102', 'Feed water temperature', '°C', 'watch']],
-      faults: { foul: 'Fire-side or economiser fouling', air: 'Excess air creeping up', smeter: 'Steam flow meter drifting low', fwmeter: 'Feed water meter reading high', leak: 'Water lost from the boiler (tube leak or passing drain)', frozen: 'Drum level transmitter frozen' } },
+      faults: { foul: 'Fire-side or economiser fouling', air: 'Excess air creeping up', smeter: 'Steam flow meter drifting low', fwmeter: 'Feed water meter reading high', leak: 'Water lost from the boiler (tube leak)', frozen: 'Drum level transmitter frozen' } },
     column: { n: 'Continuous distillation column (methanol from water)', short: 'Distillation column',
       tags: [['FT-201', 'Feed flow', 'kg/h', 'in'], ['FT-202', 'Distillate (methanol) flow', 'kg/h', 'out'], ['FT-203', 'Bottoms (water) flow', 'kg/h', 'out'], ['FT-204', 'Reflux flow', 'kg/h', 'watch'],
         ['FT-205', 'Reboiler steam flow', 'kg/h', 'watch'], ['TT-201', 'Top temperature', '°C', 'watch'], ['TT-202', 'Bottom temperature', '°C', 'watch'], ['PDT-201', 'Column differential pressure', 'mbar', 'watch'], ['TT-203', 'Condenser cooling water outlet', '°C', 'watch'], ['LT-201', 'Reflux drum level', '%', 'watch']],
-      faults: { feedmeter: 'Feed flow meter reading high', reboiler: 'Reboiler fouling (more steam for the same boil-up)', flood: 'Column flooding at high feed', cw: 'Condenser cooling water side fouled', loss: 'Product lost (leak or vent loss)', stuck: 'Top temperature transmitter stuck' } },
+      faults: { feedmeter: 'Feed flow meter reading high', reboiler: 'Steam trap on the reboiler passing (live steam blowing through)', flood: 'Column flooding at high feed', cw: 'Cooling water flow to the condenser falling', loss: 'Product lost (leak or vent loss)', stuck: 'Top temperature transmitter stuck' } },
     reactor: { n: 'Jacketed batch reactor (6 KL, steam and brine)', short: 'Batch reactor',
       tags: [['LT-301', 'Reactor level', '%', 'watch'], ['TT-301', 'Batch temperature', '°C', 'watch'], ['TT-302', 'Jacket inlet temperature', '°C', 'watch'], ['TT-303', 'Jacket outlet temperature', '°C', 'watch'],
         ['TV-301', 'Steam valve opening', '%', 'watch'], ['TV-302', 'Brine valve opening', '%', 'watch'], ['IT-301', 'Agitator motor current', 'A', 'watch'], ['FT-301', 'Charge flow', 'kg/h', 'in'], ['PT-301', 'Reactor pressure', 'barg', 'watch']],
@@ -38,7 +38,7 @@
   /* ---------- generate ---------- */
   function generate(o) {
     o = Object.assign({ unit: 'boiler', days: 30, interval: 5, faults: 2, seed: 1, fuel: 'png', start: null }, o || {});
-    const U = UNITS[o.unit]; if (!U) throw new Error('Unknown unit');
+    const U = UNITS[o.unit]; if (!U) throw new Error('Unknown unit'); if (!FUELS[o.fuel]) o.fuel = 'png';
     const days = clamp(Math.round(o.days), 1, 90), dt = clamp(+o.interval || 5, 1, 60), n = Math.floor(days * 1440 / dt);
     if (n > 60000) throw new Error('Too many rows: use a longer interval for this many days.');
     const R = rng(o.seed), start = o.start != null ? o.start : midnightDaysAgo(days);
@@ -51,7 +51,10 @@
     const fault = type => F.find(f => f.type === type);
     const out = (U.unit = o.unit, o.unit === 'boiler' ? boiler : o.unit === 'column' ? column : reactor)(R, n, dt, F, fault, o);
     /* answer key times in clock time */
-    out.faults.forEach(f => { f.startT = start + f.s * 60000; f.endT = f.e != null ? start + f.e * 60000 : null; });
+    out.faults.forEach(f => { f.startT = start + f.s * 60000; f.endT = f.e != null ? start + f.e * 60000 : null;
+      /* a gradual fault that starts late may not reach its full size before the data ends */
+      const RL = { boiler: { foul: 12, air: 8, smeter: 10 }, column: { feedmeter: 4, reboiler: 10, cw: 9 }, reactor: { foul: 15, brine: 6, ttdrift: 8 } }[o.unit][f.type];
+      if (RL) { const ran = (span - f.s) / 1440; if (ran < RL * .95) { f.part = Math.max(0, ran / RL); f.hint += ' In this data set it has run only ' + ran.toFixed(1) + ' of its ' + RL + ' days, so it shows about ' + Math.round(f.part * 100) + ' % of the change described.'; } } });
     const tags = U.tags.map(([tag, desc, unit, role]) => ({ tag, desc, unit: unit === 'fuel' ? FUELS[o.fuel].u : unit, role }));
     return { unit: o.unit, name: U.n, opts: o, t, tags, data: out.data, faults: out.faults, note: out.note || '' }; }
   function midnightDaysAgo(d) { const now = new Date(); const m = new Date(now.getFullYear(), now.getMonth(), now.getDate()); return m.getTime() - d * 86400000; }
@@ -73,7 +76,7 @@
       const Ts = 178 + 26 * (S / mean - 1) + (fFoul ? 32 * ramp(m, fFoul.s, len(12)) : 0) + (fAir ? 6 * ramp(m, fAir.s, len(8)) : 0) + (leak ? 4 : 0) + R.g() * 1.2;
       const TF = 90 + wtf[i];
       const eta = (FU.eta - (Ts - 178) / 20 - (O2 - 3.5) * .65 - (leak ? .8 : 0)) / 100;
-      const fuel = (S + leak) * 1000 * (664 - TF) / (eta * FU.gcv); /* leaked water boils off in the furnace */
+      const fuel = ((S + leak) * (664 - TF) + BD * (186 - TF)) * 1000 / (eta * FU.gcv); /* leaked water boils off in the furnace; blowdown leaves as saturated water */
       d['FT-101'][i] = meas(R, S, fSm ? -.065 * ramp(m, fSm.s, len(10)) : 0, .05);
       d['FT-102'][i] = meas(R, FW, fFw ? .045 * step(m, fFw.s) : 0, .04);
       d['FT-103'][i] = meas(R, BD, 0, .006);
@@ -87,7 +90,7 @@
       air: 'Flue gas O₂ drifts from about 3.5 % to about 6 % over 8 days, the stack runs a little hotter and fuel per tonne of steam rises. Check the burner air damper, linkages and O₂ trim.',
       smeter: 'The steam meter reads up to 6.5 % low (a gradual drift over 10 days). Feed water minus blowdown no longer matches it, while fuel per tonne of feed water stays the same: the meter, not the boiler, changed.',
       fwmeter: 'From the start of the fault the feed water meter reads about 4.5 % high in one step. Steam and fuel do not change, so the extra "water" exists only on the meter.',
-      leak: 'About 0.32 t/h of water goes in but does not come out as steam or blowdown. Feed water rises in a step, fuel rises about 5 % with it (the leaked water still has to be boiled off) and the stack runs a few degrees hotter.',
+      leak: 'About 0.32 t/h of water goes in but does not come out as steam or blowdown. Feed water rises in a step, fuel per tonne of steam rises about 6 % (the leaked water still has to be boiled off in the furnace) and the stack runs a few degrees hotter.',
       frozen: 'The drum level reading goes flat and never moves again, while steam flow and pressure keep swinging. A real level always wanders a little.' };
     F.forEach(f => { f.tags = K[f.type]; f.hint = H[f.type]; if (['foul', 'air', 'smeter'].includes(f.type)) f.shape = 'gradual'; else f.shape = 'step'; });
     return { data: d, faults: F, note: 'Fuel: ' + FU.n + ' (GCV ' + FU.gcv.toLocaleString('en-IN') + ' kcal/' + (Fu === 'Sm³/h' ? 'Sm³' : 'kg') + '). Steam saturated at 10.5 barg; feed water about 90 °C; continuous blowdown about 4 % of steam.' }; }
@@ -113,9 +116,9 @@
       d['LT-201'][i] = 50 + wl[i] + 6 * flood; }
     const K = { feedmeter: ['FT-201'], reboiler: ['FT-205'], flood: ['PDT-201', 'TT-201', 'FT-201'], cw: ['TT-203'], loss: ['FT-202', 'FT-201', 'FT-203'], stuck: ['TT-201'] };
     const H = { feedmeter: 'The feed meter drifts up to 5 % high over 4 days. Distillate plus bottoms stop adding up to the feed, steam and reflux do not change: the meter changed, not the column.',
-      reboiler: 'Steam per kg of boil-up rises up to 16 % over 10 days while reflux, distillate and column ΔP stay as before. The reboiler needs more steam for the same duty: fouling or a condensate problem in the reboiler.',
+      reboiler: 'Steam per kg of boil-up rises up to 16 % over 10 days while reflux, distillate and column ΔP stay as before. The extra steam does no work: a steam trap passing live steam to the condensate line. (Fouling would not do this: it raises the steam valve opening and shell pressure, not the steam used.)',
       flood: 'For about 2.5 days, whenever feed runs above about 2,550 kg/h, column ΔP more than doubles, the top temperature rises 2 to 3 °C and the reflux drum level jumps. Flooding at high throughput.',
-      cw: 'Cooling water outlet temperature from the condenser creeps up about 4 to 5 °C over 9 days at the same boil-up. Fouling on the cooling water side or a falling CW flow.',
+      cw: 'Cooling water outlet temperature from the condenser creeps up about 5 to 6 °C over 9 days at the same boil-up. The duty has not changed, so less cooling water is flowing: a choked strainer, blocked tubes or pump trouble.',
       loss: 'From one moment on, distillate falls by about 3 % of the feed while feed and bottoms stay normal. The balance opens in a step: methanol is leaving by a leak or a vent, not through the meters.',
       stuck: 'The top temperature goes flat and stops moving, while everything around it keeps changing.' };
     F.forEach(f => { f.tags = K[f.type]; f.hint = H[f.type]; f.shape = ['reboiler', 'cw', 'feedmeter'].includes(f.type) ? 'gradual' : f.type === 'flood' ? 'episode' : 'step'; });

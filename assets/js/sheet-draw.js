@@ -173,9 +173,9 @@
 
   /* ---------- tags and names ---------- */
   let RESV = []; /* tags a template sets itself, kept free while it is being built */
-  function nextTag(pre) { const used = new Set(), re = new RegExp('^' + pre.replace(/[^\w]/g, '\\$&') + '-(\\d+)'), add = t => { const m = re.exec(t || ''); if (m) used.add(+m[1]); };
+  function nextTag(pre, from) { const used = new Set(), re = new RegExp('^' + pre.replace(/[^\w]/g, '\\$&') + '-(\\d+)'), add = t => { const m = re.exec(t || ''); if (m) used.add(+m[1]); };
     doc.items.forEach(i => add(i.tag)); doc.lines.forEach(l => (l.valves || []).forEach(v => add(v.tag))); doc.inst.forEach(q => add(q.tag)); RESV.forEach(add);
-    for (let i = 101; i < 9999; i++) if (!used.has(i)) return pre + '-' + i; return pre + '-1'; }
+    for (let i = from || 101; i < 9999; i++) if (!used.has(i)) return pre + '-' + i; for (let i = 101; i < 9999; i++) if (!used.has(i)) return pre + '-' + i; return pre + '-1'; }
   function nextLineNo(svc) { let mx = 0; doc.lines.forEach(l => { const m = new RegExp('^' + svc + '-(\\d+)$').exec(l.no || ''); if (m) mx = Math.max(mx, +m[1]); }); return svc + '-' + String(mx + 1).padStart(3, '0'); }
   function streams() { let mx = Math.max(0, ...doc.lines.map(l => +l.sno || 0)); return doc.lines.filter(l => ENDS[l.id]).map(l => ({ l, no: l.sno ? +l.sno : ++mx })); }
   const label = it => it ? (it.sym === 'junction' ? 'tee' : it.tag || it.name || '') : '';
@@ -258,7 +258,7 @@
     if (!PFD && shown('INSTRUMENTS')) (doc.sigs || []).forEach(sg => { const P = sigPts(sg); if (!P) return; const s2 = live && inSel('sig', sg.id);
       c.__ly = 'INSTRUMENTS'; c.strokeStyle = s2 ? pal.sel : pal.ink; c.lineWidth = Math.max(1, (s2 ? 1.8 : 1.1) * Math.min(1.4, k)); c.setLineDash([6 * Math.max(.5, k), 4 * Math.max(.5, k)]); c.beginPath(); P.forEach((p, i) => { const q = tx(p[0], p[1]); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.stroke(); c.setLineDash([]); });
     if (!PFD && shown('INSTRUMENTS')) doc.inst.forEach(qn => { const ab = instPos(qn); if (!ab) return; const A = tx(ab[0][0], ab[0][1]), B = tx(ab[1][0], ab[1][1]), s2 = live && inSel('inst', qn.id);
-      c.__ly = 'INSTRUMENTS'; c.strokeStyle = pal.mute; c.lineWidth = 1; c.setLineDash([3 * Math.max(.5, k), 3 * Math.max(.5, k)]); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke(); c.setLineDash([]); S.drawInst(c, qn, B[0], B[1], k, s2 ? pal.sel : pal.ink, pal.fill); });
+      c.__ly = 'INSTRUMENTS'; c.strokeStyle = pal.mute; c.lineWidth = 1; c.setLineDash([]); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke(); c.setLineDash([]); S.drawInst(c, qn, B[0], B[1], k, s2 ? pal.sel : pal.ink, pal.fill); });
     if (shown('TEXT')) (doc.notes || []).forEach(n => { const s2 = live && inSel('note', n.id), h = (n.h || 14) * k; c.__ly = 'TEXT'; c.fillStyle = s2 ? pal.sel : pal.ink; c.font = '500 ' + Math.max(exp ? 1 : 6, h) + 'px IBM Plex Sans, sans-serif';
       String(n.t || '').split('\n').forEach((row, i) => { const q = tx(n.x, n.y + i * (n.h || 14) * 1.3); c.fillText(row, q[0], q[1]); }); });
     if (PFD) { c.__ly = 'TEXT'; streamTable(c, tx, k, pal); }
@@ -787,7 +787,7 @@
     (T.ln || []).forEach(l => { const [a, pa] = end(l.f), [b, pb] = end(l.t), ln = { id: nid('l'), a: a.id, b: b.id, pa, pb, r: l.route === 'h' ? '' : (l.route || ''), svc: l.s, no: '', autoNo: true, valves: [] }; if (!pa) delete ln.pa; if (!pb) delete ln.pb; if (l.route === 'auto') delete ln.r;
       lines.push(ln); if (PFD && process && !SVC[l.s].pfd) return; doc.lines.push(ln); ln.no = nextLineNo(l.s);
       (l.items || []).forEach(x => { const v = { id: nid('v'), k: x.k, t: x.t }; if (x.fail && !PFD) v.fail = x.fail; ln.valves.push(v); if (x.id) vid[x.id] = v.id; v.tag = x.tag ? x.tag : x.grp ? ((grp[x.grp] = grp[x.grp] || nextTag(x.pre)) + (x.sfx || '')) : x.pre ? nextTag(x.pre) + (x.sfx || '') : ''; }); });
-    if (!PFD) (T.in || []).forEach(q => { const o = { id: nid('q'), k: q.k, tag: q.tag || nextTag(q.k), mount: q.mount || 'field', dx: q.dx || 0, dy: q.dy != null ? q.dy : -46 }; if (q.set) o.set = q.set; if (q.id) qid[q.id] = o.id;
+    if (!PFD) (T.in || []).forEach(q => { const eqN = !/^line:/.test(q.on || '') && id[q.on] && /-(\d+)/.exec(id[q.on].tag || ''), o = { id: nid('q'), k: q.k, tag: q.tag || nextTag(q.k, eqN ? +eqN[1] : 0), mount: q.mount || 'field', dx: q.dx || 0, dy: q.dy != null ? q.dy : -46 }; if (q.set) o.set = q.set; if (q.id) qid[q.id] = o.id;
       if (/^line:/.test(q.on)) { o.on = lines[+q.on.slice(5)].id; o.t = q.t != null ? q.t : .5; } else { const tgt = nz[q.on] ? nz[q.on].on : id[q.on]; o.on = tgt.id; o.ax = q.ax || 0; } doc.inst.push(o); });
     if (!PFD) (T.sig || []).forEach(g => { const ref = r => r && r[0] === 'q' ? (qid[r.slice(2)] ? 'q:' + qid[r.slice(2)] : null) : r && r[0] === 'v' ? (vid[r.slice(2)] ? 'v:' + vid[r.slice(2)] : null) : null, a = ref(g.a), b = ref(g.b); if (a && b) doc.sigs.push({ id: nid('g'), a, b }); });
     if (PFD) { const used = new Set(); doc.lines.forEach(l => { used.add(l.a); used.add(l.b); }); doc.items = doc.items.filter(i => !(['opc', 'junction'].includes(i.sym) && !used.has(i.id))); }

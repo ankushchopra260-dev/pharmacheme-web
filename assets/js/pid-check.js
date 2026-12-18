@@ -101,7 +101,7 @@
     inst.filter(q => /IC$/.test(q.k)).forEach(q => {
       const n = num(q.tag); if (!n) return;
       const fe = lines.some(l => (l.valves || []).some(v => ['cv', 'onoff', 'prv', 'solenoid'].includes(v.k) && num(v.tag) === n && String(v.tag || '').toUpperCase()[0] === q.k[0])) || inst.some(o => o !== q && /^[A-Z]V$|^[A-Z]CV$/.test(o.k) && num(o.tag) === n);
-      const sigs = doc.sigs || [], viaSig = sigs.some(g => g.a === 'q:' + q.id && (g.b[0] === 'v' || (g.b[0] === 'q' && inst.some(o => 'q:' + o.id === g.b && /IC$/.test(o.k)))));
+      const sigs = doc.sigs || [], finals = new Set(); lines.forEach(l => (l.valves || []).forEach(v => { if (['cv', 'onoff', 'prv', 'solenoid'].includes(v.k)) finals.add('v:' + v.id); })); const viaSig = sigs.some(g => g.a === 'q:' + q.id && (finals.has(g.b) || (g.b[0] === 'q' && inst.some(o => 'q:' + o.id === g.b && /IC$/.test(o.k)))));
       if (!fe && !viaSig) add('note', 'IN2', q.tag + ' has no control valve with loop number ' + n + ' (for example ' + q.k[0] + 'V-' + n + ' or ' + q.k[0] + 'CV-' + n + '). A controller needs a final element.', { k: 'inst', id: q.id });
     });
 

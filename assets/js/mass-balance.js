@@ -35,11 +35,14 @@
 </div>`;
 
   /* ---------- reading the data ---------- */
-  function parseTime(s) { s = String(s).trim().replace(/^"|"$/g, ''); let m;
-    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(s))) return new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)).getTime();
-    if ((m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(s))) return new Date(+m[3], m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0)).getTime();
-    if ((m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s))) return new Date(+m[1], m[2] - 1, +m[3]).getTime();
-    if ((m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/.exec(s))) return new Date(+m[3], m[2] - 1, +m[1]).getTime();
+  /* times: 2026-12-01 14:05, 2026/12/01, 01-12-2026 14:05 (or 12/01/2026 when mdy), 2:05 PM, Excel serial numbers */
+  function mk(y, mo, d, h, mi, se, ap) { y = +y; mo = +mo; d = +d; h = +(h || 0); mi = +(mi || 0); se = +(se || 0);
+    if (ap) { ap = ap.toUpperCase(); if (h < 1 || h > 12) return NaN; if (ap === 'PM' && h < 12) h += 12; if (ap === 'AM' && h === 12) h = 0; }
+    if (mo < 1 || mo > 12 || d < 1 || d > new Date(y, mo, 0).getDate() || h > 23 || mi > 59 || se > 59) return NaN;
+    return new Date(y, mo - 1, d, h, mi, se).getTime(); }
+  function parseTime(s, mdy) { s = String(s).trim().replace(/^"|"$/g, ''); let m; const T = '(?:[ T,]+(\\d{1,2}):(\\d{2})(?::(\\d{2}))?(?:\\.\\d+)?\\s*([AaPp][Mm])?)?\\s*$';
+    if ((m = new RegExp('^(\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})' + T).exec(s))) return mk(m[1], m[2], m[3], m[4], m[5], m[6], m[7]);
+    if ((m = new RegExp('^(\\d{1,2})[-/.](\\d{1,2})[-/.](\\d{4})' + T).exec(s))) return mdy ? mk(m[3], m[1], m[2], m[4], m[5], m[6], m[7]) : mk(m[3], m[2], m[1], m[4], m[5], m[6], m[7]);
     if (/^\d+(\.\d+)?$/.test(s)) { const v = +s; if (v > 20000 && v < 80000) return Math.round((v - 25569) * 86400000 + new Date().getTimezoneOffset() * 60000); if (v > 1e12) return v; }
     return NaN; }
   function parseCSV(text) { text = text.replace(/^\uFEFF/, ''); const first = text.split(/\r?\n/, 1)[0]; const delim = [',', ';', '\t'].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
@@ -47,15 +50,19 @@
     const split = r => { const out = []; let cur = '', q = false; for (const ch of r) { if (ch === '"') q = !q; else if (ch === delim && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(x => x.trim()); };
     const head = split(rows[0]); if (head.length < 3) throw new Error('Found ' + head.length + ' column' + (head.length === 1 ? '' : 's') + '. The file needs a time column and at least two tags.');
     const n = rows.length - 1, t = new Float64Array(n), data = head.slice(1).map(() => new Float64Array(n)); let bad = 0, k = 0;
-    for (let i = 1; i < rows.length; i++) { const c = split(rows[i]), tm = parseTime(c[0]); if (!isFinite(tm)) { bad++; continue; } t[k] = tm;
+    /* day first unless that fails and month first reads every row */
+    const raw = rows.slice(1).map(r => split(r)), cnt = mdy => raw.reduce((a, c) => a + (isFinite(parseTime(c[0], mdy)) ? 1 : 0), 0), dmy = cnt(false), mdyN = cnt(true),
+      jumps = mdy => { let j = 0, prev = null; raw.forEach(c => { const v = parseTime(c[0], mdy); if (!isFinite(v)) return; if (prev != null && Math.abs(v - prev) > 2 * 86400000) j++; prev = v; }); return j; },
+      MDY = mdyN > dmy || (mdyN === dmy && dmy > 0 && jumps(true) < jumps(false)); /* when both read, the order that gives a steady time series wins */
+    for (let i = 0; i < raw.length; i++) { const c = raw[i], tm = parseTime(c[0], MDY); if (!isFinite(tm)) { bad++; continue; } t[k] = tm;
       for (let j = 1; j < head.length; j++) { const v = parseFloat(String(c[j] == null ? '' : c[j]).replace(/,/g, delim === ',' ? '' : '.')); data[j - 1][k] = isFinite(v) ? v : NaN; } k++; }
-    if (k < 3) throw new Error('Could not read the time in the first column. Use a format like 2026-12-01 14:05 or 01-12-2026 14:05.');
+    if (k < 3) throw new Error('Could not read the time in the first column. Use a format like 2026-12-01 14:05 or 01-12-2026 14:05, and check that the dates are real (no 31 February).');
     const names = head.slice(1).map((h, i) => h || 'Column ' + (i + 2));
-    return { t: t.slice(0, k), names, data: data.map(a => a.slice(0, k)), skipped: bad }; }
+    return { t: t.slice(0, k), names, data: data.map(a => a.slice(0, k)), skipped: bad, mdy: MDY }; }
   function useData(d, roles) { D = d; const order = Array.from(D.t.keys()).sort((a, b) => D.t[a] - D.t[b]); if (order.some((v, i) => v !== i)) { D.t = Float64Array.from(order, i => D.t[i]); D.data = D.data.map(a => Float64Array.from(order, i => a[i])); }
     cols = D.names.map((nm, i) => { const g = guess(nm, roles && roles[i]); return { name: nm, role: g.role, acc: g.acc, f: 1, i }; });
     const span = (D.t[D.t.length - 1] - D.t[0]) / 86400000;
-    $('#mb-sum').innerHTML = '<span><b>' + D.t.length.toLocaleString('en-IN') + '</b> rows, <b>' + D.names.length + '</b> tags</span><span>' + esc(fmt(D.t[0])) + ' to ' + esc(fmt(D.t[D.t.length - 1])) + ' (' + span.toFixed(1) + ' days)</span>' + (D.skipped ? '<span>' + D.skipped + ' rows skipped (no time)</span>' : '');
+    $('#mb-sum').innerHTML = '<span><b>' + D.t.length.toLocaleString('en-IN') + '</b> rows, <b>' + D.names.length + '</b> tags</span><span>' + esc(fmt(D.t[0])) + ' to ' + esc(fmt(D.t[D.t.length - 1])) + ' (' + span.toFixed(1) + ' days)</span>' + (D.mdy ? '<span>Dates read as month/day/year</span>' : '') + (D.skipped ? '<span>' + D.skipped + ' rows skipped (no time)</span>' : '');
     mapTable(); $('#mb-mapw').hidden = false; $('#mb-out').hidden = true; err(''); }
   function guess(nm, role) { if (role) return { role, acc: role === 'watch' ? '' : /FT-10[23]|FT-20[1-3]/.test(nm) ? 1 : 2 };
     return { role: 'watch', acc: '' }; }
@@ -101,6 +108,7 @@
     const chartMs = span > 4 * 86400000 ? 3600000 : 15 * 60000;
     const pct = Float64Array.from(In, (a, i) => a > 0 ? (a - Out[i]) / a * 100 : NaN), tolp = Float64Array.from(In, (a, i) => a > 0 ? Math.sqrt(V2[i]) / a * 100 : NaN);
     const B = bucketize(D.t, [pct], ms), valid = B.v[0].map((v, i) => isFinite(v) ? i : -1).filter(i => i >= 0), y = valid.map(i => B.v[0][i]), ty = valid.map(i => B.t[i]);
+    if (!(mean(In) > 0)) { err('The flow in is zero or negative over the file. Check that the In meters are marked right and the × factors are not zero.'); return; }
     if (y.length < 8) { err('Not enough data with all flows present to check the balance. Use a file of at least a day, with all flows filled in.'); return; }
     const avg = mean(pct), tol = mean(tolp), Inm = mean(In);
     /* flows outside the balance that follow the load (fuel, reflux, steam…) give a check that does not depend on the balance meters */
@@ -143,9 +151,9 @@
     const v = (n * saa - sa * sa) * (n * sbb - sb * sb); return v > 0 ? (n * sab - sa * sb) / Math.sqrt(v) : 0; }
 
   /* ---------- results ---------- */
-  function show() { const r = result, cls = Math.abs(r.avg) <= r.tol ? 'good' : 'bad', sign = v => (v > 0 ? '+' : '') + v.toFixed(2);
+  function show() { const r = result, lastLv = r.CH.length ? r.CH[r.CH.length - 1].aft : null, cls = Math.abs(r.avg) <= r.tol && (lastLv == null || Math.abs(lastLv) <= r.tol) ? 'good' : 'bad', sign = v => { const x = v.toFixed(2); return x === '-0.00' ? '0.00' : (v > 0 ? '+' : '') + x; };
     const uo = c => { const m = /\(([^)]+)\)\s*$/.exec(c.name); return m ? m[1] : ''; }, us = r.ins.concat(r.outs).map(uo), fu = us.every(u => u && u === us[0]) && r.ins.concat(r.outs).every(c => c.f === 1) ? us[0] : '';
-    let h = '<p><b>' + (cls === 'good' ? 'Over the whole period the balance closes within the meters’ accuracy.' : 'Over the whole period the balance does not close within the meters’ accuracy.') + '</b> In minus out averages ' + sign(r.avg) + ' % of the flow in; the meters allow about ±' + r.tol.toFixed(2) + ' % (combined accuracy of ' + (r.ins.length + r.outs.length) + ' meters).</p>';
+    let h = '<p><b>' + (Math.abs(r.avg) <= r.tol ? 'Over the whole period the balance closes within the meters’ accuracy.' : 'Over the whole period the balance does not close within the meters’ accuracy.') + '</b> In minus out averages ' + sign(r.avg) + ' % of the flow in; the meters allow about ±' + r.tol.toFixed(2) + ' % (combined accuracy of ' + (r.ins.length + r.outs.length) + ' meters).</p>';
     if (!r.CH.length) h += '<p>No clear step or drift in the balance over the period: what you see is meter noise and process swings.</p>';
     r.CH.forEach((c, j) => { const lead = r.CH.length > 1 ? (j + 1) + '. ' : '';
       if (c.kind === 'step') h += '<p><b>' + lead + 'The balance shifted in one step around ' + fmt(c.at) + '</b>, from ' + sign(c.bef) + ' % to ' + sign(c.aft) + ' % (' + sign(c.size) + ' points). That is about ' + num(Math.abs(c.size) / 100 * r.Inm) + (fu ? ' ' + esc(fu) : ' in the flow unit') + ' that ' + (c.size > 0 ? 'goes in but is not measured coming out' : 'comes out on the meters but was not measured going in') + ', from then on.</p>';
@@ -153,15 +161,20 @@
       const movers = c.list.filter(x => x.moved && ['in', 'out'].includes(x.c.role)), refMv = c.list.filter(x => x.moved && x.isRef), others = c.list.filter(x => x.c.role === 'watch' && !x.isRef && Math.abs(x.z) > 3);
       const rn = r.refs.map(q => q.name), list = a => a.length > 2 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(' and ');
       const pc = x => esc(x.c.name) + ' ' + sign(x.rel) + ' %', also = others.length ? ' Other tags that moved at the same time: ' + list(others.slice(0, 4).map(x => esc(x.c.name) + ' (' + (x.d > 0 ? '+' : '') + num(x.d) + ')')) + '.' : '';
-      if (movers.length === 1) { const top = movers[0], same = refMv.filter(x => Math.sign(x.rel) === Math.sign(top.rel));
+      if (c.list.filter(x => x.inGrp && x.lr != null).length < 3) h += '<p>With only two flows to compare, the tool cannot tell which meter moved. Mark a flow that follows the load but is not in the balance as Watch (fuel or steam for a boiler, for example) and check again.' + also + '</p>';
+      else if (movers.length === 1) { const top = movers[0], same = refMv.filter(x => Math.sign(x.rel) === Math.sign(top.rel));
         h += '<p><b>Suspect: ' + esc(top.c.name) + '.</b> Against the other flows' + (rn.length ? ' (and ' + list(rn.map(esc)) + ', which follow the load without being in the balance)' : '') + ', it changed by ' + sign(top.rel) + ' % while the rest kept in step. ';
         if (same.length) h += 'But ' + list(same.map(pc)) + ' moved with it, so the change looks real, not a meter fault: more material ' + (top.c.role === 'in' ? 'went in and is leaving by a path no meter sees (a leak, a drain, a vent)' : 'left on this side') + '.';
         else if (rn.length) h += 'The load checks stayed with the other flows, so either this meter is wrong or material ' + (top.c.role === 'out' ? 'leaves between the process and this meter' : 'enters or leaves where no meter sees it') + '. A meter check, or a tank dip, tells which.';
         else h += 'Either this meter is wrong or material ' + (top.c.role === 'out' ? 'leaves between the process and this meter' : 'enters or leaves where no meter sees it') + '.';
         h += also + '</p>'; }
+      else if (movers.length > 1 && (() => { const side = movers[0].c.role, other = (side === 'in' ? r.outs : r.ins); return other.length === 1 && movers.every(x => x.c.role === side && Math.sign(x.rel) === Math.sign(movers[0].rel)) && (side === 'in' ? r.ins : r.outs).every(q => movers.some(x => x.c === q)); })()) {
+        const one = (movers[0].c.role === 'in' ? r.outs : r.ins)[0], up = movers[0].rel < 0;
+        h += '<p><b>Suspect: ' + esc(one.name) + '.</b> Every flow on the other side moved the same way against it (' + list(movers.slice(0, 3).map(pc)) + '), so the common factor is ' + esc(one.name) + ', reading ' + (up ? 'high' : 'low') + ' against the rest. Unequal shifts between those flows are normal when the composition or split changes. If ' + esc(one.name) + ' checks out, look for material ' + (one.role === 'in' ? 'leaving' : 'entering') + ' where no meter sees it.' + also + '</p>'; }
       else if (movers.length > 1) h += '<p>Several flows broke away from the rest at the same time (' + list(movers.slice(0, 3).map(pc)) + '). Look for one cause behind them, such as a change in the process or in a shared reference.' + also + '</p>';
       else h += '<p>None of the flows broke away from the others at that moment. Material may be leaving by a path that no meter sees, or all the flows were affected alike.' + (refMv.length ? ' ' + list(refMv.map(pc)) + ' changed against the flows.' : '') + also + '</p>'; });
-    if (!r.refs.length && r.CH.length) h += '<p class="pd-note">Tip: mark a tag that follows the load but is not in the balance as Watch (fuel for a boiler, reflux or reboiler steam for a column). The tool then compares each flow with it, which makes the suspect meter much clearer.</p>';
+    if (lastLv != null && Math.abs(lastLv) > r.tol) h += '<p><b>Now:</b> since the last change the balance runs at ' + sign(lastLv) + ' %, outside the ±' + r.tol.toFixed(2) + ' % the meters allow.</p>';
+    if (!r.refs.length && r.CH.length && r.ins.length + r.outs.length >= 3) h += '<p class="pd-note">Tip: a flow that follows the load but is not in the balance (fuel for a boiler, for example), marked as Watch, gives the tool one more check on which meter moved.</p>';
     $('#mb-verdict').className = 'pd-verdict ' + cls; $('#mb-verdict').innerHTML = h;
     /* tables */
     const flows = r.ins.concat(r.outs);
@@ -180,7 +193,7 @@
   cv.addEventListener('pointerleave', () => { rd.hidden = true; });
 
   $('#mb-pdf').onclick = () => { const r = result, btn = $('#mb-pdf'); if (!r || !window.PCME_XL) return; btn.disabled = true; btn.textContent = 'Preparing…';
-    const strip = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+    const strip = h => new DOMParser().parseFromString(h, 'text/html').body.textContent;
     const paras = [...$('#mb-verdict').querySelectorAll('p')].map(p => strip(p.innerHTML));
     const flows = r.ins.concat(r.outs);
     window.PCME_XL.report({ title: 'Mass balance check', sub: fmt(D.t[0]) + ' to ' + fmt(D.t[D.t.length - 1]) + ', ' + D.t.length.toLocaleString('en-IN') + ' readings',
@@ -198,13 +211,14 @@
   drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); }); drop.addEventListener('dragleave', () => drop.classList.remove('over'));
   drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); readFile(e.dataTransfer.files[0]); });
   function sample(o) { const res = H.generate(o), names = res.tags.map(x => x.tag + ' (' + x.unit + ')');
-    useData({ t: res.t, names, data: res.tags.map(x => res.data[x.tag]), skipped: 0 }, res.tags.map(x => x.role));
+    /* in the column, reflux and steam follow the distillate make, not the feed, so they are left out as load checks */
+    useData({ t: res.t, names, data: res.tags.map(x => res.data[x.tag]), skipped: 0 }, res.tags.map(x => o.unit === 'column' && /^FT-20[45]$/.test(x.tag) ? 'skip' : x.role));
     const q = '?unit=' + o.unit + '&seed=' + o.seed + '&days=' + o.days + '&faults=' + o.faults + '&int=' + (o.interval || 5) + (o.fuel && o.fuel !== 'png' ? '&fuel=' + o.fuel : '');
     D.sample = location.pathname + q; try { history.replaceState(null, '', q); } catch (e) { /* ignore */ } return res; }
   $('#mb-sample').onclick = () => { try { sample({ unit: $('#mb-su').value, seed: +$('#mb-ss').value || 1, days: Math.max(3, Math.min(90, +$('#mb-sd').value || 30)), faults: +$('#mb-sf').value, interval: 5 }); } catch (e) { err(e.message); } };
   $('#mb-go').onclick = run;
   const P = new URLSearchParams(location.search);
-  if (['boiler', 'column'].includes(P.get('unit'))) { $('#mb-su').value = P.get('unit'); $('#mb-ss').value = +P.get('seed') || 1; $('#mb-sd').value = +P.get('days') || 30; $('#mb-sf').value = P.get('faults') || '2';
-    try { sample({ unit: P.get('unit'), seed: +P.get('seed') || 1, days: +P.get('days') || 30, faults: +P.get('faults') || 0, interval: +P.get('int') || 5, fuel: P.get('fuel') || 'png' }); run(); } catch (e) { err(e.message); } }
+  if (['boiler', 'column'].includes(P.get('unit'))) { $('#mb-su').value = P.get('unit'); $('#mb-ss').value = +P.get('seed') || 1; const dd = Math.max(3, Math.min(90, Math.round(+P.get('days') || 30))), ff = [0, 1, 2, 3].includes(+P.get('faults')) && P.get('faults') != null ? +P.get('faults') : 2, ii = [1, 5, 15, 60].includes(+P.get('int')) ? +P.get('int') : 5; $('#mb-sd').value = dd; $('#mb-sf').value = String(ff);
+    try { sample({ unit: P.get('unit'), seed: +P.get('seed') || 1, days: ii === 1 ? Math.min(30, dd) : dd, faults: ff, interval: ii, fuel: H.FUELS && H.FUELS[P.get('fuel')] ? P.get('fuel') : 'png' }); run(); } catch (e) { err(e.message); } }
   window.PCE_MB = { parseCSV, parseTime, changes };
 })();

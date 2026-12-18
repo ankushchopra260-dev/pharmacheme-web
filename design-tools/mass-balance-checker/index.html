@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Mass Balance Checker for Plant Historian Data"
-seo_title: "Mass Balance Checker: Historian Data and Meter Drift | PharmaChemE"
+seo_title: "Mass Balance Checker for Historian Data | PharmaChemE"
 description: "Free mass balance checker: upload historian CSV data, see if in and out flows close within meter accuracy, when the balance shifted and which meter to suspect."
 structured_data: |
   {
@@ -67,6 +67,11 @@ last_modified_at: 2026-12-18
   <h2>Reading the result</h2>
   <p>A balance that is off by a steady amount from the first day often means a meter was never right, or a flow is missing from the list. One that jumps in a step points to a meter fault, a change in the line-up (a drain or bypass opened) or a leak that started that day. One that drifts slowly is usually a meter drifting or a deposit growing. The tool tells you where to look; the plant walk and a meter check confirm it.</p>
   <p>No data to hand? The sample data comes from the <a href="/design-tools/historian-simulator/">Historian Simulator</a>, with meter drifts and losses hidden in it, so you can see how each one shows up. More on finding faults in <a href="/articles/reading-process-trends-to-find-faults/">reading process trends</a> and <a href="/articles/fault-detection-methods-compared/">fault detection methods compared</a>.</p>
+  <h2>Frequently asked questions</h2>
+  <h3>How close should a plant mass balance close?</h3>
+  <p>Within the combined accuracy of the meters. Each meter's error is its accuracy times its reading; the combined error is the square root of the sum of their squares. Three meters of ±2 % on flows of 100, 60 and 40 allow about ±2.5 % of the flow in. A balance that stays outside that band, or moves in a step, needs looking into.</p>
+  <h3>How do you know if a flow meter is drifting or material is being lost?</h3>
+  <p>Find when the balance changed, then compare each flow with the load and with tags that follow the same material, such as fuel, steam or valve position. A meter that changes on its own while everything that depends on it stays the same has drifted. If related tags move too, or no meter changes at all while the balance opens, material is really going somewhere the meters do not see.</p>
   <p style="color:var(--muted);font-size:.92rem;">Your file is read in your browser and is not uploaded. Results are a guide for investigation, not a reconciliation for custody transfer or accounting.</p>
 </div>
 

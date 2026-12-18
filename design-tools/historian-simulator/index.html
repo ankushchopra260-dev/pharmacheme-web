@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Historian Simulator: Plant Data with Hidden Faults for Training"
-seo_title: "Process Historian Data Simulator with Hidden Faults | PharmaChemE"
+seo_title: "Historian Data Simulator with Hidden Faults | PharmaChemE"
 description: "Free plant historian data simulator: boiler, distillation column or batch reactor data with hidden faults, trends, CSV download and an answer key."
 structured_data: |
   {
@@ -26,7 +26,7 @@ structured_data: |
           {
             "@type": "Question",
             "name": "How do you tell a drifting flow meter from a real loss?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Look at the other measurements that depend on the same flow. If a steam meter reads low but feed water, blowdown and fuel per tonne of water have not changed, the meter drifted. If feed water goes up while steam and blowdown stay the same and fuel and stack temperature rise a little, water is really being lost, for example through a tube leak." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Look at the other measurements that depend on the same flow. If a steam meter reads low but feed water, blowdown and fuel per tonne of water have not changed, the meter drifted. If feed water goes up while steam and blowdown stay the same and fuel per tonne of steam rises with it, water is really being lost, for example through a tube leak." }
           }
         ]
       }
@@ -60,11 +60,11 @@ last_modified_at: 2026-12-18
     <thead><tr><th>Unit</th><th>Tags</th><th>Faults it can hide</th></tr></thead>
     <tbody>
       <tr><td>Steam boiler, 10 TPH at 10.5 barg (PNG, furnace oil or briquette)</td><td>Steam, feed water, blowdown and fuel flow; drum pressure and level; stack temperature; flue gas O₂; feed water temperature</td><td>Fire-side or economiser fouling; excess air creeping up; steam meter drifting low; feed water meter reading high; water lost through a tube leak; drum level transmitter frozen</td></tr>
-      <tr><td>Continuous distillation column, methanol from water</td><td>Feed, distillate, bottoms, reflux and reboiler steam flow; top and bottom temperature; column ΔP; condenser cooling water outlet; reflux drum level</td><td>Feed meter reading high; reboiler fouling; flooding at high feed; fouled condenser; product lost through a leak or vent; top temperature transmitter stuck</td></tr>
+      <tr><td>Continuous distillation column, methanol from water</td><td>Feed, distillate, bottoms, reflux and reboiler steam flow; top and bottom temperature; column ΔP; condenser cooling water outlet; reflux drum level</td><td>Feed meter reading high; reboiler steam trap passing; flooding at high feed; cooling water flow to the condenser falling; product lost through a leak or vent; top temperature transmitter stuck</td></tr>
       <tr><td>Jacketed batch reactor, 6 KL, steam and brine</td><td>Level; batch, jacket inlet and outlet temperature; steam and brine valve opening; agitator current; charge flow; pressure</td><td>Jacket fouling; steam valve sticking; agitator problem; warm brine from the chiller; batch temperature transmitter drifting high</td></tr>
     </tbody>
   </table>
-  <p>The models are simple but they hang together. In the boiler, fuel follows steam, feed water temperature and efficiency, and efficiency falls about 1 % for every 20 °C on the stack. In the column, distillate and bottoms add up to the feed, steam follows boil-up, and ΔP rises with the square of the vapour rate. In the reactor, every batch is heated, held at 80 °C, cooled and drained, with the jacket heat balance deciding how long each step takes.</p>
+  <p>The models are simplified, but each tag follows the others the way it would on a plant. In the boiler, fuel follows steam, feed water temperature and efficiency, and efficiency falls about 1 % for every 20 °C on the stack. In the column, distillate and bottoms add up to the feed, steam follows boil-up, and ΔP rises with the square of the vapour rate. In the reactor, every batch is heated, held at 80 °C, cooled and drained, with the jacket heat balance deciding how long each step takes.</p>
 
   <h2>How to look for a fault</h2>
   <ol>
@@ -74,6 +74,11 @@ last_modified_at: 2026-12-18
     <li><strong>Ask which tags moved together.</strong> Fouling moves temperature and energy use together. A meter drift moves one tag on its own. Flooding comes and goes with high feed.</li>
   </ol>
   <p>More on this in <a href="/articles/reading-process-trends-to-find-faults/">reading process trends to find faults</a>, <a href="/articles/fault-detection-methods-compared/">fault detection methods compared</a> and <a href="/articles/process-historian-basics/">process historian basics</a>.</p>
+  <h2>Frequently asked questions</h2>
+  <h3>Where can I get process historian data to practise fault finding?</h3>
+  <p>This simulator makes up to 90 days of plant data for a steam boiler, a continuous distillation column or a jacketed batch reactor, with up to three hidden faults such as meter drift, fouling, a frozen transmitter or a leak. You can look at the trends on the page or download the CSV, and check your answers against the answer key.</p>
+  <h3>How do you tell a drifting flow meter from a real loss?</h3>
+  <p>Look at the other measurements that depend on the same flow. If a steam meter reads low but feed water, blowdown and fuel per tonne of water have not changed, the meter drifted. If feed water goes up while steam and blowdown stay the same and fuel per tonne of steam rises with it, water is really being lost, for example through a tube leak.</p>
   <p style="color:var(--muted);font-size:.92rem;">Simulated data for training. The numbers are realistic in size but the models are simplified, so use them to practise finding faults, not to size equipment.</p>
 </div>
 
