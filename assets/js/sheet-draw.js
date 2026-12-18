@@ -25,7 +25,7 @@
   const lineLayer = ln => (SVC[ln.svc] || {}).pfd ? 'PROCESS' : 'UTILITY';
 
   /* ---------- state ---------- */
-  let doc = blank(), sel = null, selSet = [], tool = 'move', place = null, conn = null, connSide = null, cursor = null, scr = null, drag = null, undo = [], redo = [];
+  let doc = blank(), sel = null, selSet = [], tool = 'move', place = null, conn = null, connSide = null, sigFrom = null, cursor = null, scr = null, drag = null, undo = [], redo = [];
   let cmd = null, lastCmd = '', snapPt = null, clip = null, hist = [];
   const view = { x: 400, y: 300, z: 1 };
   const opts = Object.assign({ grid: true, snap: true, ortho: false, osnap: true, sheet: true, cad: false, palhide: false }, (() => { try { return JSON.parse(localStorage.getItem(OKEY) || '{}'); } catch (e) { return {}; } })());
@@ -37,7 +37,7 @@
   function doRedo() { if (!redo.length) return msg('Nothing to redo.'); undo.push(JSON.stringify(doc)); doc = norm(JSON.parse(redo.pop())); setSel([]); changed(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(doc)); } catch (e) { /* storage blocked: drawing still works */ } }
   function saveOpts() { try { localStorage.setItem(OKEY, JSON.stringify(opts)); } catch (e) { /* ignore */ } }
-  function norm(d) { d.notes = d.notes || []; d.hide = d.hide || {}; d.tb = d.tb || {}; d.inst = d.inst || []; return d; }
+  function norm(d) { d.notes = d.notes || []; d.hide = d.hide || {}; d.tb = d.tb || {}; d.inst = d.inst || []; d.sigs = d.sigs || []; return d; }
 
   /* ---------- layout ---------- */
   root.className = 'sd';
@@ -46,7 +46,7 @@
   <button type="button" id="sd-palbtn" title="Show or hide the symbol list">Symbols</button>
   <button type="button" id="sd-txt" class="sd-txtbtn" title="Type the process in plain words and get the drawing">Write the process</button>
   <input class="sd-name" id="sd-name" aria-label="Drawing title">
-  <span class="grp"><button type="button" id="sd-conn" aria-pressed="false" title="Line (L): click one item, then another">Line</button><button type="button" data-cmd="TEXT" title="Text (T)">Text</button></span>
+  <span class="grp"><button type="button" id="sd-conn" aria-pressed="false" title="Line (L): click one item, then another">Line</button><button type="button" id="sd-sigb" aria-pressed="false" title="Signal: click an instrument, then the controller or control valve it acts on">Signal</button><button type="button" data-cmd="TEXT" title="Text (T)">Text</button></span>
   <span class="grp"><button type="button" data-cmd="MOVE" title="Move (M)">Move</button><button type="button" data-cmd="ROTATE" title="Rotate (RO)">Rotate</button><button type="button" data-cmd="ERASE" title="Delete (Delete key)">Delete</button></span>
   <span class="grp"><button type="button" id="sd-undo" title="Undo (Ctrl+Z)">Undo</button><button type="button" id="sd-redo" title="Redo (Ctrl+Y)">Redo</button></span>
   <button type="button" id="sd-more" aria-haspopup="true" aria-expanded="false">More</button>
@@ -157,12 +157,24 @@
       const d = Math.hypot(a[0] + dx * f - w[0], a[1] + dy * f - w[1]); if (d < best.d) best = { d, t: T ? (c[i - 1] + f * (c[i] - c[i - 1])) / T : 0, leg: i }; } return best; }
   function instAnchor(q) { const it = item(q.on); if (it) { const b = boxOf(it); return [it.x + (q.ax || 0), it.y - b.h / 2]; } const e = ENDS[q.on]; if (e && e.pts) { const p = at(e.pts, q.t != null ? q.t : .5); return [p.x, p.y]; } return null; }
   const instPos = q => { const a = instAnchor(q); return a ? [a, [a[0] + (q.dx || 0), a[1] + (q.dy != null ? q.dy : -46)]] : null; };
+  /* signal lines (ISA 5.1 dashed electric signal): from an instrument to another instrument or to a control valve. Ends are 'q:<inst id>' or 'v:<valve id>' */
+  function sigEnd(r) { if (!r) return null; const id = r.slice(2);
+    if (r[0] === 'q') { const q = doc.inst.find(x => x.id === id), ab = q && instPos(q); return ab ? { x: ab[1][0], y: ab[1][1], r: 13, inst: q } : null; }
+    for (const ln of doc.lines) { const v = (ln.valves || []).find(x => x.id === id); if (v) { const e = ENDS[ln.id]; if (!e) return null; const p = at(e.pts, v.t), hz = Math.abs(Math.cos(p.ang)) > .7; return { x: p.x + (hz ? 0 : -14), y: p.y + (hz ? -14 : 0), r: 0, valve: v }; } }
+    return null; }
+  function sigPts(sg) { const A = sigEnd(sg.a), B = sigEnd(sg.b); if (!A || !B) return null;
+    const hz = Math.abs(B.x - A.x) >= Math.abs(B.y - A.y), mid = hz ? [B.x, A.y] : [A.x, B.y];
+    const pull = (P, Q, r) => { const d = Math.hypot(Q[0] - P[0], Q[1] - P[1]) || 1; return [P[0] + (Q[0] - P[0]) / d * r, P[1] + (Q[1] - P[1]) / d * r]; };
+    const pts = [[A.x, A.y], mid, [B.x, B.y]].filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > .5);
+    if (pts.length < 2) return null; pts[0] = pull(pts[0], pts[1], A.r); pts[pts.length - 1] = pull(pts[pts.length - 1], pts[pts.length - 2], B.r); return pts; }
+  const sigOk = () => { doc.sigs = (doc.sigs || []).filter(sg => sigEnd(sg.a) && sigEnd(sg.b)); };
   const valveShown = v => !PFD || (ITEMS[v.k] || {}).g === 'p' || v.k === 'hx';
   const noteBox = n => { const h = n.h || 14, w = Math.max(...String(n.t || ' ').split('\n').map(s => s.length)) * h * .56, rows = String(n.t || '').split('\n').length; return { x0: n.x, y0: n.y - h, x1: n.x + w, y1: n.y - h + rows * h * 1.3 }; };
 
   /* ---------- tags and names ---------- */
+  let RESV = []; /* tags a template sets itself, kept free while it is being built */
   function nextTag(pre) { const used = new Set(), re = new RegExp('^' + pre.replace(/[^\w]/g, '\\$&') + '-(\\d+)'), add = t => { const m = re.exec(t || ''); if (m) used.add(+m[1]); };
-    doc.items.forEach(i => add(i.tag)); doc.lines.forEach(l => (l.valves || []).forEach(v => add(v.tag))); doc.inst.forEach(q => add(q.tag));
+    doc.items.forEach(i => add(i.tag)); doc.lines.forEach(l => (l.valves || []).forEach(v => add(v.tag))); doc.inst.forEach(q => add(q.tag)); RESV.forEach(add);
     for (let i = 101; i < 9999; i++) if (!used.has(i)) return pre + '-' + i; return pre + '-1'; }
   function nextLineNo(svc) { let mx = 0; doc.lines.forEach(l => { const m = new RegExp('^' + svc + '-(\\d+)$').exec(l.no || ''); if (m) mx = Math.max(mx, +m[1]); }); return svc + '-' + String(mx + 1).padStart(3, '0'); }
   function streams() { let mx = Math.max(0, ...doc.lines.map(l => +l.sno || 0)); return doc.lines.filter(l => ENDS[l.id]).map(l => ({ l, no: l.sno ? +l.sno : ++mx })); }
@@ -243,6 +255,8 @@
       if (it.sym === 'opc' || it.sym === 'junction' || !shown('TEXT') || !shown('EQUIPMENT')) return; c.__ly = 'TEXT';
       const side = under.has(it.id), lx = side ? q[0] + b.w * k / 2 + 10 * k : q[0], yb = side ? q[1] + b.h * k / 2 - 26 * k : q[1] + b.h * k / 2 + (it.sym === 'centrifuge' ? 40 : 14) * k + 2, f1 = '700 ' + Math.max(exp ? 1 : 9, 11 * k) + 'px IBM Plex Sans, sans-serif', f2 = '500 ' + Math.max(exp ? 1 : 8, 10 * k) + 'px IBM Plex Sans, sans-serif';
       if (it.tag) mask(it.tag, lx, yb, f1, col, side); if (it.name) mask(it.name, lx, yb + 12 * k + 2, f2, pal.mute, side); if (PFD && it.cap) mask(it.cap, lx, yb + 24 * k + 4, f2, pal.mute, side); });
+    if (!PFD && shown('INSTRUMENTS')) (doc.sigs || []).forEach(sg => { const P = sigPts(sg); if (!P) return; const s2 = live && inSel('sig', sg.id);
+      c.__ly = 'INSTRUMENTS'; c.strokeStyle = s2 ? pal.sel : pal.ink; c.lineWidth = Math.max(1, (s2 ? 1.8 : 1.1) * Math.min(1.4, k)); c.setLineDash([6 * Math.max(.5, k), 4 * Math.max(.5, k)]); c.beginPath(); P.forEach((p, i) => { const q = tx(p[0], p[1]); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); c.stroke(); c.setLineDash([]); });
     if (!PFD && shown('INSTRUMENTS')) doc.inst.forEach(qn => { const ab = instPos(qn); if (!ab) return; const A = tx(ab[0][0], ab[0][1]), B = tx(ab[1][0], ab[1][1]), s2 = live && inSel('inst', qn.id);
       c.__ly = 'INSTRUMENTS'; c.strokeStyle = pal.mute; c.lineWidth = 1; c.setLineDash([3 * Math.max(.5, k), 3 * Math.max(.5, k)]); c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke(); c.setLineDash([]); S.drawInst(c, qn, B[0], B[1], k, s2 ? pal.sel : pal.ink, pal.fill); });
     if (shown('TEXT')) (doc.notes || []).forEach(n => { const s2 = live && inSel('note', n.id), h = (n.h || 14) * k; c.__ly = 'TEXT'; c.fillStyle = s2 ? pal.sel : pal.ink; c.font = '500 ' + Math.max(exp ? 1 : 6, h) + 'px IBM Plex Sans, sans-serif';
@@ -255,6 +269,7 @@
   function overlay(c) { const tx = w2s;
     selSet.forEach(r => { let p = null; if (r.k === 'item') { const it = item(r.id); if (it) p = [it.x, it.y]; } else if (r.k === 'note') { const n = note(r.id); if (n) p = [n.x, n.y]; } else if (r.k === 'inst') { const q = doc.inst.find(x => x.id === r.id), ab = q && instPos(q); if (ab) p = ab[1]; }
       if (p) { const s = tx(p[0], p[1]); c.fillStyle = '#2F7CF6'; c.strokeStyle = '#DCE8FF'; c.lineWidth = 1; c.fillRect(s[0] - 4, s[1] - 4, 8, 8); c.strokeRect(s[0] - 4.5, s[1] - 4.5, 9, 9); } });
+    if (tool === 'signal' && sigFrom && cursor) { const A = sigEnd(sigFrom); if (A) { const As = tx(A.x, A.y), B = tx(cursor[0], cursor[1]); c.setLineDash([6, 4]); c.strokeStyle = DARK.sel; c.lineWidth = 1.6; c.beginPath(); c.moveTo(As[0], As[1]); c.lineTo(B[0], As[1]); c.lineTo(B[0], B[1]); c.stroke(); c.setLineDash([]); } }
     if (conn && cursor) { const a = item(conn); if (a) { const A = connSide ? portPt(a, connSide, 0) : [a.x, a.y], As = tx(A[0], A[1]), B = tx((snapPt || cursor)[0], (snapPt || cursor)[1]); c.setLineDash([6, 5]); c.strokeStyle = DARK.sel; c.lineWidth = 2; c.beginPath(); c.moveTo(As[0], As[1]); c.lineTo(B[0], B[1]); c.stroke(); c.setLineDash([]); } }
     if (place && cursor) { const w = pickPoint(cursor), q = tx(w[0], w[1]), k = view.z; c.globalAlpha = .55; if (place.kind === 'eq') S.drawEq(c, place.key, q[0], q[1], k, DARK.sel, DARK.fill); else if (place.kind === 'item') S.drawItem(c, place.key, q[0], q[1], 0, k, DARK.sel, DARK.fill); else S.drawInst(c, { k: place.key, tag: place.key + '-' }, q[0], q[1], k, DARK.sel, DARK.fill); c.globalAlpha = 1; }
     if (cmd && cmd.base && cursor && /second|angle|m2/.test(cmd.step)) { const B0 = tx(cmd.base[0], cmd.base[1]), pt = pickPoint(cursor, cmd.base), P = tx(pt[0], pt[1]);
@@ -286,6 +301,7 @@
     if (shown('TEXT')) for (const n of (doc.notes || [])) { const b = noteBox(n); if (w[0] >= b.x0 - 3 && w[0] <= b.x1 + 3 && w[1] >= b.y0 - 3 && w[1] <= b.y1 + 3) return { k: 'note', o: n }; }
     if (!PFD && shown('INSTRUMENTS')) for (const q of doc.inst) { const ab = instPos(q); if (ab && Math.hypot(ab[1][0] - w[0], ab[1][1] - w[1]) < 15) return { k: 'inst', o: q }; }
     if (shown('VALVES')) for (const ln of doc.lines) { const e = ENDS[ln.id]; if (!e || !shown(lineLayer(ln))) continue; for (const v of (ln.valves || [])) { if (!valveShown(v)) continue; const p = at(e.pts, v.t); if (Math.hypot(p.x - w[0], p.y - w[1]) < 12) return { k: 'valve', o: v, ln }; } }
+    if (!PFD && shown('INSTRUMENTS')) for (const sg of (doc.sigs || [])) { const P = sigPts(sg); if (P && project(P, w).d < Math.max(5, tol * .8)) return { k: 'sig', o: sg }; }
     let best = null, bd = 1e9; if (shown('EQUIPMENT')) for (const it of doc.items) { const b = boxOf(it), hw = Math.max(9, b.w / 2), hh = Math.max(9, b.h / 2); if (Math.abs(it.x - w[0]) < hw && Math.abs(it.y - w[1]) < hh) { const d = Math.hypot(it.x - w[0], it.y - w[1]) - (it.sym === 'junction' ? 50 : 0); if (d < bd) { bd = d; best = it; } } }
     if (best) return { k: 'item', o: best };
     let bl = null; for (const ln of doc.lines) { const e = ENDS[ln.id]; if (!e || !shown(lineLayer(ln))) continue; const p = project(e.pts, w); if (p.d < tol && (!bl || p.d < bl.d)) bl = { k: 'line', o: ln, t: p.t, d: p.d, leg: p.leg }; } return bl; }
@@ -302,6 +318,7 @@
       if (shown('VALVES')) (ln.valves || []).forEach(v => { if (!valveShown(v)) return; const p = at(P, v.t); if (inR(p.x - 6, p.y - 6, p.x + 6, p.y + 6) || (cross && ov(p.x - 6, p.y - 6, p.x + 6, p.y + 6))) out.push({ k: 'valve', id: v.id, line: ln.id }); }); });
     if (!PFD && shown('INSTRUMENTS')) doc.inst.forEach(q => { const ab = instPos(q); if (!ab) return; const p = ab[1]; if (cross ? ov(p[0] - 13, p[1] - 13, p[0] + 13, p[1] + 13) : inR(p[0] - 13, p[1] - 13, p[0] + 13, p[1] + 13)) out.push({ k: 'inst', id: q.id }); });
     if (shown('TEXT')) (doc.notes || []).forEach(n => { const b = noteBox(n); if (cross ? ov(b.x0, b.y0, b.x1, b.y1) : inR(b.x0, b.y0, b.x1, b.y1)) out.push({ k: 'note', id: n.id }); });
+    if (!PFD && shown('INSTRUMENTS')) (doc.sigs || []).forEach(sg => { const P = sigPts(sg); if (!P) return; let h2 = false; if (cross) { for (let i = 1; i < P.length && !h2; i++) h2 = segHitsRect(P[i - 1], P[i], r); } else h2 = P.every(p => inR(p[0], p[1], p[0], p[1])); if (h2) out.push({ k: 'sig', id: sg.id }); });
     return out; }
 
   /* ---------- points: snap, ortho, object snap ---------- */
@@ -332,10 +349,11 @@
     ln2.valves = (ln.valves || []).filter(v => v.t > t).map(v => Object.assign(v, { t: (v.t - t) / (1 - t) })); ln.valves = (ln.valves || []).filter(v => v.t <= t).map(v => Object.assign(v, { t: v.t / t }));
     ln.b = j.id; ln.pb = null; delete ln.r; delete ln.mid; doc.lines.splice(doc.lines.indexOf(ln) + 1, 0, ln2);
     doc.inst.forEach(q => { if (q.on === ln.id) { if ((q.t || .5) > t) { q.on = ln2.id; q.t = ((q.t || .5) - t) / (1 - t); } else q.t = (q.t || .5) / t; } }); return j; }
-  function eraseRefs(refs) { if (!refs.length) return; snap(); const ids = k => new Set(refs.filter(r => r.k === k).map(r => r.id)), I = ids('item'), Ln = ids('line'), V = ids('valve'), Q = ids('inst'), N = ids('note');
+  function eraseRefs(refs) { if (!refs.length) return; snap(); const ids = k => new Set(refs.filter(r => r.k === k).map(r => r.id)), I = ids('item'), Ln = ids('line'), V = ids('valve'), Q = ids('inst'), N = ids('note'), G = ids('sig');
     doc.lines.forEach(l => { if (I.has(l.a) || I.has(l.b)) Ln.add(l.id); });
     doc.items = doc.items.filter(i => !I.has(i.id)); doc.lines = doc.lines.filter(l => !Ln.has(l.id)); doc.lines.forEach(l => { l.valves = (l.valves || []).filter(v => !V.has(v.id)); });
     doc.inst = doc.inst.filter(q => !Q.has(q.id) && !I.has(q.on) && !Ln.has(q.on)); doc.notes = (doc.notes || []).filter(n => !N.has(n.id));
+    doc.sigs = (doc.sigs || []).filter(sg => !G.has(sg.id)); computeEnds(); sigOk();
     setSel([]); changed(); }
   function removeSel() { eraseRefs(selSet); }
   function moveRefs(refs, dx, dy) { const I = new Set(refs.filter(r => r.k === 'item').map(r => r.id));
@@ -506,7 +524,7 @@
     $('#tb-center').onclick = () => { snap(); const size = doc.sheet.size; doc.sheet = null; ensureSheet(); if (doc.sheet.size !== size) { const [sw, sh] = SHEETS[size], c0 = sheetBox(), cx = (c0.x0 + c0.x1) / 2, cy = (c0.y0 + c0.y1) / 2; doc.sheet = { size, x: Math.round((cx - sw / 2) / 10) * 10, y: Math.round((cy - sh / 2) / 10) * 10 }; } save(); fit(); paint(); }; }
 
   /* ---------- tools and pointer ---------- */
-  function setTool(t, p) { tool = t; place = t === 'place' ? p : null; conn = null; connSide = null; $('#sd-conn').setAttribute('aria-pressed', String(t === 'connect')); wrap.classList.toggle('placing', t === 'place'); wrap.classList.toggle('connecting', t === 'connect');
+  function setTool(t, p) { tool = t; place = t === 'place' ? p : null; conn = null; connSide = null; sigFrom = null; $('#sd-conn').setAttribute('aria-pressed', String(t === 'connect')); if ($('#sd-sigb')) $('#sd-sigb').setAttribute('aria-pressed', String(t === 'signal')); wrap.classList.toggle('placing', t === 'place'); wrap.classList.toggle('connecting', t === 'connect');
     $$('#sd-list .s').forEach(b => b.setAttribute('aria-pressed', String(!!(place && b.dataset.key === place.key && b.dataset.kind === place.kind)))); if (!cmd) idlePrompt(); paint(); }
   let msgT = 0; function msg(t) { const m = $('#sd-msg'); m.textContent = t; m.classList.add('on'); clearTimeout(msgT); msgT = setTimeout(() => m.classList.remove('on'), 3200); say(t, 'mute'); }
   const screenAt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -558,6 +576,12 @@
       const q = { id: nid('q'), k: p.key, tag: nextTag(p.key), dx: 0, dy: /PSV|RD/.test(p.key) ? -30 : -46, mount: /T$|IC$/.test(p.key) ? 'dcs' : 'field' };
       if (h.k === 'item') { q.on = h.o.id; q.ax = Math.round(w[0] - h.o.x); } else { q.on = h.k === 'line' ? h.o.id : h.ln.id; q.t = h.k === 'line' ? +h.t.toFixed(3) : h.o.t; }
       doc.inst.push(q); setSel([{ k: 'inst', id: q.id }]); if (!e.shiftKey) setTool('move'); changed(); return; }
+    if (tool === 'signal') { const ref = h && h.k === 'inst' ? 'q:' + h.o.id : h && h.k === 'valve' ? 'v:' + h.o.id : null;
+      if (!ref) { msg(sigFrom ? 'Click the controller or the control valve the signal goes to.' : 'Click the instrument the signal starts from.'); return; }
+      if (!sigFrom) { if (ref[0] === 'v') { msg('Start the signal at an instrument (transmitter or controller).'); return; } sigFrom = ref; msg('Now click the controller or the control valve.'); paint(); return; }
+      if (ref === sigFrom) { sigFrom = null; paint(); return; }
+      if ((doc.sigs || []).some(sg => sg.a === sigFrom && sg.b === ref)) { msg('That signal is already drawn.'); sigFrom = null; paint(); return; }
+      snap(); const sg = { id: nid('g'), a: sigFrom, b: ref }; doc.sigs.push(sg); sigFrom = ref[0] === 'q' ? ref : null; setSel([{ k: 'sig', id: sg.id }]); changed(); return; }
     if (tool === 'connect') {
       let target = sp && sp.it ? sp.it : (h && h.k === 'item' ? h.o : null); const side = sp && sp.it && sp.side ? sp.side : null;
       if (!conn) { if (!target) { msg('Click a piece of equipment, a connector or a tee to start the line.'); return; } conn = target.id; connSide = side; idlePrompt(); paint(); return; }
@@ -600,6 +624,7 @@
   $$('#sd-status [data-opt]').forEach(b => b.onclick = () => toggle(b.dataset.opt));
   $$('[data-cmd]').forEach(b => b.onclick = () => { if (cmd) endCmd(); run(b.dataset.cmd); });
   $('#sd-conn').onclick = () => { if (cmd) endCmd(); if (tool === 'connect') setTool('move'); else run('LINE'); };
+  if (PFD) $('#sd-sigb').hidden = true; $('#sd-sigb').onclick = () => { if (cmd) endCmd(); if (tool === 'signal') { setTool('move'); return; } setSel([]); setTool('signal'); msg('Signal: click the instrument the signal starts from, then the controller or control valve. Esc to stop.'); };
   $('#sd-undo').onclick = doUndo; $('#sd-redo').onclick = doRedo;
   $('#sd-name').onchange = e => { doc.name = e.target.value; save(); paint(); };
   $('#sd-new').onclick = () => { if (doc.items.length && !confirm('Start a new drawing? This one will be cleared.')) return; snap(); doc = blank(); setSel([]); setTool('move'); changed(); startScreen(); };
@@ -694,7 +719,7 @@
   function card() { const box = $('#sd-card'); if (!selSet.length) { box.hidden = true; box.innerHTML = ''; return; }
     const f = (id, lab, val, attrs) => '<label>' + lab + '<input id="' + id + '" value="' + esc(val) + '" ' + (attrs || '') + '></label>';
     let h = '<button type="button" class="x" id="c-x" aria-label="Close">✕</button>', bind = [];
-    if (selSet.length > 1) { const cnt = {}; selSet.forEach(r => cnt[r.k] = (cnt[r.k] || 0) + 1); const nm = { item: 'equipment', line: 'lines', valve: 'valves', inst: 'instruments', note: 'notes' };
+    if (selSet.length > 1) { const cnt = {}; selSet.forEach(r => cnt[r.k] = (cnt[r.k] || 0) + 1); const nm = { item: 'equipment', line: 'lines', valve: 'valves', inst: 'instruments', note: 'notes', sig: 'signal lines' };
       h += '<h3>' + selSet.length + ' objects selected</h3><span style="font-size:12.5px;color:var(--muted)">' + Object.entries(cnt).map(([k2, v]) => v + ' ' + nm[k2]).join(', ') + '</span><div class="acts"><button type="button" data-c="MOVE">Move</button><button type="button" data-c="COPY">Copy</button><button type="button" data-c="ROTATE">Rotate</button><button type="button" data-c="MIRROR">Mirror</button></div>';
       h += '<button type="button" class="del" id="c-del">Erase</button>'; box.innerHTML = h; box.hidden = false; box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => run(b.dataset.c)); $('#c-x').onclick = () => setSel([]); $('#c-del').onclick = removeSel; return; }
     if (sel.k === 'item') { const it = item(sel.id); if (!it) return setSel([]); const E = EQ[it.sym];
@@ -722,6 +747,8 @@
       h += '<h3>Instrument</h3><div class="two">' + f('c-tag', 'Tag', q.tag || '') + '<label>Mounting<select id="c-mount">' + [['field', 'Field'], ['panel', 'Local panel'], ['dcs', 'DCS / PLC']].map(([k2, l2]) => '<option value="' + k2 + '"' + (k2 === q.mount ? ' selected' : '') + '>' + l2 + '</option>').join('') + '</select></label></div>' +
         '<span style="font-size:12.5px;color:var(--muted)">' + esc(S.INST[q.k] || q.k) + '</span>'; bind.push(['c-tag', q, 'tag'], ['c-mount', q, 'mount']);
       if (['PSV', 'RD', 'VB'].includes(q.k)) { h += f('c-set', q.k === 'RD' ? 'Burst pressure, barg' : q.k === 'VB' ? 'Set vacuum, mbar(g)' : 'Set pressure, barg', q.set || '', 'inputmode="decimal" placeholder="' + (q.k === 'VB' ? 'e.g. -5' : 'e.g. 3.5') + '"'); bind.push(['c-set', q, 'set']); } }
+    else if (sel.k === 'sig') { const sg = (doc.sigs || []).find(x => x.id === sel.id); if (!sg) return setSel([]); const A = sigEnd(sg.a), B = sigEnd(sg.b), nmOf = E => E ? (E.inst ? E.inst.tag || E.inst.k : E.valve.tag || 'valve') : '?';
+      h += '<h3>Signal line</h3><span style="font-size:12.5px;color:var(--muted)">' + esc(nmOf(A)) + ' → ' + esc(nmOf(B)) + '. Dashed line: electric signal (ISA 5.1).</span>'; }
     else if (sel.k === 'note') { const n = note(sel.id); if (!n) return setSel([]);
       h += '<h3>Text</h3><label>Text<textarea id="c-note" rows="3">' + esc(n.t || '') + '</textarea></label><label>Height<select id="c-h">' + [[10, '2.5 mm'], [14, '3.5 mm'], [20, '5 mm'], [28, '7 mm'], [40, '10 mm']].map(([v, l2]) => '<option value="' + v + '"' + (+n.h === v ? ' selected' : '') + '>' + l2 + '</option>').join('') + '</select></label>'; }
     h += '<button type="button" class="del" id="c-del">Erase</button>'; box.innerHTML = h; box.hidden = false;
@@ -749,7 +776,8 @@
     $('#sd-q').oninput = e => { const q = e.target.value.trim().toLowerCase(); $$('#sd-list .s').forEach(b => b.hidden = !!q && !(b.title.toLowerCase().includes(q) || b.dataset.key.toLowerCase() === q)); $$('#sd-list details').forEach(d => { d.hidden = !d.querySelector('.s:not([hidden])'); d.open = q ? true : d === $('#sd-list details'); }); }; }
 
   /* ---------- start screen and templates ---------- */
-  function fromTemplate(T) { const d = blank(); d.sheet = null; d.name = T.short; const prev = doc; doc = d; const id = {}, nz = {}, grp = {};
+  function fromTemplate(T) { const d = norm(blank()); d.sheet = null; d.name = T.short; const prev = doc; doc = d; const id = {}, nz = {}, grp = {}, vid = {}, qid = {};
+    RESV = (T.eq || []).map(e => e.tag).concat((T.in || []).map(q => q.tag), ...(T.ln || []).map(l => (l.items || []).map(x => x.tag))).filter(Boolean);
     (T.eq || []).forEach(e => { const it = { id: nid('i'), sym: e.sym, x: e.x, y: e.y, name: e.name, cap: e.cap || '', moc: e.moc || '' }; doc.items.push(it); it.tag = e.tag || nextTag(EQ[e.sym].pre); id[e.id] = it; });
     (T.ex || []).forEach(e => { const it = { id: nid('i'), sym: 'opc', x: e.x, y: e.y, name: e.name }; doc.items.push(it); id[e.id] = it; });
     (T.j || []).forEach(e => { const it = { id: nid('i'), sym: 'junction', x: e.x, y: e.y }; doc.items.push(it); id[e.id] = it; });
@@ -758,11 +786,12 @@
     const process = (T.ln || []).some(l => SVC[l.s].pfd && l.s !== 'SLD'), lines = [];
     (T.ln || []).forEach(l => { const [a, pa] = end(l.f), [b, pb] = end(l.t), ln = { id: nid('l'), a: a.id, b: b.id, pa, pb, r: l.route === 'h' ? '' : (l.route || ''), svc: l.s, no: '', autoNo: true, valves: [] }; if (!pa) delete ln.pa; if (!pb) delete ln.pb; if (l.route === 'auto') delete ln.r;
       lines.push(ln); if (PFD && process && !SVC[l.s].pfd) return; doc.lines.push(ln); ln.no = nextLineNo(l.s);
-      (l.items || []).forEach(x => { const v = { id: nid('v'), k: x.k, t: x.t }; if (x.fail && !PFD) v.fail = x.fail; ln.valves.push(v); v.tag = x.tag ? x.tag : x.grp ? ((grp[x.grp] = grp[x.grp] || nextTag(x.pre)) + (x.sfx || '')) : x.pre ? nextTag(x.pre) + (x.sfx || '') : ''; }); });
-    if (!PFD) (T.in || []).forEach(q => { const o = { id: nid('q'), k: q.k, tag: nextTag(q.k), mount: q.mount || 'field', dx: q.dx || 0, dy: q.dy != null ? q.dy : -46 }; if (q.set) o.set = q.set;
+      (l.items || []).forEach(x => { const v = { id: nid('v'), k: x.k, t: x.t }; if (x.fail && !PFD) v.fail = x.fail; ln.valves.push(v); if (x.id) vid[x.id] = v.id; v.tag = x.tag ? x.tag : x.grp ? ((grp[x.grp] = grp[x.grp] || nextTag(x.pre)) + (x.sfx || '')) : x.pre ? nextTag(x.pre) + (x.sfx || '') : ''; }); });
+    if (!PFD) (T.in || []).forEach(q => { const o = { id: nid('q'), k: q.k, tag: q.tag || nextTag(q.k), mount: q.mount || 'field', dx: q.dx || 0, dy: q.dy != null ? q.dy : -46 }; if (q.set) o.set = q.set; if (q.id) qid[q.id] = o.id;
       if (/^line:/.test(q.on)) { o.on = lines[+q.on.slice(5)].id; o.t = q.t != null ? q.t : .5; } else { const tgt = nz[q.on] ? nz[q.on].on : id[q.on]; o.on = tgt.id; o.ax = q.ax || 0; } doc.inst.push(o); });
+    if (!PFD) (T.sig || []).forEach(g => { const ref = r => r && r[0] === 'q' ? (qid[r.slice(2)] ? 'q:' + qid[r.slice(2)] : null) : r && r[0] === 'v' ? (vid[r.slice(2)] ? 'v:' + vid[r.slice(2)] : null) : null, a = ref(g.a), b = ref(g.b); if (a && b) doc.sigs.push({ id: nid('g'), a, b }); });
     if (PFD) { const used = new Set(); doc.lines.forEach(l => { used.add(l.a); used.add(l.b); }); doc.items = doc.items.filter(i => !(['opc', 'junction'].includes(i.sym) && !used.has(i.id))); }
-    const out = doc; doc = prev; return out; }
+    const out = doc; doc = prev; RESV = []; return out; }
   /* ---------- write the process: plain sentences -> drawing (pid-text.js) ---------- */
   const XKEY = 'pcme-pidtext-' + (PFD ? 'pfd' : 'pid'); let txLast = '', txShift = false;
   function textDraw(txt) { const P = window.PCE_PIDTEXT; if (!P) return { ok: false, report: [], summary: 'The text reader did not load. Reload the page.' };

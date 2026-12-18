@@ -281,6 +281,11 @@
           a = group[group.length - 1]; });
         prev = { e: a, sent: si, svc: lastSvc() }; });
 
+      /* control loops: "with level control", "temperature controlled", "LIC" */
+      [[/\blevel\s+(?:control|controlled|controller|controls)\b|\blic\b/i, 'L', 'level'], [/\b(?:temperature|temp)\s+(?:control|controlled|controller|controls)\b|\btic\b/i, 'T', 'temperature'], [/\bpressure\s+(?:control|controlled|controller|controls)\b|\bpic\b/i, 'P', 'pressure']].forEach(([rx, k, word]) => {
+        const m2 = rx.exec(s); if (!m2) return; let e = null; real.forEach(x => { if (x.mn.i < m2.index && !x.e.opc) e = x.e; }); if (!e) { const nx = real.find(x => !x.e.opc); e = nx ? nx.e : lastEq; }
+        if (!e || e.opc) { ctx.bad.push('Say which equipment the ' + word + ' control is on.'); return; }
+        e.loops = e.loops || []; if (!e.loops.some(q => q.k === k)) { e.loops.push({ k, out: /\b(outlet|draw-?off|discharge|bottom)\b/i.test(s.slice(m2.index, m2.index + 60)), line, alts: real.map(x => x.e).filter(q => !q.opc && q !== e) }); got.push((e.tag || e.name) + ': ' + word + ' control loop'); } });
       if (/\b(nitrogen|n2|n₂)\b/i.test(s) && /\b(blanket|blanketing|purg|inert)/i.test(s) && !hasFlow) real.forEach(x => addFlow(place('nitrogen header', 'from'), x.e, 'N2', null, s, line, got, 'pump', {}));
       if (real.length) lastEq = real[real.length - 1].e;
       ctx.bad.forEach(b => say(line, false, b));
@@ -346,7 +351,7 @@
     const UP = new Set(['cond', 'scrubber', 'lrvp', 'dryvac', 'ejector', 'carbon']), upper = n => !n.opc && UP.has(n.sym);
     let maxR = 0; nodes.forEach(n => { maxR = Math.max(maxR, rank.get(n)); });
     const X0 = 160, YM = 470, YU = 190, slot = {}, colW = [], colX = [0];
-    nodes.forEach(n => { const r = rank.get(n); colW[r] = Math.max(colW[r] || 250, 250 + 60 * ((n.util || []).length)); });
+    nodes.forEach(n => { const r = rank.get(n); colW[r] = Math.max(colW[r] || 250, 250 + 60 * ((n.util || []).length) + 70 * ((n.loops || []).length)); });
     for (let r = 1; r <= maxR + 2; r++) colX[r] = colX[r - 1] + (colW[r - 1] || 250);
     nodes.filter(n => !n.opc || proc.some(l => l.a === n || l.b === n)).sort((a, b) => rank.get(a) - rank.get(b) || (flow.some(l => l.a === b) ? 1 : 0) - (flow.some(l => l.a === a) ? 1 : 0) || order.get(a) - order.get(b)).forEach(n => {
       const r = rank.get(n), band = upper(n) ? 'u' : 'm', k = r + band; slot[k] = (slot[k] || 0) + 1; const [, h] = size(n);
@@ -389,8 +394,8 @@
       else if (bottomOut && ['reactor', 'semibatch', 'cstr', 'autoclave', 'crystallizer', 'anfd'].includes(l.a.sym)) items = [{ k: 'ball', t: .2, tag: 'FBV' }];
       else items = [{ k: 'ball', t: .5 }];
       if (l.s === 'CND') items.unshift({ k: 'trap', t: .3, pre: 'ST' });
-      if (l.fm) items.push({ k: l.fm, t: items.length ? Math.min(.78, items[items.length - 1].t + .12) : .5, pre: l.fm === 'fm' ? 'FT' : 'FI' });
-      if (l.cv) { const t0 = Math.min(.8, (items.length ? items[items.length - 1].t : .5) + .1); items.push({ k: 'cv', t: t0, pre: 'FCV', fail: 'FC' }, { k: 'ball', t: Math.min(.92, t0 + .1) }); }
+      if (l.fm && !(l.cv && !opts.pfd && l.fm === 'fm')) items.push({ k: l.fm, t: items.length ? Math.min(.78, items[items.length - 1].t + .12) : .5, pre: l.fm === 'fm' ? 'FT' : 'FI' });
+      if (l.cv && opts.pfd) { const t0 = Math.min(.8, (items.length ? items[items.length - 1].t : .5) + .1); items.push({ k: 'cv', t: t0, pre: 'FCV', fail: 'FC' }); }
       lineIdx.push(T.ln.length); T.ln.push({ f: end(l.a, l.b, true, l.s), t: end(l.b, l.a, false, l.s), s: l.s, route: 'auto', items: items.map(x => { const o = { k: x.k, t: +x.t.toFixed(2) }; if (x.pre && !x.tag) o.pre = x.pre; if (x.tag) o.tag = x.tag; if (x.fail) o.fail = x.fail; return o; }) }); });
     /* utilities. Heating media go in high and leave low (steam in at the top, condensate out at the bottom through a trap); cooling media go in low and leave high */
     eqs.forEach(e => e.util.forEach((u, k) => { const [w, h] = size(e), steam = u.s === 'STM', heat = steam || ['HWS', 'TF'].includes(u.s) && e.sym === 'reboiler';
@@ -403,7 +408,7 @@
         const x = Math.round(e.x + w / 2 + 150); addEx(sup, { x, y: Math.round(e.y + (heat ? -1 : 1) * (h / 4 + k * 70)), dir: heat ? -1 : 1 }); addEx(ret, { x, y: Math.round(e.y + (heat ? 1 : -1) * (h / 4 + k * 70)), dir: heat ? 1 : -1 }); }
       else { const fHi = -.15 - k * .13, fLo = .34 - k * .13; inN = nz(e, 'l', heat ? fHi : fLo); outN = nz(e, 'r', heat ? Math.min(.42, fLo + .04) : -.18 - k * .13);
         addEx(sup, hang(e, heat, -w / 2 - 110)); addEx(ret, hang(e, !heat, w / 2 + 110)); }
-      T.ln.push({ f: sup.id, t: inN, s: u.s, route: 'auto', items: [{ k: 'ball', t: .5 }] });
+      (e.supIdx = e.supIdx || []).push({ u, i: T.ln.length }); T.ln.push({ f: sup.id, t: inN, s: u.s, route: 'auto', items: [{ k: 'ball', t: .3 }] });
       const ri = T.ln.length; T.ln.push({ f: outN, t: ret.id, s: u.r, route: 'auto', items: steam ? [{ k: 'ball', t: .25 }, { k: 'trap', t: .5, pre: 'ST' }] : [{ k: 'ball', t: .5 }] });
       if (!steam) T.in.push({ k: 'TI', on: 'line:' + ri, t: .25, dy: -36 }); }));
     /* tanks and receivers with nowhere to breathe get a vent: a breather valve under N₂, else a flame arrester */
@@ -421,6 +426,40 @@
       if (e.sym === 'tank' && lines.some(l => l.b === e && l.pump)) list.push(['LSH', 22, 'dcs']);                    /* pumped in: independent high level */
       if (['vessel', 'hdrum', 'tank'].includes(e.sym) && lines.some(l => l.a === e && l.pump)) list.push(['LSL', -52, 'dcs']); /* pump suction: dry-run protection */
       const [, h] = size(e); list.forEach(([k, ax, mount], i) => T.in.push({ k, on: e.id, ax, dx: ax < 0 ? -42 - i * 8 : 42 + i * 8, dy: -h / 2 - 34 - (k === 'RD' || k === 'PSV' ? 0 : 10), mount })); });
+    /* control loops: transmitter, controller (DCS) and control valve, joined by dashed signal lines */
+    T.sig = [];
+    if (!opts.pfd) {
+      const usedLoop = {}, numOf = (L, e) => { const m = /(\d+)/.exec((e && e.tag) || ''); let n = m ? +m[1] : 101; while (usedLoop[L + n]) n++; usedLoop[L + n] = 1; return n; };
+      let uid = 0; const newId = p => p + (uid++);
+      const addCv = (li, tag, near) => { const ln = T.ln[li], ts = ln.items.map(x => x.t); let t = near != null ? near : (ts.length ? Math.min(.86, Math.max(...ts) + .14) : .55);
+        if (ts.some(x => Math.abs(x - t) < .08)) t = Math.min(.9, Math.max(...ts) + .1); const id = newId('cv'); ln.items.push({ k: 'cv', t: +t.toFixed(2), tag, fail: tag[0] === 'T' && /STM|HWS|TF/.test(ln.s) ? 'FC' : tag[0] === 'L' ? 'FC' : 'FO', id });
+        if (!ln.items.some(x => x.k === 'ball' && x.t > t)) ln.items.push({ k: 'ball', t: +Math.min(.95, t + .08).toFixed(2) });
+        if (!ln.items.some(x => x.t < t && x.k !== 'cv')) ln.items.push({ k: 'ball', t: +Math.max(.05, t - .08).toFixed(2) }); return id; };
+      const drop = (e, k) => { T.in = T.in.filter(q => !(q.on === e.id && q.k === k)); }, fic = {};
+      lines.forEach((l, i) => { if (!l.cv) return; const li = lineIdx[i], src = l.a.opc ? null : l.a, n = numOf('F', src), ln = T.ln[li], ts = ln.items.map(x => x.t), t0 = ts.length ? Math.min(.7, Math.max(...ts) + .12) : .45;
+        const ftId = newId('ft'), fcId = newId('q'); ln.items.push({ k: 'fm', t: +t0.toFixed(2), tag: 'FT-' + n, id: ftId }); const cv = addCv(li, 'FV-' + n, Math.min(.88, t0 + .14));
+        T.in.push({ id: fcId, k: 'FIC', tag: 'FIC-' + n, on: 'line:' + li, t: +Math.min(.9, t0 + .07).toFixed(2), dy: -62, mount: 'dcs' }); T.sig.push({ a: 'v:' + ftId, b: 'q:' + fcId }, { a: 'q:' + fcId, b: 'v:' + cv }); fic[li] = { id: fcId, tag: 'FIC-' + n }; });
+
+      const findTargets = (e, L) => { let targets = [];
+        if (L.k === 'L') { const ins = lines.filter(l => l.b === e && LIQ.has(l.s)), outs = lines.filter(l => l.a === e && LIQ.has(l.s)), pick = (L.out ? outs : ins)[0] || (L.out ? ins : outs)[0];
+          if (pick) targets.push(lineIdx[lines.indexOf(pick)]); }
+        if (L.k === 'T') targets = (e.supIdx || []).slice(0, 2).map(x => x.i);
+        if (L.k === 'P') { const pick = lines.find(l => l.a === e && l.s === 'VNT') || lines.find(l => l.a === e && l.s === 'VAC') || lines.find(l => l.b === e && l.s === 'N2') || lines.find(l => l.a === e && l.s === 'PV'); if (pick) targets.push(lineIdx[lines.indexOf(pick)]); }
+        return targets; };
+      eqs.forEach(e0 => (e0.loops || []).forEach(L => { let e = e0, targets = findTargets(e, L);
+        if (!targets.length) for (const alt of L.alts || []) { const t2 = findTargets(alt, L); if (t2.length && !(alt.loops || []).some(q => q.k === L.k)) { e = alt; targets = t2; break; } }
+        const [w, h] = size(e), n = numOf(L.k, e), tagT = L.k + 'T-' + n, tagC = L.k + 'IC-' + n;
+        if (!targets.length) { report.push({ line: L.line, ok: false, msg: (e.tag || e.name) + ': no line to put the ' + ({ L: 'level', T: 'temperature', P: 'pressure' })[L.k] + ' control valve on. ' + ({ L: 'Add a feed or outlet line.', T: 'Give it a heating or cooling medium, for example "jacketed with steam".', P: 'Add a vent, vacuum or nitrogen line.' })[L.k] }); return; }
+        drop(e, L.k + 'T'); if (L.k === 'L') drop(e, 'LG');
+        /* each kind of loop has its own place round the vessel: level on the left, temperature on the right, pressure above */
+        const POS = { L: [-w / 2, -54, 14, -46], T: [w / 2, 58, 30, -48], P: [w / 4, 26, -h / 2 - 44, -60] }[L.k], tId = newId('q'), cId = newId('q');
+        T.in.push({ id: tId, k: L.k + 'T', tag: tagT, on: e.id, ax: Math.round(POS[0]), dx: POS[1], dy: Math.round(POS[2]), mount: 'field' }, { id: cId, k: L.k + 'IC', tag: tagC, on: e.id, ax: Math.round(POS[0]), dx: POS[1], dy: Math.round(POS[2] + POS[3]), mount: 'dcs' });
+        T.sig.push({ a: 'q:' + tId, b: 'q:' + cId });
+        targets.forEach((li, j) => { if (fic[li]) { T.sig.push({ a: 'q:' + cId, b: 'q:' + fic[li].id }); report.push({ line: L.line, ok: true, msg: tagC + ' sets the flow controller ' + fic[li].tag + ' on the same line (cascade), so no second control valve.' }); return; }
+          const cv = addCv(li, L.k + 'V-' + n + (targets.length > 1 ? 'AB'[j] : ''), L.k === 'T' ? .72 : null); T.sig.push({ a: 'q:' + cId, b: 'v:' + cv }); });
+        if (e !== e0) report.push({ line: L.line, ok: true, msg: 'Pressure control put on ' + (e.tag || e.name) + ', which has the vent line.'.replace('Pressure', ({ L: 'Level', T: 'Temperature', P: 'Pressure' })[L.k]) });
+        if (L.k === 'L' && lines.some(l => l.b === e && l.pump) && !T.in.some(q => q.on === e.id && q.k === 'LSH')) T.in.push({ k: 'LSH', on: e.id, ax: Math.round(w / 2), dx: 44, dy: -20, mount: 'dcs' }); }));
+    }
     /* move connectors that land on each other or on equipment */
     const byId = {}; T.eq.forEach(e => byId[e.id] = e);
     const instB = T.in.filter(q => byId[q.on]).map(q => { const e = byId[q.on], x = e.x + (q.ax || 0) + (q.dx || 0), y = e.y + (q.dy || 0); return [x - 18, y - 18, x + 18, y + 18]; });
@@ -443,6 +482,7 @@
     { k: 'hydro', n: 'Hydrogenation', t: 'Title: Hydrogenation\nHydrogenator R-301: 2 KL, SS316, jacketed with cooling water.\nNitrogen to R-301 for purging.\nHydrogen from cylinder bank to R-301.\nVent from R-301 to safe location.\nReaction mass from R-301 to sparkler filter F-301 to remove catalyst.\nFiltrate from F-301 to hold tank V-301.' },
     { k: 'recovery', n: 'Solvent recovery under vacuum', t: 'Title: Solvent recovery\nCrude solvent from ML tank T-401 to still R-401 by pump P-401.\nR-401: 6 KL, SS316, jacketed with steam.\nVapour from R-401 to packed column C-401, then to condenser E-401 on chilled water.\nCondensate to receiver V-401.\nVacuum from V-401 to vacuum pump VP-401.\nRecovered solvent from V-401 to solvent tank T-402 by pump P-402.\nResidue from R-401 to drum filling.' },
     { k: 'cfd', n: 'Centrifuge and dryer', t: 'Title: Isolation and drying\nCrystallizer CR-501: 4 KL, SS316, jacketed with brine.\nSlurry from CR-501 to centrifuge CF-501.\nMother liquor to ML tank T-501.\nWet cake from CF-501 to rotocone dryer D-501 heated by hot water.\nVapour from D-501 to condenser E-501 on chilled water, condensate to receiver V-501.\nVacuum from V-501 to vacuum pump VP-501.\nDry product from D-501 to packing.' },
+    { k: 'ctrl', n: 'Tank and reactor with control loops', t: 'Title: Controlled feed and heating\nFeed tank T-201, 10 KL, SS316, with level control.\nCharge methanol from T-201 to R-201 by pump P-201 with flow control.\nReactor R-201: 6 KL, SS316, jacketed with steam and chilled water, with temperature control.\nVent from R-201 to scrubber SC-201 with pressure control.\nReaction mass from R-201 to hold tank V-201 by pump P-202.\nV-201 with level control on the outlet.\nFrom V-201 to centrifuge CF-201 by pump P-203.' },
     { k: 'scrub', n: 'Vent condenser and scrubber', t: 'Title: Vent treatment\nVent from reactor R-601 to vent condenser E-601 on brine, then to scrubber SC-601.\nScrubber liquor from tank T-601 to SC-601 by pump P-601.\nSC-601 bottom back to T-601.\nVent from SC-601 to atmosphere.\nSpent liquor from T-601 to ETP.' }
   ];
 
