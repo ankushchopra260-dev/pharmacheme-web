@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Crystallisation Scale-up: Solubility, Metastable Zone, Seeding and Cooling Profiles"
-seo_title: "Crystallisation Scale-up: MSZW, Seeding, Cooling | PharmaChemE"
-description: "Crystallisation scale-up: solubility and supersaturation, metastable zone width, seeding, cooling profiles, oiling out and what changes at plant scale."
+seo_title: "Crystallization Scale-up, Metastable Zone Width | PharmaChemE"
+description: "Crystallization scale-up: metastable zone width and how to measure it, where and how much to seed, cooling profiles, oiling out and what changes at plant scale."
 breadcrumbs:
   - label: Articles
     url: /articles/
@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-11-22"
+        "dateModified": "2026-12-19"
       },
       {
         "@type": "FAQPage",
@@ -40,6 +40,14 @@ structured_data: |
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "The range of supersaturation, often expressed as degrees of undercooling below the saturation temperature, in which a clear solution does not nucleate on its own within a practical time. It typically ranges from a few degrees to 20 C and depends on cooling rate, agitation and impurities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you measure the metastable zone width?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By the polythermal method: heat a solution of known concentration until it clears, which gives the saturation temperature, then cool at a fixed rate until a turbidity or FBRM probe sees particles, the cloud point. The difference is the MSZW at that cooling rate. Repeat at two or three cooling rates and concentrations, and use the width at the plant's cooling rate."
             }
           },
           {
@@ -62,13 +70,13 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-19
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container article-body" style="padding:32px 20px 64px;">
   <h1>Crystallisation Scale-up</h1>
-  <p class="article-meta">Scale-up &middot; Solids &middot; <span class="art-updated">October 2026</span></p>
+  <p class="article-meta">Scale-up &middot; Solids &middot; <span class="art-updated">December 2026</span></p>
 
   <p class="art-lede">In API manufacturing, crystallisation is where the product gets its purity, its form and its particle size. It is also the step that most often behaves differently in the plant: the lab gave nice prisms that filtered in minutes, and the plant gives a paste that blocks the centrifuge. The cause is nearly always supersaturation: how much of it was created, how fast, and where in the vessel. This article explains crystallisation from that one idea.</p>
 
@@ -106,6 +114,17 @@ last_modified_at: 2026-11-22
     <figcaption>Try it: a solution saturated at 70 &deg;C is cooled to 10 &deg;C. Without seed it crosses the metastable limit and nucleates. Add seed, try a cubic profile, and change the cooling time. Watch the peak supersaturation.</figcaption>
   </figure>
   <p>The MSZW is measured in the lab with a turbidity probe or FBRM (focused beam reflectance measurement): heat until clear, cool at a fixed rate, and record when particles appear. Doing it at two or three cooling rates shows how sensitive the system is.</p>
+  <h3>Measuring the metastable zone width: a worked example</h3>
+  <p>This is the polythermal method, the one most labs use. A solution with a known concentration is heated at about 0.1 to 0.2 &deg;C/min until the last crystal dissolves: that clear point is the saturation temperature. It is then cooled at a fixed rate until the probe sees particles: the cloud point. The difference is the MSZW at that cooling rate. Repeat at two more rates and at two or three concentrations to map the zone.</p>
+  <p>Suppose a solution clears at 60 &deg;C and the cloud points come out like this:</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th>Cooling rate</th><th>Cloud point</th><th>MSZW</th></tr>
+    <tr><td>0.1 &deg;C/min</td><td>55.0 &deg;C</td><td>5.0 &deg;C</td></tr>
+    <tr><td>0.3 &deg;C/min</td><td>52.8 &deg;C</td><td>7.2 &deg;C</td></tr>
+    <tr><td>1.0 &deg;C/min</td><td>49.5 &deg;C</td><td>10.5 &deg;C</td></tr>
+  </table></div>
+  <p>Three things to take from it. First, use the width at the plant&rsquo;s cooling rate, not the lab&rsquo;s fastest. A 6 kL reactor cooling at 0.2 to 0.3 &deg;C/min has nearer 6 or 7 &deg;C to work with here, not 10. Second, the plant has cold spots at the jacket wall and less mixing, so assume the real zone is narrower still. Third, plotting log(cooling rate) against log(MSZW) gives a straight line whose slope is the apparent nucleation order in the Nyvlt treatment; here a tenfold change in rate doubles the width, an order of about 3.</p>
+  <p>Seeding follows from the table. A quarter to a third of the way into a 6 &deg;C zone means seeding at about 58 &deg;C, 2 degrees below saturation. For a batch expected to give 200 kg of product, 1 % seed is 2 kg, charged as a slurry in the same solvent.</p>
 
   <h2 id="seed">Seeding and cooling profiles <span class="lvl l2">Working level</span></h2>
   <p>Seeding takes nucleation out of the hands of chance. You add crystals of the right form at a chosen point inside the metastable zone, so growth starts on them at low supersaturation. Good practice:</p>
@@ -151,7 +170,9 @@ last_modified_at: 2026-11-22
 
   <h2 id="faq">Questions people ask</h2>
   <h3>What is the metastable zone width?</h3>
-  <p>The undercooling a clear solution can take before nucleating on its own, typically a few degrees to 20 &deg;C.</p>
+  <p>The undercooling a clear solution can take before nucleating on its own, typically a few degrees to 20 &deg;C. It gets wider with faster cooling, so quote it with the cooling rate it was measured at.</p>
+  <h3>How do you measure the metastable zone width?</h3>
+  <p>Heat a solution of known concentration until it clears (the saturation temperature), cool at a fixed rate until a turbidity or FBRM probe sees particles (the cloud point), and take the difference. Repeat at two or three cooling rates and concentrations.</p>
   <h3>When and how much should you seed?</h3>
   <p>About a quarter to a third into the metastable zone, with 0.5&ndash;2 % seed of the right form, then hold 30&ndash;60 minutes.</p>
   <h3>Why cubic cooling?</h3>

@@ -1,14 +1,14 @@
 ---
 layout: default
 title: "Sulphuric acid Properties: Density, Boiling Point, TLV and Safe Handling"
-seo_title: "Sulphuric acid: Density, Boiling Point, TLV | PharmaChemE"
-description: "Sulphuric acid: density, boiling point, reaction with water, fire hazard, NFPA 704 rating, TLV and handling notes for pharma and chemical plants."
+seo_title: "Sulphuric Acid (H2SO4) Density vs Concentration | PharmaChemE"
+description: "Sulphuric acid (H2SO4) density from 5 to 100 % at 20 °C, with g/L, molarity and normality, a density-to-strength calculator, freezing point and handling notes."
 breadcrumbs:
   - label: Solvent Data
     url: /solvents/
   - label: "Sulphuric acid"
     url: /solvents/sulfuric-acid/
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-19
 ---
 <link rel="stylesheet" href="{{ '/assets/css/solvents.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -39,6 +39,26 @@ last_modified_at: 2026-10-26
 </div>
 
 <div class="container article-body sv-body">
+<!-- acid-density:start -->
+  <h2 id="density">Density of sulphuric acid by concentration</h2>
+  <p>The density of sulphuric acid rises with strength up to about 97 to 98 %, where it peaks at 1.836 g/mL at 20 &deg;C, and then falls slightly to 1.830 g/mL for 100 % acid. Two plant points follow from that. Between about 90 and 100 % the density changes so little that a hydrometer can&rsquo;t tell 96 % from 99 %, so strong acid is checked by titration. And a density of 1.835 fits two strengths, one either side of the peak.</p>
+  <section class="sv-calc ac-calc" data-acid-calc data-w="98" data-d="1.8361" aria-labelledby="ac-h">
+    <h2 id="ac-h">Sulphuric acid strength from density</h2>
+    <div class="sv-row">
+      <label>I know the <select data-mode aria-label="Known value"><option value="d">density (hydrometer reading)</option><option value="w">strength</option></select></label>
+      <label>Value (<span data-unit>g/mL</span>) <input type="number" step="0.0001" inputmode="decimal" value="1.8361" data-v aria-label="Known value"></label>
+    </div>
+    <div class="ac-read" data-o aria-live="polite"></div>
+    <p class="sv-mute">Linear interpolation between the rows of the table below, at 20 &deg;C. Read the hydrometer at 20 &deg;C or use the supplier&rsquo;s temperature correction.</p>
+  </section>
+  <div class="sv-scroll"><table class="sv-table sv-list" data-acid="h2so4" data-mw="98.08" data-n="2">
+    <thead><tr><th>Strength (% w/w)</th><th>Density at 20 &deg;C (g/mL)</th><th>Acid (g/L)</th><th>Molarity (mol/L)</th><th>Normality (N)</th></tr></thead>
+    <tbody><tr><td>5</td><td>1.0317</td><td>52</td><td>0.53</td><td>1.05</td></tr><tr><td>10</td><td>1.0661</td><td>107</td><td>1.09</td><td>2.17</td></tr><tr><td>15</td><td>1.1020</td><td>165</td><td>1.69</td><td>3.37</td></tr><tr><td>20</td><td>1.1394</td><td>228</td><td>2.32</td><td>4.65</td></tr><tr><td>25</td><td>1.1783</td><td>295</td><td>3.00</td><td>6.01</td></tr><tr><td>30</td><td>1.2185</td><td>366</td><td>3.73</td><td>7.45</td></tr><tr><td>35</td><td>1.2599</td><td>441</td><td>4.50</td><td>8.99</td></tr><tr><td>40</td><td>1.3028</td><td>521</td><td>5.31</td><td>10.63</td></tr><tr><td>45</td><td>1.3476</td><td>606</td><td>6.18</td><td>12.37</td></tr><tr><td>50</td><td>1.3951</td><td>698</td><td>7.11</td><td>14.22</td></tr><tr><td>55</td><td>1.4453</td><td>795</td><td>8.10</td><td>16.21</td></tr><tr><td>60</td><td>1.4983</td><td>899</td><td>9.17</td><td>18.33</td></tr><tr><td>65</td><td>1.5533</td><td>1,010</td><td>10.29</td><td>20.59</td></tr><tr><td>70</td><td>1.6105</td><td>1,127</td><td>11.49</td><td>22.99</td></tr><tr><td>75</td><td>1.6692</td><td>1,252</td><td>12.76</td><td>25.53</td></tr><tr><td>80</td><td>1.7272</td><td>1,382</td><td>14.09</td><td>28.18</td></tr><tr><td>85</td><td>1.7786</td><td>1,512</td><td>15.41</td><td>30.83</td></tr><tr><td>90</td><td>1.8144</td><td>1,633</td><td>16.65</td><td>33.30</td></tr><tr><td>92</td><td>1.8240</td><td>1,678</td><td>17.11</td><td>34.22</td></tr><tr><td>94</td><td>1.8312</td><td>1,721</td><td>17.55</td><td>35.10</td></tr><tr><td>96</td><td>1.8355</td><td>1,762</td><td>17.97</td><td>35.93</td></tr><tr><td>98</td><td>1.8361</td><td>1,799</td><td>18.35</td><td>36.69</td></tr><tr><td>100</td><td>1.8305</td><td>1,830</td><td>18.66</td><td>37.33</td></tr></tbody>
+  </table></div>
+  <p class="sv-mute">Densities at 20 &deg;C from the CRC Handbook of Chemistry and Physics (concentrative properties of aqueous solutions) and Perry&rsquo;s Chemical Engineers&rsquo; Handbook. Grams per litre and molarity are calculated from them with a molecular weight of 98.08; normality is twice the molarity. Commercial 98 % acid is about 18.3 mol/L.</p>
+  <h3>Dilution heat</h3>
+  <p>Diluting concentrated acid releases a lot of heat: going from 98 % to about 30 % can take the mix from room temperature to near boiling if the acid is added fast. Always add acid to water, slowly, with stirring and cooling, never water to acid. See the <a href="{{ '/calculators/compatibility/' | relative_url }}?tab=chemical&amp;c=h2so4">mixing hazard check</a>.</p>
+<!-- acid-density:end -->
 <!-- az:start -->
   <h2 id="azeotropes">Azeotropes of Sulphuric acid</h2>
   <ul><li>With <a href="{{ '/solvents/water/' | relative_url }}">Water</a>: boils at <b>338.0 &deg;C</b>, 98 % Sulphuric acid by weight (maximum-boiling).</li></ul>
@@ -51,3 +71,5 @@ last_modified_at: 2026-10-26
     <a href="{{ '/solvents/' | relative_url }}">All solvents and reagents</a>
   </div>
 </div>
+
+<script src="{{ '/assets/js/acid-strength.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

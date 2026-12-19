@@ -29,11 +29,19 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-11-23"
+        "dateModified": "2026-12-19"
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the dust explosion pentagon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The five conditions a dust explosion needs: fuel (a combustible dust), oxygen, an ignition source, dispersion of the dust as a cloud, and confinement so pressure can build. Removing any one prevents the explosion. Plants control fuel by handling wet cake, oxygen by nitrogen inerting, ignition by earthing and Ex equipment, and dispersion by closed transfer; confinement inside equipment can't be removed, so it is protected by venting, suppression or containment."
+            }
+          },
           {
             "@type": "Question",
             "name": "What is Kst?",
@@ -62,13 +70,13 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-19
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container article-body" style="padding:32px 20px 64px;">
   <h1>Dust Explosions</h1>
-  <p class="article-meta">Process Safety &middot; Fire and Explosion &middot; <span class="art-updated">October 2026</span></p>
+  <p class="article-meta">Process Safety &middot; Fire and Explosion &middot; <span class="art-updated">December 2026</span></p>
 
   <p class="art-lede">Most people in a solvent plant respect solvent vapour, but treat powder as harmless: it is just the product, sitting in a bag. Yet many organic powders, APIs, intermediates, sugar and starch among them, explode as violently as a gas when they are dispersed as a cloud. This article explains when and why a dust explodes, how to read the test data, and the controls that actually protect a plant.</p>
 
@@ -92,6 +100,16 @@ last_modified_at: 2026-11-28
     <figcaption>Try it: tap a side of the pentagon to remove it, and see how plants remove each one in practice.</figcaption>
   </figure>
   <p>Dispersion is what makes dust different from a vapour. A layer of powder on a floor is not an explosion hazard by itself; the same powder blown into the air is. That's why the places to worry about are where powder is airborne: inside mills, sieves, blenders, fluid bed dryers, cyclones, bag filters, pneumatic conveying, and at charging points where bags are emptied.</p>
+  <p>Here is how plants take away each side of the pentagon:</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th>Side</th><th>In a pharma or chemical plant</th><th>How it is removed or controlled</th></tr>
+    <tr><td>Fuel</td><td>Most organic powders: APIs, intermediates, excipients, carbon, metal powders</td><td>Handle as wet cake or slurry where the process allows; clean up dust layers before they build</td></tr>
+    <tr><td>Oxygen</td><td>Air inside the equipment</td><td>Nitrogen inerting below the LOC with a margin. NFPA 69 asks for at least 2 percentage points below the LOC with continuous oxygen monitoring, or 60 % of the LOC where the LOC is below 5 %</td></tr>
+    <tr><td>Ignition</td><td>Static from bags, liners and people; hot surfaces; tramp metal in mills; smouldering lumps from dryers</td><td>Earthing and bonding, antistatic (Type C or D) bags, Ex-rated equipment, magnets or metal detectors before mills, surface temperature limits</td></tr>
+    <tr><td>Dispersion</td><td>Dust clouds at charging, sieving, milling and conveying, and from compressed-air cleaning</td><td>Closed transfer instead of tipping bags, extraction at the source, vacuum cleaning instead of blowing down</td></tr>
+    <tr><td>Confinement</td><td>The equipment itself, and rooms around it</td><td>Inside equipment this side can&rsquo;t be removed, so protect instead: venting to a safe place, suppression, isolation of connected ducts, or a vessel designed to contain the pressure</td></tr>
+  </table></div>
+  <p>Confinement is the odd one out. A mill or a bag filter is a confined space by design, so protection, not prevention, covers that side.</p>
 
   <h2 id="data">Reading the test data: Kst, Pmax, MIE <span class="lvl l2">Working level</span></h2>
   <p>A powder's explosion behaviour is measured in standard tests. The main numbers:</p>
@@ -148,6 +166,8 @@ last_modified_at: 2026-11-28
   </ul>
 
   <h2 id="faq">Questions people ask</h2>
+  <h3>What is the dust explosion pentagon?</h3>
+  <p>Fuel, oxygen and ignition (the fire triangle) plus dispersion of the dust as a cloud and confinement. Take away any one and there is no explosion; the table above shows how plants do it for each side.</p>
   <h3>What is K<sub>St</sub>?</h3>
   <p>The dust deflagration index: St 1 up to 200, St 2 200&ndash;300, St 3 above 300 bar&middot;m/s. It sizes vents and suppression.</p>
   <h3>What is a hybrid mixture?</h3>
@@ -159,6 +179,8 @@ last_modified_at: 2026-11-28
   <ul class="art-sources">
     <li>NFPA 660: Standard for Combustible Dusts and Particulate Solids (2025 edition, effective 6 December 2024; it replaced NFPA 652, 654 and the other dust standards)</li>
     <li>NFPA 68: Standard on Explosion Protection by Deflagration Venting</li>
+    <li>NFPA 69: Standard on Explosion Prevention Systems (inerting margins below the LOC)</li>
+    <li>IEC 61340-4-4: Electrostatic classification of flexible intermediate bulk containers (Type C and D bags)</li>
     <li>Eckhoff, <i>Dust Explosions in the Process Industries</i>, 3rd ed., Gulf, 2003</li>
   </ul>
 

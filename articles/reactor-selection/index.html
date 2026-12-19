@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Reactor Selection: Batch, Semi-batch, CSTR and Flow Reactors Compared"
-seo_title: "Reactor Selection: Batch, Semi-batch, CSTR, PFR | PharmaChemE"
-description: "How to choose a reactor: batch, semi-batch, CSTR and plug flow compared on residence time, conversion, selectivity, heat removal and safety."
+seo_title: "CSTR vs Batch Reactor vs PFR: How to Choose | PharmaChemE"
+description: "CSTR vs batch reactor vs plug flow (PFR): volume for the same conversion, turnaround time, selectivity, heat removal and safety, with a worked example."
 breadcrumbs:
   - label: Articles
     url: /articles/
@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-11-13"
+        "dateModified": "2026-12-19"
       },
       {
         "@type": "FAQPage",
@@ -40,6 +40,22 @@ structured_data: |
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Because the whole CSTR operates at the outlet composition, where reactant concentration and therefore reaction rate are lowest. For 90 % conversion of a first-order reaction, a single CSTR needs about 3.9 times the residence time of a batch or plug flow reactor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a CSTR and a batch reactor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A batch reactor is charged, reacted and emptied, so its composition changes with time; a CSTR is fed and emptied continuously and runs at a constant composition equal to the outlet. For the same conversion a single CSTR needs more residence time (about 3.9 times for 90 % of a first-order reaction), but it has no turnaround time, holds less unreacted material and gives steady product."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a plug flow reactor better than a batch reactor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For one product made continuously, often yes: it reaches the same conversion in the same residence time as batch with no turnaround, a much smaller hold-up and far more cooling area per volume. Batch is better for many products, frequent changes and slurries that could block a tube."
             }
           },
           {
@@ -62,19 +78,20 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-13
+last_modified_at: 2026-12-19
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container article-body" style="padding:32px 20px 64px;">
   <h1>Reactor Selection: Batch, Semi-batch, CSTR or Flow</h1>
-  <p class="article-meta">Process Design &middot; Reaction Engineering &middot; <span class="art-updated">October 2026</span></p>
+  <p class="article-meta">Process Design &middot; Reaction Engineering &middot; <span class="art-updated">December 2026</span></p>
 
   <p class="art-lede">Most API and fine chemical plants are built around batch reactors, and for good reasons. But the choice of reactor type changes conversion, selectivity, safety and cost, and sometimes a different type solves a problem that no amount of batch optimisation can. This article compares the four basic reactor types and when each one makes sense.</p>
 
   <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
     <li><a href="#four">The four basic types</a><span>Basics</span></li>
     <li><a href="#conv">Residence time and conversion</a><span>Working level</span></li>
+    <li><a href="#vs">CSTR vs batch reactor vs PFR</a><span>Working level</span></li>
     <li><a href="#sel">Selectivity: where the reactor type really matters</a><span>Working level</span></li>
     <li><a href="#heat">Heat removal and safety</a><span>Working level</span></li>
     <li><a href="#when">Choosing in practice</a><span>Going deeper</span></li>
@@ -99,6 +116,29 @@ last_modified_at: 2026-11-13
   <figure class="art-fig" data-fig="reactorsel">
     <figcaption>Try it: set the conversion you need and compare the residence time each reactor type requires. The gap widens sharply above 90 %.</figcaption>
   </figure>
+
+  <h2 id="vs">CSTR vs batch reactor vs PFR <span class="lvl l2">Working level</span></h2>
+  <p>The conversion formulas favour batch and plug flow, but a batch reactor spends much of its cycle not reacting: charging, heating, cooling, discharging and cleaning. That turnaround often decides the comparison more than the kinetics do.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th></th><th>Batch</th><th>CSTR</th><th>Plug flow (PFR)</th></tr>
+    <tr><td>Composition in the reactor</td><td>Changes with time, same everywhere</td><td>Constant, equal to the outlet</td><td>Changes along the tube, constant in time</td></tr>
+    <tr><td>Residence time for 90 % (first order)</td><td>k&tau; = 2.3, plus turnaround</td><td>k&tau; = 9</td><td>k&tau; = 2.3</td></tr>
+    <tr><td>Consecutive side reactions (A &rarr; B &rarr; C)</td><td>Good if stopped on time</td><td>Worst: B stays in with fresh conversion</td><td>Good</td></tr>
+    <tr><td>Side reaction higher order in a reagent</td><td>Poor unless dosed (semi-batch)</td><td>Good: reagent stays dilute</td><td>Poor unless fed along the tube</td></tr>
+    <tr><td>Reactive inventory, runaway energy</td><td>Highest at the start</td><td>Low: mostly converted material</td><td>Very small hold-up</td></tr>
+    <tr><td>Cooling area per volume</td><td>Low, falls with size</td><td>Low, but steady duty</td><td>High</td></tr>
+    <tr><td>Product consistency</td><td>Batch to batch</td><td>Steady once lined out; off-spec at start-up</td><td>Steady once lined out</td></tr>
+    <tr><td>Flexibility for many products</td><td>Best</td><td>Poor</td><td>Poor to fair</td></tr>
+    <tr><td>Solids and slurries</td><td>Easy</td><td>Fair</td><td>Risk of blockage</td></tr>
+  </table></div>
+  <h3>Worked example: 1 m&sup3;/h of a first-order reaction</h3>
+  <p>Take k = 0.1 per minute, a target of 90 % conversion and a throughput of 1 m&sup3; of reaction mass per hour.</p>
+  <ul>
+    <li>Plug flow needs &tau; = 2.3 / 0.1 = 23 minutes, so the tube holds 0.38 m&sup3;.</li>
+    <li>One CSTR needs &tau; = 9 / 0.1 = 90 minutes, so the tank holds 1.5 m&sup3; working volume. Two in series need about 0.75 m&sup3; in all.</li>
+    <li>A batch reactor needs 23 minutes of reaction, plus say 2 hours to charge, heat, cool, discharge and rinse, makes a cycle of about 2.4 hours. To average 1 m&sup3;/h each batch must be 2.4 m&sup3;, which at 80 % fill needs a 3 m&sup3; reactor.</li>
+  </ul>
+  <p>So the batch reactor, which has the fastest kinetics on paper, ends up the largest, because 84 % of its cycle is turnaround. Reverse the numbers for a slow reaction (k = 0.005 per minute, 7.7 hours of reaction) and the turnaround matters much less, while a single CSTR would need 30 hours of residence time. This is why slow, single-product liquid reactions suit CSTRs in series and fast, hazardous ones suit flow, while batch stays the choice for many products and frequent changes.</p>
 
   <h2 id="sel">Selectivity: where the reactor type really matters <span class="lvl l2">Working level</span></h2>
   <p>Conversion only costs volume. Selectivity costs yield and purity, and the reactor type affects it strongly:</p>
@@ -135,6 +175,10 @@ last_modified_at: 2026-11-13
   <h2 id="faq">Questions people ask</h2>
   <h3>Why does a CSTR need more volume than a batch reactor?</h3>
   <p>It runs entirely at the low outlet concentration; for 90 % conversion about 3.9&times; the volume.</p>
+  <h3>What is the difference between a CSTR and a batch reactor?</h3>
+  <p>A batch reactor is charged, reacted and emptied, so its composition changes with time. A CSTR runs continuously at a constant composition equal to the outlet. It needs more residence time for the same conversion but has no turnaround, holds less unreacted material and gives steady product.</p>
+  <h3>Is a plug flow reactor better than a batch reactor?</h3>
+  <p>For one product made continuously, usually: same residence time as batch, no turnaround, small hold-up and much more cooling area. For many products, frequent changes or slurries, batch wins.</p>
   <h3>What is the Damkohler number?</h3>
   <p>Rate constant &times; residence time; it sets conversion.</p>
   <h3>When should a flow reactor be used?</h3>

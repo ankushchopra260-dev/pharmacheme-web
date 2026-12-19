@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Regulatory Affairs Basics for API Plants: DMF, CEP, Impurities and Post-Approval Changes"
-seo_title: "Regulatory Affairs: DMF, CEP and Changes | PharmaChemE"
-description: "Regulatory affairs for API makers: US DMF, EU ASMF and CEP, the CTD, impurity guidelines, and why plant changes need regulatory review."
+seo_title: "DMF, ASMF and CEP Submissions for APIs | PharmaChemE"
+description: "US DMF, EU ASMF and CEP compared: who reviews them, what the customer sees, how each submission goes step by step, impurity guidelines and plant changes."
 breadcrumbs:
   - label: Articles
     url: /articles/
@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-20",
-        "dateModified": "2026-11-06"
+        "dateModified": "2026-12-19"
       },
       {
         "@type": "FAQPage",
@@ -52,6 +52,14 @@ structured_data: |
           },
           {
             "@type": "Question",
+            "name": "What is the difference between a DMF and a CEP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A US DMF is a confidential file reviewed by the FDA only when a customer's application refers to it; the customer gets a letter of authorisation, not the content. A CEP is a certificate issued by the EDQM showing that a European Pharmacopoeia monograph controls the API from that maker's route; the customer quotes the certificate in place of most of the API data. A CEP needs a monograph; a DMF does not."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Why does a solvent change need regulatory review?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -62,13 +70,13 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-12-05
+last_modified_at: 2026-12-19
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container article-body" style="padding:32px 20px 64px;">
   <h1>Regulatory Affairs Basics for API Plants</h1>
-  <p class="article-meta">Plant Departments &middot; Regulatory Affairs &middot; <span class="art-updated">October 2026</span></p>
+  <p class="article-meta">Plant Departments &middot; Regulatory Affairs &middot; <span class="art-updated">December 2026</span></p>
 
   <p class="art-lede">An API can only be sold for a medicine if regulators have the details of how it is made. Regulatory affairs writes and maintains those files, and it is the department that turns a plant change into a filing, or warns that a change cannot be made quickly. Engineers who know the basics avoid nasty surprises.</p>
 
@@ -82,13 +90,21 @@ last_modified_at: 2026-12-05
   </ol></nav>
 
   <h2 id="files">The main filings <span class="lvl l1">Basics</span></h2>
-  <ul>
-<li><strong>US Drug Master File (DMF), Type II:</strong> a confidential file with the US FDA describing the manufacture and control of the API. The customer&rsquo;s product application refers to it.</li>
-<li><strong>EU Active Substance Master File (ASMF):</strong> similar, with an applicant&rsquo;s part shared with the customer and a restricted part that only regulators see.</li>
-<li><strong>Certificate of Suitability (CEP):</strong> issued by the EDQM when an API meets its European Pharmacopoeia monograph; customers in Europe and many other markets can use it instead of a full file.</li>
-<li>National registrations in other markets, often based on the same core data.</li>
-</ul>
+  <p>Three filings cover most API sales into regulated markets. National registrations elsewhere are often built from the same core data.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th></th><th>US Drug Master File (DMF)</th><th>EU Active Substance Master File (ASMF)</th><th>Certificate of Suitability (CEP)</th></tr>
+    <tr><td>Reviewed by</td><td>US FDA</td><td>Each national authority or the EMA, with the customer&rsquo;s application</td><td>EDQM (Council of Europe)</td></tr>
+    <tr><td>For an API it is</td><td>A Type II DMF</td><td>One file in two parts</td><td>A certificate against a European Pharmacopoeia monograph</td></tr>
+    <tr><td>What the customer sees</td><td>A letter of authorisation, not the content</td><td>The applicant&rsquo;s part; the restricted part with the process details goes only to regulators</td><td>The certificate itself, which replaces most of the API section of their file</td></tr>
+    <tr><td>Needs a monograph?</td><td>No</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Kept current by</td><td>Amendments and an annual report</td><td>Updated versions, with the holder telling every customer who refers to it</td><td>Revision requests to EDQM; renewal once, five years after it was granted</td></tr>
+  </table></div>
+  <p>Other US DMF types cover packaging (Type III), excipients (Type IV) and reference information the FDA has accepted (Type V); Type I was discontinued. A CEP is also accepted in many markets outside Europe, which is why API makers with a monograph product usually go for it first.</p>
 
+  <h3>How a submission goes</h3>
+  <p>For a US Type II DMF, the holder submits it electronically in eCTD format and gets a DMF number. Before a generic drug application can refer to it, the one-time GDUFA fee is paid and the FDA runs a completeness assessment; a DMF that passes is listed as available for reference. The holder then sends each customer a letter of authorisation to quote in their application. The scientific review happens only when a customer&rsquo;s application refers to the DMF, and questions come back to the holder as deficiency letters.</p>
+  <p>For an ASMF, the holder sends the restricted and applicant&rsquo;s parts to the authority with each customer&rsquo;s marketing application, plus a letter of access, and the applicant&rsquo;s part to the customer. The same ASMF may be assessed several times, by different countries.</p>
+  <p>For a CEP, the holder applies to EDQM with a dossier against the monograph, showing that the monograph controls the impurities from their route, or adding tests where it doesn&rsquo;t. EDQM assesses it, sends questions, and issues the certificate; it can also inspect the site. Once granted, customers quote the CEP and the holder manages changes with EDQM directly.</p>
   <h2 id="ctd">What is in the file <span class="lvl l1">Basics</span></h2>
   <p>Files follow the Common Technical Document format; the API section (3.2.S) covers general information, manufacturer and site, the description of the process with flow diagrams and process controls, control of materials including starting materials, critical steps and intermediates, process validation, characterisation and impurities, specifications and analytical methods with validation, reference standards, container closure and stability data.</p>
 
@@ -123,6 +139,8 @@ last_modified_at: 2026-12-05
   <p>A Drug Master File: a confidential submission to the US FDA describing the manufacture and control of a drug substance, referenced by customers in their applications.</p>
   <h3>What is a CEP?</h3>
   <p>A Certificate of Suitability issued by the EDQM showing an API meets its European Pharmacopoeia monograph, usable in many markets instead of a full file.</p>
+  <h3>What is the difference between a DMF and a CEP?</h3>
+  <p>A DMF is a confidential file the FDA reviews when a customer&rsquo;s application refers to it. A CEP is a certificate from EDQM, against a European Pharmacopoeia monograph, that the customer quotes instead of most of the API data. A CEP needs a monograph; a DMF doesn&rsquo;t.</p>
   <h3>Why does a solvent change need regulatory review?</h3>
   <p>It can change the impurity and residual solvent profile and is part of the filed process, so it may need notification or approval before use.</p>
 
@@ -130,6 +148,8 @@ last_modified_at: 2026-12-05
   <ul>
     <li><a href="https://www.fda.gov/drugs/forms-submission-requirements/drug-master-files-dmfs" rel="noopener">US FDA: Drug Master Files</a></li>
     <li><a href="https://www.edqm.eu/en/d/77119" rel="noopener">EDQM: Certification of Suitability (CEP) fact sheet</a></li>
+    <li>EMA, <i>Guideline on Active Substance Master File Procedure</i> (CHMP/QWP/227/02 Rev 4)</li>
+    <li>US FDA, <i>Completeness Assessments for Type II API DMFs Under GDUFA</i> (guidance for industry)</li>
     <li><a href="https://www.ema.europa.eu/en/ich-m7-assessment-control-dna-reactive-mutagenic-impurities-pharmaceuticals-limit-potential-carcinogenic-risk-scientific-guideline" rel="noopener">ICH M7: Mutagenic impurities (EMA)</a></li>
     <li><a href="https://www.ich.org/page/quality-guidelines" rel="noopener">ICH: Quality guidelines (Q2 to Q14) and M7</a></li>
   </ul>

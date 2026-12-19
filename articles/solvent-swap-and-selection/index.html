@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Solvent Selection and Solvent Swaps: Put-and-Take vs Constant-Volume Distillation"
-seo_title: "Solvent Selection and Solvent Swaps | PharmaChemE"
-description: "Choosing process solvents and swapping them in the plant: ICH classes, put-and-take vs constant-volume distillation, azeotropes and solvent needed."
+seo_title: "Solvent Swap Distillation: Methods, Volumes | PharmaChemE"
+description: "Solvent swap by distillation: put-and-take vs constant volume, how much new solvent it takes, azeotropes that cost extra, and a solvent selection method."
 breadcrumbs:
   - label: Articles
     url: /articles/
@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-11-06"
+        "dateModified": "2026-12-19"
       },
       {
         "@type": "FAQPage",
@@ -55,20 +55,36 @@ structured_data: |
             "name": "Why does a solvent swap sometimes stall?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Usually because the two solvents form an azeotrope, so simple distillation cannot reduce the old solvent below a certain level, or because a dead volume in the equipment keeps returning old solvent."
+              "text": "Usually because of a dead volume in the equipment (a condenser leg, dip pipe or sample line) that keeps returning old solvent, or because the pair forms a maximum-boiling azeotrope. A minimum-boiling azeotrope, such as methanol with toluene, does not stall the swap but carries some new solvent away with the old."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many volumes of new solvent does a solvent swap need?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For an ideal pair with a relative volatility of 3.5, swapping at half the batch volume to below 1 % old solvent takes about 2 batch volumes by put-and-take (four chases) and about 1.4 batch volumes by constant-volume distillation. A lower minimum volume, a higher relative volatility or a looser target all reduce it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you swap to a lower-boiling solvent by distillation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The old solvent would be the less volatile one and would stay in the pot. Isolate the product instead (crystallise, filter and redissolve), or choose a next step that tolerates the higher boiler."
             }
           }
         ]
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2026-12-19
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container article-body" style="padding:32px 20px 64px;">
   <h1>Solvent Selection and Solvent Swaps</h1>
-  <p class="article-meta">Scale-up &middot; Solvents &middot; <span class="art-updated">October 2026</span></p>
+  <p class="article-meta">Scale-up &middot; Solvents &middot; <span class="art-updated">December 2026</span></p>
 
   <p class="art-lede">Many API processes use three or four solvents across a sequence of steps, and every change from one to the next costs time, energy and solvent. The swap is often the longest step in the batch and the one that most often leaves too much of the old solvent behind. This article covers how to choose solvents in the first place and how to swap them efficiently.</p>
 
@@ -82,14 +98,16 @@ last_modified_at: 2026-11-06
   </ol></nav>
 
   <h2 id="choose">Choosing a solvent <span class="lvl l1">Basics</span></h2>
-  <p>The chemist picks a solvent for the chemistry: solubility, reactivity, selectivity. At scale, more questions matter:</p>
-  <ul>
-    <li><strong>Safety:</strong> flash point, static (conductivity), peroxide formation (THF, ethers), toxicity, thermal stability with reagents (DMF and DMSO with strong bases and hydrides).</li>
-    <li><strong>Work-up:</strong> water miscibility, density difference from water, emulsion tendency.</li>
-    <li><strong>Recovery:</strong> boiling point, azeotropes with water and other solvents, ease of drying.</li>
-    <li><strong>Regulatory and environmental:</strong> ICH class, emission limits, effluent load.</li>
-    <li><strong>Cost and supply.</strong></li>
-  </ul>
+  <p>The chemist picks a solvent for the chemistry: solubility, reactivity, selectivity. At scale, more questions matter. This is the order I go through them for a pharmaceutical process, because each step removes candidates before the slower checks:</p>
+  <ol>
+    <li>Rule out ICH Class 1 solvents and question every Class 2 one. The residual limit decides how hard the drying and the last swap will be.</li>
+    <li>Check the temperature window. The boiling point should sit above the reaction temperature with some margin, and low enough to strip under the vacuum you have without cooking the product.</li>
+    <li>Check safety: flash point, conductivity (static on charging and filtration), peroxide formation (THF and other ethers) and thermal stability with the reagents. DMF and DMSO with strong bases or hydrides have caused runaways.</li>
+    <li>Think about the work-up: water miscibility, the density difference from water, and whether it tends to form emulsions.</li>
+    <li>Plan the recovery: azeotropes with water and with the other solvents in the route, and how easily it dries.</li>
+    <li>Look at the whole route. Fewer different solvents means fewer swaps, and a solvent you already recover on site costs less than a new one.</li>
+    <li>Last, cost, supply and emission limits at your site.</li>
+  </ol>
   <p>Published solvent selection guides (for example from the ACS GCI Pharmaceutical Roundtable and CHEM21) rank common solvents on these factors and are a good starting point for replacing problem solvents like DCM, DMF or 1,4-dioxane.</p>
 
   <h2 id="ich">Residual solvents and ICH classes <span class="lvl l1">Basics</span></h2>
@@ -101,19 +119,47 @@ last_modified_at: 2026-11-06
     <li><strong>Put-and-take:</strong> distil down to the minimum volume, add the new solvent back to the working volume, distil down again, repeat. Simple to run, with several &ldquo;chases&rdquo;.</li>
     <li><strong>Concentrate, then constant volume:</strong> distil down to the minimum volume, then keep distilling while feeding new solvent at the same rate as distillate leaves, holding the volume constant. Finally top up to the working volume.</li>
   </ul>
-  <p>Both work because the old solvent is more volatile: the vapour is richer in it than the liquid. As an illustration, assume an ideal mixture with a relative volatility of 3.5, a batch that starts as pure old solvent and is first concentrated to half volume, and a swap at that half volume. Put-and-take (topping up to the full volume each time) then needs about three chases, using about 1.5 batch volumes of new solvent, to get below 1 % old solvent; the constant-volume method needs about 1.0 to 1.1 batch volumes, roughly 30 % less. These figures come from a simple model, so treat them as a guide and not a prediction. The advantage of constant volume grows as the minimum volume gets smaller and the target tighter.</p>
+  <p>Both work because the old solvent is more volatile: the vapour is richer in it than the liquid. As an illustration, assume an ideal mixture with a relative volatility of 3.5, a batch that starts as pure old solvent and is first concentrated to half volume, and a swap at that half volume. Put-and-take (topping up to the full volume each time) then needs four chases, using about 2.0 batch volumes of new solvent, to get below 1 % old solvent; the constant-volume method needs about 1.4 batch volumes, roughly 30 % less. These figures come from a simple model, so treat them as a guide and not a prediction. The advantage of constant volume grows as the minimum volume gets smaller and the target tighter.</p>
   <figure class="art-fig" data-fig="swap">
     <figcaption>Try it: change the minimum stirrable volume and compare how much new solvent each method needs to reach 1 % of the old solvent.</figcaption>
   </figure>
   <p>The single biggest lever is the minimum volume: the lower you can go, the fewer volumes of new solvent you need. That is set by the agitator coverage, the temperature probe position, and whether the product stays in solution or becomes a stirrable slurry.</p>
+  <h3>How much new solvent will the swap take?</h3>
+  <p>The table uses the same simple model as the chart above: an ideal pair, a batch that starts as pure old solvent, first concentrated to the minimum volume, and a final top-up to the working volume. Figures are batch volumes of new solvent. The relative volatility of 3.5 is an easy pair; 1.5 is closer to a pair with similar boiling points.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Minimum volume (% of batch)</th><th>Target old solvent</th><th>Put-and-take, α = 3.5</th><th>Constant volume, α = 3.5</th><th>Put-and-take, α = 1.5</th><th>Constant volume, α = 1.5</th></tr></thead>
+    <tbody>
+      <tr><td>30 %</td><td>1 %</td><td>2.1 (3 chases)</td><td>1.2</td><td>2.8 (4 chases)</td><td>1.5</td></tr>
+      <tr><td>30 %</td><td>0.1 %</td><td>2.1 (3 chases)</td><td>1.4</td><td>3.5 (5 chases)</td><td>1.9</td></tr>
+      <tr><td>40 %</td><td>1 %</td><td>1.8 (3 chases)</td><td>1.3</td><td>2.4 (4 chases)</td><td>1.7</td></tr>
+      <tr><td>40 %</td><td>0.1 %</td><td>2.4 (4 chases)</td><td>1.6</td><td>3.6 (6 chases)</td><td>2.3</td></tr>
+      <tr><td>50 %</td><td>1 %</td><td>2.0 (4 chases)</td><td>1.4</td><td>3.0 (6 chases)</td><td>2.0</td></tr>
+      <tr><td>50 %</td><td>0.1 %</td><td>2.5 (5 chases)</td><td>1.7</td><td>4.0 (8 chases)</td><td>2.7</td></tr>
+      <tr><td>60 %</td><td>1 %</td><td>2.0 (5 chases)</td><td>1.5</td><td>2.8 (7 chases)</td><td>2.2</td></tr>
+      <tr><td>60 %</td><td>0.1 %</td><td>2.4 (6 chases)</td><td>1.9</td><td>4.0 (10 chases)</td><td>3.2</td></tr>
+    </tbody>
+  </table></div>
+  <p>Two things stand out. Constant volume always uses less, and the gap widens as the pair gets harder to separate. And the number of chases climbs fast when the minimum volume is high, which is what makes put-and-take slow in a reactor that can't be run low. For your own solvents, the <a href="{{ '/process-modelling/solvent-swap-simulator/' | relative_url }}">solvent swap simulator</a> uses real vapour pressure data instead of a fixed relative volatility.</p>
 
   <h2 id="az">Azeotropes and other traps <span class="lvl l2">Working level</span></h2>
   <ul>
-    <li><strong>Azeotropes:</strong> methanol and toluene, ethanol and toluene, IPA and water all form azeotropes. A swap that crosses one can't reach low residuals by simple distillation; the residual levels off. Check azeotrope data before designing a swap, and sometimes swap through a third solvent.</li>
+    <li><strong>Azeotropes:</strong> methanol, ethanol and IPA each form a minimum-boiling azeotrope with toluene. The swap still works, because the azeotrope is the lowest boiler and distils off first. But some new solvent leaves with the old one, so you use more of it (see the table below), and the pot only heads toward pure new solvent once it holds more new solvent than the azeotrope does. A swap stalls when the pair forms a maximum-boiling azeotrope; check the <a href="{{ '/solvents/azeotropes/' | relative_url }}">azeotrope table</a> before designing one.</li>
     <li><strong>Product stability:</strong> concentrating to a low volume at high temperature can degrade the product or crystallise it on the wall. Use vacuum to keep the temperature down. See <a href="{{ '/articles/vacuum-systems/' | relative_url }}">vacuum systems</a>.</li>
     <li><strong>Water:</strong> water from a work-up often has to come out with the old solvent; toluene's heterogeneous azeotrope with water helps here (azeotropic drying with a Dean-Stark separator).</li>
     <li><strong>Swapping to a lower-boiling solvent</strong> by distillation doesn't work; use crystallisation, a different isolation, or a high-boiler-tolerant next step instead.</li>
   </ul>
+  <p>The azeotrope composition tells you how much new solvent each kilogram of old solvent takes with it. Data from the <a href="{{ '/solvents/azeotropes/' | relative_url }}">azeotrope table</a> at 1 atm:</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <thead><tr><th>Swap (old to new)</th><th>Azeotrope boils at</th><th>Old solvent in azeotrope (wt %)</th><th>New solvent lost per kg of old solvent</th></tr></thead>
+    <tbody>
+      <tr><td>Methanol to toluene</td><td>63.8 &deg;C</td><td>69</td><td>about 0.45 kg</td></tr>
+      <tr><td>Ethanol to toluene</td><td>76.7 &deg;C</td><td>68</td><td>about 0.47 kg</td></tr>
+      <tr><td>IPA to toluene</td><td>80.6 &deg;C</td><td>58</td><td>about 0.72 kg</td></tr>
+      <tr><td>Methanol to ethyl acetate</td><td>62.3 &deg;C</td><td>44</td><td>about 1.3 kg</td></tr>
+      <tr><td>Methanol to 2-MeTHF</td><td>62.7 &deg;C</td><td>57</td><td>about 0.75 kg</td></tr>
+    </tbody>
+  </table></div>
+  <p>These are the most you lose if all the old solvent leaves as the azeotrope; under vacuum the composition shifts, so check it at your pressure. Methanol to ethyl acetate is the expensive one: every kilogram of methanol takes more than a kilogram of ethyl acetate with it.</p>
 
   <h2 id="plant">Doing it in the plant <span class="lvl l3">Going deeper</span></h2>
   <ul>
@@ -135,11 +181,15 @@ last_modified_at: 2026-11-06
 
   <h2 id="faq">Questions people ask</h2>
   <h3>What is a put-and-take solvent swap?</h3>
-  <p>Repeated distilling down and refilling with the new solvent.</p>
+  <p>Distilling the batch down to the minimum volume, adding the new solvent back to the working volume, and distilling down again, repeated until the old solvent is low enough by GC.</p>
   <h3>What is constant-volume distillation?</h3>
-  <p>Distilling while feeding new solvent at the same rate, keeping the volume constant.</p>
+  <p>Distilling while feeding the new solvent at the same rate as distillate leaves, so the volume stays constant. Done at the minimum stirrable volume, it usually uses about 30 % less new solvent than put-and-take for the same residual.</p>
+  <h3>How many volumes of new solvent does a solvent swap need?</h3>
+  <p>For an easy pair (relative volatility 3.5) swapped at half the batch volume to below 1 % old solvent: about 2 batch volumes by put-and-take, about 1.4 by constant volume. The table above covers other minimum volumes, targets and a harder pair.</p>
   <h3>Why does a solvent swap sometimes stall?</h3>
-  <p>An azeotrope, or a dead volume returning old solvent.</p>
+  <p>Most often a dead volume (a condenser leg, dip pipe or sample line) that keeps returning old solvent. A maximum-boiling azeotrope also stalls it. A minimum-boiling azeotrope such as methanol with toluene doesn't stall the swap, but costs extra new solvent.</p>
+  <h3>Can you swap to a lower-boiling solvent by distillation?</h3>
+  <p>No: the old solvent would stay in the pot. Isolate the product and redissolve it, or pick a next step that tolerates the higher boiler.</p>
 
   <h2>Sources and further reading</h2>
   <ul class="art-sources">

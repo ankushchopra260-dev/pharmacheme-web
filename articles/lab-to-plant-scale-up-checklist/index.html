@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-11-14"
+        "dateModified": "2026-12-19"
       },
       {
         "@type": "FAQPage",
@@ -62,13 +62,13 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-19
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container article-body" style="padding:32px 20px 64px;">
   <h1>Lab to Plant Scale-up: What Changes</h1>
-  <p class="article-meta">Scale-up &middot; Technology Transfer &middot; <span class="art-updated">October 2026</span></p>
+  <p class="article-meta">Scale-up &middot; Technology Transfer &middot; <span class="art-updated">December 2026</span></p>
 
   <p class="art-lede">The chemist hands over a procedure that works perfectly in a 1-litre flask. The first plant batch takes three times longer, gives a sticky solid that won't filter and misses the impurity limit. Nobody did anything wrong. The chemistry is the same, but almost everything around it has changed. This article explains what changes with scale, why, and how to check it before the first plant batch instead of after.</p>
 
@@ -94,6 +94,11 @@ last_modified_at: 2026-12-01
   <figure class="art-fig" data-fig="scalegap">
     <figcaption>Try it: move the plant batch size and see how each property compares with a 1 L flask, assuming the same vessel shape and the same power per volume for mixing.</figcaption>
   </figure>
+  <h3>Worked example: the same cool-down in the lab and the plant</h3>
+  <p>Cool a batch from 80 to 20 &deg;C. In the lab, 0.8 kg of reaction mass in a 1 L flask, with about 0.05 m&sup2; of wetted wall, sits in an ice bath. In the plant, 5,000 kg sits in a 6 KL glass-lined reactor with about 13 m&sup2; of jacket and brine at &minus;10 &deg;C. Take a specific heat of 0.5 kcal/kg&middot;&deg;C for both, and an overall U of about 300 kcal/h&middot;m&sup2;&middot;&deg;C for the flask and 250 for the glass-lined jacket.</p>
+  <div class="formula-box">t = (M &times; c<sub>p</sub> / U &times; A) &times; ln[(T<sub>start</sub> &minus; T<sub>coolant</sub>) / (T<sub>end</sub> &minus; T<sub>coolant</sub>)]
+    <small>Flask: (0.4 / 15) &times; ln(80 / 20) = 0.037 h, about 2 minutes. Plant: (2,500 / 3,250) &times; ln(90 / 30) = 0.85 h, about 50 minutes.</small></div>
+  <p>The same step takes more than 20 times longer, and that is with brine. With cooling water at 32 &deg;C the plant can&rsquo;t reach 20 &deg;C at all. If the lab procedure says &ldquo;cool to 20 &deg;C and filter&rdquo;, the chemistry has to tolerate 50 minutes of slow cooling, and the batch record has to say which utility to use.</p>
   <p>The <a href="{{ '/articles/heat-load-calculation/' | relative_url }}">heat load article</a> shows how to calculate plant heat-up and cool-down times, and the <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}">semi-batch article</a> shows how cooling capacity sets the minimum dosing time.</p>
 
   <h2 id="mix">Mixing and dosing <span class="lvl l2">Working level</span></h2>

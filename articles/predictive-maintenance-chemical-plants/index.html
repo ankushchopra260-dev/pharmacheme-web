@@ -2,7 +2,7 @@
 layout: default
 title: "Predictive Maintenance in Chemical Plants: P-F Curve, Vibration Limits and AI"
 seo_title: "Predictive Maintenance in Chemical Plants | PharmaChemE"
-description: "Predictive maintenance for chemical and pharma plants: P-F interval, ISO 20816 vibration zones, what to monitor, where AI helps, and a 12-week pilot plan."
+description: "Predictive maintenance for chemical plants: P-F interval, what to monitor on pumps, agitators and motors, ISO 20816 vibration zones and a 12-week pilot."
 breadcrumbs:
   - label: Articles
     url: /articles/
@@ -30,7 +30,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-21",
-        "dateModified": "2026-11-06"
+        "dateModified": "2026-12-19"
       },
       {
         "@type": "FAQPage",
@@ -53,6 +53,14 @@ structured_data: |
           },
           {
             "@type": "Question",
+            "name": "How do you monitor motors in a chemical plant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Trend vibration and bearing temperature on a monthly route or online, measure insulation resistance and polarisation index at shutdowns, check current signature on large motors once or twice a year for rotor bar faults, and log voltage and current unbalance. Bearings cause about 40 % of motor failures and windings about a third. Hazardous-area motors also need IS/IEC 60079-17 inspections."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Do we need machine learning for predictive maintenance?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -63,14 +71,14 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2026-12-19
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/digital-articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container article-body" style="padding:32px 20px 64px;">
   <h1>Predictive Maintenance in Chemical Plants</h1>
-  <p class="article-meta">Digitalization and AI &middot; Plant Engineering &middot; <span class="art-updated">October 2026</span></p>
+  <p class="article-meta">Digitalization and AI &middot; Plant Engineering &middot; <span class="art-updated">December 2026</span></p>
   <nav class="dx-series" aria-label="Digitalization and AI series"><a href="{{ '/articles/ai-basics-for-chemical-engineers/' | relative_url }}">AI basics</a><a href="{{ '/articles/ai-in-chemical-industry/' | relative_url }}">AI plant examples</a><a href="{{ '/articles/predictive-maintenance-chemical-plants/' | relative_url }}" aria-current="page">Predictive maintenance</a><a href="{{ '/articles/soft-sensors-chemical-plants/' | relative_url }}">Soft sensors</a><a href="{{ '/articles/digital-twins-process-plants/' | relative_url }}">Digital twins</a><a href="{{ '/articles/generative-ai-sops-deviations/' | relative_url }}">GenAI for SOPs and deviations</a><a href="{{ '/articles/process-historian-basics/' | relative_url }}">Process historian</a><a href="{{ '/articles/mes-electronic-batch-records/' | relative_url }}">MES and eBMR</a><a href="{{ '/articles/oee-batch-plants/' | relative_url }}">OEE in batch plants</a><a href="{{ '/articles/ot-cybersecurity-chemical-plants/' | relative_url }}">OT cybersecurity</a><a href="{{ '/articles/plant-kpi-dashboard/' | relative_url }}">Plant KPI dashboard</a><a href="{{ '/articles/digital-project-business-case/' | relative_url }}">Digital business case</a></nav>
 
   <p class="art-lede">A pump that fails in the middle of a batch costs more than the repair: the batch, the overtime, sometimes the safety risk. Most of those failures gave weeks of warning that nobody was watching. This article explains how much warning you get (the P-F curve), what to measure on chemical plant equipment, how to read vibration limits, where machine learning genuinely helps, and how to run a pilot that proves its value.</p>
@@ -79,6 +87,7 @@ last_modified_at: 2026-11-06
     <li><a href="#types">Four ways to maintain a machine</a><span>Basics</span></li>
     <li><a href="#pf">The P-F curve (calculator)</a><span>Basics</span></li>
     <li><a href="#signals">What to measure on chemical plant equipment</a><span>Working level</span></li>
+    <li><a href="#motors">Electric motors: what to monitor</a><span>Working level</span></li>
     <li><a href="#zones">Vibration severity: ISO 20816 zones (check)</a><span>Working level</span></li>
     <li><a href="#ai">Where machine learning adds value</a><span>Working level</span></li>
     <li><a href="#start">A practical pilot in 12 weeks</a><span>Going deeper</span></li>
@@ -146,6 +155,25 @@ last_modified_at: 2026-11-06
   </table></div>
   <p>Most of these signals already exist in the DCS or can be added with low-cost wireless sensors. The first job is usually to get them into the <a href="{{ '/articles/process-historian-basics/' | relative_url }}">process historian</a> with sensible tag names.</p>
 
+  <h2 id="motors">Electric motors: what to monitor <span class="lvl l2">Working level</span></h2>
+  <p>Most rotating equipment in a chemical plant is driven by an induction motor, and the motor is often the part nobody trends. Motor reliability surveys by IEEE and EPRI in the 1980s, still the most quoted, put bearings at roughly 40 % of failures, stator windings at about a third, and rotor faults under 10 %. That split tells you where to look first.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th>Failure</th><th>What gives warning</th><th>How often to check</th></tr>
+    <tr><td>Bearing wear, lubrication</td><td>Vibration velocity and bearing temperature trends; acceleration envelope for early bearing defects</td><td>Monthly route, or online on critical drives</td></tr>
+    <tr><td>Stator winding insulation</td><td>Insulation resistance and polarisation index (PI); winding temperature where RTDs are fitted</td><td>IR and PI at each shutdown, and before starting a motor that has stood idle in damp conditions</td></tr>
+    <tr><td>Broken rotor bars</td><td>Motor current signature: sidebands either side of the supply frequency at (1 &plusmn; 2s) &times; f, where s is the slip</td><td>Once or twice a year on large motors</td></tr>
+    <tr><td>Supply problems</td><td>Voltage and current unbalance between phases</td><td>Online from the motor protection relay, if it logs</td></tr>
+    <tr><td>Bearing damage from VFD shaft currents</td><td>Fluting pattern in the bearing race, rising vibration at bearing frequencies; shaft voltage measurement</td><td>When a drive is fitted, then on the vibration route</td></tr>
+  </table></div>
+  <p>A few numbers worth knowing:</p>
+  <ul>
+    <li>IEEE 43 recommends a polarisation index of at least 2.0 for most motor windings, and a one-minute insulation resistance of at least 100 M&Omega; for form-wound windings, or 5 M&Omega; for random-wound windings and windings below 1 kV. Trend the readings at the same temperature, because insulation resistance falls sharply as the winding warms.</li>
+    <li>As a rule of thumb, every 10 &deg;C above the insulation&rsquo;s rated temperature roughly halves its life. A blocked cooling fan or fins caked with product shortens motor life long before anything trips.</li>
+    <li>NEMA MG 1 puts the extra winding temperature rise from voltage unbalance at about 2 &times; (% unbalance)&sup2; per cent. A 3 % unbalance adds about 18 % to the temperature rise, which is why a motor on a poor supply runs hot with no mechanical fault.</li>
+  </ul>
+  <p>Two chemical plant specifics. Motors in hazardous areas (flameproof Ex d, increased safety Ex e) also need the periodic inspections of IS/IEC 60079-17: flame-path gaps, missing bolts, cable gland condition, and for Ex e motors the stall-time protection settings. And motors near acid or solvent areas corrode at the terminal box and the fan cover first, so include them in the route.</p>
+  <div class="art-note"><b>On the plant</b><p>The cheapest motor signal is the current already shown on the MCC or DCS. Trend it against the batch phase for agitators and against flow for pumps. A slow rise at the same duty is often the first sign of bearing drag, a fouled impeller or a thickening batch.</p></div>
+
   <h2 id="zones">Vibration severity: ISO 20816 zones <span class="lvl l2">Working level</span></h2>
   <p>For general industrial machines, ISO 20816 classes overall vibration velocity (RMS, mm/s) into four zones: <b>A</b> newly commissioned machines, <b>B</b> acceptable for unrestricted long-term operation, <b>C</b> unsatisfactory for continuous operation (plan the repair), and <b>D</b> likely to cause damage. The boundaries depend on machine size and how it is mounted. The standard (ISO 20816-3) applies to rotating machines above 15 kW running at 120 to 30,000 rpm; it is not meant for slow agitator shafts or reciprocating machines.</p>
   <div class="dx-box">
@@ -193,11 +221,17 @@ last_modified_at: 2026-11-06
   <p>Preventive maintenance is done on a fixed schedule, whether or not the machine needs it. Predictive maintenance is done when measured condition, often analysed by software or machine learning, shows a failure is developing.</p>
   <h3>How often should vibration be checked?</h3>
   <p>Reliability-centred maintenance practice suggests a check interval of about half the P-F interval for that failure mode, shorter for high-risk failures. Machines with short P-F intervals are better monitored online.</p>
+  <h3>How do you monitor motors in a chemical plant?</h3>
+  <p>Vibration and bearing temperature on a route or online, insulation resistance and polarisation index at shutdowns, current signature on large motors once or twice a year, and phase unbalance from the protection relay. Bearings cause about 40 % of motor failures, so start there. Flameproof and Ex e motors also need IS/IEC 60079-17 inspections.</p>
   <h3>Do we need machine learning for predictive maintenance?</h3>
   <p>No. Many sites get most of the benefit from good sensors, ISO-based vibration limits and a disciplined work-order process. Machine learning helps when many signals interact or normal values change with batch phase.</p>
 
   <h2>Sources and further reading</h2>
   <ul class="art-sources">
+    <li>IEEE Std 43, <i>Recommended Practice for Testing Insulation Resistance of Electric Machinery</i> (polarisation index and minimum insulation resistance).</li>
+    <li>NEMA MG 1, <i>Motors and Generators</i> (derating for voltage unbalance).</li>
+    <li>IEEE Motor Reliability Working Group, &ldquo;Report of large motor reliability survey of industrial and commercial installations&rdquo;, <i>IEEE Trans. Industry Applications</i> (1985); EPRI motor reliability study (1985).</li>
+    <li>IS/IEC 60079-17, <i>Explosive atmospheres: electrical installations inspection and maintenance</i>.</li>
     <li>Reliabilityweb, <a href="https://reliabilityweb.com/articles/entry/rcm-on-condition-task-interval-determination" rel="noopener">RCM: on-condition task interval determination</a> (half the P-F interval; Moubray, <i>RCM II</i>; SAE JA1011).</li>
     <li>Fabrico, <a href="https://www.fabrico.io/blog/iso-20816-vibration-severity-zones/" rel="noopener">ISO 20816 vibration severity zones</a> (zone meanings and group 1 and 2 boundaries).</li>
     <li>Shell and C3 AI, <a href="https://www.businesswire.com/news/home/20220308005567/en/Shell-Achieves-Major-Milestone-Scales-Artificial-Intelligence-Predictive-Maintenance-to-10000-Pieces-of-Equipment-Using-C3-AI" rel="noopener">Shell scales AI predictive maintenance to 10,000 pieces of equipment</a>, March 2022.</li>

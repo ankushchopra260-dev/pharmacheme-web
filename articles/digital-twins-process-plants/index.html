@@ -30,7 +30,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-21",
-        "dateModified": "2026-11-06"
+        "dateModified": "2026-12-19"
       },
       {
         "@type": "FAQPage",
@@ -63,14 +63,14 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-19
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/digital-articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container article-body" style="padding:32px 20px 64px;">
   <h1>Digital Twins in Chemical and Pharma Plants</h1>
-  <p class="article-meta">Digitalization and AI &middot; Plant Engineering &middot; <span class="art-updated">October 2026</span></p>
+  <p class="article-meta">Digitalization and AI &middot; Plant Engineering &middot; <span class="art-updated">December 2026</span></p>
   <nav class="dx-series" aria-label="Digitalization and AI series"><a href="{{ '/articles/ai-basics-for-chemical-engineers/' | relative_url }}">AI basics</a><a href="{{ '/articles/ai-in-chemical-industry/' | relative_url }}">AI plant examples</a><a href="{{ '/articles/predictive-maintenance-chemical-plants/' | relative_url }}">Predictive maintenance</a><a href="{{ '/articles/soft-sensors-chemical-plants/' | relative_url }}">Soft sensors</a><a href="{{ '/articles/digital-twins-process-plants/' | relative_url }}" aria-current="page">Digital twins</a><a href="{{ '/articles/generative-ai-sops-deviations/' | relative_url }}">GenAI for SOPs and deviations</a><a href="{{ '/articles/process-historian-basics/' | relative_url }}">Process historian</a><a href="{{ '/articles/mes-electronic-batch-records/' | relative_url }}">MES and eBMR</a><a href="{{ '/articles/oee-batch-plants/' | relative_url }}">OEE in batch plants</a><a href="{{ '/articles/ot-cybersecurity-chemical-plants/' | relative_url }}">OT cybersecurity</a><a href="{{ '/articles/plant-kpi-dashboard/' | relative_url }}">Plant KPI dashboard</a><a href="{{ '/articles/digital-project-business-case/' | relative_url }}">Digital business case</a></nav>
 
   <p class="art-lede">Every vendor now sells a &ldquo;digital twin&rdquo;. Some are useful models kept in step with the plant; some are 3D pictures. This article explains the difference between a digital model, a digital shadow and a true twin, the kinds of twins that pay in process plants, what companies report, and how to start with one decision rather than a whole plant.</p>
@@ -80,6 +80,7 @@ last_modified_at: 2026-11-29
     <li><a href="#kinds">Kinds of twins in process plants</a><span>Basics</span></li>
     <li><a href="#examples">What plants report</a><span>Working level</span></li>
     <li><a href="#need">What a useful twin needs</a><span>Working level</span></li>
+    <li><a href="#first">A first twin for a chemical plant</a><span>Working level</span></li>
     <li><a href="#mistakes">Mistakes I see most often</a></li>
     <li><a href="#faq">Questions people ask</a></li>
   </ol></nav>
@@ -152,6 +153,19 @@ last_modified_at: 2026-11-29
     <li><b>An owner.</b> Someone who keeps the model alive after the project team leaves.</li>
   </ol>
   <div class="art-note"><b>On the plant</b><p>Start offline. A heat-up, dosing or distillation model you trust on your desk is the first step to a twin; connecting it to live data comes second, and letting it act on the plant comes last, if ever.</p></div>
+
+  <h2 id="first">A first twin for a chemical plant <span class="lvl l2">Working level</span></h2>
+  <p>A reactor jacket is a good first twin because the physics is simple and the data already exists. The model is one heat balance:</p>
+  <div class="formula-box">M &times; c<sub>p</sub> &times; dT/dt = U &times; A &times; (T<sub>jacket</sub> &minus; T<sub>batch</sub>) + heat of reaction + agitator power
+    <small>The historian gives batch temperature, jacket inlet and outlet temperatures and the batch weight; the area comes from the reactor datasheet.</small></div>
+  <p>Step by step:</p>
+  <ol>
+    <li>Pick the heat-up and cool-down phases of past batches, where no reaction runs, and fit U for each one from the measured temperatures.</li>
+    <li>Plot U batch by batch. A clean glass-lined reactor with water in the jacket typically gives a steady value; a falling trend points to jacket scale, fouling on the inside, or a weak utility flow.</li>
+    <li>Run the model live: at each heat-up it predicts the time to temperature, and the operator sees predicted against actual.</li>
+    <li>Use it for decisions: when to descale the jacket, whether a new product&rsquo;s cool-down fits in this reactor, and how long a dosing step must be to stay within the cooling.</li>
+  </ol>
+  <p>That is a twin in the sense used above: a model kept in step with live data, supporting named decisions. It needs no special software, only trusted tags and someone who owns the model. Once it works, the same pattern extends to condensers, distillation columns and dryers.</p>
 
   <h2 id="mistakes">Mistakes I see most often</h2>
   <ul>
