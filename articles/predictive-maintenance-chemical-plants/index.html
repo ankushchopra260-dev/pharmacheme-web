@@ -156,7 +156,7 @@ last_modified_at: 2026-12-19
   <p>Most of these signals already exist in the DCS or can be added with low-cost wireless sensors. The first job is usually to get them into the <a href="{{ '/articles/process-historian-basics/' | relative_url }}">process historian</a> with sensible tag names.</p>
 
   <h2 id="motors">Electric motors: what to monitor <span class="lvl l2">Working level</span></h2>
-  <p>Most rotating equipment in a chemical plant is driven by an induction motor, and the motor is often the part nobody trends. Motor reliability surveys by IEEE and EPRI in the 1980s, still the most quoted, put bearings at roughly 40 % of failures, stator windings at about a third, and rotor faults under 10 %. That split tells you where to look first.</p>
+  <p>Most rotating equipment in a chemical plant is driven by an induction motor, and the motor is often the part nobody trends. Motor reliability surveys by IEEE and EPRI in the 1980s, still the most quoted, put bearings at roughly 40 % of failures, stator windings at about a third, and rotor faults around 10 %. Both surveys covered large motors. That split tells you where to look first.</p>
   <div class="art-table-wrap"><table class="art-table">
     <tr><th>Failure</th><th>What gives warning</th><th>How often to check</th></tr>
     <tr><td>Bearing wear, lubrication</td><td>Vibration velocity and bearing temperature trends; acceleration envelope for early bearing defects</td><td>Monthly route, or online on critical drives</td></tr>
@@ -167,11 +167,11 @@ last_modified_at: 2026-12-19
   </table></div>
   <p>A few numbers worth knowing:</p>
   <ul>
-    <li>IEEE 43 recommends a polarisation index of at least 2.0 for most motor windings, and a one-minute insulation resistance of at least 100 M&Omega; for form-wound windings, or 5 M&Omega; for random-wound windings and windings below 1 kV. Trend the readings at the same temperature, because insulation resistance falls sharply as the winding warms.</li>
+    <li>IEEE 43 recommends a polarisation index of at least 2.0 for most motor windings, and a one-minute insulation resistance of at least 100 M&Omega; for form-wound windings, or 5 M&Omega; for random-wound windings and windings below 1 kV, both corrected to 40 &deg;C. Trend the readings at the same temperature, because insulation resistance falls sharply as the winding warms.</li>
     <li>As a rule of thumb, every 10 &deg;C above the insulation&rsquo;s rated temperature roughly halves its life. A blocked cooling fan or fins caked with product shortens motor life long before anything trips.</li>
     <li>NEMA MG 1 puts the extra winding temperature rise from voltage unbalance at about 2 &times; (% unbalance)&sup2; per cent. A 3 % unbalance adds about 18 % to the temperature rise, which is why a motor on a poor supply runs hot with no mechanical fault.</li>
   </ul>
-  <p>Two chemical plant specifics. Motors in hazardous areas (flameproof Ex d, increased safety Ex e) also need the periodic inspections of IS/IEC 60079-17: flame-path gaps, missing bolts, cable gland condition, and for Ex e motors the stall-time protection settings. And motors near acid or solvent areas corrode at the terminal box and the fan cover first, so include them in the route.</p>
+  <p>Motors in hazardous areas (flameproof Ex d, increased safety Ex e) also need the periodic inspections of IS/IEC 60079-17: flame-path gaps, missing bolts, cable gland condition, and for Ex e motors the stall-time protection settings. And motors near acid or solvent areas corrode at the terminal box and the fan cover first, so include them in the route.</p>
   <div class="art-note"><b>On the plant</b><p>The cheapest motor signal is the current already shown on the MCC or DCS. Trend it against the batch phase for agitators and against flow for pumps. A slow rise at the same duty is often the first sign of bearing drag, a fouled impeller or a thickening batch.</p></div>
 
   <h2 id="zones">Vibration severity: ISO 20816 zones <span class="lvl l2">Working level</span></h2>

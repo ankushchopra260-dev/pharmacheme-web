@@ -63,7 +63,7 @@ structured_data: |
             "name": "How many volumes of new solvent does a solvent swap need?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For an ideal pair with a relative volatility of 3.5, swapping at half the batch volume to below 1 % old solvent takes about 2 batch volumes by put-and-take (four chases) and about 1.4 batch volumes by constant-volume distillation. A lower minimum volume, a higher relative volatility or a looser target all reduce it."
+              "text": "For an ideal pair with a relative volatility of 3.5, swapping at half the batch volume to below 1 % old solvent takes about 2 batch volumes by put-and-take (four charges, including the final top-up) and about 1.4 batch volumes by constant-volume distillation. A lower minimum volume, a higher relative volatility or a looser target all reduce it."
             }
           },
           {
@@ -71,7 +71,7 @@ structured_data: |
             "name": "Can you swap to a lower-boiling solvent by distillation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The old solvent would be the less volatile one and would stay in the pot. Isolate the product instead (crystallise, filter and redissolve), or choose a next step that tolerates the higher boiler."
+              "text": "Not by simple distillation: the old solvent is the less volatile one and stays in the pot. The exception is a pair with a minimum-boiling azeotrope, which can carry the higher boiler over; toluene can be chased out with methanol, at a cost of a few kg of methanol per kg of toluene. Otherwise isolate the product and redissolve it, or choose a next step that tolerates the higher boiler."
             }
           }
         ]
@@ -119,7 +119,7 @@ last_modified_at: 2026-12-19
     <li><strong>Put-and-take:</strong> distil down to the minimum volume, add the new solvent back to the working volume, distil down again, repeat. Simple to run, with several &ldquo;chases&rdquo;.</li>
     <li><strong>Concentrate, then constant volume:</strong> distil down to the minimum volume, then keep distilling while feeding new solvent at the same rate as distillate leaves, holding the volume constant. Finally top up to the working volume.</li>
   </ul>
-  <p>Both work because the old solvent is more volatile: the vapour is richer in it than the liquid. As an illustration, assume an ideal mixture with a relative volatility of 3.5, a batch that starts as pure old solvent and is first concentrated to half volume, and a swap at that half volume. Put-and-take (topping up to the full volume each time) then needs four chases, using about 2.0 batch volumes of new solvent, to get below 1 % old solvent; the constant-volume method needs about 1.4 batch volumes, roughly 30 % less. These figures come from a simple model, so treat them as a guide and not a prediction. The advantage of constant volume grows as the minimum volume gets smaller and the target tighter.</p>
+  <p>Both work because the old solvent is more volatile: the vapour is richer in it than the liquid. As an illustration, assume an ideal mixture with a relative volatility of 3.5, a batch that starts as pure old solvent and is first concentrated to half volume, and a swap at that half volume. Put-and-take (topping up to the full volume each time) then needs four charges of new solvent (three distil-down cycles plus the final top-up), about 2.0 batch volumes of new solvent, to get below 1 % old solvent; the constant-volume method needs about 1.4 batch volumes, roughly 30 % less. These figures come from a simple model, so treat them as a guide and not a prediction. The advantage of constant volume is usually larger when the minimum volume is high or the pair is hard to separate.</p>
   <figure class="art-fig" data-fig="swap">
     <figcaption>Try it: change the minimum stirrable volume and compare how much new solvent each method needs to reach 1 % of the old solvent.</figcaption>
   </figure>
@@ -139,7 +139,8 @@ last_modified_at: 2026-12-19
       <tr><td>60 %</td><td>0.1 %</td><td>2.4 (6 chases)</td><td>1.9</td><td>4.0 (10 chases)</td><td>3.2</td></tr>
     </tbody>
   </table></div>
-  <p>Two things stand out. Constant volume always uses less, and the gap widens as the pair gets harder to separate. And the number of chases climbs fast when the minimum volume is high, which is what makes put-and-take slow in a reactor that can't be run low. For your own solvents, the <a href="{{ '/process-modelling/solvent-swap-simulator/' | relative_url }}">solvent swap simulator</a> uses real vapour pressure data instead of a fixed relative volatility.</p>
+  <p style="font-size:.88rem;color:var(--muted)">Chases are charges of new solvent, including the final top-up. Old solvent is the percentage in the final topped-up batch, on a mole (roughly volume) basis.</p>
+  <p>Constant volume always uses less, and the gap widens as the pair gets harder to separate. And the number of chases climbs fast when the minimum volume is high, which is what makes put-and-take slow in a reactor that can't be run low. For your own solvents, the <a href="{{ '/process-modelling/solvent-swap-simulator/' | relative_url }}">solvent swap simulator</a> uses real vapour pressure data instead of a fixed relative volatility.</p>
 
   <h2 id="az">Azeotropes and other traps <span class="lvl l2">Working level</span></h2>
   <ul>
@@ -152,14 +153,14 @@ last_modified_at: 2026-12-19
   <div class="art-table-wrap"><table class="art-table">
     <thead><tr><th>Swap (old to new)</th><th>Azeotrope boils at</th><th>Old solvent in azeotrope (wt %)</th><th>New solvent lost per kg of old solvent</th></tr></thead>
     <tbody>
-      <tr><td>Methanol to toluene</td><td>63.8 &deg;C</td><td>69</td><td>about 0.45 kg</td></tr>
+      <tr><td>Methanol to toluene</td><td>63.7 to 63.8 &deg;C</td><td>69 to 72</td><td>about 0.4 to 0.45 kg</td></tr>
       <tr><td>Ethanol to toluene</td><td>76.7 &deg;C</td><td>68</td><td>about 0.47 kg</td></tr>
       <tr><td>IPA to toluene</td><td>80.6 &deg;C</td><td>58</td><td>about 0.72 kg</td></tr>
-      <tr><td>Methanol to ethyl acetate</td><td>62.3 &deg;C</td><td>44</td><td>about 1.3 kg</td></tr>
+      <tr><td>Methanol to ethyl acetate</td><td>62.1 to 62.3 &deg;C</td><td>44 to 49</td><td>about 1.1 to 1.3 kg</td></tr>
       <tr><td>Methanol to 2-MeTHF</td><td>62.7 &deg;C</td><td>57</td><td>about 0.75 kg</td></tr>
     </tbody>
   </table></div>
-  <p>These are the most you lose if all the old solvent leaves as the azeotrope; under vacuum the composition shifts, so check it at your pressure. Methanol to ethyl acetate is the expensive one: every kilogram of methanol takes more than a kilogram of ethyl acetate with it.</p>
+  <p>Published compositions vary a little, hence the ranges. These are the most you lose if all the old solvent leaves as the azeotrope; under vacuum the composition shifts, so check it at your pressure. Methanol to ethyl acetate is the expensive one: every kilogram of methanol takes more than a kilogram of ethyl acetate with it.</p>
 
   <h2 id="plant">Doing it in the plant <span class="lvl l3">Going deeper</span></h2>
   <ul>
@@ -189,7 +190,7 @@ last_modified_at: 2026-12-19
   <h3>Why does a solvent swap sometimes stall?</h3>
   <p>Most often a dead volume (a condenser leg, dip pipe or sample line) that keeps returning old solvent. A maximum-boiling azeotrope also stalls it. A minimum-boiling azeotrope such as methanol with toluene doesn't stall the swap, but costs extra new solvent.</p>
   <h3>Can you swap to a lower-boiling solvent by distillation?</h3>
-  <p>No: the old solvent would stay in the pot. Isolate the product and redissolve it, or pick a next step that tolerates the higher boiler.</p>
+  <p>Not by simple distillation: the old solvent stays in the pot. A minimum-boiling azeotrope can carry the higher boiler over (toluene can be chased out with methanol, at a cost of a few kg of methanol per kg of toluene). Otherwise isolate the product and redissolve it, or pick a next step that tolerates the higher boiler.</p>
 
   <h2>Sources and further reading</h2>
   <ul class="art-sources">

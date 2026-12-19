@@ -13,12 +13,16 @@
     for (let i = 1; i < rows.length; i++) if (w <= rows[i][0]) { const [w0, d0] = rows[i - 1], [w1, d1] = rows[i]; return d0 + (d1 - d0) * (w - w0) / (w1 - w0); }
     return null;
   }
-  function strength(d) {
-    /* density rises with strength up to the maximum; above it the reading is ambiguous */
-    let top = 0; rows.forEach((r, i) => { if (r[1] > rows[top][1]) top = i; });
-    if (d < rows[0][1] || d > rows[top][1]) return null;
-    for (let i = 1; i <= top; i++) if (d <= rows[i][1]) { const [w0, d0] = rows[i - 1], [w1, d1] = rows[i]; return { w: w0 + (w1 - w0) * (d - d0) / (d1 - d0), nearTop: i >= top - 1 && top < rows.length - 1 }; }
-    return null;
+  function strengths(d) {
+    /* every bracket that contains the reading; sulphuric acid has a density peak, so one reading can fit two strengths */
+    const hits = [];
+    for (let i = 1; i < rows.length; i++) {
+      const [w0, d0] = rows[i - 1], [w1, d1] = rows[i];
+      if (d0 === d1 || d < Math.min(d0, d1) || d > Math.max(d0, d1)) continue;
+      const w = w0 + (w1 - w0) * (d - d0) / (d1 - d0);
+      if (!hits.some(h => Math.abs(h - w) < 0.05)) hits.push(w);
+    }
+    return hits.sort((a, b) => a - b);
   }
   function out(w, d, note) {
     const gl = d * 1000 * w / 100, m = gl / mw;
@@ -32,9 +36,10 @@
       if (v < lo || v > hi) { $('[data-o]').innerHTML = `<p class="sv-mute">Enter a strength between ${lo} and ${hi} %.</p>`; return; }
       out(v, dens(v));
     } else {
-      const r = strength(v);
-      if (!r) { $('[data-o]').innerHTML = `<p class="sv-mute">That density is outside the table, or above the maximum density, where one reading fits two strengths. Check the strength by titration.</p>`; return; }
-      out(r.w, v, r.nearTop ? 'Near the top of the table the density changes very little with strength, so a small reading error gives a large strength error. Confirm by titration.' : '');
+      const hits = strengths(v), ds = rows.map(r => r[1]), dMin = Math.min(...ds), dMax = Math.max(...ds);
+      if (!hits.length) { $('[data-o]').innerHTML = `<p class="sv-mute">That density is outside the table (${fmt(dMin, 4)} to ${fmt(dMax, 4)} g/mL).</p>`; return; }
+      if (hits.length > 1) { out(hits[0], v, 'This density also fits ' + fmt(hits[1], 1) + ' %. Near the top of the table the density barely changes with strength, so confirm by titration.'); return; }
+      out(hits[0], v, hits[0] >= 93 && basicity > 1 ? 'Above about 93 % the density changes very little with strength, so a small reading error gives a large strength error. Confirm by titration.' : '');
     }
   }
   $('[data-mode]').addEventListener('change', () => { const w = $('[data-mode]').value === 'w'; $('[data-unit]').textContent = w ? '% w/w' : 'g/mL'; $('[data-v]').value = w ? box.dataset.w : box.dataset.d; $('[data-v]').step = w ? '0.1' : '0.0001'; run(); });

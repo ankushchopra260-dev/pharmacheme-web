@@ -157,10 +157,10 @@ last_modified_at: 2026-12-19
   <h2 id="first">A first twin for a chemical plant <span class="lvl l2">Working level</span></h2>
   <p>A reactor jacket is a good first twin because the physics is simple and the data already exists. The model is one heat balance:</p>
   <div class="formula-box">M &times; c<sub>p</sub> &times; dT/dt = U &times; A &times; (T<sub>jacket</sub> &minus; T<sub>batch</sub>) + heat of reaction + agitator power
-    <small>The historian gives batch temperature, jacket inlet and outlet temperatures and the batch weight; the area comes from the reactor datasheet.</small></div>
+    <small>The historian gives batch temperature, jacket inlet and outlet temperatures and the batch weight; the wetted area at that batch volume comes from the reactor&rsquo;s area-against-volume chart.</small></div>
   <p>Step by step:</p>
   <ol>
-    <li>Pick the heat-up and cool-down phases of past batches, where no reaction runs, and fit U for each one from the measured temperatures.</li>
+    <li>Pick the heat-up and cool-down phases of past batches, where no reaction runs, and fit U for each one from the measured temperatures. Compare batches at similar fill and agitator speed, because U changes with both.</li>
     <li>Plot U batch by batch. A clean glass-lined reactor with water in the jacket typically gives a steady value; a falling trend points to jacket scale, fouling on the inside, or a weak utility flow.</li>
     <li>Run the model live: at each heat-up it predicts the time to temperature, and the operator sees predicted against actual.</li>
     <li>Use it for decisions: when to descale the jacket, whether a new product&rsquo;s cool-down fits in this reactor, and how long a dosing step must be to stay within the cooling.</li>
