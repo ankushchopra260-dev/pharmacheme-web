@@ -28,6 +28,7 @@
   const npvAt = (cf, r) => cf.reduce((s, c, i) => s + c / Math.pow(1 + r, i), 0);
   function irr(cf) {
     let lo = -0.99, hi = 10, flo = npvAt(cf, lo), fhi = npvAt(cf, hi);
+    if (flo > 0 && fhi > 0) return Infinity;
     if (!(flo > 0 && fhi < 0)) return NaN;
     for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2, f = npvAt(cf, m); if (f > 0) lo = m; else hi = m; }
     return (lo + hi) / 2;
@@ -55,33 +56,35 @@
       { k: 'esc', label: 'Yearly change in the saving', unit: '%/yr', v: 0, neg: true, help: 'For example +5 % if fuel prices are expected to rise.' },
       { type: 'head', label: 'Tax and money' },
       { k: 'taxon', label: 'Include income tax', type: 'sel', v: 'yes', opts: [['yes', 'Yes'], ['no', 'No (pre-tax view)']] },
-      { k: 'tax', label: 'Tax rate', unit: '%', v: 25.17, show: v => v.taxon === 'yes', help: '25.17 % is the effective rate under section 115BAA. Ask accounts for your company rate.' },
-      { k: 'dep', label: 'Tax depreciation', type: 'sel', v: 'wdv', opts: [['wdv', 'Written-down value (WDV)'], ['sl', 'Straight line'], ['none', 'None']], show: v => v.taxon === 'yes' },
+      { k: 'tax', label: 'Tax rate', unit: '%', v: 25.17, show: v => v.taxon === 'yes', help: '25.17 % is the effective concessional rate (section 200 of the Income-tax Act, 2025, formerly section 115BAA). Ask accounts for your company rate.' },
+      { k: 'dep', label: 'Tax depreciation', type: 'sel', v: 'wdv', opts: [['wdv', 'Written-down value (WDV)'], ['sl', 'Straight line'], ['none', 'None (not depreciable)']], show: v => v.taxon === 'yes' },
       { k: 'wdv', label: 'WDV rate', unit: '%/yr', v: 15, show: v => v.taxon === 'yes' && v.dep === 'wdv', help: '15 % is the general rate for plant and machinery; some energy-saving equipment qualifies for 40 %. Check with accounts.' },
       { k: 'rate', label: 'Discount rate (hurdle rate)', unit: '%/yr', v: 12, help: 'The return the company expects from its money, often its cost of capital plus a margin. Ask finance.' }
     ],
     example: { label: 'Condensate recovery', v: { capex: 12, wc: 0, life: 10, salv: 0, save: 5, opex: 0.6, esc: 0, taxon: 'yes', tax: 25.17, dep: 'wdv', wdv: 15, rate: 12 } },
     run(v) {
-      if (v.life < 1) throw new Error();
-      const f = flows(v), r = v.rate / 100, npv = npvAt(f.cf, r), i = irr(f.cf), pb = payback(f.cf, 0), dpb = payback(f.cf, r);
+      if (v.life < 1 || v.tax > 100 || v.wdv > 100 || v.esc <= -100) throw new Error();
+      const f = flows(v), r = v.rate / 100, none = f.cf[0] >= 0, npv = npvAt(f.cf, r), i = irr(f.cf), pb = payback(f.cf, 0), dpb = payback(f.cf, r);
       const outlay = v.capex + v.wc, pi = outlay > 0 ? (npv + outlay) / outlay : NaN;
       const notes = [];
       notes.push([npv >= 0 ? `At ${F(v.rate, 1)} % the project is worth <b>₹${L(npv)} lakh</b> more than leaving the money where it earns the hurdle rate: it passes.` : `At ${F(v.rate, 1)} % the project is worth <b>₹${L(-npv)} lakh less</b> than leaving the money where it earns the hurdle rate: it fails on these numbers.`, npv >= 0 ? 'good' : 'bad']);
+      if (isFinite(pb) && pb > f.n - 1 && (v.salv > 0 || v.wc > 0)) notes.push(['Payback is reached only with the salvage value or working capital returned in the last year.', 'warn']);
       if (isFinite(pb) && pb <= 3 && npv < 0) notes.push(['A short payback with a negative NPV usually means the benefit stops soon after payback. Check the life.', 'warn']);
-      if (!isFinite(pb)) notes.push(['The project never pays back its cost within its life.', 'bad']);
-      if (v.taxon === 'yes') notes.push(['Tax is worked out on the saving less tax depreciation each year, assuming the company is profitable, so a loss in this project reduces tax on other profits. The half-rate depreciation for assets used under 180 days in their first year is ignored.', '']);
-      const tbl = f.rows.map(x => { const disc = x.c / Math.pow(1 + r, x.y); return [String(x.y), L(x.gross), L(x.d), L(x.taxAmt), L(x.c), L(disc)]; });
+      if (!isFinite(pb) && !none) notes.push(['The project never pays back its cost within its life.', 'bad']);
+      if (Math.round(v.life) !== v.life || v.life > 40) notes.push([`The life is taken as ${Math.max(1, Math.min(40, Math.round(v.life)))} whole years.`, 'warn']);
+      if (v.taxon === 'yes') notes.push(['Tax is worked out on the saving less tax depreciation each year, assuming the company is profitable, so a loss in this project reduces tax on other profits. Ignored for simplicity: the half-rate depreciation for assets used under 180 days in their first year, tax depreciation still unclaimed at the end of the life, and tax on the salvage value (under the block-of-assets rule the sale price reduces the block instead).', '']);
+      const tbl = f.rows.map(x => { const disc = x.c / Math.pow(1 + r, x.y); return [String(x.y), L(x.gross), v.taxon === 'yes' ? L(x.d) : '', v.taxon === 'yes' ? L(x.taxAmt) : '', L(x.c), L(disc)]; });
       let cum = f.cf[0], dcum = f.cf[0]; const cumRows = [[0, cum, dcum]];
       f.rows.forEach(x => { cum += x.c; dcum += x.c / Math.pow(1 + r, x.y); cumRows.push([x.y, cum, dcum]); });
       return {
-        rows: [['NPV at the hurdle rate', L(npv), '₹ lakh'], ['IRR', isFinite(i) ? F(i * 100, 1) : 'none', isFinite(i) ? '%' : ''], ['Simple payback', isFinite(pb) ? F(pb, 1) : 'not within life', isFinite(pb) ? 'years' : ''],
-          ['Discounted payback', isFinite(dpb) ? F(dpb, 1) : 'not within life', isFinite(dpb) ? 'years' : ''], ['Profitability index', isFinite(pi) ? F(pi, 2) : '–', 'PV of returns / outlay'], ['Total cash returned', L(f.cf.slice(1).reduce((a, b) => a + b, 0)), '₹ lakh']],
+        rows: [['NPV at the hurdle rate', L(npv), '₹ lakh'], ['IRR', i === Infinity ? 'above 1,000' : isFinite(i) ? F(i * 100, 1) : 'none', isFinite(i) || i === Infinity ? '%' : ''], ['Simple payback', none ? 'immediate' : isFinite(pb) ? F(pb, 1) : 'not within life', isFinite(pb) && !none ? 'years' : ''],
+          ['Discounted payback', none ? 'immediate' : isFinite(dpb) ? F(dpb, 1) : 'not within life', isFinite(dpb) && !none ? 'years' : ''], ['Profitability index', isFinite(pi) ? F(pi, 2) : '–', 'PV of returns / outlay'], ['Total cash returned', L(f.cf.slice(1).reduce((a, b) => a + b, 0)), '₹ lakh']],
         tables: [{ title: 'Cash flow by year (₹ lakh)', head: ['Year', 'Saving less running cost', 'Tax depreciation', 'Tax', 'Cash flow', 'Discounted'], rows: [['0', '', '', '', L(f.cf[0]), L(f.cf[0])]].concat(tbl) }],
         svg: K.chart([{ name: 'Cumulative cash', pts: cumRows.map(p => [p[0], p[1]]) }, { name: 'Cumulative discounted', pts: cumRows.map(p => [p[0], p[2]]), dash: 1 }], { xl: 'Year', yl: '₹ lakh', title: 'Cumulative cash flow' }),
         notes
       };
     },
-    refs: ['NPV = &Sigma; CF<sub>t</sub> / (1 + r)<sup>t</sup>; IRR is the r that makes NPV zero (bisection). Payback is interpolated within the year.', 'Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., ch. 7 and 8.', 'Income-tax Act, 1961: section 32 (depreciation) and section 115BAA (concessional rate). Rates change; confirm with your accounts team.']
+    refs: ['NPV = &Sigma; CF<sub>t</sub> / (1 + r)<sup>t</sup>; IRR is the r that makes NPV zero (bisection). Payback is interpolated within the year.', 'Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., ch. 7 and 8.', 'Income-tax Act, 2025 (in force from 1 April 2026): section 33 (depreciation) and section 200 (concessional rate, formerly section 115BAA of the 1961 Act). Rates and rules change; confirm with your accounts team.']
   });
 
   /* ---------- break-even, contribution and the special-order test ---------- */
@@ -117,9 +120,9 @@
         const inc = (v.oq * (v.op - v.vc - v.ox) - displaced * cm) / 1e5;
         rows.push(['Special order: change in profit', L(inc), '₹ lakh/month']);
         notes.push([v.op - v.vc - v.ox > 0 && inc > 0
-          ? `The order is priced <b>below full cost</b> (₹${F(full, 0)}/kg) but above variable cost, so it adds <b>₹${L(inc)} lakh a month</b>${displaced > 0 ? ' even after the regular sales it displaces' : ', because it uses spare capacity'}.`
+          ? (isFinite(full) && v.op < full ? `The order is priced <b>below full cost</b> (₹${F(full, 0)}/kg) but above variable cost, so it adds` : 'The order adds') + ` <b>₹${L(inc)} lakh a month</b>${displaced > 0 ? ' even after the regular sales it displaces' : ', because it uses spare capacity'}.`
           : (v.op - v.vc - v.ox <= 0 ? 'The order price does not cover its variable cost: it loses money on every kg.' : `The order needs ${F(displaced, 0)} kg/month of capacity now used for regular sales, and the contribution lost there is more than it brings. It reduces profit by ₹${L(-inc)} lakh a month.`), inc > 0 ? 'good' : 'bad']);
-        notes.push(['Before accepting, check that the low price won&rsquo;t leak to regular customers, and that the order doesn&rsquo;t need fixed cost of its own (extra shift, new equipment).', 'warn']);
+        notes.push([(v.op < v.price ? 'Before accepting, check that the low price won&rsquo;t leak to regular customers, and that the order' : 'Before accepting, check that the order') + ' doesn&rsquo;t need fixed cost of its own (extra shift, new equipment).', 'warn']);
       }
       const pts = [], prof = [], tbl = [];
       for (let u = 10; u <= 100; u += 5) { const q = v.cap * u / 100; pts.push([u, v.vc + fcR / q]); prof.push([u, (cm * q - fcR) / 1e5]); }
@@ -146,11 +149,11 @@
     ],
     example: { label: '3 kL to 6 kL, 2021 to 2023', v: { cur: 'inr', c1: 40, q1: 3, q2: 6, n: 0.6, i1: 708, i2: 798, fx: 85 } },
     run(v) {
-      if (v.q1 <= 0 || v.q2 <= 0 || v.i1 <= 0) throw new Error();
+      if (v.q1 <= 0 || v.q2 <= 0 || v.i1 <= 0 || v.i2 <= 0) throw new Error();
       const ratio = v.q2 / v.q1, sz = Math.pow(ratio, v.n), esc = v.i2 / v.i1, c1r = v.cur === 'inr' ? v.c1 : v.c1 * 1000 * v.fx / 1e5, c2 = c1r * sz * esc;
       const notes = [[`Doubling the size multiplies cost by ${F(Math.pow(2, v.n), 2)} at this exponent, not by 2: cost per unit of capacity falls with size.`, 'lead']];
       if (ratio > 10 || ratio < 0.1) notes.push(['The size ratio is beyond about 10: the rule gets unreliable, because a bigger unit often changes design (more stages, a different material, a field-erected vessel).', 'warn']);
-      notes.push(['Accuracy is roughly &minus;30 % to +50 %: good for screening and budget planning, not for a capex approval. Get a quote before the proposal.', 'warn']);
+      notes.push(['This is a capacity-factored estimate, AACE Class 5: roughly &minus;20 to &minus;50 % and +30 to +100 %. Good for screening, not for a capex approval. Get quotes before the proposal.', 'warn']);
       return { rows: [['Estimated cost', L(c2), '₹ lakh'], ...(v.cur !== 'inr' ? [['Known cost in rupees', L(c1r), '₹ lakh']] : []), ['Size factor', F(sz, 3), '(new/old)^n'], ['Escalation factor', F(esc, 3), 'index now / then'], ['Cost per unit of size', G(c2 / v.q2, 3), '₹ lakh per unit']], notes };
     },
     refs: ['C<sub>2</sub> = C<sub>1</sub> &times; (Q<sub>2</sub>/Q<sub>1</sub>)<sup>n</sup> &times; (I<sub>now</sub>/I<sub>then</sub>).', 'Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., ch. 6 (cost indexes and the six-tenths factor).', 'Chemical Engineering magazine, Plant Cost Index (CEPCI), published monthly.']
@@ -166,15 +169,16 @@
     ],
     example: { label: 'Fluid plant, ₹250 lakh equipment', v: { pe: 250, type: '4.74', lf: 4.74, wcp: 15 } },
     run(v) {
-      const f = v.type === 'custom' ? v.lf : +v.type, fci = v.pe * f, wc = fci * v.wcp / 100;
-      const split = [['Purchased equipment, delivered', v.pe], ['Installation, piping, instruments, electrical, buildings, services', fci - v.pe]];
+      const f = v.type === 'custom' ? v.lf : +v.type; if (f < 1) throw new Error();
+      const fci = v.pe * f, wc = fci * v.wcp / 100;
+      const split = [['Purchased equipment, delivered', v.pe], ['Installation, piping, instruments, electrical, civil, services and engineering', fci - v.pe]];
       return {
         rows: [['Fixed capital', L(fci), '₹ lakh'], ['Working capital', L(wc), '₹ lakh'], ['Total capital', L(fci + wc), '₹ lakh'], ['Lang factor used', F(f, 2), '']],
         notes: [[`Everything around the equipment (installation, piping, instruments, electrical, civil, services and engineering) adds up to ${F(f - 1, 2)} times the equipment cost here. That is why a plant costs far more than its equipment list.`, 'lead'],
-          ['Lang factors are order-of-magnitude (roughly &minus;30 % to +50 %). An existing site with utilities, buildings and roads already in place usually needs less; a greenfield site more.', 'warn']],
+          ['An equipment-factored estimate is AACE Class 4 at best: roughly &minus;15 to &minus;30 % and +20 to +50 %. An existing site with utilities, buildings and roads already in place usually needs less; a greenfield site more.', 'warn']],
         tables: [{ title: 'Split of fixed capital (₹ lakh)', head: ['Part', '₹ lakh', '% of fixed capital'], rows: split.map(s => [s[0], L(s[1]), F(s[1] / fci * 100, 0)]) }]
       };
     },
-    refs: ['H. J. Lang, &ldquo;Simplified approach to preliminary cost estimates&rdquo;, <i>Chemical Engineering</i>, 55 (6), 112 (1948): factors 3.10, 3.63 and 4.74 on delivered equipment cost.', 'Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., ch. 6.']
+    refs: ['H. J. Lang, &ldquo;Simplified approach to preliminary cost estimates&rdquo;, <i>Chemical Engineering</i>, 55 (6), 112 (1948): factors 3.10, 3.63 and 4.74 on delivered equipment cost.', 'Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., ch. 6, give their own factors on delivered equipment cost: 3.9, 4.1 and 4.8 for fixed capital (4.6, 4.9 and 5.7 for total capital). Use &ldquo;My own factor&rdquo; if your company uses those.']
   });
 })();

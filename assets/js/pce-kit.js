@@ -101,7 +101,7 @@
     function pdf(btn) {
       if (!window.PCME_XL) { alert('Download is not available on this page.'); return; }
       if (!last) { alert('Fill in every value first.'); return; }
-      const strip = h => String(h).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&deg;/g, '°').replace(/&amp;/g, '&');
+      const strip = h => String(h); /* pdf-export.js turns HTML, entities and ₹ into PDF text */
       const head = [meta.project && 'Project: ' + meta.project, meta.tag && 'Tag: ' + meta.tag, meta.engineer && 'Engineer: ' + meta.engineer].filter(Boolean).join('  ·  ');
       const sections = [];
       if ((last.rows || []).length) sections.push({ title: 'Results', head: ['Result', 'Value', 'Unit'], rows: last.rows.map(r => [r[0], r[1], r[2] || '']), widths: [0.5, 0.22, 0.28], bold: [1] });

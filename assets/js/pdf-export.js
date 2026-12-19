@@ -25,7 +25,14 @@
     return { jsPDF: window.jspdf.jsPDF, img: await banner() };
   }
 
-  const strip = h => String(h == null ? '' : h).replace(/<br\s*\/?>/gi, ' ').replace(/<sup>(.*?)<\/sup>/gi, (_, x) => x.replace(/[0-9\-]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || '⁻')).replace(/<sub>(.*?)<\/sub>/gi, (_, x) => x.replace(/[0-9]/g, c => '₀₁₂₃₄₅₆₇₈₉'[+c])).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&deg;/g, '°').replace(/&[a-z]+;/g, '').replace(/\s+/g, ' ').trim();
+  /* HTML entities to characters: the browser decodes them; a few common ones are listed for safety */
+  const ENT = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', deg: '°', minus: '−', times: '×', ndash: '–', mdash: '-', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', plusmn: '±', le: '≤', ge: '≥', Sigma: 'Σ', alpha: 'α', tau: 'τ', micro: 'µ', sup2: '²', sup3: '³', middot: '·', rarr: '→', hellip: '…', Omega: 'Ω' };
+  const ent = (m, e) => {
+    if (e[0] === '#') { const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return isFinite(n) ? String.fromCodePoint(n) : ''; }
+    if (ENT[e] !== undefined) return ENT[e];
+    try { const t = document.createElement('textarea'); t.innerHTML = m; return t.value === m ? '' : t.value; } catch (x) { return ''; }
+  };
+  const strip = h => String(h == null ? '' : h).replace(/<br\s*\/?>/gi, ' ').replace(/<sup>(.*?)<\/sup>/gi, (_, x) => /^[0-9\-]+$/.test(x) ? x.replace(/[0-9\-]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || '⁻') : '^' + x).replace(/<sub>(.*?)<\/sub>/gi, (_, x) => x.replace(/[0-9]/g, c => '₀₁₂₃₄₅₆₇₈₉'[+c])).replace(/<[^>]+>/g, '').replace(/&(#?[a-z0-9]+);/gi, ent).replace(/₹\s*(?=[\d.])/g, 'Rs ').replace(/₹/g, 'Rs').replace(/\s+/g, ' ').trim();
   const slug = t => (strip(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'calculation') + '.pdf';
   const today = () => { const d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(n => String(n).padStart(2, '0')).join('-'); };
   const pageUrl = () => location.href.split('#')[0].split('?')[0];
