@@ -1,0 +1,111 @@
+---
+layout: default
+title: "Capex Estimate Calculator: Six-tenths Rule, Cost Index and Lang Factor"
+seo_title: "Capex Estimate: Six-tenths Rule, Lang Factor | PharmaChemE"
+description: "Free capex estimate calculator: scale an old cost to a new size with the six-tenths rule and a cost index, or estimate plant cost from equipment with Lang factors."
+keywords: "capex estimate, six tenths rule calculator, lang factor, cost index escalation, cepci, plant cost estimate"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Capex Estimate Calculator",
+        "url": "https://www.pharmacheme.in/calculators/capex-estimate-calculator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "Free capex estimate calculator: scale an old cost to a new size with the six-tenths rule and a cost index, or estimate plant cost from equipment with Lang factors.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the six-tenths rule?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A rule of thumb that equipment or plant cost scales with capacity to the power 0.6: doubling the size multiplies cost by about 1.5. Real exponents vary from about 0.4 to 0.8 depending on the equipment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a Lang factor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A multiplier on the delivered cost of the main equipment that gives the fixed capital of a whole plant, covering installation, piping, instruments, electrical, civil, services and engineering. Lang proposed 3.10 for solids, 3.63 for solid-fluid and 4.74 for fluid processing plants."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is a capex estimate from the six-tenths rule?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Roughly −30 % to +50 %: good enough to screen options and set a budget, not to approve a project. Get vendor quotes before the capex proposal."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Capex Estimate Calculator"
+    url: /calculators/capex-estimate-calculator/
+last_modified_at: 2026-12-19
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Capex Estimate Calculator</h1>
+  <p>Two quick ways to put a first number on a project: scale a cost you already know to a new size and year, or build a plant cost up from its main equipment.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="capex-scale" data-calc="capex-scale"></div>
+  <div class="ut-calc pk-calc" id="capex-lang" data-calc="capex-lang"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+  <h2 id="how">How the estimates work</h2>
+  <p>The <b>six-tenths rule</b> says cost grows more slowly than size: a vessel twice as big costs about 2<sup>0.6</sup> = 1.52 times as much, not twice as much. A <b>cost index</b> then brings an old price to today, by the ratio of the index now to the index when the price was set. Together they turn an old purchase order into a first estimate for a new size.</p>
+  <div class="formula-box">New cost = known cost &times; (new size / known size)<sup>n</sup> &times; (index now / index then)</div>
+  <p>The <b>Lang factor</b> works from the other end. Price the main equipment from quotes, then multiply by a factor for everything around it: installation, piping, instruments, electrical, civil work, services and engineering. Lang&rsquo;s factors are 3.10 for solids processing, 3.63 for mixed solids and fluids, and 4.74 for fluids.</p>
+  <h2 id="accuracy">How accurate these are</h2>
+  <p>Both are order-of-magnitude estimates, roughly &minus;30 % to +50 %. They are right for screening options, sizing a budget line and deciding whether an idea is worth engineering. They are not right for a capex approval: by then you need vendor quotes and a bottom-up estimate. Within an existing plant, with utilities, roads and buildings already there, the Lang factor tends to overstate the cost of adding equipment; quote-based installation factors per item work better.</p>
+  <h2 id="cepci">Cost index values</h2>
+  <p>The Chemical Engineering Plant Cost Index (CEPCI) annual averages for recent years are about 607.5 (2019), 596.2 (2020), 708.0 (2021), 816.0 (2022) and 797.9 (2023). Check the latest value in <i>Chemical Engineering</i> magazine. The index tracks US costs; for equipment bought in India, your own purchase history or the wholesale price index for machinery may track better.</p>
+  <p>The <a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">capex proposal article</a> shows where these estimates fit in getting a project approved.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <h3>What is the six-tenths rule?</h3>
+  <p>A rule of thumb that equipment or plant cost scales with capacity to the power 0.6: doubling the size multiplies cost by about 1.5. Real exponents vary from about 0.4 to 0.8 depending on the equipment.</p>
+  <h3>What is a Lang factor?</h3>
+  <p>A multiplier on the delivered cost of the main equipment that gives the fixed capital of a whole plant, covering installation, piping, instruments, electrical, civil, services and engineering. Lang proposed 3.10 for solids, 3.63 for solid-fluid and 4.74 for fluid processing plants.</p>
+  <h3>How accurate is a capex estimate from the six-tenths rule?</h3>
+  <p>Roughly −30 % to +50 %: good enough to screen options and set a budget, not to approve a project. Get vendor quotes before the capex proposal.</p>
+
+  <div class="art-series"><b>Plant economics for engineers</b> <a href="{{ '/plant-economics/' | relative_url }}">All articles and tools in the series</a></div>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">Writing a capex proposal</a>
+    <a href="{{ '/calculators/npv-irr-payback-calculator/' | relative_url }}">NPV, IRR and payback calculator</a>
+    <a href="{{ '/articles/epc-epcm-lstk-project-types/' | relative_url }}">EPC, EPCM and LSTK project types</a>
+    <a href="{{ '/articles/life-cycle-cost-plant-equipment/' | relative_url }}">Life-cycle cost of plant equipment</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/calc-econ.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

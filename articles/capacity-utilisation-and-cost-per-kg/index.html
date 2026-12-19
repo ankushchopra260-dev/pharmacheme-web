@@ -1,0 +1,147 @@
+---
+layout: default
+title: "Capacity Utilisation and Cost per kg in a Batch Plant"
+seo_title: "Capacity Utilisation and Cost per kg | PharmaChemE"
+description: "How capacity utilisation drives cost per kg, nameplate vs effective capacity in a batch plant, where the hours go, and when making more for stock backfires."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: "Capacity Utilisation and Cost per kg"
+    url: /articles/capacity-utilisation-and-cost-per-kg/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Capacity Utilisation and Cost per kg in a Batch Plant",
+        "description": "How capacity utilisation drives cost per kg, nameplate vs effective capacity in a batch plant, where the hours go, and when making more for stock backfires.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does capacity utilisation affect cost per kg?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fixed cost is shared over the kilograms made, so cost per kg falls as utilisation rises. With ₹1,000/kg variable cost and ₹30 lakh a month fixed on a 12,000 kg capacity, cost per kg is ₹1,417 at 60 % use and ₹1,250 at 100 %."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between nameplate and effective capacity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nameplate capacity assumes back-to-back batches at the design cycle every day of the year. Effective capacity takes out shutdowns, cleaning, changeovers and waiting time; in batch plants it is often 20 to 30 % lower."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it good to run the plant full to reduce cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if the extra output is sold. Making for stock lowers the reported cost per kg but ties up cash in inventory."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-19
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Capacity Utilisation and Cost per kg</h1>
+  <p class="article-meta">Plant Economics &middot; Operations &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Two plants can make the same product with the same yield and still have very different costs per kilogram. Usually the difference is how much of the plant&rsquo;s capacity is actually used, because the fixed cost is shared over however many kilograms come out.</p>
+
+  <div class="art-series"><b>Plant economics for engineers</b> <a href="{{ '/plant-economics/' | relative_url }}">Series home and tools</a><ol><li><a href="{{ '/articles/fixed-and-variable-costs-chemical-plant/' | relative_url }}">Fixed and variable costs in a plant</a></li><li><a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">Contribution margin and break-even</a></li><li class="now">Capacity utilisation and cost per kg (this article)</li><li><a href="{{ '/articles/working-capital-for-plant-engineers/' | relative_url }}">Working capital for plant engineers</a></li><li><a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}">Payback, NPV and IRR</a></li><li><a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">Writing a capex proposal</a></li></ol></div>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#curve">The cost per kg curve</a><span>Basics</span></li>
+    <li><a href="#capacity">Nameplate capacity vs what the plant can really make</a><span>Working level</span></li>
+    <li><a href="#bottleneck">The bottleneck decides the output</a><span>Working level</span></li>
+    <li><a href="#stock">When running fuller backfires</a><span>Going deeper</span></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="curve">The cost per kg curve <span class="lvl l1">Basics</span></h2>
+  <p>Full cost per kg is the variable cost plus the fixed cost divided by output. The variable part is flat; the fixed part falls as output rises.</p>
+  <div class="formula-box">Full cost per kg = variable cost per kg + fixed cost per month / kg per month</div>
+  <p>With a variable cost of &#8377;1,000/kg, fixed cost of &#8377;30 lakh a month and a capacity of 12,000 kg a month:</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th>Capacity used</th><th>Output (kg/month)</th><th>Full cost (&#8377;/kg)</th><th>Profit at &#8377;1,450/kg (&#8377; lakh/month)</th></tr>
+    <tr><td>40 %</td><td>4,800</td><td>1,625</td><td>&minus;8.4</td></tr>
+    <tr><td>60 %</td><td>7,200</td><td>1,417</td><td>2.4</td></tr>
+    <tr><td>80 %</td><td>9,600</td><td>1,313</td><td>13.2</td></tr>
+    <tr><td>100 %</td><td>12,000</td><td>1,250</td><td>24.0</td></tr>
+  </table></div>
+  <p>Going from 60 to 80 % use cuts the cost per kg by about 7 %, with no change to the chemistry, and multiplies profit by five and a half. That is why plant heads watch capacity use so closely. The <a href="{{ '/calculators/break-even-calculator/' | relative_url }}">break-even calculator</a> draws this curve for your own numbers.</p>
+
+  <h2 id="capacity">Nameplate capacity vs what the plant can really make <span class="lvl l2">Working level</span></h2>
+  <p>&ldquo;Capacity&rdquo; needs a definition before it means anything. In a batch plant:</p>
+  <ul>
+    <li><strong>Nameplate capacity</strong> assumes every reactor runs back-to-back batches at the design cycle time, every day of the year.</li>
+    <li><strong>Effective capacity</strong> takes out planned shutdowns, cleaning and changeovers between products, and the time batches wait for a QC result or a free filter.</li>
+    <li><strong>Demonstrated capacity</strong> is the best the plant has actually done over a month or a quarter.</li>
+  </ul>
+  <p>The gaps are usually large. A reactor with a 20-hour cycle could run 438 batches a year on paper. Take out 15 days of annual shutdown, 25 product changeovers of a day each, and two hours per batch waiting for an in-process result, and it is closer to 355. That is about 19 % of nameplate gone before any breakdown.</p>
+  <div class="art-note"><b>On the plant</b><p>Ask for a log of where the reactor hours went last month: reacting, heating and cooling, charging, waiting for QC, waiting for the next vessel, cleaning, breakdown, idle with no plan. The waiting lines are almost always bigger than people expect, and they cost nothing but organisation to shorten.</p></div>
+
+  <h2 id="bottleneck">The bottleneck decides the output <span class="lvl l2">Working level</span></h2>
+  <p>A train of equipment can only run as fast as its slowest step. If the reactor turns over in 16 hours but the dryer needs 24 hours per batch, the plant makes one batch a day, and the reactor sits idle a third of the time. Cutting reactor cycle time adds nothing; cutting dryer time adds output directly.</p>
+  <p>So the value of an hour depends on where it is saved. An hour saved on the bottleneck adds an hour of output to the whole plant, worth the <a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">contribution</a> of what can be sold from it. An hour saved anywhere else is worth almost nothing, until that step becomes the bottleneck. The <a href="{{ '/articles/batch-cycle-time-debottlenecking/' | relative_url }}">debottlenecking article</a> goes through how to find and relieve it.</p>
+
+  <h2 id="stock">When running fuller backfires <span class="lvl l3">Going deeper</span></h2>
+  <p>Since cost per kg falls with output, it is tempting to run the plant full and build stock. On paper the product cost goes down, because standard costing spreads the fixed cost over more kilograms and some of it sits in the stock as inventory value. But cash has gone into raw materials, utilities and stock that nobody has ordered yet. The <a href="{{ '/articles/working-capital-for-plant-engineers/' | relative_url }}">working capital article</a> shows what that costs.</p>
+  <p>The rule is simple to state: higher utilisation is only worth having if the extra kilograms are sold. Making for stock makes sense ahead of a planned shutdown, a seasonal peak or a contract, not to improve the cost report.</p>
+  <p>The other trap is the step cost. Going from two shifts to three, or adding a second dryer, adds fixed cost in one jump. The cost per kg curve then restarts higher, and the new capacity has to be filled before the step pays back.</p>
+
+  <h2>Mistakes I see most often</h2>
+  <ul>
+    <li>Quoting capacity without saying whether it is nameplate, effective or demonstrated.</li>
+    <li>Cutting cycle time on equipment that isn&rsquo;t the bottleneck and expecting more output.</li>
+    <li>Building stock to lower the cost per kg on the cost report.</li>
+    <li>Forgetting the extra shift or equipment that the next step up in output needs.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How does capacity utilisation affect cost per kg?</h3>
+  <p>Fixed cost is shared over more kilograms: ₹1,417/kg at 60 % use against ₹1,250/kg at 100 % in the example.</p>
+  <h3>What is the difference between nameplate and effective capacity?</h3>
+  <p>Nameplate assumes nonstop batches; effective takes out shutdowns, changeovers and waiting, often 20 to 30 % less.</p>
+  <h3>Is it good to run the plant full to reduce cost?</h3>
+  <p>Only if the extra output is sold; otherwise it ties cash up in stock.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>Horngren, Datar &amp; Rajan, <i>Cost Accounting: A Managerial Emphasis</i>, Pearson (cost behaviour, cost-volume-profit analysis, relevant costs)</li>
+    <li>Goldratt, E. M., <i>The Goal</i>, North River Press (bottleneck and throughput)</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/break-even-calculator/' | relative_url }}">Break-even and contribution calculator</a>
+    <a href="{{ '/articles/batch-cycle-time-debottlenecking/' | relative_url }}">Batch cycle time and debottlenecking</a>
+    <a href="{{ '/calculators/batch-schedule-gantt/' | relative_url }}">Batch schedule Gantt</a>
+    <a href="{{ '/articles/oee-batch-plants/' | relative_url }}">OEE for batch plants</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

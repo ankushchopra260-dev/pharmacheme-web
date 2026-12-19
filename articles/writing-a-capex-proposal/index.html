@@ -1,0 +1,148 @@
+---
+layout: default
+title: "How to Write a Capex Proposal That Gets Approved"
+seo_title: "How to Write a Capex Proposal | PharmaChemE"
+description: "How to write a capex proposal for a chemical plant: options, cost estimate and accuracy, benefit basis, NPV, sensitivity, risks and a one-page summary."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: "How to Write a Capex Proposal"
+    url: /articles/writing-a-capex-proposal/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Write a Capex Proposal That Gets Approved",
+        "description": "How to write a capex proposal for a chemical plant: options, cost estimate and accuracy, benefit basis, NPV, sensitivity, risks and a one-page summary.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What should a capex proposal include?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The problem in money or risk, the options considered including doing nothing, the recommended option with a cost estimate and its accuracy, the benefit with its measured basis, payback, NPV and IRR with sensitivity, risks including compliance and shutdown needs, a schedule, and a one-page summary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate should a capex estimate be for approval?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most companies want a budget-authorisation estimate built on vendor quotes, around AACE Class 3, typically −10 to −20 % and +10 to +30 %. Screening estimates from the six-tenths rule or Lang factors are too rough for approval."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should GST be included in capex?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually not where the company can claim input tax credit on it, since it is recovered. Some items, such as civil works for buildings, are blocked from credit and should be included. Confirm with the accounts team."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-19
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>How to Write a Capex Proposal</h1>
+  <p class="article-meta">Plant Economics &middot; Projects &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Good projects get rejected every year because the proposal doesn&rsquo;t answer the questions the approval committee asks. Most of those questions are predictable. A proposal that answers them on one page, with the detail behind it, gets through faster.</p>
+
+  <div class="art-series"><b>Plant economics for engineers</b> <a href="{{ '/plant-economics/' | relative_url }}">Series home and tools</a><ol><li><a href="{{ '/articles/fixed-and-variable-costs-chemical-plant/' | relative_url }}">Fixed and variable costs in a plant</a></li><li><a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">Contribution margin and break-even</a></li><li><a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}">Capacity utilisation and cost per kg</a></li><li><a href="{{ '/articles/working-capital-for-plant-engineers/' | relative_url }}">Working capital for plant engineers</a></li><li><a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}">Payback, NPV and IRR</a></li><li class="now">Writing a capex proposal (this article)</li></ol></div>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#problem">Start with the problem and the options</a><span>Basics</span></li>
+    <li><a href="#cost">The cost estimate and its accuracy</a><span>Working level</span></li>
+    <li><a href="#benefit">The benefit, with its basis</a><span>Working level</span></li>
+    <li><a href="#numbers">The financial case</a><span>Working level</span></li>
+    <li><a href="#risk">Risks, compliance and schedule</a><span>Going deeper</span></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="problem">Start with the problem and the options <span class="lvl l1">Basics</span></h2>
+  <p>The first paragraph should say what is wrong or what is possible, in money or risk: &ldquo;the dryer limits output to 26 batches a month against demand for 32&rdquo;, or &ldquo;the bare steam lines in block C lose about &#8377;9 lakh of fuel a year&rdquo;. Not &ldquo;we need a new dryer&rdquo;.</p>
+  <p>Then show the options you considered, including doing nothing and the cheapest fix. A committee that sees only one option will ask for the others, and the proposal comes back. A short table is enough:</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th>Option</th><th>Capex</th><th>Benefit</th><th>Why chosen or not</th></tr>
+    <tr><td>Do nothing</td><td>0</td><td>Lose 6 batches a month of demand</td><td>Baseline</td></tr>
+    <tr><td>Cut dryer cycle by changing heating profile</td><td>&#8377;3 lakh</td><td>+3 batches a month</td><td>Done first, not enough alone</td></tr>
+    <tr><td>Second dryer</td><td>&#8377;85 lakh</td><td>+6 batches a month</td><td>Recommended</td></tr>
+    <tr><td>Larger dryer replacing the old one</td><td>&#8377;120 lakh</td><td>+8 batches a month</td><td>More than demand needs</td></tr>
+  </table></div>
+
+  <h2 id="cost">The cost estimate and its accuracy <span class="lvl l2">Working level</span></h2>
+  <p>State what the estimate includes and how good it is. Early estimates from the <a href="{{ '/calculators/capex-estimate-calculator/' | relative_url }}">six-tenths rule or a Lang factor</a> are good for screening, not for approval. For approval, use vendor quotes for the main equipment and itemised estimates for installation, piping, electrical, instruments and civil work.</p>
+  <p>The AACE International classification (recommended practice 18R-97) is a useful shared language for this. A screening estimate (Class 5) may be &minus;20 to &minus;50 % or +30 to +100 % from the final cost. A budget-authorisation estimate (Class 3) is typically &minus;10 to &minus;20 % or +10 to +30 %. Say which you have.</p>
+  <p>Include a contingency, stated as a line, not hidden in the items. Leave out GST where the company can take input tax credit on it, since it isn&rsquo;t a cost to the company; some items, such as civil works for buildings, are blocked from credit. Ask accounts which applies. Include customs duty on imported equipment, freight, and the cost of any shutdown the installation needs.</p>
+
+  <h2 id="benefit">The benefit, with its basis <span class="lvl l2">Working level</span></h2>
+  <p>This is where most proposals are weakest. Every rupee of benefit should trace back to measured data and a stated assumption: &ldquo;steam saving from 14 months of meter readings on header B, at &#8377;2,400 per tonne of steam&rdquo;. A saving calculated at design load for a plant that runs at 70 % will be challenged, and rightly.</p>
+  <p>For capacity projects, the benefit is the <a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">contribution</a> of the extra kilograms that will actually be sold, not their revenue and not their full-cost margin. Get the sales team to confirm the demand in writing. Add the <a href="{{ '/articles/working-capital-for-plant-engineers/' | relative_url }}">working capital</a> the extra output will tie up.</p>
+  <p>Say how the benefit will be measured after the project: which meter, which report, over which period. A committee is more willing to approve a saving it can check later.</p>
+
+  <h2 id="numbers">The financial case <span class="lvl l2">Working level</span></h2>
+  <p>Show payback, NPV at the company hurdle rate and IRR, after tax if the company appraises projects that way. Then two sensitivity lines: benefit 20 % lower, capex 20 % higher. The <a href="{{ '/calculators/npv-irr-payback-calculator/' | relative_url }}">NPV calculator</a> produces the cash-flow table and a PDF to attach. The <a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}">payback, NPV and IRR article</a> explains which number answers which question.</p>
+  <div class="art-note"><b>On the plant</b><p>Before the meeting, show the case to someone in finance. They will spot the tax rate, the depreciation rate or the hurdle rate that differs from the company standard, and a proposal they have already seen rarely gets sent back for numbers.</p></div>
+
+  <h2 id="risk">Risks, compliance and schedule <span class="lvl l3">Going deeper</span></h2>
+  <p>List what could go wrong and what you will do about it: delivery delays, installation needing a shutdown, a new utility load the existing supply can&rsquo;t take. For a regulated plant, say whether the change needs a change control, requalification, or a regulatory filing, and how long that takes; a project that can&rsquo;t run for six months after installation has a different NPV. For a hazardous process, show that a HAZOP or a <a href="{{ '/process-safety/' | relative_url }}">process safety review</a> is planned and budgeted.</p>
+  <p>End with a schedule in phases (order, delivery, installation, commissioning, qualification) and when the benefit starts. Then the one-page summary goes on top: problem, recommended option, capex with accuracy, yearly benefit with basis, payback, NPV, IRR, the two sensitivity lines, key risks, and the decision you are asking for.</p>
+
+  <h2>Mistakes I see most often</h2>
+  <ul>
+    <li>Proposing one option without showing the ones rejected.</li>
+    <li>Savings calculated at design load instead of from measured operating data.</li>
+    <li>Valuing extra output at revenue or full-cost margin instead of contribution.</li>
+    <li>Leaving out working capital, shutdown cost or requalification time.</li>
+    <li>A cost estimate with no stated accuracy and no contingency line.</li>
+    <li>Going to the committee without showing finance the numbers first.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What should a capex proposal include?</h3>
+  <p>Problem, options, cost with accuracy, benefit with basis, payback, NPV and IRR with sensitivity, risks, schedule and a one-page summary.</p>
+  <h3>How accurate should a capex estimate be for approval?</h3>
+  <p>Around AACE Class 3, from vendor quotes: roughly −10 to −20 % and +10 to +30 %.</p>
+  <h3>Should GST be included in capex?</h3>
+  <p>Usually not where input tax credit is available; blocked items such as building civil works are included.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>AACE International Recommended Practice 18R-97, <i>Cost Estimate Classification System, as Applied in Engineering, Procurement and Construction for the Process Industries</i></li>
+    <li>Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., McGraw-Hill, 2003, ch. 6 to 8</li>
+    <li>Central Goods and Services Tax Act, 2017, section 17(5) (blocked credits)</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/npv-irr-payback-calculator/' | relative_url }}">NPV, IRR and payback calculator</a>
+    <a href="{{ '/calculators/capex-estimate-calculator/' | relative_url }}">Capex estimate calculator</a>
+    <a href="{{ '/articles/epc-epcm-lstk-project-types/' | relative_url }}">EPC, EPCM and LSTK project types</a>
+    <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}">Project execution from URS to handover</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

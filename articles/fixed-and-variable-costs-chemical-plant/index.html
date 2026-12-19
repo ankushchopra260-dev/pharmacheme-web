@@ -1,0 +1,154 @@
+---
+layout: default
+title: "Fixed and Variable Costs in a Chemical Plant, with Examples"
+seo_title: "Fixed and Variable Costs in a Chemical Plant | PharmaChemE"
+description: "Which plant costs are fixed, variable or semi-variable, how to split a utility bill from monthly data, and why fixed cost per kg misleads. With examples."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: "Fixed and Variable Costs in a Chemical Plant"
+    url: /articles/fixed-and-variable-costs-chemical-plant/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Fixed and Variable Costs in a Chemical Plant, with Examples",
+        "description": "Which plant costs are fixed, variable or semi-variable, how to split a utility bill from monthly data, and why fixed cost per kg misleads. With examples.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is labour a fixed or variable cost in a chemical plant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Permanent staff salaries are fixed: they are paid whether the plant runs or not. Contract labour paid per batch or per shift worked is variable. Overtime sits in between: it rises when output pushes past what the regular shifts can do."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is depreciation a fixed cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Straight-line depreciation is a fixed cost: the same amount each year whatever the output. It is not a cash cost, though; the cash was spent when the equipment was bought."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you separate fixed and variable cost from monthly data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Plot monthly cost against monthly output and fit a straight line. The slope is the variable cost per unit and the intercept is the fixed cost per month. With only two months, the high-low method gives the same split from the highest and lowest output months."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-19
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Fixed and Variable Costs in a Chemical Plant</h1>
+  <p class="article-meta">Plant Economics &middot; Costing &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Engineers talk about yields and cycle times; the cost report talks about fixed and variable cost. Knowing which of your costs move with output, and which stay put whatever the plant does, is the first step to reading that report and arguing a project with finance.</p>
+
+  <div class="art-series"><b>Plant economics for engineers</b> <a href="{{ '/plant-economics/' | relative_url }}">Series home and tools</a><ol><li class="now">Fixed and variable costs in a plant (this article)</li><li><a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">Contribution margin and break-even</a></li><li><a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}">Capacity utilisation and cost per kg</a></li><li><a href="{{ '/articles/working-capital-for-plant-engineers/' | relative_url }}">Working capital for plant engineers</a></li><li><a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}">Payback, NPV and IRR</a></li><li><a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">Writing a capex proposal</a></li></ol></div>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#what">What fixed and variable mean</a><span>Basics</span></li>
+    <li><a href="#split">Splitting a semi-variable cost from monthly data</a><span>Working level</span></li>
+    <li><a href="#per-kg">Why fixed cost per kg misleads</a><span>Working level</span></li>
+    <li><a href="#alloc">Allocating fixed cost between products</a><span>Going deeper</span></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="what">What fixed and variable mean <span class="lvl l1">Basics</span></h2>
+  <p>A <strong>variable cost</strong> rises with every kilogram made: make twice as much and you spend twice as much. A <strong>fixed cost</strong> stays the same each month whether the plant runs full, half empty or not at all. Many plant costs are a mix of the two, a <strong>semi-variable</strong> cost: a base load that runs anyway, plus a part that follows output.</p>
+  <p>Here is how the usual items in a batch chemical or API plant behave over a few months:</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th>Cost</th><th>Behaviour</th><th>Why</th></tr>
+    <tr><td>Raw materials and reagents</td><td>Variable</td><td>Charged per batch, in proportion to output</td></tr>
+    <tr><td>Solvent make-up</td><td>Variable</td><td>Losses per batch; falls if recovery improves</td></tr>
+    <tr><td>Packing materials, freight out</td><td>Variable</td><td>Per drum, per kg shipped</td></tr>
+    <tr><td>Steam, chilled water, power for the process</td><td>Mostly variable</td><td>Follows batches, but the boiler, chillers and air compressors have standing losses</td></tr>
+    <tr><td>Clean-room HVAC, lighting, utilities base load</td><td>Fixed</td><td>Runs whether batches run or not</td></tr>
+    <tr><td>Effluent treatment</td><td>Semi-variable</td><td>Chemicals and sludge disposal follow the load; ETP staff and aeration power don&rsquo;t</td></tr>
+    <tr><td>Contract labour paid per batch</td><td>Variable</td><td>Hired for the work done</td></tr>
+    <tr><td>Permanent staff salaries</td><td>Fixed</td><td>Paid every month</td></tr>
+    <tr><td>QC testing</td><td>Semi-variable</td><td>Consumables per sample; analysts and instruments are fixed</td></tr>
+    <tr><td>Maintenance</td><td>Semi-variable</td><td>Preventive contracts are fixed; wear parts follow running hours</td></tr>
+    <tr><td>Depreciation (straight line), interest, insurance, licence fees</td><td>Fixed</td><td>Set by the asset and the calendar, not by output</td></tr>
+  </table></div>
+  <p>Fixed doesn&rsquo;t mean it can never change. It means it doesn&rsquo;t change with this month&rsquo;s output. Over a few years almost everything can be changed: staff, shifts, even the plant itself.</p>
+
+  <h2 id="split">Splitting a semi-variable cost from monthly data <span class="lvl l2">Working level</span></h2>
+  <p>Utility and maintenance bills arrive as one number per month. To split them, plot the monthly cost against the monthly output and draw the best straight line. The slope is the variable cost per kg; where the line meets zero output is the fixed part.</p>
+  <p>The quick version uses just two months, the highest and lowest output (the high-low method). Suppose steam cost &#8377;18 lakh in a month when the plant made 6 tonnes and &#8377;26 lakh in a month when it made 10 tonnes:</p>
+  <div class="formula-box">Variable part = (26 &minus; 18) lakh / (10 &minus; 6) t = &#8377;2 lakh per tonne = &#8377;200 per kg
+    <small>Fixed part = 18 &minus; 6 &times; 2 = &#8377;6 lakh per month, spent even with the plant idle</small></div>
+  <p>Two points can mislead if either month was unusual, a shutdown or a product with a long reflux step. With 12 months of data, fit a line through all of them in Excel (the SLOPE and INTERCEPT functions do it) and look at the scatter: a month far off the line usually has a story worth knowing.</p>
+  <p>That &#8377;6 lakh fixed part is the interesting number for an engineer. Standing losses from boiler radiation, blowdown, steam leaks, trap losses and lines kept hot for no batch are what it is made of, and cutting them saves money in every month whatever the output.</p>
+
+  <h2 id="per-kg">Why fixed cost per kg misleads <span class="lvl l2">Working level</span></h2>
+  <p>Cost sheets spread fixed cost over the kilograms made, so every product carries a fixed cost per kg. That number is useful for pricing over the long run, but it changes whenever output changes, and it misleads in two common decisions.</p>
+  <p>First, cutting output doesn&rsquo;t save the fixed part. If a product shows &#8377;250/kg of fixed cost and you stop making 1,000 kg of it, the plant doesn&rsquo;t save &#8377;2.5 lakh: the salaries and depreciation are still paid, now spread over fewer kilograms. Only the variable cost is saved.</p>
+  <p>Second, a low-price order can still add profit. If its price is above the variable cost and the plant has spare capacity, the order contributes to fixed cost that is paid anyway. The <a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">contribution margin article</a> works through this.</p>
+  <div class="art-note"><b>On the plant</b><p>When someone says a change will &ldquo;save &#8377;x per kg&rdquo;, ask which part of the cost per kg it touches. A yield gain saves raw material, a variable cost, so it saves cash on every batch. Making more batches in the same month lowers the fixed cost per kg, but the plant only gains if the extra kilograms are sold.</p></div>
+
+  <h2 id="alloc">Allocating fixed cost between products <span class="lvl l3">Going deeper</span></h2>
+  <p>In a multi-product batch plant, how fixed cost is shared between products changes which ones look profitable. Spreading it by kilograms favours products with long cycles and small batches, which use a lot of plant time for few kilograms. Spreading it by reactor-hours, or by hours on whichever equipment is the bottleneck, puts the cost where the plant time is used.</p>
+  <p>An example: product A makes 800 kg in a 20-hour batch; product B makes 1,000 kg in 10 hours. Per kilogram, A uses 2.5 times as much reactor time as B. Allocated by kilograms, both carry the same fixed cost per kg and A looks fine. Allocated by reactor-hours, A carries 2.5 times as much and may turn out to be the product to reprice or improve.</p>
+  <p>There is also the step cost: a cost that is fixed until output crosses a line, then jumps. A third shift, a second dryer or a bigger ETP are fixed costs, but a growth plan that needs one has to include it.</p>
+
+  <h2>Mistakes I see most often</h2>
+  <ul>
+    <li>Treating utilities as fully variable and missing the standing losses that are paid every month.</li>
+    <li>Counting depreciation as a cash saving when output changes.</li>
+    <li>Expecting fixed cost per kg to disappear when a product is dropped.</li>
+    <li>Allocating fixed cost by kilograms in a plant where reactor time is the scarce resource.</li>
+    <li>Using the high-low method on a month with a shutdown in it.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>Is labour a fixed or variable cost in a chemical plant?</h3>
+  <p>Permanent staff are fixed; contract labour paid per batch is variable; overtime follows output above what regular shifts cover.</p>
+  <h3>Is depreciation a fixed cost?</h3>
+  <p>Yes, straight-line depreciation is fixed, and it is not a cash cost.</p>
+  <h3>How do you separate fixed and variable cost from monthly data?</h3>
+  <p>Plot monthly cost against output and fit a line: the slope is the variable cost per kg, the intercept the fixed cost per month.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>Horngren, Datar &amp; Rajan, <i>Cost Accounting: A Managerial Emphasis</i>, Pearson (cost behaviour, cost-volume-profit analysis, relevant costs)</li>
+    <li>Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., McGraw-Hill, 2003, ch. 6 (total product cost)</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/break-even-calculator/' | relative_url }}">Break-even and contribution calculator</a>
+    <a href="{{ '/articles/consumption-norms-and-cost-per-kg/' | relative_url }}">Consumption norms and cost per kg</a>
+    <a href="{{ '/articles/opex-reduction-api-plants/' | relative_url }}">Opex reduction in API plants</a>
+    <a href="{{ '/articles/steam-system-efficiency/' | relative_url }}">Steam system efficiency</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

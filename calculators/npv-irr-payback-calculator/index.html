@@ -1,0 +1,109 @@
+---
+layout: default
+title: "NPV, IRR and Payback Calculator for Plant Projects"
+seo_title: "NPV, IRR and Payback Calculator for Plant Projects | PharmaChemE"
+description: "Free NPV, IRR and payback calculator for plant projects in ₹ lakh: year-by-year cash flow with income tax, WDV depreciation, discounted payback and a PDF report."
+keywords: "npv calculator, irr calculator, payback period calculator, project npv india, capex payback, discounted payback"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "NPV, IRR and Payback Calculator",
+        "url": "https://www.pharmacheme.in/calculators/npv-irr-payback-calculator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "Free NPV, IRR and payback calculator for plant projects in ₹ lakh: year-by-year cash flow with income tax, WDV depreciation, discounted payback and a PDF report.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a good payback period for a plant project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many Indian chemical and pharma companies approve energy and debottlenecking projects with a payback under two to three years without much debate. Longer paybacks need an NPV or IRR case. The right answer is the company&rsquo;s own hurdle rate: a project passes when its NPV at that rate is positive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does tax depreciation matter in a project NPV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Depreciation is not a cash cost, but it reduces taxable profit, so it lowers the tax the company pays. At 25 % tax, ₹1 lakh of depreciation saves about ₹0.25 lakh of tax. Faster depreciation brings that saving forward, which raises NPV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I use NPV or IRR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use NPV to decide whether a project is worth doing and to compare projects of different sizes; use IRR as a quick check against the hurdle rate. IRR can mislead when comparing a small project with a large one, or when cash flows change sign more than once."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "NPV, IRR and Payback Calculator"
+    url: /calculators/npv-irr-payback-calculator/
+last_modified_at: 2026-12-19
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>NPV, IRR and Payback Calculator</h1>
+  <p>Year-by-year cash flow for an energy saving, debottlenecking or new equipment project, with income tax and depreciation, in ₹ lakh. The worked example is a condensate recovery system.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="npv" data-calc="npv"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+  <h2 id="how">How the calculator works</h2>
+  <p>Year 0 is the money spent: capital cost plus any working capital. Each later year brings the saving (or extra margin) less the project&rsquo;s own running cost, less income tax. Tax is charged on that amount minus the tax depreciation of the new asset, so depreciation lowers the tax paid even though no cash leaves the company for it. In the last year the salvage value and the working capital come back.</p>
+  <div class="formula-box">Cash flow in year t = (saving &minus; running cost) &minus; tax rate &times; (saving &minus; running cost &minus; depreciation)
+    <small>NPV = &Sigma; cash flow<sub>t</sub> / (1 + r)<sup>t</sup>, starting with the outlay at t = 0.</small></div>
+  <p>Three answers come out. <b>Simple payback</b> is when the cumulative cash turns positive. <b>NPV</b> is the value of all the cash flows today, at the company&rsquo;s hurdle rate; positive means the project earns more than that rate. <b>IRR</b> is the rate at which NPV is exactly zero, so a project passes when its IRR is above the hurdle rate.</p>
+  <h2 id="example">The worked example</h2>
+  <p>A condensate recovery system costs &#8377;12 lakh installed and saves &#8377;5 lakh a year in fuel and water treatment, with &#8377;0.6 lakh a year of pump power and maintenance. With 25.17 % tax, 15 % written-down depreciation, a 10-year life and a 12 % hurdle rate, it pays back in about 3.3 years, with an IRR of about 27 % and an NPV of about &#8377;8 lakh. Try cutting the life to 5 years: the payback doesn&rsquo;t change at all, but the NPV falls to about &#8377;1 lakh. That is the reason finance teams ask for NPV and not only payback.</p>
+  <p>The <a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}">payback, NPV and IRR article</a> explains which number to show management and when each one misleads.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <h3>What is a good payback period for a plant project?</h3>
+  <p>Many Indian chemical and pharma companies approve energy and debottlenecking projects with a payback under two to three years without much debate. Longer paybacks need an NPV or IRR case. The right answer is the company&rsquo;s own hurdle rate: a project passes when its NPV at that rate is positive.</p>
+  <h3>Why does tax depreciation matter in a project NPV?</h3>
+  <p>Depreciation is not a cash cost, but it reduces taxable profit, so it lowers the tax the company pays. At 25 % tax, ₹1 lakh of depreciation saves about ₹0.25 lakh of tax. Faster depreciation brings that saving forward, which raises NPV.</p>
+  <h3>Should I use NPV or IRR?</h3>
+  <p>Use NPV to decide whether a project is worth doing and to compare projects of different sizes; use IRR as a quick check against the hurdle rate. IRR can mislead when comparing a small project with a large one, or when cash flows change sign more than once.</p>
+
+  <div class="art-series"><b>Plant economics for engineers</b> <a href="{{ '/plant-economics/' | relative_url }}">All articles and tools in the series</a></div>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}">Payback, NPV and IRR for engineers</a>
+    <a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">Writing a capex proposal</a>
+    <a href="{{ '/calculators/capex-estimate-calculator/' | relative_url }}">Capex estimate calculator</a>
+    <a href="{{ '/articles/life-cycle-cost-plant-equipment/' | relative_url }}">Life-cycle cost of plant equipment</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/calc-econ.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

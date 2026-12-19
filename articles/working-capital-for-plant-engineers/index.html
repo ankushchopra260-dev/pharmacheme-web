@@ -1,0 +1,148 @@
+---
+layout: default
+title: "Working Capital for Plant Engineers: Why Finance Cares About Your Stock"
+seo_title: "Working Capital for Plant Engineers | PharmaChemE"
+description: "Working capital explained for plant engineers: inventory days, debtors, creditors, the cash cycle, what it costs, and the plant levers that free up cash."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: "Working Capital for Plant Engineers"
+    url: /articles/working-capital-for-plant-engineers/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Working Capital for Plant Engineers: Why Finance Cares About Your Stock",
+        "description": "Working capital explained for plant engineers: inventory days, debtors, creditors, the cash cycle, what it costs, and the plant levers that free up cash.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is working capital in a chemical plant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The money tied up in raw materials, work in progress, finished goods and unpaid customer invoices, less what the company owes its suppliers. It is the cash needed to keep production and sales running."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can a plant reduce working capital?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shorten QC release time, set raw material safety stock by supplier lead time, size campaigns to balance changeovers against stock, avoid holding intermediates longer than needed, and review slow-moving spares."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does working capital matter in a project NPV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A project that adds output needs extra stock and customer credit. That cash goes out at the start and comes back at the end, so leaving it out overstates the NPV of expansion and new-product projects."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-19
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Working Capital for Plant Engineers</h1>
+  <p class="article-meta">Plant Economics &middot; Finance &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">A plant can be profitable and still run short of cash. Most of the cash a chemical business needs day to day is tied up in stock and in money customers haven&rsquo;t paid yet, and the plant decides a surprising share of it: how much raw material sits in the store, how long batches wait for release, how big the campaigns are.</p>
+
+  <div class="art-series"><b>Plant economics for engineers</b> <a href="{{ '/plant-economics/' | relative_url }}">Series home and tools</a><ol><li><a href="{{ '/articles/fixed-and-variable-costs-chemical-plant/' | relative_url }}">Fixed and variable costs in a plant</a></li><li><a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">Contribution margin and break-even</a></li><li><a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}">Capacity utilisation and cost per kg</a></li><li class="now">Working capital for plant engineers (this article)</li><li><a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}">Payback, NPV and IRR</a></li><li><a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">Writing a capex proposal</a></li></ol></div>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#what">What working capital is</a><span>Basics</span></li>
+    <li><a href="#example">A worked example</a><span>Working level</span></li>
+    <li><a href="#levers">What the plant controls</a><span>Working level</span></li>
+    <li><a href="#projects">Working capital in project cases</a><span>Going deeper</span></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="what">What working capital is <span class="lvl l1">Basics</span></h2>
+  <p>Working capital is the money tied up in running the business, as opposed to the money spent on the plant itself:</p>
+  <div class="formula-box">Working capital = inventory + money owed by customers &minus; money owed to suppliers
+    <small>Inventory covers raw materials, work in progress and finished goods, including material waiting for QC release.</small></div>
+  <p>Finance usually measures each part in days. <strong>Inventory days</strong> is how many days of production cost sit in stock. <strong>Debtor days</strong> is how long customers take to pay. <strong>Creditor days</strong> is how long the company takes to pay its suppliers. The cash cycle is inventory days plus debtor days minus creditor days: how long a rupee spent on raw material takes to come back as cash.</p>
+
+  <h2 id="example">A worked example <span class="lvl l2">Working level</span></h2>
+  <p>A product line sells &#8377;1,200 lakh a year. Its cost of production is &#8377;900 lakh a year, of which &#8377;600 lakh is bought raw material. The plant holds 45 days of raw materials, 20 days of work in progress and material waiting for release, and 30 days of finished goods. Customers pay in 75 days and suppliers are paid in 60.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th>Part</th><th>Days</th><th>Basis</th><th>&#8377; lakh</th></tr>
+    <tr><td>Inventory</td><td>45 + 20 + 30 = 95</td><td>cost of production, &#8377;900 lakh/yr</td><td>234</td></tr>
+    <tr><td>Debtors</td><td>75</td><td>sales, &#8377;1,200 lakh/yr</td><td>247</td></tr>
+    <tr><td>Creditors (subtract)</td><td>60</td><td>raw material bought, &#8377;600 lakh/yr</td><td>&minus;99</td></tr>
+    <tr><td>Working capital</td><td></td><td></td><td>382</td></tr>
+  </table></div>
+  <p>That &#8377;382 lakh is a third of a year&rsquo;s sales, and it has to be financed. At 10 % a year, by bank borrowing or simply as money not earning elsewhere, it costs about &#8377;38 lakh a year. That is the number behind finance&rsquo;s questions about stock.</p>
+
+  <h2 id="levers">What the plant controls <span class="lvl l2">Working level</span></h2>
+  <p>Sales and purchase teams set the credit terms. The plant and its support functions decide most of the inventory:</p>
+  <ul>
+    <li>QC release time: every day a finished batch waits for release is a day of stock. In the example, cutting the 20 days of work in progress and release to 10 frees 10 &times; 900 / 365 = &#8377;25 lakh of cash, worth about &#8377;2.5 lakh a year.</li>
+    <li>Raw material stock: safety stock is set by supplier lead time and reliability, not by habit. A raw material bought from a nearby supplier every week doesn&rsquo;t need 45 days of cover.</li>
+    <li>Campaign size: long campaigns cut changeovers but build finished-goods stock. The right size balances the two, and it changes when cleaning time is reduced.</li>
+    <li>Intermediates held between stages: each stage that finishes long before the next one needs it adds stock.</li>
+    <li>Engineering spares: they are inventory too. Hold the critical, long-lead ones; review the rest.</li>
+  </ul>
+  <div class="art-note"><b>On the plant</b><p>When you propose a cycle-time or release-time improvement, count the stock it frees as well as the capacity it adds. Finance values a one-time release of cash, and the interest it saves every year, more than many engineers expect.</p></div>
+
+  <h2 id="projects">Working capital in project cases <span class="lvl l3">Going deeper</span></h2>
+  <p>A project that grows output, or launches a new product, needs working capital as well as capex: stock to fill the new pipeline and credit to the new customers. It is spent at the start and comes back when the product is wound down, so in a project cash flow it is an outflow in year 0 and an inflow in the last year. The <a href="{{ '/calculators/npv-irr-payback-calculator/' | relative_url }}">NPV calculator</a> has a field for it.</p>
+  <p>Leaving it out makes a capacity or new-product project look better than it is. In the example above, doubling the product line would need another &#8377;380 lakh or so, on top of the plant cost.</p>
+  <p>Energy-saving and yield projects usually need none, which is one reason they pass so easily.</p>
+
+  <h2>Mistakes I see most often</h2>
+  <ul>
+    <li>Counting material waiting for QC release as if it were not stock.</li>
+    <li>Holding the same days of cover for every raw material regardless of lead time.</li>
+    <li>Leaving working capital out of a capacity expansion case.</li>
+    <li>Building finished stock to lower the reported cost per kg.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What is working capital in a chemical plant?</h3>
+  <p>Inventory plus money owed by customers, less money owed to suppliers.</p>
+  <h3>How can a plant reduce working capital?</h3>
+  <p>Faster QC release, stock set by lead time, sensible campaign sizes and fewer intermediates on hold.</p>
+  <h3>Why does working capital matter in a project NPV?</h3>
+  <p>Expansion projects need extra stock and credit; leaving it out overstates the NPV.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>Horngren, Datar &amp; Rajan, <i>Cost Accounting: A Managerial Emphasis</i>, Pearson (cost behaviour, cost-volume-profit analysis, relevant costs)</li>
+    <li>Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., McGraw-Hill, 2003, ch. 6 (working capital)</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}">Capacity utilisation and cost per kg</a>
+    <a href="{{ '/calculators/npv-irr-payback-calculator/' | relative_url }}">NPV, IRR and payback calculator</a>
+    <a href="{{ '/articles/raw-material-planning/' | relative_url }}">Raw material planning</a>
+    <a href="{{ '/articles/batch-cycle-time-debottlenecking/' | relative_url }}">Batch cycle time and debottlenecking</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

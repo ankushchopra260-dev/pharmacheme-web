@@ -1,0 +1,108 @@
+---
+layout: default
+title: "Break-even and Contribution Margin Calculator for Chemical Products"
+seo_title: "Break-even and Contribution Calculator | PharmaChemE"
+description: "Free break-even calculator for a chemical or API product: contribution per kg, break-even volume, cost per kg against capacity use, and the special-order test."
+keywords: "break even calculator, contribution margin calculator, break even point chemical plant, cost per kg capacity utilisation, special order pricing"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Break-even and Contribution Calculator",
+        "url": "https://www.pharmacheme.in/calculators/break-even-calculator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "Free break-even calculator for a chemical or API product: contribution per kg, break-even volume, cost per kg against capacity use, and the special-order test.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is contribution margin in a chemical plant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The selling price minus the variable cost per kilogram: what each kilogram contributes toward fixed cost and then profit. At ₹1,450/kg price and ₹1,000/kg variable cost, the contribution is ₹450/kg, or 31 % of price."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you calculate the break-even point?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the fixed cost for the period by the contribution per kg. ₹30 lakh a month of fixed cost and ₹450/kg contribution gives 6,667 kg a month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should a plant accept an order below cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If the price is above the variable cost and the plant has spare capacity, the order adds profit, because fixed cost is paid anyway. It doesn&rsquo;t if it displaces better-paying sales, needs extra fixed cost, or lowers the price for regular customers."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Break-even and Contribution Calculator"
+    url: /calculators/break-even-calculator/
+last_modified_at: 2026-12-19
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Break-even and Contribution Calculator</h1>
+  <p>For one product: what each kilogram contributes, how much the plant must sell to cover its fixed cost, how cost per kg changes with capacity use, and whether a low-price order adds profit.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="breakeven" data-calc="breakeven"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+  <h2 id="how">How the calculator works</h2>
+  <p>Every cost is split into two kinds. <b>Variable cost</b> rises with each kilogram made: raw materials, solvent make-up, utilities, packing, effluent treatment. <b>Fixed cost</b> stays the same each month whether the plant runs full or half empty: salaries, maintenance contracts, depreciation, interest and overheads. The difference between price and variable cost is the <b>contribution</b> of each kilogram toward the fixed cost.</p>
+  <div class="formula-box">Break-even volume = fixed cost per month / (price &minus; variable cost per kg)
+    <small>Full cost per kg = variable cost + fixed cost / volume. It falls as volume rises, which is why capacity use matters so much.</small></div>
+  <h2 id="example">The worked example</h2>
+  <p>An intermediate sells at &#8377;1,450/kg with a variable cost of &#8377;1,000/kg, so each kilogram contributes &#8377;450. Fixed cost is &#8377;30 lakh a month, so break-even is 30,00,000 / 450 = 6,667 kg a month, 56 % of a 12,000 kg capacity. At the current 8,000 kg the plant makes &#8377;6 lakh a month and the full cost is &#8377;1,375/kg.</p>
+  <p>A customer then offers 2,000 kg a month at &#8377;1,150/kg, below the full cost. With 4,000 kg of spare capacity it still adds 2,000 &times; (1,150 &minus; 1,000 &minus; 20) = &#8377;2.6 lakh a month, because the fixed cost is paid anyway. If the plant were already full, the same order would push out regular sales worth &#8377;450 a kilogram, and it would lose money. The <a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">contribution and break-even article</a> goes through this in more detail.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <h3>What is contribution margin in a chemical plant?</h3>
+  <p>The selling price minus the variable cost per kilogram: what each kilogram contributes toward fixed cost and then profit. At ₹1,450/kg price and ₹1,000/kg variable cost, the contribution is ₹450/kg, or 31 % of price.</p>
+  <h3>How do you calculate the break-even point?</h3>
+  <p>Divide the fixed cost for the period by the contribution per kg. ₹30 lakh a month of fixed cost and ₹450/kg contribution gives 6,667 kg a month.</p>
+  <h3>Should a plant accept an order below cost?</h3>
+  <p>If the price is above the variable cost and the plant has spare capacity, the order adds profit, because fixed cost is paid anyway. It doesn&rsquo;t if it displaces better-paying sales, needs extra fixed cost, or lowers the price for regular customers.</p>
+
+  <div class="art-series"><b>Plant economics for engineers</b> <a href="{{ '/plant-economics/' | relative_url }}">All articles and tools in the series</a></div>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">Contribution margin and break-even</a>
+    <a href="{{ '/articles/fixed-and-variable-costs-chemical-plant/' | relative_url }}">Fixed and variable costs</a>
+    <a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}">Capacity utilisation and cost per kg</a>
+    <a href="{{ '/articles/consumption-norms-and-cost-per-kg/' | relative_url }}">Consumption norms and cost per kg</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/calc-econ.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

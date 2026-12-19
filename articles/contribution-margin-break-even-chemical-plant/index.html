@@ -1,0 +1,153 @@
+---
+layout: default
+title: "Contribution Margin and Break-even for Plant Engineers"
+seo_title: "Contribution Margin and Break-even in a Plant | PharmaChemE"
+description: "Contribution per kg, break-even volume, operating leverage, the special-order test and contribution per reactor-hour, with batch chemical plant examples."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: "Contribution Margin and Break-even"
+    url: /articles/contribution-margin-break-even-chemical-plant/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contribution Margin and Break-even for Plant Engineers",
+        "description": "Contribution per kg, break-even volume, operating leverage, the special-order test and contribution per reactor-hour, with batch chemical plant examples.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is contribution margin in a chemical plant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The selling price minus the variable cost per kilogram: the amount each kilogram contributes toward fixed cost and then profit. At a ₹1,450/kg price and ₹1,000/kg variable cost it is ₹450/kg, or 31 % of price."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you calculate break-even for a plant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the fixed cost for the period by the contribution per kilogram. ₹30 lakh a month of fixed cost and ₹450/kg of contribution gives a break-even of 6,667 kg a month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which product should a batch plant make when it is full?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The one with the highest contribution per hour of the bottleneck equipment, usually reactor-hours, not the one with the highest margin per kilogram."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-19
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Contribution Margin and Break-even</h1>
+  <p class="article-meta">Plant Economics &middot; Costing &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Contribution is the one business idea I wish I had learned earlier. It explains why a plant running half empty loses money fast, why an order below cost can still be worth taking, and why the product with the best margin per kilogram isn&rsquo;t always the one to make.</p>
+
+  <div class="art-series"><b>Plant economics for engineers</b> <a href="{{ '/plant-economics/' | relative_url }}">Series home and tools</a><ol><li><a href="{{ '/articles/fixed-and-variable-costs-chemical-plant/' | relative_url }}">Fixed and variable costs in a plant</a></li><li class="now">Contribution margin and break-even (this article)</li><li><a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}">Capacity utilisation and cost per kg</a></li><li><a href="{{ '/articles/working-capital-for-plant-engineers/' | relative_url }}">Working capital for plant engineers</a></li><li><a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}">Payback, NPV and IRR</a></li><li><a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">Writing a capex proposal</a></li></ol></div>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#cm">Contribution per kilogram</a><span>Basics</span></li>
+    <li><a href="#be">Break-even volume</a><span>Basics</span></li>
+    <li><a href="#leverage">Why profit swings more than sales</a><span>Working level</span></li>
+    <li><a href="#order">The special-order test</a><span>Working level</span></li>
+    <li><a href="#hour">Contribution per reactor-hour</a><span>Going deeper</span></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="cm">Contribution per kilogram <span class="lvl l1">Basics</span></h2>
+  <p>Take the selling price of a product and subtract its <a href="{{ '/articles/fixed-and-variable-costs-chemical-plant/' | relative_url }}">variable cost</a>. What is left is the <strong>contribution</strong> each kilogram makes, first toward the fixed cost of the plant and, once that is covered, toward profit.</p>
+  <div class="formula-box">Contribution per kg = price &minus; variable cost per kg
+    <small>Example: &#8377;1,450 price &minus; &#8377;1,000 variable cost = &#8377;450/kg, a contribution margin of 31 % of price</small></div>
+  <p>Because fixed cost doesn&rsquo;t change with output, every extra kilogram sold adds its full contribution to profit, and every kilogram lost takes it away.</p>
+
+  <h2 id="be">Break-even volume <span class="lvl l1">Basics</span></h2>
+  <p>Break-even is the output at which total contribution just pays the fixed cost.</p>
+  <div class="formula-box">Break-even volume = fixed cost per month / contribution per kg
+    <small>Example: &#8377;30 lakh a month / &#8377;450 per kg = 6,667 kg a month</small></div>
+  <p>In a plant that can make 12,000 kg a month, that is 56 % of capacity. Below it, the plant loses money; above it, each kilogram adds &#8377;450 to profit. At current sales of 8,000 kg, the profit is 8,000 &times; 450 &minus; 30,00,000 = &#8377;6 lakh a month.</p>
+  <p>The <a href="{{ '/calculators/break-even-calculator/' | relative_url }}">break-even calculator</a> does this for your own numbers and draws cost per kg against capacity use.</p>
+
+  <h2 id="leverage">Why profit swings more than sales <span class="lvl l2">Working level</span></h2>
+  <p>A plant with high fixed cost has what finance calls high operating leverage: a small change in sales makes a big change in profit. In the example, a 10 % fall in sales, from 8,000 to 7,200 kg, cuts profit from &#8377;6 lakh to &#8377;2.4 lakh a month, a fall of 60 %. A 10 % rise lifts it to &#8377;9.6 lakh.</p>
+  <p>The distance between current sales and break-even is the <strong>margin of safety</strong>: here 1,333 kg, or 17 % of sales. A plant with a thin margin of safety feels every lost order.</p>
+  <div class="art-note"><b>On the plant</b><p>This is why a few days of lost production hurt more than the cost report suggests. A batch lost to a failed pump doesn&rsquo;t cost its full cost per kg; it costs its contribution, because the fixed cost was spent anyway. That lost contribution is the number to put in a reliability or spares business case.</p></div>
+
+  <h2 id="order">The special-order test <span class="lvl l2">Working level</span></h2>
+  <p>A customer offers 2,000 kg a month at &#8377;1,150/kg, below the &#8377;1,375/kg full cost at current sales. Should the plant take it?</p>
+  <p>If there is spare capacity, yes: each kilogram adds 1,150 &minus; 1,000 &minus; 20 (special packing) = &#8377;130 of contribution, &#8377;2.6 lakh a month in all, because the fixed cost is paid whether the order comes or not. Full cost is the wrong comparison; variable cost is the right one.</p>
+  <p>If the plant is already full, no: the order would push out regular sales that contribute &#8377;450 a kilogram, and the plant would be &#8377;6.4 lakh a month worse off.</p>
+  <p>Three more checks before saying yes. Will the low price leak to regular customers? Does the order need fixed cost of its own, such as a third shift or new equipment? And is it a one-off, or will it occupy capacity that a better order could use later?</p>
+
+  <h2 id="hour">Contribution per reactor-hour <span class="lvl l3">Going deeper</span></h2>
+  <p>In a multi-product batch plant the scarce resource is usually reactor time, or time on one bottleneck such as a dryer or a filter. When capacity is the limit, the product to make is the one with the highest contribution per hour of that resource, not per kilogram.</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th></th><th>Product A</th><th>Product B</th></tr>
+    <tr><td>Contribution per kg</td><td>&#8377;450</td><td>&#8377;300</td></tr>
+    <tr><td>Batch size and cycle</td><td>800 kg in 20 h</td><td>1,000 kg in 10 h</td></tr>
+    <tr><td>Output per reactor-hour</td><td>40 kg</td><td>100 kg</td></tr>
+    <tr><td>Contribution per reactor-hour</td><td>&#8377;18,000</td><td>&#8377;30,000</td></tr>
+  </table></div>
+  <p>B earns a third less per kilogram but two-thirds more per hour of reactor time. When the reactor is full, every hour moved from A to B adds &#8377;12,000. When the reactor has spare time, the comparison per hour no longer matters: make both.</p>
+  <p>This is also how to value a cycle-time reduction. Cutting A&rsquo;s cycle from 20 to 16 hours lifts it to &#8377;22,500 per reactor-hour, and in a full plant those four hours per batch are worth whatever the next product would earn in them. The <a href="{{ '/articles/batch-cycle-time-debottlenecking/' | relative_url }}">debottlenecking article</a> shows where those hours usually hide.</p>
+
+  <h2>Mistakes I see most often</h2>
+  <ul>
+    <li>Comparing a special-order price with full cost instead of variable cost.</li>
+    <li>Taking a low-price order into a full plant and pushing out better business.</li>
+    <li>Ranking products by margin per kilogram when reactor time is the constraint.</li>
+    <li>Valuing lost production at full cost per kg instead of lost contribution.</li>
+    <li>Forgetting that a new order may bring fixed cost of its own.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What is contribution margin in a chemical plant?</h3>
+  <p>Price minus variable cost per kg: ₹1,450 − ₹1,000 = ₹450/kg, 31 % of price in the example.</p>
+  <h3>How do you calculate break-even for a plant?</h3>
+  <p>Fixed cost per month divided by contribution per kg: ₹30 lakh / ₹450 = 6,667 kg a month.</p>
+  <h3>Which product should a batch plant make when it is full?</h3>
+  <p>The one with the highest contribution per hour of the bottleneck, not per kilogram.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>Horngren, Datar &amp; Rajan, <i>Cost Accounting: A Managerial Emphasis</i>, Pearson (cost behaviour, cost-volume-profit analysis, relevant costs)</li>
+    <li>Goldratt, E. M., <i>The Goal</i>, North River Press (throughput and the bottleneck)</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/break-even-calculator/' | relative_url }}">Break-even and contribution calculator</a>
+    <a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}">Capacity utilisation and cost per kg</a>
+    <a href="{{ '/articles/batch-cycle-time-debottlenecking/' | relative_url }}">Batch cycle time and debottlenecking</a>
+    <a href="{{ '/articles/consumption-norms-and-cost-per-kg/' | relative_url }}">Consumption norms and cost per kg</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

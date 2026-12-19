@@ -1,0 +1,152 @@
+---
+layout: default
+title: "Payback, NPV and IRR for Engineers: Which Number to Show Management"
+seo_title: "Payback, NPV and IRR for Engineers | PharmaChemE"
+description: "Payback, NPV and IRR explained for plant engineers with two projects compared: why payback can pick the wrong one, hurdle rates, tax and common traps."
+breadcrumbs:
+  - label: Articles
+    url: /articles/
+  - label: "Payback, NPV and IRR for Engineers"
+    url: /articles/payback-npv-irr-for-engineers/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Payback, NPV and IRR for Engineers: Which Number to Show Management",
+        "description": "Payback, NPV and IRR explained for plant engineers with two projects compared: why payback can pick the wrong one, hurdle rates, tax and common traps.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        },
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between NPV and IRR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NPV is the value today of all the project&rsquo;s cash flows at the company hurdle rate, in rupees; a positive NPV means the project earns more than the hurdle rate. IRR is the discount rate at which NPV is zero, as a percentage; a project passes when its IRR is above the hurdle rate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is payback not enough to judge a project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Payback ignores everything after the money is recovered, so it can prefer a project that pays back fast and then stops over one that keeps saving for years. It also ignores the time value of money."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What discount rate should I use for a plant project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The company&rsquo;s hurdle rate, set by finance from its cost of capital plus a risk margin. Ask for it; don&rsquo;t guess."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-19
+---
+<link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container article-body" style="padding:32px 20px 64px;">
+  <h1>Payback, NPV and IRR for Engineers</h1>
+  <p class="article-meta">Plant Economics &middot; Finance &middot; <span class="art-updated">December 2026</span></p>
+
+  <p class="art-lede">Every capex proposal ends with the same three numbers. Engineers usually lead with payback because it is easy to explain. Finance looks at NPV and IRR because payback ignores everything after the money comes back. Knowing what each one says, and where it misleads, makes a proposal much harder to argue with.</p>
+
+  <div class="art-series"><b>Plant economics for engineers</b> <a href="{{ '/plant-economics/' | relative_url }}">Series home and tools</a><ol><li><a href="{{ '/articles/fixed-and-variable-costs-chemical-plant/' | relative_url }}">Fixed and variable costs in a plant</a></li><li><a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}">Contribution margin and break-even</a></li><li><a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}">Capacity utilisation and cost per kg</a></li><li><a href="{{ '/articles/working-capital-for-plant-engineers/' | relative_url }}">Working capital for plant engineers</a></li><li class="now">Payback, NPV and IRR (this article)</li><li><a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">Writing a capex proposal</a></li></ol></div>
+
+  <nav class="art-toc" aria-label="In this article"><b>In this article</b><ol>
+    <li><a href="#tvm">Why money later is worth less</a><span>Basics</span></li>
+    <li><a href="#three">Payback, NPV and IRR in one example</a><span>Basics</span></li>
+    <li><a href="#tax">Tax and depreciation</a><span>Working level</span></li>
+    <li><a href="#traps">Where each number misleads</a><span>Working level</span></li>
+    <li><a href="#show">What to show management</a><span>Going deeper</span></li>
+    <li><a href="#faq">Questions people ask</a></li>
+  </ol></nav>
+
+  <h2 id="tvm">Why money later is worth less <span class="lvl l1">Basics</span></h2>
+  <p>A rupee received next year is worth less than a rupee today, because today&rsquo;s rupee could be earning a return in the meantime. If the company expects 12 % a year from its money, &#8377;1 next year is worth 1 / 1.12 = &#8377;0.89 today, and &#8377;100 in five years is worth &#8377;56.7 today. Bringing future cash back to today&rsquo;s value like this is called discounting, and the rate used is the hurdle rate or discount rate.</p>
+  <p>Finance sets the hurdle rate. It starts from what the company pays for its money, a mix of loan interest and what shareholders expect (the cost of capital), and usually adds a margin for risk. Ask for it before building a case; don&rsquo;t guess.</p>
+
+  <h2 id="three">Payback, NPV and IRR in one example <span class="lvl l1">Basics</span></h2>
+  <p>Two projects each cost &#8377;10 lakh. Project A, a variable-speed drive on an old pump that will be replaced in three years, saves &#8377;5 lakh a year for 3 years. Project B, a heat recovery exchanger, saves &#8377;3 lakh a year for 10 years. Before tax, at a 12 % hurdle rate:</p>
+  <div class="art-table-wrap"><table class="art-table">
+    <tr><th></th><th>Project A</th><th>Project B</th></tr>
+    <tr><td>Simple payback</td><td>2.0 years</td><td>3.3 years</td></tr>
+    <tr><td>NPV at 12 %</td><td>&#8377;2.0 lakh</td><td>&#8377;7.0 lakh</td></tr>
+    <tr><td>IRR</td><td>23 %</td><td>27 %</td></tr>
+  </table></div>
+  <p><strong>Payback</strong> is when the cumulative savings equal the cost. It prefers A, because A gets the money back faster. <strong>NPV</strong>, the value today of all the savings minus the cost, prefers B by a wide margin, because B keeps saving for seven years after A has stopped. <strong>IRR</strong>, the rate of return at which NPV would be zero, also prefers B.</p>
+  <p>Payback picked the wrong project because it ignores everything after the payback date. It is still a useful number, as a measure of how soon the money is at risk, but it should never be the only one.</p>
+  <p>Try both projects in the <a href="{{ '/calculators/npv-irr-payback-calculator/' | relative_url }}">NPV, IRR and payback calculator</a>; set tax to &ldquo;No&rdquo; to match these figures.</p>
+
+  <h2 id="tax">Tax and depreciation <span class="lvl l2">Working level</span></h2>
+  <p>A saving raises the company&rsquo;s profit, so it is taxed. But the new equipment is depreciated for tax, and that depreciation reduces taxable profit, so the tax on the saving is lower than it first looks. Depreciation is not a cash cost; its only effect on cash is the tax it saves.</p>
+  <div class="formula-box">Cash flow = (saving &minus; running cost) &times; (1 &minus; tax rate) + depreciation &times; tax rate</div>
+  <p>In India, plant and machinery is usually depreciated for tax at 15 % a year on the written-down value, and some energy-saving equipment qualifies for a higher rate. The company&rsquo;s tax rate, its depreciation rates and whether it is paying tax at all are questions for the accounts team, and they change the answer enough to matter.</p>
+
+  <h2 id="traps">Where each number misleads <span class="lvl l2">Working level</span></h2>
+  <ul>
+    <li>IRR ignores project size. A &#8377;2 lakh project saving &#8377;1.2 lakh a year for 5 years has an IRR of 53 % and an NPV of &#8377;2.3 lakh. A &#8377;20 lakh project saving &#8377;7 lakh a year has an IRR of only 22 %, but an NPV of &#8377;5.2 lakh. If you can only do one, the bigger NPV creates more value. IRR ranks how hard each rupee works, not how much value is created.</li>
+    <li>A project with a big mid-life overhaul, where the cash flow turns negative again, can have two IRRs or none. NPV still works.</li>
+    <li>If the savings are escalated for rising fuel prices, the hurdle rate must include inflation too. Mixing today&rsquo;s prices with an inflation-including rate understates the project.</li>
+    <li>Only the difference counts: use the change in cash compared with not doing the project. Money already spent (sunk cost) doesn&rsquo;t count, and neither do overheads that are paid either way.</li>
+    <li>A saving calculated from design data at full load, for a plant that runs at 70 %, is the most common error of all. Base it on measured operating data.</li>
+  </ul>
+
+  <h2 id="show">What to show management <span class="lvl l3">Going deeper</span></h2>
+  <p>A one-page summary that works in most companies has the capex and the yearly saving with its basis, followed by payback, NPV at the company hurdle rate and IRR. Then show what happens if the saving is 20 % lower or the capex 20 % higher. If the project still passes under both, say so: it answers the first question in the room before it is asked.</p>
+  <p>The <a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">capex proposal article</a> covers the rest of the proposal.</p>
+
+  <h2>Mistakes I see most often</h2>
+  <ul>
+    <li>Showing only payback, so a short-lived project beats a better long-lived one.</li>
+    <li>Comparing a small and a large project on IRR when only one can be funded.</li>
+    <li>Counting depreciation as a cash saving.</li>
+    <li>Escalating savings for inflation and discounting at a rate that excludes it.</li>
+    <li>Using design-point savings for a plant that runs at part load.</li>
+  </ul>
+
+  <h2 id="faq">Questions people ask</h2>
+  <h3>What is the difference between NPV and IRR?</h3>
+  <p>NPV is value created in rupees at the hurdle rate; IRR is the rate at which NPV would be zero.</p>
+  <h3>Why is payback not enough to judge a project?</h3>
+  <p>It ignores everything after payback and the time value of money.</p>
+  <h3>What discount rate should I use for a plant project?</h3>
+  <p>The company&rsquo;s hurdle rate, from finance.</p>
+
+  <h2>Sources and further reading</h2>
+  <ul class="art-sources">
+    <li>Peters, Timmerhaus &amp; West, <i>Plant Design and Economics for Chemical Engineers</i>, 5th ed., McGraw-Hill, 2003, ch. 7 and 8 (interest, investment costs and profitability)</li>
+    <li>Brealey, Myers &amp; Allen, <i>Principles of Corporate Finance</i>, McGraw-Hill (NPV and IRR)</li>
+    <li>Income-tax Act, 1961, section 32 and the Income-tax Rules depreciation schedule</li>
+  </ul>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="{{ '/calculators/npv-irr-payback-calculator/' | relative_url }}">NPV, IRR and payback calculator</a>
+    <a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}">Writing a capex proposal</a>
+    <a href="{{ '/articles/when-energy-saving-projects-backfire/' | relative_url }}">When energy saving projects backfire</a>
+    <a href="{{ '/articles/life-cycle-cost-plant-equipment/' | relative_url }}">Life-cycle cost of plant equipment</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/articles.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
