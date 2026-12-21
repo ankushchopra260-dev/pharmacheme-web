@@ -6,7 +6,7 @@
   var panel = document.getElementById('pmPanel');
   function render(k) {
     var p = D && D[k]; if (!p || !panel) return;
-    panel.innerHTML = '<span class="pm-tag">' + esc(p.c) + '</span><h2>' + esc(p.n) + '</h2><p>' + esc(p.d) + '</p><h3>Most used</h3><ul>' +
+    panel.innerHTML = '<span class="pm-tag">' + esc(p.c) + '</span><h2>' + esc(p.n) + '</h2><p>' + esc(p.d) + '</p><h3>Key tools</h3><ul>' +
       p.top.map(function (x) { return '<li><a href="' + esc(x.u) + '">' + esc(x.t) + '<i>' + esc(x.k) + '</i></a></li>'; }).join('') +
       '</ul><h3>When something goes wrong</h3><ul class="pm-prob">' +
       p.tr.map(function (x) { return '<li><a href="' + esc(x.u) + '">' + esc(x.p) + '</a></li>'; }).join('') +
