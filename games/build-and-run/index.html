@@ -1,0 +1,101 @@
+---
+layout: default
+guide: false
+title: "Build and Run: Assemble a Pump, Reactor and Centrifuge"
+seo_title: "Build and Run: Plant Equipment Assembly Game | PharmaChemE"
+description: "Free game: fit the valves, instruments and parts to a pump circuit, a jacketed reactor and a basket centrifuge, then run them and see what fails, and why."
+last_modified_at: 2026-12-21
+breadcrumbs:
+  - label: Games
+    url: /games/
+  - label: Build and Run
+    url: /games/build-and-run/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Build and Run",
+        "description": "Assemble a pump circuit, a jacketed reactor and a basket centrifuge, inside and out, then run them and see what fails and why.",
+        "url": "https://www.pharmacheme.in/games/build-and-run/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any (runs in a web browser)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "author": { "@type": "Person", "@id": "https://www.pharmacheme.in/about/#ankush-chopra", "name": "Ankush Chopra", "url": "https://www.pharmacheme.in/about/" },
+        "publisher": { "@type": "Organization", "name": "PharmaChemE", "url": "https://www.pharmacheme.in/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Why does a non-return valve go on the pump discharge and not the suction?", "acceptedAnswer": { "@type": "Answer", "text": "On the discharge it stops liquid running back through the pump when it stops. On a flooded suction it only adds pressure drop where the pump can least afford it, cutting the NPSH available." } },
+          { "@type": "Question", "name": "Why is an eccentric reducer fitted flat side up on a pump suction?", "acceptedAnswer": { "@type": "Answer", "text": "With the flat side on top there is no high point for vapour or air to collect. A concentric reducer, or an eccentric one fitted flat side down, leaves a pocket that gets drawn into the impeller eye and causes noise, cavitation and loss of flow." } },
+          { "@type": "Question", "name": "Why does a solvent centrifuge need nitrogen and an oxygen analyser?", "acceptedAnswer": { "@type": "Answer", "text": "A fast basket, a charged wet cake and solvent vapour inside the casing are all present at once. Nitrogen keeps oxygen below the limit where the vapour can burn, and the analyser proves it before loading and spinning are allowed." } },
+          { "@type": "Question", "name": "Why is reagent dosed through a dip pipe?", "acceptedAnswer": { "@type": "Answer", "text": "Liquid entering below the surface does not splash through the vapour space, so it builds up less static and mixes in faster. A small hole near the top of the dip pipe stops the batch siphoning back up the dosing line." } }
+        ]
+      }
+    ]
+  }
+---
+<link rel="stylesheet" href="{{ '/assets/css/build-and-run.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container calc-page-head">
+  <h1>Build and Run</h1>
+  <p class="lead">Fit the valves, instruments and parts to a pump circuit, a jacketed reactor and a basket centrifuge. Then press Run: the plant starts, and anything you got wrong shows up the way it would on the plant, with the reason.</p>
+</div>
+
+<div class="container">
+  <div id="ba-root"><noscript><p>This game needs JavaScript.</p></noscript></div>
+</div>
+
+<div class="container section">
+  <h2>How to play</h2>
+  <p>Each machine has two stages. In the hook-up stage you fit what goes around it: valves, strainers, instruments, nitrogen and relief. In the inside stage you fit the parts that go in it: impeller and seal, agitator and outlet, basket and suspension. Pick a numbered slot, then the part that belongs there. Some parts in the tray are there to catch you out.</p>
+  <p>Press Run when you are ready. The equipment goes through a short sequence, such as start, run, close the valve and stop, while the readings update. A wrong part shows up at the step where it would hurt, with what happens and why. Fix the red slots and run again. Getting a stage right first time earns three stars.</p>
+
+  <h2>What each machine teaches</h2>
+  <p><b>Pump circuit:</b> full-bore suction valves, strainers, the eccentric reducer, where the non-return valve goes, throttling with a globe valve, and the minimum-flow line that stops a dead-headed pump boiling its own liquid. Inside: impeller, wear ring, a mechanical seal rather than gland packing, bearings and a flexible coupling. Read more in <a href="/articles/pump-curves-and-system-curves/">pump curves and system curves</a> and <a href="/whiteboard/npsh-cavitation/">NPSH and cavitation</a>.</p>
+  <p><b>Jacketed reactor:</b> vent condenser, nitrogen pad, relief, controlled dosing with a trip on high temperature, a dip pipe instead of free fall, a thermowell that reaches the liquid and a steam trap on the jacket. Inside: gearbox drive, double mechanical seal, impeller choice, baffle and flush-bottom valve. Read more in <a href="/articles/reactor-mechanical-parts/">reactor mechanical parts</a> and <a href="/articles/agitator-design/">agitator design</a>.</p>
+  <p><b>Basket centrifuge:</b> nitrogen purge, an oxygen analyser that blocks loading, earthing, vibration and lid interlocks, a loop seal on the filtrate line and a vent to the scrubber. Inside: perforated basket, filter cloth, belt drive, brake and pendulum suspension. Read more in <a href="/articles/static-electricity-solvent-fires/">static electricity and solvent fires</a> and <a href="/articles/inerting-and-loc/">inerting and LOC</a>.</p>
+
+  <h2>Questions</h2>
+  <h3>Why does a non-return valve go on the pump discharge and not the suction?</h3>
+  <p>On the discharge it stops liquid running back through the pump when it stops. On a flooded suction it only adds pressure drop where the pump can least afford it, cutting the NPSH available.</p>
+  <h3>Why is an eccentric reducer fitted flat side up on a pump suction?</h3>
+  <p>With the flat side on top there is no high point for vapour or air to collect. A concentric reducer, or an eccentric one fitted flat side down, leaves a pocket that gets drawn into the impeller eye and causes noise, cavitation and loss of flow.</p>
+  <h3>Why does a solvent centrifuge need nitrogen and an oxygen analyser?</h3>
+  <p>A fast basket, a charged wet cake and solvent vapour inside the casing are all present at once. Nitrogen keeps oxygen below the limit where the vapour can burn, and the analyser proves it before loading and spinning are allowed.</p>
+  <h3>Why is reagent dosed through a dip pipe?</h3>
+  <p>Liquid entering below the surface does not splash through the vapour space, so it builds up less static and mixes in faster. A small hole near the top of the dip pipe stops the batch siphoning back up the dosing line.</p>
+</div>
+
+<!-- games:after:start -->
+<section class="container game-after" id="game-after" data-game="assemble">
+  <div class="game-after-cols">
+    <div>
+      <h2>What this game trains</h2>
+      <p>Knowing what goes round a pump, reactor and centrifuge, and why each part is there.</p>
+      <p class="game-after-best" data-best hidden></p>
+    </div>
+    <div>
+      <h2>Learn the theory behind it</h2>
+      <ul class="game-after-links">
+      <li><a href="/articles/pump-and-mechanical-seal-troubleshooting/" data-kind="read">Pump and mechanical seal troubleshooting</a></li>
+      <li><a href="/articles/jacket-and-limpet-coil-design/" data-kind="read">Jacket and limpet coil design</a></li>
+      <li><a href="/whiteboard/filtration-centrifuges/" data-kind="read">Filtration and centrifuges</a></li>
+      <li><a href="/whiteboard/steam-and-steam-traps/" data-kind="read">Steam and steam traps</a></li>
+      </ul>
+    </div>
+  </div>
+  <h2>Play next</h2>
+  <div class="grid-cards game-after-next">
+      <a class="category-card" href="/games/troubleshooter/" data-kind="next" data-title="PharmaChemE Troubleshooter"><span class="icon">&#127918;</span><h3>PharmaChemE Troubleshooter</h3><p>About 5 min. Linking a symptom to its cause, and fixing it without passing through an unsafe line-up.</p><span class="card-link">Play &rarr;</span></a>
+      <a class="category-card" href="/games/plant-operator/" data-kind="next" data-title="Plant Operator"><span class="icon">&#127981;</span><h3>Plant Operator</h3><p>About 15 min. Reading field readings, finding the cause of a deviation, deciding what to handle first.</p><span class="card-link">Play &rarr;</span></a>
+      <a class="category-card" href="/games/"><span class="icon">&#127922;</span><h3>All games</h3><p>See every game with its time, level and your best scores.</p><span class="card-link">Open &rarr;</span></a>
+  </div>
+</section>
+<link rel="stylesheet" href="/assets/css/games.css?v=2">
+<script src="/assets/js/game-kit.js?v=2"></script>
+<!-- games:after:end -->
+<script src="{{ '/assets/js/build-and-run.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
