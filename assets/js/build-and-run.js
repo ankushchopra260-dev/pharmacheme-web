@@ -1,4 +1,4 @@
-/* Build and Run: assemble a pump circuit, a jacketed reactor and a basket centrifuge, then run them.
+/* Build and Run: assemble six pieces of plant (pump, reactor, centrifuge, exchanger, filter-dryer, column), then run them.
    Each level has a hook-up stage (what goes around the equipment) and an inside stage (what goes in it).
    Wrong parts show what would happen on the plant, with the reason. Progress stays in this browser. */
 (function () {
@@ -29,7 +29,23 @@
     spray: ['Spray wash pipe', 'spray'], hose: ['Open hose', 'hose'],
     perf: ['Perforated basket', 'basket', 'perf'], solid: ['Solid bowl', 'basket', 'solid'], cloth: ['Filter cloth', 'cloth'],
     belt: ['Motor, V-belt and inverter', 'belt'], brake: ['Brake', 'brake'], pend: ['Pendulum suspension', 'susp', 'pend'],
-    bolt: ['Bolted rigid to the floor', 'susp', 'bolt']
+    bolt: ['Bolted rigid to the floor', 'susp', 'bolt'],
+    tcv: ['Temperature control valve', 'cv', 'TC'], ventv: ['Vent valve', 'vsm', 'up'], drainv: ['Drain valve', 'vsm', 'down'],
+    trv: ['Thermal relief valve', 'rv'], tt: ['Temperature transmitter', 'i', 'TT'], dpi: ['Differential pressure gauge', 'i', 'DPI'],
+    vg: ['Absolute pressure gauge', 'i', 'PIA'],
+    tsheet: ['Tube sheet', 'tsheet'], segbaff: ['Segmental baffles', 'segb'], longbaff: ['Longitudinal baffle', 'longb'],
+    imping: ['Impingement plate', 'imping'], passp: ['Pass partition plate', 'passp'], bellow: ['Expansion bellows', 'bellow'],
+    rigidsh: ['Plain shell, no expansion joint', 'rigidsh'],
+    vacsys: ['Condenser and receiver, then vacuum pump', 'vacsys'], vacdirect: ['Vacuum pump, connected directly', 'vacd'],
+    dustf: ['Vapour dust filter', 'dustf'], hw: ['Hot water with temperature control', 'hw'], steamraw: ['Steam at 3.5 bar g', 'gas', 'STM'],
+    torque: ['Agitator load monitor', 'i', 'JI'], sidev: ['Side discharge valve', 'sidev'],
+    clothplate: ['Filter cloth on a support plate', 'clothp'], liftag: ['Agitator that can be raised and lowered', 'liftag'],
+    sprayball: ['Spray balls for cleaning', 'sball'],
+    maincond: ['Overhead condenser', 'cond'], reflux: ['Reflux splitter', 'reflux'], coldtrap: ['Brine-cooled vent condenser', 'cold'],
+    vcv: ['Vacuum controller with nitrogen bleed', 'cv', 'PC'],
+    spack: ['Structured packing', 'pack2'], trays: ['Sieve trays', 'trays'], distrib: ['Liquid distributor', 'distrib'],
+    openpipe: ['Open pipe end', 'openpipe'], support: ['Packing support grid', 'grid'], solidp: ['Solid plate', 'solidp'],
+    demister: ['Demister pad', 'demist']
   };
 
   /* ---------- part icons (centred on 0,0, about 40 px) ---------- */
@@ -85,6 +101,33 @@
     else if (k === 'brake') s = '<circle r="13" class="ic"/><path d="M-18,-6 Q-14,-14 -6,-17 M18,6 Q14,14 6,17" class="ic" stroke-width="5"/>';
     else if (k === 'susp') s = a === 'pend' ? '<path d="M-12,-16 V6 M12,-16 V6" class="ic"/><circle cx="-12" cy="10" r="4" class="icd"/><circle cx="12" cy="10" r="4" class="icd"/><path d="M-18,16 H18" class="ic"/>' : '<rect x="-14" y="-10" width="28" height="14" class="icf"/><path d="M-10,4 V14 M10,4 V14 M-18,16 H18" class="ic"/>';
     else if (k === 'box') s = '<rect x="-16" y="-12" width="32" height="24" rx="4" class="icf"/>';
+    else if (k === 'cv') s = '<path d="M-17,0 L-17,16 L17,0 L17,16 Z" class="ic" transform="translate(0,-2)"/><path d="M0,6 V-6" class="ic"/><circle cy="-13" r="8" class="icf"/><text y="-10" class="it s">' + a + '</text>';
+    else if (k === 'vsm') s = '<path d="M-10,-6 L-10,6 L10,-6 L10,6 Z" class="ic"/>' + (a === 'up' ? '<path d="M0,-6 V-18 M-4,-14 L0,-18 L4,-14" class="ic"/>' : '<path d="M0,6 V18 M-4,14 L0,18 L4,14" class="ic"/>');
+    else if (k === 'rv') s = '<path d="M-10,16 L10,16 L0,2 Z" class="icf"/><path d="M0,2 L0,-6 M-6,-6 L6,-6 M-6,-12 L6,-12 L0,-18" class="ic"/>';
+    else if (k === 'tsheet') s = '<rect x="-5" y="-18" width="10" height="36" class="icf"/><circle cy="-10" r="2" class="icd"/><circle cy="0" r="2" class="icd"/><circle cy="10" r="2" class="icd"/>';
+    else if (k === 'segb') s = '<path d="M-12,-16 V8 M0,-8 V16 M12,-16 V8" class="ic" stroke-width="4"/>';
+    else if (k === 'longb') s = '<path d="M-17,0 H17" class="ic" stroke-width="5"/>';
+    else if (k === 'imping') s = '<path d="M0,-18 V-6" class="ic"/><path d="M-12,-2 H12" class="ic" stroke-width="5"/><path d="M-6,6 l-4,6 M6,6 l4,6" class="ic" stroke-width="1.5"/>';
+    else if (k === 'passp') s = '<rect x="-14" y="-14" width="28" height="28" class="ic"/><path d="M-14,0 H14" class="ic" stroke-width="4"/>';
+    else if (k === 'bellow') s = '<path d="M-16,-10 L-10,10 L-4,-10 L2,10 L8,-10 L14,10" class="ic"/>';
+    else if (k === 'rigidsh') s = '<rect x="-17" y="-8" width="34" height="16" class="icf"/>';
+    else if (k === 'vacsys') s = '<rect x="-17" y="-14" width="16" height="10" rx="4" class="icf"/><rect x="-14" y="2" width="10" height="12" class="icf"/><circle cx="10" cy="4" r="8" class="icd"/>';
+    else if (k === 'vacd') s = '<circle r="12" class="icd"/><path d="M-18,0 H-12" class="ic"/>';
+    else if (k === 'dustf') s = '<rect x="-12" y="-16" width="24" height="32" rx="4" class="icf"/><path d="M-6,-10 V10 M0,-10 V10 M6,-10 V10" class="ic" stroke-dasharray="2 2" stroke-width="1.5"/>';
+    else if (k === 'hw') s = '<circle r="16" class="icf"/><text y="-1" class="it s">HW</text><text y="9" class="it s">TIC</text>';
+    else if (k === 'sidev') s = '<path d="M-16,-10 L-16,10 L4,0 Z" class="icf"/><rect x="4" y="-8" width="12" height="16" class="icd"/>';
+    else if (k === 'clothp') s = '<path d="M-17,2 H17" class="ic" stroke-dasharray="2 3" stroke-width="3"/><rect x="-17" y="6" width="34" height="6" class="icf"/>';
+    else if (k === 'liftag') s = '<path d="M0,-18 V6 M-15,8 L15,8" class="ic" stroke-width="4"/><path d="M8,-14 L12,-18 L16,-14 M8,-4 L12,0 L16,-4" class="ic" stroke-width="1.5"/>';
+    else if (k === 'sball') s = '<path d="M0,-18 V-6" class="ic"/><circle r="7" class="icf"/><circle cx="-4" cy="10" r="1.5" class="icd"/><circle cx="4" cy="11" r="1.5" class="icd"/><circle cx="-10" cy="4" r="1.5" class="icd"/><circle cx="10" cy="4" r="1.5" class="icd"/>';
+    else if (k === 'reflux') s = '<path d="M0,-18 V-4 M0,-4 L-12,12 M0,-4 L12,12" class="ic"/><circle cy="-4" r="4" class="icd"/>';
+    else if (k === 'cold') s = '<rect x="-17" y="-10" width="34" height="20" rx="9" class="icg"/><path d="M-6,-4 L6,4 M6,-4 L-6,4 M0,-6 V6" class="ic" stroke-width="1.5"/>';
+    else if (k === 'pack2') s = '<rect x="-15" y="-15" width="30" height="30" class="icf"/><path d="M-15,-5 L-5,-15 M-15,5 L5,-15 M-15,15 L15,-15 M-5,15 L15,-5 M5,15 L15,5" class="ic" stroke-width="1.5"/>';
+    else if (k === 'trays') s = '<path d="M-16,-10 H10 M-10,0 H16 M-16,10 H10" class="ic" stroke-width="3"/>';
+    else if (k === 'distrib') s = '<path d="M-16,-6 H16" class="ic" stroke-width="4"/><path d="M-10,-2 v6 M-3,-2 v6 M4,-2 v6 M11,-2 v6" class="ic" stroke-width="2"/>';
+    else if (k === 'openpipe') s = '<path d="M-16,-10 H4 V6" class="ic" stroke-width="4"/><path d="M4,12 v6" class="ic"/>';
+    else if (k === 'grid') s = '<path d="M-16,0 H16 M-12,-6 V6 M-4,-6 V6 M4,-6 V6 M12,-6 V6" class="ic" stroke-width="2"/>';
+    else if (k === 'solidp') s = '<rect x="-17" y="-4" width="34" height="8" class="icd"/>';
+    else if (k === 'demist') s = '<rect x="-16" y="-8" width="32" height="16" class="icf"/><path d="M-12,4 L-8,-4 L-4,4 L0,-4 L4,4 L8,-4 L12,4" class="ic" stroke-width="1.5"/>';
     return '<g class="icon">' + s + '</g>';
   }
 
@@ -93,7 +136,7 @@
   function PL(pts, c) { return '<path d="M' + pts.join(' L') + '" class="' + (c || 'pipe') + '"/>'; }
   function T(x, y, t, c) { return '<text x="' + x + '" y="' + y + '" class="' + (c || 'lab') + '">' + t + '</text>'; }
 
-  /* ---------- the six stages ---------- */
+  /* ---------- the levels: two stages each ---------- */
   var LEVELS = [
     { id: 'pump', name: 'Pump circuit', stages: [
       { id: 'pump-hook', kind: 'Hook-up', title: 'Pump circuit: transfer solvent from the tank to the reactor',
@@ -346,9 +389,249 @@
             other: ['The frame stands loose: the first uneven load walks it across the floor.', 1, { 2: '20' }] }
         ],
         parts: ['perf', 'solid', 'cloth', 'belt', 'direct', 'brake', 'pend', 'bolt', 'brg'] }
+    ] },
+    { id: 'hx', name: 'Heat exchanger', stages: [
+      { id: 'hx-hook', kind: 'Hook-up', title: 'Heat exchanger: cooling hot toluene with cooling water',
+        brief: 'Toluene at 110 °C runs through the shell and must leave at 45 °C ±2 °C, which the next step needs. Cooling water from the tower runs through the tubes in two passes. Fit what goes round it.',
+        draw: function () {
+          return '<rect x="260" y="200" width="400" height="100" rx="40" class="eq"/><rect x="215" y="195" width="50" height="110" rx="8" class="eq2"/>' + T(460, 255, 'shell (toluene)', 'lab c s') + T(205, 330, 'channel', 'lab c s') +
+            PL(['40,420', '240,420', '240,305'], 'pipe flow') + T(40, 466, 'cooling water supply', 'lab s') +
+            PL(['240,195', '240,80', '40,80'], 'pipe flow') + T(40, 116, 'cooling water return', 'lab s') +
+            PL(['240,140', '300,140'], 'pipe thin') + PL(['300,140', '330,140'], 'pipe thin') + T(340, 144, 'to drain', 'lab s') +
+            PL(['240,360', '170,360', '170,284'], 'pipe thin') + PL(['240,170', '170,170', '170,236'], 'pipe thin') +
+            PL(['860,100', '600,100', '600,200'], 'pipe flow2') + T(700, 90, 'toluene in, 110 °C', 'lab s') +
+            PL(['300,300', '300,460', '860,460'], 'pipe flow2') + T(700, 450, 'to storage, 45 °C', 'lab s') +
+            PL(['450,200', '450,170'], 'pipe thin') + PL(['450,300', '450,330'], 'pipe thin');
+        },
+        reset: 3, phases: ['Fill and vent', 'Start the flows', 'Run for three months', 'Isolate for cleaning'],
+        gauges: [['Toluene out', '°C', ['–', '45', '45', '–']], ['Water out', '°C', ['–', '38', '38', '–']], ['Water ΔP', 'bar', ['–', '0.6', '0.7', '–']], ['Duty', 'kcal/h', ['–', '1.0 lakh', '1.0 lakh', '0']]],
+        slots: [
+          { id: 'h_iso', x: 100, y: 420, loc: 'Cooling water supply, first valve', need: 'Isolate the water side for cleaning.', ok: ['ball', 'gate'], ph: 3,
+            good: 'With this valve and the one on the return, the water side can be isolated from the header for cleaning.',
+            bad: { globe: ['It closes, but a globe valve adds pressure drop on the water all the time for a job that only needs open or shut.', 3, {}] },
+            other: ['The water side can\'t be isolated from the header. Cleaning the tubes means stopping water to everything else on that header.', 3, {}] },
+          { id: 'h_str', x: 170, y: 420, loc: 'Cooling water supply, before the exchanger', need: 'Stop tower debris reaching the tube inlets.', ok: ['ystr'], ph: 2,
+            good: 'Scale, algae and bits of fill from the cooling tower stop at the strainer instead of the tube inlets.',
+            other: ['Debris from the cooling tower lodges in the tube inlets. Tubes block one by one, water velocity drops and the toluene leaves hotter.', 2, { 0: '58', 1: '44', 2: '1.3' }] },
+          { id: 'h_tcv', x: 150, y: 80, loc: 'Cooling water return', need: 'Hold the toluene outlet temperature as load and water temperature change.', ok: ['tcv'], ph: 2,
+            good: 'The valve on the return throttles the water to hold the toluene outlet temperature, and keeps the tubes full of water.',
+            bad: { globe: ['A hand valve set once doesn\'t follow changes in load or water temperature. The outlet temperature drifts with the weather.', 2, { 0: '52' }],
+              ball: ['A valve left wide open follows nothing: in winter the toluene leaves well below the 45 °C the next step needs, and the tower pumps more water than the duty needs.', 2, { 0: '33' }] },
+            other: ['Nothing sets the water flow. The outlet temperature follows the season and the load.', 2, { 0: '52' }] },
+          { id: 'h_trv', x: 300, y: 140, loc: 'Branch off the water side', need: 'Protect the water side if it is blocked in while hot toluene still flows.', ok: ['trv'], ph: 3,
+            good: 'If both water valves are shut while the shell is hot, the small relief valve lets the trapped water expand safely.',
+            bad: { rd: ['A rupture disc and safety valve is an expensive answer to a few millilitres of expansion, and the disc has to be replaced every time it bursts. A small thermal relief valve is the normal choice.', 3, {}] },
+            other: ['Both water valves are shut for cleaning while hot toluene still flows. The trapped water heats and expands; with nowhere to go, it can split the channel gasket or a tube.', 3, {}] },
+          { id: 'h_dpi', x: 170, y: 260, loc: 'Across the water inlet and outlet', need: 'Give early warning of fouling.', ok: ['dpi'], ph: 2,
+            good: 'A rising pressure drop at the same water flow shows tubes fouling or blocking before the cooler runs out of capacity.',
+            bad: { pg: ['One pressure gauge can\'t show the drop across the exchanger. You need the difference between inlet and outlet.', 2, {}] },
+            other: ['Fouling builds unseen until the toluene outlet is too hot.', 2, {}] },
+          { id: 'h_vent', x: 450, y: 160, loc: 'Top of the shell', need: 'Let trapped gas out of the shell.', ok: ['ventv'], ph: 0,
+            good: 'Gas at the top of the shell is vented to a closed system when it is filled, so all the tubes are wetted.',
+            other: ['Gas trapped at the top of the shell blankets the upper tubes: less area works and the toluene leaves hotter than design.', 0, { 0: '51' }] },
+          { id: 'h_drain', x: 450, y: 340, loc: 'Bottom of the shell', need: 'Empty the shell before it is opened.', ok: ['drainv'], ph: 3,
+            good: 'The shell is drained to a closed system before any shell flange is broken or the shell is hydrotested.',
+            other: ['The shell can\'t be drained. Toluene comes out the first time a shell flange or nozzle is broken.', 3, {}] },
+          { id: 'h_tt', x: 560, y: 460, loc: 'Toluene outlet line', need: 'Measure what the control valve has to hold.', ok: ['tt'], ph: 1,
+            good: 'The transmitter on the outlet closes the loop with the control valve.',
+            bad: { pg: ['A pressure gauge tells the control valve nothing about temperature.', 1, {}] },
+            other: ['The control valve has nothing to control on.', 1, { 0: '52' }] }
+        ],
+        parts: ['ball', 'gate', 'globe', 'ystr', 'tcv', 'trv', 'rd', 'dpi', 'pg', 'ventv', 'drainv', 'tt', 'nrv'] },
+      { id: 'hx-in', kind: 'Inside', title: 'Inside the exchanger: fixed tube sheet, two tube passes',
+        brief: 'Fit out the inside of the same exchanger. The shell runs about 35 °C hotter than the tubes, and the tube-joint stress check says a plain shell can\'t take that.',
+        draw: function () {
+          var tubes = ''; for (var y = 205; y <= 315; y += 22) tubes += '<path d="M190,' + y + ' H700" class="tube"/>';
+          return '<rect x="100" y="170" width="90" height="180" rx="10" class="eq2"/><rect x="190" y="170" width="510" height="180" class="eq"/>' + tubes +
+            '<rect x="700" y="170" width="70" height="180" rx="10" class="eq2"/>' + T(145, 380, 'channel', 'lab c s') + T(735, 380, 'rear head', 'lab c s') +
+            PL(['130,350', '130,420'], 'pipe') + PL(['130,170', '130,100'], 'pipe') + T(130, 90, 'water out', 'lab c s') + T(130, 440, 'water in', 'lab c s') +
+            '<rect x="600" y="130" width="40" height="40" class="eq2"/>' + T(620, 120, 'toluene in', 'lab c s') + '<rect x="240" y="350" width="40" height="40" class="eq2"/>' + T(260, 410, 'toluene out', 'lab c s');
+        },
+        phases: ['Pressure test', 'Start up', 'Run for a year'],
+        gauges: [['Toluene out', '°C', ['–', '45', '45']], ['Tube leaks', '', ['none', 'none', 'none']], ['Tube vibration', '', ['–', 'low', 'low']], ['Water velocity', 'm/s', ['–', '1.6', '1.6']]],
+        slots: [
+          { id: 'x_ts', x: 190, y: 185, loc: 'Where the tubes end, between channel and shell', need: 'Hold the tube ends and separate water from toluene.', ok: ['tsheet'], ph: 0,
+            good: 'The tubes are expanded or welded into the tube sheets at each end, which keep the water and toluene apart.',
+            other: ['Nothing holds the tube ends or separates the two fluids.', 0, { 1: 'yes' }] },
+          { id: 'x_pp', x: 145, y: 260, loc: 'Inside the channel', need: 'Send the water through half the tubes and back through the other half.', ok: ['passp'], ph: 1,
+            good: 'The partition makes two passes, so water velocity is high enough to keep the tubes clean.',
+            other: ['Without the partition, water short-cuts from the inlet to the outlet nozzle through the channel, and most tubes get little flow.', 1, { 0: '62', 3: '0.4' }] },
+          { id: 'x_sb', x: 450, y: 260, loc: 'Across the shell, along the tube bundle', need: 'Make the toluene cross the tubes, and support the tubes.', ok: ['segbaff'], ph: 1,
+            good: 'Segmental baffles make the toluene flow across the tubes and hold the tubes so they don\'t vibrate.',
+            bad: { baffle: ['One plate supports the tubes at one point only. The toluene crosses the bundle once, then runs straight along the rest of the shell.', 1, { 0: '58', 2: 'high' }],
+              longbaff: ['A longitudinal baffle splits the shell into two passes. It doesn\'t make the liquid cross the tubes or support them along their length.', 2, { 0: '55', 2: 'high' }] },
+            other: ['Toluene runs straight along the shell at low velocity. Heat transfer is poor, and unsupported tubes vibrate and wear at the tube sheet.', 1, { 0: '60', 2: 'high' }] },
+          { id: 'x_imp', x: 620, y: 195, loc: 'Under the shell inlet nozzle', need: 'The inlet nozzle is small and the toluene enters fast. Stop the jet hitting the first tubes.', ok: ['imping'], ph: 2,
+            good: 'The plate takes the force of the inlet jet, so the top row of tubes doesn\'t erode. TEMA asks for one when ρv² at the nozzle is above about 2,230 kg/m·s² on a clean liquid, and always on vapour or two-phase inlets.',
+            other: ['The inlet stream hits the top row of tubes directly. Over months they thin and the first leak puts water into the toluene.', 2, { 1: 'yes' }] },
+          { id: 'x_exp', x: 450, y: 170, loc: 'On the shell, mid-length', need: 'Let the shell and the tubes grow by different amounts.', ok: ['bellow'], ph: 2,
+            good: 'The bellows let the hot shell grow more than the cooler tubes without straining the tube joints.',
+            bad: { rigidsh: ['The hot shell grows more than the cooler tubes. With both fixed to the tube sheets, the tube-to-tube-sheet joints are pulled and start to leak.', 2, { 1: 'yes' }] },
+            other: ['The hot shell grows more than the cooler tubes. With both fixed to the tube sheets, the tube-to-tube-sheet joints are pulled and start to leak.', 2, { 1: 'yes' }] }
+        ],
+        parts: ['tsheet', 'passp', 'segbaff', 'longbaff', 'imping', 'bellow', 'rigidsh', 'baffle', 'solidp'] }
+    ] },
+    { id: 'anfd', name: 'Filter-dryer', stages: [
+      { id: 'anfd-hook', kind: 'Hook-up', title: 'Filter-dryer: filter, wash and dry a product wet with methanol',
+        brief: 'An agitated Nutsche filter-dryer takes crystal slurry in methanol, filters it under nitrogen pressure, washes the cake and dries it under vacuum with a heated jacket. Fit what goes round it.',
+        draw: function () {
+          return '<path d="M300,160 L600,160 L600,350 Q600,380 570,380 L330,380 Q300,380 300,350 Z" class="eq"/><path d="M302,345 L598,345" class="eq3"/>' +
+            '<path d="M290,200 L290,360 M610,200 L610,360" class="jacket"/>' + '<rect x="455" y="100" width="50" height="60" class="eq2"/><rect x="476" y="160" width="8" height="170" class="shaft"/>' +
+            T(360, 410, 'filter-dryer', 'lab c') + T(450, 370, 'filter cloth', 'lab c s') +
+            PL(['340,160', '340,100', '150,100'], 'pipe') + T(60, 96, 'gas supply', 'lab s') +
+            PL(['380,160', '380,40', '120,40'], 'pipe') + T(40, 36, 'to catch tank', 'lab s') +
+            PL(['560,160', '560,100', '860,100'], 'pipe flow2') + T(840, 90, 'vacuum', 'lab s') +
+            PL(['160,250', '290,250'], 'pipe') + T(150, 236, 'jacket', 'lab s') +
+            PL(['450,380', '450,450', '760,450'], 'pipe flow2') + '<rect x="760" y="420" width="90" height="70" rx="10" class="eq"/>' + T(805, 412, 'filtrate receiver', 'lab c s') +
+            PL(['600,320', '650,320'], 'pipe');
+        },
+        reset: 2, phases: ['Charge slurry', 'Filter under nitrogen', 'Wash and dry under vacuum', 'Discharge'],
+        gauges: [['Pressure', 'bar g', ['0.1', '1.5', '–0.9', '0.1']], ['Filtrate', '', ['–', 'clear', 'clear', '–']], ['Cake', '°C', ['25', '25', '50', '40']], ['Loss on drying', '%', ['–', '30', '0.3', '0.3']]],
+        slots: [
+          { id: 'f_n2', x: 230, y: 100, loc: 'Gas supply to the top', need: 'Push the filtrate through the cake without bringing in oxygen.', ok: ['n2'], ph: 1,
+            good: 'Nitrogen at 1.5 bar g pushes the methanol through the cake and keeps the headspace inert.',
+            bad: { air: ['Compressed air in a vessel full of methanol vapour makes a flammable mixture, with a turning agitator and charged cake inside.', 1, {}] },
+            other: ['Nothing pushes the filtrate through. Filtration by gravity alone through a fine cake can take days.', 1, { 0: '0.1' }] },
+          { id: 'f_rd', x: 380, y: 85, loc: 'Nozzle on top, to a catch tank', need: 'Protect the vessel if the nitrogen regulator fails.', ok: ['rd'], ph: 1,
+            good: 'If the regulator fails open, the relief opens before the vessel goes above its design pressure.',
+            bad: { ball: ['An ordinary valve isn\'t protection, and if it is ever shut there is nothing to relieve the vessel.', 1, {}] },
+            other: ['If the nitrogen regulator fails open, the full header pressure reaches a vessel rated for much less.', 1, {}] },
+          { id: 'f_dust', x: 640, y: 100, loc: 'Vapour line, first item', need: 'Keep dry powder out of the vacuum system.', ok: ['dustf'], ph: 2,
+            good: 'As the cake dries, fine powder lifted by the vapour is caught and blown back into the dryer.',
+            other: ['Fine dry powder goes with the vapour into the condenser and pump: product lost and the condenser fouled.', 2, {}] },
+          { id: 'f_vac', x: 760, y: 100, loc: 'Vapour line, towards vacuum', need: 'Pull vacuum and recover the methanol.', ok: ['vacsys'], ph: 2,
+            good: 'Methanol vapour condenses and collects before the vacuum pump, so it is recovered and the pump stays dry.',
+            bad: { vacdirect: ['All the methanol vapour goes straight into the vacuum pump: the pump is flooded, vacuum is poor and the solvent goes out of the exhaust.', 2, { 0: '–0.5', 3: '4' }] },
+            other: ['No vacuum: the cake dries only as fast as hot nitrogen can carry methanol away, which takes many hours longer.', 2, { 0: '0.1', 3: '6' }] },
+          { id: 'f_hw', x: 225, y: 250, loc: 'Jacket heating supply', need: 'Heat gently, at a set temperature, so the product doesn\'t degrade.', ok: ['hw'], ph: 2,
+            good: 'Hot water at a controlled temperature dries the cake without overheating the product next to the wall.',
+            bad: { steamraw: ['Steam at 3.5 bar g puts the jacket at about 148 °C. Product against the wall overheats, discolours or melts long before the middle of the cake is dry.', 2, { 2: '140' }] },
+            other: ['The jacket isn\'t heated: drying by vacuum alone is slow, and the cake cools as the methanol evaporates.', 2, { 2: '10', 3: '8' }] },
+          { id: 'f_torque', x: 480, y: 70, loc: 'On the agitator drive', need: 'Warn when the cake gets too hard for the agitator.', ok: ['torque'], ph: 2,
+            good: 'As the cake dries and hardens, rising load warns the operator to lift the agitator before it stalls.',
+            other: ['The cake hardens as it dries. Nothing warns of rising load until the agitator stalls or a blade bends.', 2, {}] },
+          { id: 'f_sg', x: 600, y: 450, loc: 'Filtrate line to the receiver', need: 'Show when the filtrate turns cloudy.', ok: ['sight'], ph: 1,
+            good: 'Cloudy filtrate in the sight glass shows a torn cloth at once.',
+            other: ['Nobody sees cloudy filtrate until product turns up in the mother liquor.', 1, {}] },
+          { id: 'f_side', x: 680, y: 320, loc: 'Side of the vessel, just above the cloth', need: 'Let the agitator push the dry product out.', ok: ['sidev'], ph: 3,
+            good: 'The agitator turns and pushes the dry powder out through the side valve into a closed container.',
+            bad: { ball: ['A plain ball valve on a side nozzle leaves a pocket of product, and powder jams the ball.', 3, {}] },
+            other: ['The only way out is to open the vessel and dig the product out by hand.', 3, {}] }
+        ],
+        parts: ['n2', 'air', 'rd', 'ball', 'dustf', 'vacsys', 'vacdirect', 'hw', 'steamraw', 'torque', 'sight', 'sidev', 'pg'] },
+      { id: 'anfd-in', kind: 'Inside', title: 'Inside the filter-dryer',
+        brief: 'Fit out the inside of the same filter-dryer.',
+        draw: function () {
+          return '<path d="M280,150 L620,150 L620,380 Q620,410 590,410 L310,410 Q280,410 280,380 Z" class="eq"/>' +
+            '<path d="M282,240 L618,240 L618,360 L282,360 Z" class="liq"/>' + '<rect x="440" y="30" width="40" height="60" class="eq2"/><rect x="455" y="90" width="10" height="230" class="shaft"/>' +
+            T(450, 440, 'cake on the cloth', 'lab c');
+        },
+        phases: ['Filter', 'Smooth and wash the cake', 'Dry and discharge'],
+        gauges: [['Filtrate', '', ['clear', 'clear', '–']], ['Cake', '', ['even', 'even', 'dry']], ['Seal leak', '', ['none', 'none', 'none']], ['Left behind', 'kg', ['–', '–', '2']]],
+        slots: [
+          { id: 'g_cloth', x: 450, y: 375, loc: 'Across the bottom of the vessel', need: 'Hold the crystals while the filtrate passes.', ok: ['clothplate'], ph: 0,
+            good: 'The cloth holds the crystals and the plate underneath carries the weight of the cake and the pressure.',
+            bad: { perf: ['A basket has no place in a filter-dryer; there is nothing to hold the crystals across the bottom.', 0, { 0: 'cloudy' }], cloth: ['A loose cloth with no support plate tears under the weight of the cake and the nitrogen pressure.', 0, { 0: 'cloudy' }] },
+            other: ['Crystals go straight out with the filtrate.', 0, { 0: 'cloudy' }] },
+          { id: 'g_ag', x: 450, y: 320, loc: 'Bottom of the agitator shaft', need: 'Smooth cracks, re-slurry for washing, turn the cake while drying and push it out.', ok: ['liftag'], ph: 1,
+            good: 'The blade can be lowered to smooth cracks, re-slurry the cake for washing, turn it while drying and push it out, then raised clear.',
+            bad: { pbt: ['A fixed impeller can\'t be lowered into the cake or raised clear. Cracks stay open and wash runs straight through them.', 1, { 1: 'cracked' }] },
+            other: ['With nothing in the cake, cracks open as it filters and the wash runs straight through them to the cloth.', 1, { 1: 'cracked' }] },
+          { id: 'g_seal', x: 450, y: 110, loc: 'Where the shaft enters', need: 'Hold pressure and vacuum around a shaft that also moves up and down.', ok: ['dseal'], ph: 1,
+            good: 'A double seal with barrier fluid holds both nitrogen pressure and vacuum; the seal lifts with the shaft and drive.',
+            bad: { mseal: ['A single seal on a vessel that goes from 1.5 bar g to vacuum lets methanol vapour out one way and air in the other.', 1, { 2: 'yes' }], packing: ['Packing leaks under pressure and lets air in under vacuum.', 1, { 2: 'yes' }] },
+            other: ['Nothing seals the shaft.', 1, { 2: 'yes' }] },
+          { id: 'g_ball', x: 340, y: 190, loc: 'In the top dish', need: 'Clean the walls and dome between products.', ok: ['sprayball'], ph: 2,
+            good: 'Spray balls wet every surface of the dome and walls, so the vessel can be cleaned without opening it.',
+            bad: { hose: ['Cleaning with a hose means opening the vessel, and the dome and agitator underside are never properly reached.', 2, {}] },
+            other: ['The vessel has to be opened to clean it, and the dome is never properly reached.', 2, {}] },
+          { id: 'g_light', x: 560, y: 175, loc: 'In the top dish', need: 'Let the operator see the cake surface.', ok: ['light'], ph: 1,
+            good: 'Operators can see cracks, the cake level and the wash covering the cake without opening up.',
+            other: ['Nobody can see whether the cake has cracked or the wash has covered it.', 1, {}] }
+        ],
+        parts: ['clothplate', 'cloth', 'perf', 'liftag', 'pbt', 'dseal', 'mseal', 'packing', 'sprayball', 'hose', 'light', 'baffle'] }
+    ] },
+    { id: 'dist', name: 'Vacuum distillation', stages: [
+      { id: 'dist-hook', kind: 'Hook-up', title: 'Vacuum distillation: recovering toluene at 50 mbar',
+        brief: 'Toluene is recovered from a mother liquor in a still with a packed column, at 50 mbar so the residue is not overheated. Fit what goes round it.',
+        draw: function () {
+          return '<path d="M80,330 Q80,300 110,300 L230,300 Q260,300 260,330 L260,430 Q260,470 170,470 Q80,470 80,430 Z" class="eq"/><path d="M82,380 L258,380 L258,430 Q258,468 170,468 Q82,468 82,430 Z" class="liq"/>' +
+            '<path d="M70,340 L70,440 M270,340 L270,440" class="jacket"/>' + T(105, 500, 'still', 'lab c') +
+            '<rect x="150" y="100" width="40" height="200" class="eq"/><path d="M152,160 L188,190 M152,190 L188,160 M152,210 L188,240 M152,240 L188,210 M152,260 L188,290 M152,290 L188,260" class="eq3"/>' + T(210, 290, 'packed column', 'lab s') +
+            PL(['170,100', '170,60', '420,60'], 'pipe flow2') + PL(['500,60', '540,60', '540,150'], 'pipe flow2') +
+            PL(['520,195', '300,195', '300,140', '190,140'], 'pipe flow2') + T(400, 186, 'reflux', 'lab s') + PL(['540,200', '540,320'], 'pipe flow2') +
+            '<rect x="500" y="320" width="80" height="90" rx="10" class="eq"/>' + T(540, 430, 'receiver', 'lab c s') +
+            PL(['560,320', '560,280', '660,280'], 'pipe') + PL(['740,280', '820,280'], 'pipe') + '<circle cx="840" cy="280" r="20" class="eq2"/>' + T(840, 320, 'vacuum pump', 'lab c s') +
+            PL(['150,110', '110,110'], 'pipe thin') + PL(['190,120', '230,120'], 'pipe thin') +
+            PL(['80,360', '40,360', '40,300'], 'pipe') + PL(['270,440', '290,440', '290,490', '320,490'], 'pipe') + PL(['270,340', '300,340'], 'pipe') + T(306, 344, 'steam', 'lab s');
+        },
+        reset: 3, phases: ['Pull vacuum', 'Heat to boil', 'Collect distillate', 'Break vacuum and cool'],
+        gauges: [['Pressure', 'mbar abs', ['50', '50', '50', '1013']], ['Column top', '°C', ['–', '31', '31', '–']], ['Distillate purity', '%', ['–', '–', '99.5', '–']], ['Solvent to pump', 'kg/h', ['0', '0.2', '0.2', '0']]],
+        slots: [
+          { id: 'd_cond', x: 460, y: 60, loc: 'Vapour line from the column top', need: 'Turn the toluene vapour back into liquid.', ok: ['maincond'], ph: 1,
+            good: 'Chilled water at about 10 °C condenses the vapour; tower water at 32 °C is warmer than toluene boils at 50 mbar. The liquid runs to the reflux splitter.',
+            bad: { coldtrap: ['A small vent condenser can\'t take the full boil-up. Most of the vapour goes through to the vacuum pump.', 1, { 0: '120', 3: '40' }] },
+            other: ['The vapour has nowhere to condense and goes straight to the vacuum pump: no recovery and no vacuum.', 1, { 0: '300', 3: '60' }] },
+          { id: 'd_ref', x: 540, y: 175, loc: 'Below the condenser', need: 'Send part of the condensate back down the column.', ok: ['reflux'], ph: 2,
+            good: 'Part of the liquid goes back down the column. Without that reflux the packing does no separation.',
+            other: ['Everything that condenses goes to the receiver. With no liquid coming back down, the column does no separation and heavier material comes over with the toluene.', 2, { 2: '96' }] },
+          { id: 'd_cold', x: 700, y: 280, loc: 'Vacuum line from the receiver', need: 'Catch the last toluene vapour before the pump.', ok: ['coldtrap'], ph: 1,
+            good: 'A brine-cooled vent condenser at about −10 °C catches the toluene vapour that the main condenser let through.',
+            bad: { maincond: ['A second condenser on the same chilled water catches little more. The vent condenser needs brine, well below the main condenser temperature.', 1, { 3: '1.5' }] },
+            other: ['Toluene vapour reaches the vacuum pump and goes out of its exhaust.', 1, { 3: '2' }] },
+          { id: 'd_vcv', x: 780, y: 280, loc: 'Vacuum line, just before the pump', need: 'Hold the pressure at 50 mbar.', ok: ['vcv'], ph: 1,
+            good: 'The controller bleeds a little nitrogen into the pump suction to hold 50 mbar, so the boiling point stays put.',
+            bad: { ball: ['A hand valve can\'t hold 50 mbar. Pressure drifts, the boiling point moves with it, and the column floods or runs dry.', 1, { 0: '20 to 90' }] },
+            other: ['The pressure goes wherever the pump takes it. The boiling point moves with it and the column floods or runs dry.', 1, { 0: '20 to 90' }] },
+          { id: 'd_vg', x: 90, y: 110, loc: 'Top of the column, pressure tapping', need: 'Read the pressure the distillation runs at.', ok: ['vg'], ph: 0,
+            good: 'An absolute gauge reads 50 mbar directly, whatever the barometer does (±20 mbar).',
+            bad: { pg: ['An ordinary pressure gauge reads against the atmosphere, and at 50 mbar it sits on its zero stop. You need an absolute reading.', 0, {}] },
+            other: ['Nobody knows the pressure the column is running at.', 0, {}] },
+          { id: 'd_tt', x: 250, y: 120, loc: 'Top of the column, vapour line', need: 'Show when the next component starts coming over.', ok: ['tt'], ph: 2,
+            good: 'When the top temperature starts to rise, the toluene is finished and the receiver is changed.',
+            other: ['Nobody sees the top temperature rise, and the next component comes over into the toluene receiver.', 2, { 2: '97' }] },
+          { id: 'd_n2', x: 40, y: 270, loc: 'Gas into the still', need: 'Bring the still back to atmospheric pressure safely.', ok: ['n2'], ph: 3,
+            good: 'Breaking vacuum with nitrogen keeps oxygen out of the hot toluene vapour.',
+            bad: { air: ['Breaking vacuum with air lets oxygen into hot toluene vapour: a flammable mixture inside the still.', 3, {}] },
+            other: ['There is no way to break the vacuum except opening a nozzle to air.', 3, {}] },
+          { id: 'd_trap', x: 340, y: 490, loc: 'Jacket outlet at the bottom', need: 'Let condensate out, keep steam in.', ok: ['trap'], ph: 1,
+            good: 'The trap lets condensate out and holds steam in the jacket until it has given up its heat.',
+            bad: { ball: ['An open valve lets steam blow straight through the jacket: slow boil-up and a lot of steam wasted.', 1, {}] },
+            other: ['Condensate floods the jacket and boil-up almost stops.', 1, { 1: '–' }] }
+        ],
+        parts: ['maincond', 'coldtrap', 'reflux', 'vcv', 'ball', 'vg', 'pg', 'tt', 'n2', 'air', 'trap', 'nrv', 'ystr'] },
+      { id: 'dist-in', kind: 'Inside', title: 'Inside the column',
+        brief: 'Fit out the inside of the packed column that runs at 50 mbar.',
+        draw: function () {
+          return '<rect x="390" y="40" width="120" height="440" rx="20" class="eq"/>' + T(450, 30, 'vapour to condenser', 'lab c s') +
+            PL(['510,130', '620,130'], 'pipe') + T(630, 134, 'reflux in', 'lab s') + PL(['390,450', '280,450'], 'pipe') + T(270, 440, 'vapour from still', 'lab s') +
+            PL(['450,480', '450,510'], 'pipe') + T(462, 514, 'liquid back to still', 'lab s');
+        },
+        phases: ['Start reflux', 'Run at 50 mbar', 'Push the rate'],
+        gauges: [['Column ΔP', 'mbar', ['–', '3', '4']], ['Still', '°C', ['–', '45', '46']], ['Purity', '%', ['–', '99.5', '99.4']], ['Carry-over', '', ['none', 'none', 'none']]],
+        slots: [
+          { id: 'k_dem', x: 450, y: 80, loc: 'Top of the column, under the outlet', need: 'Stop liquid droplets leaving with the vapour.', ok: ['demister'], ph: 2,
+            good: 'The pad catches droplets thrown up from the distributor, so only vapour goes to the condenser.',
+            other: ['At higher rates droplets go over with the vapour, carrying heavy material into the distillate.', 2, { 2: '98.8', 3: 'yes' }] },
+          { id: 'k_dis', x: 450, y: 150, loc: 'Above the packing, where reflux comes in', need: 'Spread the reflux evenly across the packing.', ok: ['distrib'], ph: 1,
+            good: 'The distributor wets the whole packing evenly, so vapour and liquid meet everywhere.',
+            bad: { spray: ['A wash pipe isn\'t a distributor. Its jets wet a few patches and throw droplets up into the demister.', 1, { 2: '97' }],
+              openpipe: ['Reflux from an open pipe runs down one side of the packing. Most of the bed stays dry and the separation is poor.', 1, { 2: '97' }] },
+            other: ['Reflux falls in one spot and runs down one side. Most of the packing does nothing.', 1, { 2: '97' }] },
+          { id: 'k_pack', x: 450, y: 280, loc: 'Middle of the column', need: 'Give a large contact area with very little pressure drop.', ok: ['spack'], ph: 1,
+            good: 'Structured packing gives many stages for very little pressure drop, so the still stays near 50 mbar and cool.',
+            bad: { trays: ['Each tray adds several mbar of pressure drop. At 50 mbar on top, the still runs at a much higher pressure and the residue boils hotter.', 1, { 0: '25', 1: '54' }] },
+            other: ['An empty column does almost no separation.', 1, { 2: '94' }] },
+          { id: 'k_sup', x: 450, y: 410, loc: 'Under the packing', need: 'Carry the packing and let vapour up through it.', ok: ['support'], ph: 0,
+            good: 'The open grid carries the packing and leaves most of the area free for vapour and liquid.',
+            bad: { solidp: ['A solid plate blocks the vapour completely. Nothing can rise into the packing.', 0, { 0: 'blocked' }] },
+            other: ['The packing has nothing to rest on and drops into the bottom of the column.', 0, {}] }
+        ],
+        parts: ['demister', 'distrib', 'openpipe', 'spack', 'trays', 'support', 'solidp', 'spray', 'ystr'] }
     ] }
   ];
 
+  var MAXS = LEVELS.reduce(function (a, l) { return a + l.stages.length * 3; }, 0);
   /* ---------- state ---------- */
   var KEY = 'ba.v1';
   function loadStore() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
@@ -368,7 +651,7 @@
     if (!trayOrder[S.id]) trayOrder[S.id] = shuffle(S.parts);
     var tabs = LEVELS.map(function (L2, i) {
       var tot = L2.stages.reduce(function (a, s) { return a + ((store[s.id] || 0)); }, 0);
-      return '<button type="button" class="ba-lv' + (i === lv ? ' on' : '') + '" data-lv="' + i + '" aria-pressed="' + (i === lv) + '">' + esc(L2.name) + '<small>' + tot + ' of 6 ★</small></button>';
+      return '<button type="button" class="ba-lv' + (i === lv ? ' on' : '') + '" data-lv="' + i + '" aria-pressed="' + (i === lv) + '">' + esc(L2.name) + '<small>' + tot + ' of ' + (L2.stages.length * 3) + ' ★</small></button>';
     }).join('');
     var stTabs = LEVELS[lv].stages.map(function (s, i) {
       return '<button type="button" class="ba-st' + (i === st ? ' on' : '') + '" data-st="' + i + '" aria-pressed="' + (i === st) + '">' + (i + 1) + '. ' + s.kind + (store[s.id] ? ' ' + stars(store[s.id]) : '') + '</button>';
@@ -468,12 +751,12 @@
       if (all) {
         var nl = st + 1 < LEVELS[lv].stages.length ? [lv, st + 1] : lv + 1 < LEVELS.length ? [lv + 1, 0] : null;
         nextBtn = nl ? '<button type="button" class="ba-run" data-go="' + nl[0] + ',' + nl[1] + '">Next: ' + esc(LEVELS[nl[0]].name + ', ' + LEVELS[nl[0]].stages[nl[1]].kind.toLowerCase()) + '</button>' : '';
-        if (window.PCEGames) try { window.PCEGames.save('assemble', total, total + ' of 18 stars'); } catch (e) { /* ignore */ }
+        if (window.PCEGames) try { window.PCEGames.save('assemble', total, total + ' of ' + MAXS + ' stars'); } catch (e) { /* ignore */ }
       }
       out.insertAdjacentHTML('beforeend', '<div class="ba-res ' + (all ? 'win' : 'lose') + '"><h3>' + (all ? 'It runs. ' + stars(s) : nOk + ' of ' + res.length + ' right. Fix the red slots and run again.') + '</h3>' +
-        (all ? '<p>' + (runs === 1 ? 'Right first time.' : 'Fixed in ' + runs + ' runs. Right first time earns 3 stars.') + ' Total so far: ' + total + ' of 18 stars.</p>' : '') +
+        (all ? '<p>' + (runs === 1 ? 'Right first time.' : 'Fixed in ' + runs + ' runs. Right first time earns 3 stars.') + ' Total so far: ' + total + ' of ' + MAXS + ' stars.</p>' : '') +
         '<ul class="ba-list">' + list + '</ul><div class="ba-actions">' + (all ? nextBtn + '<button type="button" class="ba-clear" data-again="1">Play this stage again</button>' : '<button type="button" class="ba-run" data-fix="1">Fix and run again</button>') + '</div>' +
-        (all && total === 18 ? '<p class="ba-done">All six stages with three stars each.</p>' : '') + '</div>');
+        (all && total === MAXS ? '<p class="ba-done">Every stage with three stars.</p>' : '') + '</div>');
       root.classList.remove('running'); svg.classList.remove('running'); busy = false;
       root.querySelectorAll('[aria-disabled]').forEach(function (b) { b.removeAttribute('aria-disabled'); });
       res.forEach(function (x) { if (!x.r.ok) { var g = svg.querySelector('.ba-slot[data-s="' + x.sl.id + '"]'); if (g) g.classList.add('fault'); } });
