@@ -64,6 +64,7 @@
   }
   function open() { box.hidden = false; btn.setAttribute('aria-expanded', 'true'); q.focus(); load(); }
   function close() { box.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  window.PCESearch = { load, search, clean, esc, base };   // also used by the box on /plant-map/
   btn.addEventListener('click', () => box.hidden ? open() : close());
   x.addEventListener('click', () => { close(); btn.focus(); });
   q.addEventListener('input', render);

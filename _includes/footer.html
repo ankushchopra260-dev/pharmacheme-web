@@ -8,6 +8,7 @@
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
+        <a href="{{ '/plant-map/' | relative_url }}">Start here: plant map</a>
         {%- for item in site.data.nav %}{% if item.title != "About" and item.title != "Exclusive" %}
         <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
         {%- endif %}{% endfor %}
