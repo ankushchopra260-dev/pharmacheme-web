@@ -1,0 +1,115 @@
+---
+layout: default
+title: "Dryer Drying Time Calculator"
+seo_title: "Dryer Drying Time Calculator (Vacuum) | PharmaChemE"
+description: "Estimate vacuum drying time for a filter-dryer, cone or tray dryer from cake load, heated area, U, jacket temperature and vacuum, or scale it up from a trial."
+keywords: "drying time calculator, vacuum dryer calculation, ANFD drying time, RCVD drying time, constant rate falling rate drying time"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Dryer Drying Time Calculator",
+        "url": "https://www.pharmacheme.in/calculators/dryer-drying-time-calculator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Estimate vacuum drying time for a filter-dryer, cone or tray dryer from cake load, heated area, U, jacket temperature and vacuum, or scale it up from a trial.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I calculate drying time in a vacuum dryer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Divide the solvent to remove above the critical LOD by the constant evaporation rate, U × A × (jacket temperature − boiling temperature) ÷ latent heat. Then add the falling-rate time, which depends on the critical, final and equilibrium LOD."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the last 1 % of LOD take so long?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once the surface has dried, the remaining solvent has to come out of the pores and lumps, and heat reaches it slowly. The rate falls as the moisture falls, so each further step takes longer than the one before."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a deeper vacuum make drying faster?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, while heat transfer sets the rate, because the solvent boils at a lower temperature and the difference from the jacket grows. It helps less in the falling-rate period, and the condenser must still be cold enough to condense the vapour at that pressure."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Dryer Drying Time Calculator"
+    url: /calculators/dryer-drying-time-calculator/
+last_modified_at: 2026-12-23
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Dryer Drying Time Calculator</h1>
+  <p>How long a vacuum dryer needs, how that time splits between the constant-rate and falling-rate periods, and what a lab or pilot drying time turns into in the plant.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="drytime" data-calc="drytime"></div>
+  <div class="ut-calc pk-calc" id="dryscale" data-calc="dryscale"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+<h2 id="how">How the calculator works</h2>
+  <p>In filter-dryers, cone dryers, paddle dryers and tray dryers under vacuum, the heat comes through a wall or a plate. The solvent boils at a temperature set by the vacuum, and the gap between that and the jacket drives the drying.</p>
+  <div class="formula-box">Constant-rate evaporation (kg/h) = U &times; A &times; (T jacket &minus; T boiling) / latent heat
+    <small>Falling-rate time = [M(Xc &minus; Xe) / rate] &times; ln[(Xc &minus; Xe) / (Xf &minus; Xe)], with X in kg of solvent per kg of dry solid</small></div>
+  <p>While the cake is wet, the rate stays constant. Below the critical LOD the surface dries out, heat no longer reaches the solvent easily and the rate falls with the moisture that is left. That second part removes less solvent and usually takes longer.</p>
+  <h2 id="example">Worked example</h2>
+  <p>A filter-dryer holds 200 kg of dry product wet with methanol at 25 % LOD. The target is 0.5 %. At 50 mbar methanol boils at about 3 &deg;C, so a 60 &deg;C jacket gives a difference of about 57 &deg;C. With 3 m&sup2; of heated area and U = 25 kcal/h&middot;m&sup2;&middot;&deg;C, the cake loses 14 kg of methanol an hour at first.</p>
+  <p>The constant-rate period takes 3.1 hours and removes 44 kg. The falling-rate period takes 5.1 hours to remove the last 21 kg. Total: 8.2 hours.</p>
+  <h2 id="data">Where to get the inputs</h2>
+  <ul>
+    <li>U changes the most. Take a past batch in the same dryer, enter its weights and temperatures, and adjust U until the calculator gives the time it really took.</li>
+    <li>For the critical and equilibrium LOD, sample a batch every hour, plot LOD against time and see where the line bends and where it goes flat.</li>
+    <li>Count only the heated area the cake touches. In a half-full cone or a filter-dryer with a low bed, that is much less than the area on the drawing.</li>
+  </ul>
+  <h2 id="faq">Frequently asked questions</h2>
+  <h3>How do I calculate drying time in a vacuum dryer?</h3>
+  <p>Divide the solvent to remove above the critical LOD by the constant evaporation rate, U × A × (jacket temperature − boiling temperature) ÷ latent heat. Then add the falling-rate time, which depends on the critical, final and equilibrium LOD.</p>
+  <h3>Why does the last 1 % of LOD take so long?</h3>
+  <p>Once the surface has dried, the remaining solvent has to come out of the pores and lumps, and heat reaches it slowly. The rate falls as the moisture falls, so each further step takes longer than the one before.</p>
+  <h3>Does a deeper vacuum make drying faster?</h3>
+  <p>Yes, while heat transfer sets the rate, because the solvent boils at a lower temperature and the difference from the jacket grows. It helps less in the falling-rate period, and the condenser must still be cold enough to condense the vapour at that pressure.</p>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="/calculators/loss-on-drying-calculator/">Loss on drying (LOD)</a>
+    <a href="/articles/drying-and-dryer-scale-up/">Drying and dryer scale-up</a>
+    <a href="/whiteboard/drying-basics/">Drying basics lesson</a>
+    <a href="/articles/vacuum-systems/">Vacuum systems</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/calc-dry-safe.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

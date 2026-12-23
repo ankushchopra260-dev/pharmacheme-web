@@ -1,0 +1,110 @@
+---
+layout: default
+title: "Loss on Drying (LOD) Calculator"
+seo_title: "Loss on Drying (LOD) Calculator | PharmaChemE"
+description: "Free LOD calculator: loss on drying from sample weights, solvent left to remove from a wet cake, and the wet weight to charge for a given pure weight."
+keywords: "loss on drying calculator, LOD calculation, LOD formula, wet cake to dry weight, wet basis dry basis moisture"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Loss on Drying Calculator",
+        "url": "https://www.pharmacheme.in/calculators/loss-on-drying-calculator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Free LOD calculator: loss on drying from sample weights, solvent left to remove from a wet cake, and the wet weight to charge for a given pure weight.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the formula for loss on drying?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LOD (%) = (wet weight − dry weight) ÷ wet weight × 100. A 5.02 g sample that dries to 4.29 g has an LOD of 14.5 %."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is LOD the same as moisture content or residual solvent?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. LOD counts everything that evaporates under the test conditions. Karl Fischer titration measures water, and gas chromatography measures each solvent. A batch can pass LOD and still fail a residual solvent limit: 0.5 % LOD could be 5,000 ppm of one solvent."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I convert a wet cake weight to dry weight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply the wet weight by (1 − LOD/100). For 228 kg at 15 % LOD, the dry weight is 228 × 0.85 = 193.8 kg."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Loss on Drying Calculator"
+    url: /calculators/loss-on-drying-calculator/
+last_modified_at: 2026-12-23
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Loss on Drying (LOD) Calculator</h1>
+  <p>Three sums that come up with every wet cake: the LOD of a sample, how much solvent the dryer still has to remove, and how much wet material to charge in the next stage.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="lod-lab" data-calc="lod-lab"></div>
+  <div class="ut-calc pk-calc" id="lod-batch" data-calc="lod-batch"></div>
+  <div class="ut-calc pk-calc" id="lod-charge" data-calc="lod-charge"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+<h2 id="how">How LOD is worked out</h2>
+  <p>A weighed sample is dried at a set temperature and pressure until its weight stops changing. The weight lost, as a percentage of the wet sample, is the loss on drying.</p>
+  <div class="formula-box">LOD (%) = (wet weight &minus; dry weight) / wet weight &times; 100
+    <small>Dry weight of a cake = wet cake &times; (1 &minus; LOD/100)</small></div>
+  <p>This is the wet basis, and it is what pharma specifications use. Dryer calculations often use the dry basis, kilograms of solvent per kilogram of dry solid. The two are close when the cake is nearly dry and far apart when it is wet: 50 % LOD is 100 kg of solvent for every 100 kg of dry product.</p>
+  <h2 id="example">Worked example</h2>
+  <p>A centrifuge gives 228 kg of wet cake at 15 % LOD. The dry product in it is 228 &times; 0.85 = 193.8 kg. At a target of 0.5 % the batch will weigh 193.8 / 0.995 = 194.8 kg, so the dryer has to remove 33.2 kg of solvent.</p>
+  <p>LOD does not fall in step with the solvent. Going from 30 % to 20 % sounds like a third of the job. It is 42 % of the solvent, because the cake gets lighter as it dries.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <h3>What is the formula for loss on drying?</h3>
+  <p>LOD (%) = (wet weight − dry weight) ÷ wet weight × 100. A 5.02 g sample that dries to 4.29 g has an LOD of 14.5 %.</p>
+  <h3>Is LOD the same as moisture content or residual solvent?</h3>
+  <p>No. LOD counts everything that evaporates under the test conditions. Karl Fischer titration measures water, and gas chromatography measures each solvent. A batch can pass LOD and still fail a residual solvent limit: 0.5 % LOD could be 5,000 ppm of one solvent.</p>
+  <h3>How do I convert a wet cake weight to dry weight?</h3>
+  <p>Multiply the wet weight by (1 − LOD/100). For 228 kg at 15 % LOD, the dry weight is 228 × 0.85 = 193.8 kg.</p>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="/calculators/dryer-drying-time-calculator/">Dryer drying time</a>
+    <a href="/calculators/centrifuge-cake-weight-calculator/">Centrifuge cake weight</a>
+    <a href="/articles/drying-and-dryer-scale-up/">Drying and dryer scale-up</a>
+    <a href="/articles/api-impurities-solvents-elemental-nitrosamines/">Residual solvent limits</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/calc-dry-safe.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

@@ -1,0 +1,116 @@
+---
+layout: default
+title: "MTSR Calculator: Runaway Temperature and Criticality Class"
+seo_title: "MTSR and Stoessel Class Calculator | PharmaChemE"
+description: "Free MTSR calculator: adiabatic temperature rise, the temperature a batch reaches if cooling fails, Stoessel class 1 to 5 and the accumulation you can allow."
+keywords: "MTSR calculator, maximum temperature of synthesis reaction, adiabatic temperature rise calculator, stoessel criticality class, accumulation"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "MTSR Calculator",
+        "url": "https://www.pharmacheme.in/calculators/mtsr-calculator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Free MTSR calculator: adiabatic temperature rise, the temperature a batch reaches if cooling fails, Stoessel class 1 to 5 and the accumulation you can allow.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is MTSR calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MTSR = process temperature + accumulation × adiabatic temperature rise. A batch at 60 °C with a rise of 144 °C and 46 % accumulation has an MTSR of 60 + 0.46 × 144 = 126 °C. If dosing is not finished when cooling fails, correct the rise for the smaller batch weight."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is accumulation in a semi-batch reaction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The share of the dosed reagent that has been added but has not reacted yet. It is 100 % when everything is charged at the start, and lower when the reagent is dosed slowly at a temperature where it reacts quickly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do the Stoessel classes 1 to 5 mean?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In class 1 the batch stays below boiling and below the decomposition limit. In class 2 it does too, but boiling would not stop a slow drift upwards. Class 3 reaches boiling before the decomposition limit. Class 4 needs boiling to hold it below decomposition. In class 5 the decomposition starts before boiling can help."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "MTSR Calculator"
+    url: /calculators/mtsr-calculator/
+last_modified_at: 2026-12-23
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>MTSR Calculator: Runaway Temperature and Criticality Class</h1>
+  <p>If the cooling water stopped at the worst moment, how hot would the batch get? Enter the heat of reaction, the accumulation and the two limits, and see the MTSR and the Stoessel class.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="mtsr" data-calc="mtsr"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+<h2 id="how">How the calculator works</h2>
+  <p>When cooling fails, dosing should stop, but the reagent already in the reactor goes on reacting. With nowhere for the heat to go, the batch warms up. The temperature it reaches is the MTSR, the maximum temperature of the synthesis reaction.</p>
+  <div class="formula-box">&Delta;T<sub>ad</sub> = Q / (M &times; c<sub>p</sub>)
+    <small>MTSR = process temperature + accumulation &times; &Delta;T<sub>ad</sub> &times; (final weight / weight when cooling fails)</small></div>
+  <p>The MTSR is then compared with two limits. The MTT is usually the boiling point of the batch, or the temperature at which the relief device opens. TD24 is the temperature at which the decomposition would take 24 hours to run away. The order of the three gives the class.</p>
+  <h2 id="example">Worked example</h2>
+  <p>A 3,000 kg batch in toluene releases 62 kcal per kg, with a specific heat of 0.43 kcal/kg&middot;&deg;C. The adiabatic rise is 62 / 0.43 = 144 &deg;C. The reaction runs at 60 &deg;C, toluene boils at 111 &deg;C and TD24 is 140 &deg;C.</p>
+  <ul>
+    <li>Dosed over one hour, the accumulation peaks at 46 %. MTSR = 60 + 0.46 &times; 144 = 126 &deg;C, above boiling and below TD24: class 3.</li>
+    <li>Dosed over four hours, it peaks at 14 %. MTSR = 80 &deg;C: class 1.</li>
+    <li>Charged all at once, the MTSR is 204 &deg;C, far above TD24: class 4.</li>
+  </ul>
+  <p>To stay below boiling, the accumulation has to be 35 % or less. The <a href="/articles/semi-batch-dosing-accumulation/">dosing and accumulation article</a> shows where these accumulation figures come from.</p>
+  <h2 id="limits">What the result can't tell you</h2>
+  <p>The class is a screening result. It says nothing about how much gas is given off, how fast the pressure rises or whether the condenser can take the vapour. Accumulation has to come from reaction calorimetry and TD24 from testing the final reaction mass. A guess in either one can turn a class 1 into a class 4 or 5.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <h3>How is MTSR calculated?</h3>
+  <p>MTSR = process temperature + accumulation × adiabatic temperature rise. A batch at 60 °C with a rise of 144 °C and 46 % accumulation has an MTSR of 60 + 0.46 × 144 = 126 °C. If dosing is not finished when cooling fails, correct the rise for the smaller batch weight.</p>
+  <h3>What is accumulation in a semi-batch reaction?</h3>
+  <p>The share of the dosed reagent that has been added but has not reacted yet. It is 100 % when everything is charged at the start, and lower when the reagent is dosed slowly at a temperature where it reacts quickly.</p>
+  <h3>What do the Stoessel classes 1 to 5 mean?</h3>
+  <p>In class 1 the batch stays below boiling and below the decomposition limit. In class 2 it does too, but boiling would not stop a slow drift upwards. Class 3 reaches boiling before the decomposition limit. Class 4 needs boiling to hold it below decomposition. In class 5 the decomposition starts before boiling can help.</p>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="/articles/semi-batch-dosing-accumulation/">Dosing time, accumulation and MTSR</a>
+    <a href="/process-safety/stoessel-criticality-classes/">Stoessel criticality classes</a>
+    <a href="/process-safety/cooling-failure-and-runaway/">Cooling failure and thermal runaway</a>
+    <a href="/articles/how-to-read-dsc-arc-rc1-tsu/">How to read DSC, ARC and RC1 data</a>
+    <a href="/process-modelling/semi-batch-dosing-simulator/">Semi-batch dosing simulator</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/calc-dry-safe.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

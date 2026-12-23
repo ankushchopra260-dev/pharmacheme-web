@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-11-23"
+        "dateModified": "2026-12-23"
       },
       {
         "@type": "FAQPage",
@@ -47,7 +47,7 @@ structured_data: |
             "name": "What oxygen level should an inerted reactor be kept at?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "NFPA 69 requires at least 2 percentage points below the LOC with continuous oxygen monitoring, or no more than 60 % of the LOC without it (60 % of the LOC is also used where the LOC is below 5 %, even with monitoring). With an LOC of 10 %, that means 8 % monitored or 6 % unmonitored."
+              "text": "NFPA 69 (2019 and 2024) requires at least 2 percentage points below the LOC with continuous oxygen monitoring and interlocks, or at least 4.5 points below it without. Where the LOC is low, the limits are 60 % of an LOC under 5 % with monitoring, and 40 % of an LOC under 7.5 % without. With an LOC of 10 %, that means 8 % monitored or 5.5 % unmonitored."
             }
           },
           {
@@ -62,13 +62,13 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-23
+last_modified_at: 2026-12-23
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="container article-body" style="padding:32px 20px 64px;">
   <h1>Inerting and Limiting Oxygen Concentration</h1>
-  <p class="article-meta">Process Safety &middot; Fire and Explosion &middot; <span class="art-updated">October 2026</span></p>
+  <p class="article-meta">Process Safety &middot; Fire and Explosion &middot; <span class="art-updated">December 2026</span></p>
 
   <p class="art-lede">&ldquo;The reactor is under nitrogen.&rdquo; Everyone in a solvent plant has said it, and it is one of the most reassuring and least checked sentences in process safety. Inerting is powerful: take enough oxygen away and solvent vapour simply cannot burn, whatever sparks fly. But it only works if the oxygen really is low, and the only way to know is to understand the numbers and measure them. This article explains both.</p>
 
@@ -96,9 +96,10 @@ last_modified_at: 2026-11-23
 
   <h2 id="target">How low is low enough? <span class="lvl l2">Working level</span></h2>
   <p>Operating right at the LOC leaves no room for error: a small leak, a slow analyser or a gust of air through a manhole would put you into the flammable region. NFPA 69 sets the margin:</p>
-  <div class="formula-box">With continuous O<sub>2</sub> monitoring: operate at least 2 percentage points below LOC<br>Without continuous monitoring: no more than 60 % of LOC (also 60 % of LOC where LOC is below 5 %, even with monitoring)
-    <small>For LOC = 10 %: 8 % with an analyser and interlock, 6 % without.</small></div>
-  <p>Many plants simply use 5 % as a standard target for all solvent work. That is easier to remember and gives margin for hydrogen-free systems, but check it against the LOC if hydrogen or another low-LOC gas can be present.</p>
+  <div class="formula-box">With continuous O<sub>2</sub> monitoring and interlocks: at least 2 percentage points below LOC (no more than 60 % of LOC if LOC is under 5 %)<br>Without them: at least 4.5 percentage points below LOC (no more than 40 % of LOC if LOC is under 7.5 %)
+    <small>For LOC = 10 %: 8 % with an analyser and interlock, 5.5 % without. From NFPA 69, 2019 and 2024 editions; older editions allowed 60 % of LOC without monitoring.</small></div>
+  <p>Check which LOC you are using. Many older published values were measured in narrow tubes and read high, so NFPA 69 lists adjusted ones: about 8 % for methanol instead of 10 %. With an LOC of 8 %, a vessel with no monitoring has to be kept at or below 3.5 %.</p>
+  <p>Many plants use 5 % as one target for all solvent work. That is easy to remember, and it meets the unmonitored limit only where the LOC is 9.5 % or more. For methanol, ethanol, hydrogen or anything else with a lower LOC, work out the limit.</p>
 
   <h2 id="purge">Getting there: three ways to purge <span class="lvl l2">Working level</span></h2>
   <h3>Pressure purging</h3>
@@ -140,7 +141,7 @@ last_modified_at: 2026-11-23
   <h3>What is the limiting oxygen concentration?</h3>
   <p>The oxygen level below which no mixture can burn, roughly 9&ndash;12 % for common solvents with nitrogen and about 5 % for hydrogen.</p>
   <h3>What oxygen level should we keep?</h3>
-  <p>At least 2 points below the LOC with continuous monitoring, or 60 % of the LOC without (NFPA 69).</p>
+  <p>At least 2 points below the LOC with continuous monitoring and interlocks, or at least 4.5 points below it without (NFPA 69, 2019 and 2024). For an LOC under 7.5 % without monitoring, stay at or below 40 % of it.</p>
   <h3>How many purge cycles are needed?</h3>
   <p>Each cycle multiplies oxygen by P<sub>low</sub>/P<sub>high</sub>. At 2 barg, two cycles take air to about 2.4 %.</p>
 
@@ -152,6 +153,7 @@ last_modified_at: 2026-11-23
 
   <div class="related-box">
     <h3>Related</h3>
+    <a href="/calculators/nitrogen-purge-calculator/">Nitrogen purge calculator</a>
     <a href="{{ '/whiteboard/compressed-air-nitrogen/' | relative_url }}">Compressed air and nitrogen: whiteboard lesson</a>
     <a href="{{ '/articles/static-electricity-solvent-fires/' | relative_url }}">Static electricity and solvent fires</a>
     <a href="{{ '/articles/compressed-air-and-nitrogen/' | relative_url }}">Compressed air and nitrogen</a>

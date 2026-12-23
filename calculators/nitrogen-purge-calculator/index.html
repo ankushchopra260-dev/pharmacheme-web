@@ -1,0 +1,115 @@
+---
+layout: default
+title: "Nitrogen Purge Calculator"
+seo_title: "Nitrogen Purge Calculator: Cycles and Volume | PharmaChemE"
+description: "Free nitrogen purging calculator: pressure and vacuum purge cycles to get below the LOC, sweep-through purge time, and Nm³ of nitrogen for a reactor or tank."
+keywords: "nitrogen purge calculator, nitrogen purging calculation, inerting calculation, pressure purge cycles, vacuum purging, LOC"
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Nitrogen Purge Calculator",
+        "url": "https://www.pharmacheme.in/calculators/nitrogen-purge-calculator/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Free nitrogen purging calculator: pressure and vacuum purge cycles to get below the LOC, sweep-through purge time, and Nm³ of nitrogen for a reactor or tank.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I calculate nitrogen purge cycles?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Take the ratio of low to high absolute pressure. Oxygen after n cycles is the starting oxygen times that ratio to the power n. Purging to 1 bar g gives a ratio of about 0.5, so 21 % falls to 10.6 % after one cycle and 5.4 % after two, with nitrogen that holds 0.1 % oxygen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much nitrogen does it take to purge a reactor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For each pressure-purge cycle, multiply the vessel volume by the pressure rise in bar, divide by 1.013, then multiply by 273 / (273 + gas temperature in °C). A 2.5 m³ vessel purged three times to 1 bar g at 25 °C uses about 6.8 Nm³."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What oxygen level is safe for solvents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the solvent. Find its LOC with nitrogen. With continuous monitoring and interlocks, stay at least 2 percentage points below it. Without them, stay at least 4.5 points below. For common solvents with an LOC of 8 to 9.5 %, that is 6 to 7.5 % with monitoring and 3.5 to 5 % without. Hydrogen, carbon disulphide and others with a low LOC need much less."
+            }
+          }
+        ]
+      }
+    ]
+  }
+breadcrumbs:
+  - label: "Calculators"
+    url: /calculators/
+  - label: "Nitrogen Purge Calculator"
+    url: /calculators/nitrogen-purge-calculator/
+last_modified_at: 2026-12-23
+---
+<link rel="stylesheet" href="{{ '/assets/css/utilities.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/pce-kit.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container ut-head">
+  <h1>Nitrogen Purge Calculator</h1>
+  <p>How many purge cycles bring the oxygen in a reactor or tank below its limit, and how much nitrogen that takes. Covers pressure, vacuum and sweep-through purging.</p>
+</div>
+
+<div class="container ut-grid">
+  <div class="ut-calc pk-calc" id="n2purge-cyc" data-calc="n2purge-cyc"></div>
+  <div class="ut-calc pk-calc" id="n2purge-sweep" data-calc="n2purge-sweep"></div>
+</div>
+
+<div class="container article-body" id="guide" style="margin-top:28px;">
+<h2 id="how">How the calculator works</h2>
+  <p>In a pressure purge, nitrogen raises the vessel pressure, mixes with the air and is vented. In a vacuum purge, air is pulled out and nitrogen fills the space. Either way, each cycle leaves the same fraction of the oxygen behind.</p>
+  <div class="formula-box">O&#8322; after n cycles = O&#8322; start &times; (P low / P high)&#8319;
+    <small>Pressures are absolute. The calculator also counts the oxygen that comes in with the nitrogen.</small></div>
+  <p>The target comes from the limiting oxygen concentration (LOC), below which the vapour can't burn at any concentration. NFPA 69 asks for a margin. With continuous oxygen monitoring and interlocks, stay at least 2 percentage points below the LOC (at or below 60 % of it if the LOC is under 5 %). Without them, stay at least 4.5 points below (at or below 40 % of it if the LOC is under 7.5 %).</p>
+  <h2 id="example">Worked example</h2>
+  <p>An empty reactor of 2.5 m&sup3; will be charged with toluene, LOC about 9.5 %. There is no continuous oxygen monitoring, so the target is 9.5 &minus; 4.5 = 5.0 %. Purging to 1 bar g roughly halves the oxygen each time: 21 &rarr; 10.6 &rarr; 5.4 &rarr; 2.8 %. Two cycles are not enough. Three are, and they use 6.8 Nm&sup3; of nitrogen.</p>
+  <p>Published LOC values are for ambient temperature and pressure. Many older ones were measured in narrow tubes and read high, so use the adjusted values in NFPA 69 or your own test.</p>
+  <h2 id="which">Which method to use</h2>
+  <div class="art-table-wrap"><table class="art-table"><tr><th>Method</th><th>Suits</th><th>Watch for</th></tr>
+  <tr><td>Pressure purge</td><td>Reactors and dryers rated for the pressure</td><td>Glass-lined vessels, sight glasses and hoses with a low rating</td></tr>
+  <tr><td>Vacuum purge</td><td>Vessels rated for full vacuum</td><td>Leaks, which draw air in on every cycle</td></tr>
+  <tr><td>Sweep-through</td><td>Storage tanks and vessels that take neither</td><td>Poor mixing, and an inlet too close to the vent</td></tr></table></div>
+  <p>After purging, a vessel needs a nitrogen blanket. It breathes air back in when it cools or when liquid is pumped out. Nitrogen can also kill: test the air before anyone enters a purged vessel, and never rely on smell or feel.</p>
+  <h2 id="faq">Frequently asked questions</h2>
+  <h3>How do I calculate nitrogen purge cycles?</h3>
+  <p>Take the ratio of low to high absolute pressure. Oxygen after n cycles is the starting oxygen times that ratio to the power n. Purging to 1 bar g gives a ratio of about 0.5, so 21 % falls to 10.6 % after one cycle and 5.4 % after two, with nitrogen that holds 0.1 % oxygen.</p>
+  <h3>How much nitrogen does it take to purge a reactor?</h3>
+  <p>For each pressure-purge cycle, multiply the vessel volume by the pressure rise in bar, divide by 1.013, then multiply by 273 / (273 + gas temperature in °C). A 2.5 m³ vessel purged three times to 1 bar g at 25 °C uses about 6.8 Nm³.</p>
+  <h3>What oxygen level is safe for solvents?</h3>
+  <p>It depends on the solvent. Find its LOC with nitrogen. With continuous monitoring and interlocks, stay at least 2 percentage points below it. Without them, stay at least 4.5 points below. For common solvents with an LOC of 8 to 9.5 %, that is 6 to 7.5 % with monitoring and 3.5 to 5 % without. Hydrogen, carbon disulphide and others with a low LOC need much less.</p>
+
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="/articles/inerting-and-loc/">Inerting and LOC</a>
+    <a href="/utilities/compressed-air-nitrogen/">Compressed air and nitrogen</a>
+    <a href="/articles/static-electricity-solvent-fires/">Static electricity and solvent fires</a>
+    <a href="/calculators/mtsr-calculator/">MTSR and criticality class</a>
+  </div>
+</div>
+
+<script src="{{ '/assets/js/pce-kit.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/calc-dry-safe.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

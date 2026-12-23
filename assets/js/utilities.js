@@ -199,7 +199,7 @@
         rows.push(['Cycles needed', F(n, 0), ''], ['Oxygen after these cycles', F(v.c0 * Math.pow(r, n), 2), '%'], ['Nitrogen used', F(nm3, 1), 'Nm³']);
       }
       rows.push(['Nitrogen cost', '₹ ' + F((v.m === 'sweep' ? nm3 * 1.5 : nm3) * v.cost, 0), 'per inerting']);
-      return { rows, notes: [['Confirm the oxygen with an analyser. Most solvent vapours cannot burn below about 10 % O₂ (their limiting oxygen concentration); keep at least 2 percentage points below the LOC, or 60 % of it if oxygen is not measured continuously, which is why plants commonly aim for 8 % or less.'], ['Hydrogen, carbon disulfide and carbon monoxide burn down to about 5 % O₂. For these, aim for 1–2 % O₂.', 'warn']] };
+      return { rows, notes: [['Confirm the oxygen with an analyser. Most solvent vapours cannot burn below about 10 % O₂ (their limiting oxygen concentration); keep at least 2 percentage points below the LOC with continuous oxygen monitoring and interlocks, or at least 4.5 points below it without (40 % of an LOC under 7.5 %), as NFPA 69 asks.'], ['Hydrogen, carbon disulfide and carbon monoxide burn down to about 5 % O₂. For these, aim for 1–2 % O₂.', 'warn']] };
     } };
   C.n2Blanket = { title: 'Nitrogen for blanketing while emptying', sub: 'Gas needed to replace liquid pumped out of a blanketed tank',
     inputs: [{ k: 'L', label: 'Liquid pumped out', unit: 'm³/h', v: 20 }, { k: 'p', label: 'Blanket pressure', unit: 'mbarg', v: 50 }, { k: 't', label: 'Gas temperature', unit: '°C', v: 30 }, { k: 'h', label: 'Pumping hours per day', unit: 'h', v: 4 }],
