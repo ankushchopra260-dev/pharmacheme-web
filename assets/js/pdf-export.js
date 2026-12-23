@@ -36,6 +36,7 @@
   const slug = t => (strip(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'calculation') + '.pdf';
   const today = () => { const d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(n => String(n).padStart(2, '0')).join('-'); };
   const pageUrl = () => location.href.split('#')[0].split('?')[0];
+  let CTA = '', CLOSE = ''; // other wording for the link line and the closing line, for tools that are not calculations
   let LINK = null; // link back to the page with the same inputs, set by each download
   const toNum = x => (typeof x === 'string' && /^-?[\d,]+(\.\d+)?$/.test(x.trim()) && /\d/.test(x)) ? +x.replace(/,/g, '') : x;
   function num(v) {
@@ -89,7 +90,7 @@
     R.y += 1.5;
     font(8.5, false, MUTED); doc.text('Date: ' + today(), W - M, R.y, { align: 'right' });
     font(9, true, BLUE);
-    const cta = LINK ? 'Open this calculation on pharmacheme.in (same inputs)' : 'Try other inputs: open the live calculator on pharmacheme.in';
+    const cta = CTA || (LINK ? 'Open this calculation on pharmacheme.in (same inputs)' : 'Try other inputs: open the live calculator on pharmacheme.in');
     doc.textWithLink(cta, M, R.y, { url: LINK || pageUrl() });
     doc.setDrawColor(...BLUE); doc.setLineWidth(0.2); doc.line(M, R.y + 0.8, M + doc.getTextWidth(cta), R.y + 0.8);
     R.y += 7;
@@ -140,7 +141,7 @@
     };
     R.finish = async name => {
       R.ensure(14);
-      font(8.5, false, MUTED); doc.text('This PDF is a record of your calculation. Results are estimates; check them against your own data and plant practice.', M, R.y + 2, { maxWidth: CW }); R.y += 8;
+      font(8.5, false, MUTED); doc.text(CLOSE || 'This PDF is a record of your calculation. Results are estimates; check them against your own data and plant practice.', M, R.y + 2, { maxWidth: CW }); R.y += 8;
       const n = doc.getNumberOfPages();
       for (let i = 1; i <= n; i++) {
         doc.setPage(i);
@@ -187,7 +188,7 @@
 
   /* ---------- 1. single calculators (utilities.js) ---------- */
   async function calcSheet(spec) {
-    LINK = spec.link || null;
+    LINK = spec.link || null; CTA = spec.cta || ''; CLOSE = spec.close || '';
     const L = await load(), R = Report(L, spec.title, spec.sub);
     const w = [R.CW * 0.46, R.CW * 0.2, R.CW * 0.34];
     R.section('Results');
@@ -204,7 +205,7 @@
   /* ---------- 2. a report of every table on the page (materials compatibility, reaction builder) ---------- */
   async function fromTables(root, title, opt) {
     opt = opt || {};
-    LINK = opt.link || null;
+    LINK = opt.link || null; CTA = CLOSE = '';
     const tables = [...root.querySelectorAll('table')].filter(t => t.offsetParent !== null || opt.offscreen);
     const cols = Math.max(2, ...tables.map(t => Math.max(0, ...[...t.querySelectorAll('tr')].map(tr => [...tr.children].reduce((s, td) => s + (+td.colSpan || 1), 0)))));
     const L = await load(), R = Report(L, title, opt.sub || 'As calculated on the website', cols > 5);
@@ -239,7 +240,7 @@
 
   /* ---------- 3. simulation tools: inputs and results ---------- */
   async function dataBook(spec) {
-    LINK = spec.link || null;
+    LINK = spec.link || null; CTA = spec.cta || ''; CLOSE = spec.close || '';
     const L = await load(), R = Report(L, spec.title, spec.sub);
     const w = [R.CW * 0.46, R.CW * 0.2, R.CW * 0.34];
     const val = v => typeof v === 'number' ? v : toNum(strip(v));
@@ -251,7 +252,7 @@
 
   /* ---------- 4. comparison calculators: one column per case (layouts in xl-specs.js) ---------- */
   async function caseSheet(spec) {
-    LINK = spec.link || null;
+    LINK = spec.link || null; CTA = spec.cta || ''; CLOSE = spec.close || '';
     const n = spec.cases.length, L = await load(), R = Report(L, spec.title, spec.sub, n > 3);
     const tables = {}; Object.entries(spec.tables || {}).forEach(([k, t]) => { tables[k] = t.rows; });
     const vals = spec.cases.map(() => ({}));
@@ -285,7 +286,7 @@
 
   /* ---------- 5. free-form report: spec { title, sub, sections:[{title, head, rows, widths:[fractions], bold:[col]}], notes } ---------- */
   async function report(spec) {
-    LINK = spec.link || null;
+    LINK = spec.link || null; CTA = spec.cta || ''; CLOSE = spec.close || '';
     const L = await load(), R = Report(L, spec.title, spec.sub);
     spec.sections.forEach(sec => { R.section(sec.title); R.table(sec.head, sec.rows, sec.widths.map(f => f * R.CW), { bold: sec.bold || [] }); });
     R.notes(spec.notes);

@@ -1,0 +1,108 @@
+---
+layout: default
+title: "Bid Comparison for Detailed Engineering Consultants"
+seo_title: "Engineering Consultant Bid Comparison Sheet | PharmaChemE"
+description: "Compare detailed engineering bids: must-meet points, weighted technical scores, prices adjusted for missing scope, and a ranking with its weak spots. Free PDF."
+keywords: "engineering consultant bid comparison, technical bid evaluation consultant, QCBS calculator, consultant selection scoring sheet"
+breadcrumbs:
+  - label: "Design Tools"
+    url: /design-tools/
+  - label: "DEC Bid Comparison"
+    url: /design-tools/dec-bid-comparison/
+structured_data: |
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "DEC Bid Comparison",
+        "url": "https://www.pharmacheme.in/design-tools/dec-bid-comparison/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "Compare detailed engineering bids: must-meet points, weighted technical scores, prices adjusted for missing scope, and a ranking with its weak spots. Free PDF.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you compare engineering consultancy bids?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Set must-meet points first, then score the technical bids before opening prices. Add the cost of anything a bid leaves out, so all prices cover the same work. Combine the technical and price scores with weights fixed before the bids came in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What weight should the technical score have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tenders for consultants often use 70 to 90 % for the technical score, because the fee is small beside the cost of a design error. Fix the weight before the bids arrive, and check whether a small change in it would change the winner."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should we choose the lowest consultancy fee?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if the bid covers the same scope and passes the technical limit. A low fee often means fewer man-hours, missing disciplines or few site days, and these come back as extra claims or site changes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+last_modified_at: 2026-12-23
+---
+<link rel="stylesheet" href="{{ '/assets/css/dec.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<div class="container ut-head">
+  <h1>Bid Comparison for Detailed Engineering Consultants</h1>
+  <p>Score the bidders, put their prices on the same basis and see who comes first, and how easily that could change. It opens with a worked example.</p>
+  <p class="dec-nav"><a href="/design-tools/dec-scope-enquiry-builder/">Scope and enquiry builder</a> <b>Bid comparison</b> <a href="/design-tools/detailed-engineering-schedule/">Deliverables and schedule</a> <a href="/articles/detailed-engineering-consultant-greenfield-project/">Step-by-step guide</a></p>
+</div>
+<div class="container">
+  <div id="dec-bids"><noscript>This tool needs JavaScript.</noscript></div>
+</div>
+<div class="container article-body" style="margin-top:28px;">
+<h2>How the ranking works</h2>
+  <div class="formula-box">Price score = lowest price among qualified bidders / this bidder's price &times; 100
+    <small>Total = technical weight &times; technical score + price weight &times; price score. Prices are compared after adding missing scope and extra site days.</small></div>
+  <p>This is the usual quality-and-cost method. A bidder below the lowest technical score is out, whatever the price.</p>
+  <h2>The example</h2>
+  <p>Consultant B quotes the lowest fee, &#8377;140 lakh. It has left out HVAC and pipe stress analysis, worth about &#8377;30 lakh, and offers 20 site days when the job needs 90. On the same basis its price is &#8377;178.4 lakh. Its technical score is 55, under the limit of 60, so it is out.</p>
+  <p>That leaves A at 78 points and &#8377;184.5 lakh, and C at 87 points and &#8377;210 lakh. With the technical score at 70 %, C gets 87.3 and A gets 84.6. If the technical score counted for less than about 57 %, A would win. The example is made up; use your own figures.</p>
+  <h2>Three checks before you award</h2>
+  <ul>
+    <li>Compare man-hours. A bid with far fewer hours than the others has left something out or will put juniors on the job.</li>
+    <li>Interview the named leads, not the sales team. Ask the process lead to walk you through a P&amp;ID from a past plant.</li>
+    <li>Call the reference plants and ask how many site changes came from design errors, and how fast the consultant replied.</li>
+  </ul>
+  <h2 id="faq">Questions people ask</h2>
+  <h3>How do you compare engineering consultancy bids?</h3>
+  <p>Set must-meet points first, then score the technical bids before opening prices. Add the cost of anything a bid leaves out, so all prices cover the same work. Combine the technical and price scores with weights fixed before the bids came in.</p>
+  <h3>What weight should the technical score have?</h3>
+  <p>Tenders for consultants often use 70 to 90 % for the technical score, because the fee is small beside the cost of a design error. Fix the weight before the bids arrive, and check whether a small change in it would change the winner.</p>
+  <h3>Should we choose the lowest consultancy fee?</h3>
+  <p>Only if the bid covers the same scope and passes the technical limit. A low fee often means fewer man-hours, missing disciplines or few site days, and these come back as extra claims or site changes.</p>
+  <div class="related-box">
+    <h3>Related</h3>
+    <a href="/articles/detailed-engineering-consultant-greenfield-project/">Hiring a detailed engineering consultant: the full guide</a>
+    <a href="/design-tools/dec-scope-enquiry-builder/">Scope and enquiry builder</a>
+    <a href="/articles/writing-a-capex-proposal/">Writing a capex proposal</a>
+    <a href="/calculators/capex-estimate-calculator/">Capex estimate calculator</a>
+  </div>
+</div>
+<script src="{{ '/assets/js/dec-data.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/dec.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
