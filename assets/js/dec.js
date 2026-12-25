@@ -14,6 +14,8 @@
   function pdf(btn, spec) {
     if (!window.PCME_XL) { alert('Download is not available on this page.'); return; }
     const t = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
+    const safe = x => (typeof x === 'string' ? x.replace(/&/g, '&amp;').replace(/</g, '&lt;') : x);
+    spec.sub = safe(spec.sub); spec.notes = (spec.notes || []).map(safe); spec.sections.forEach(q => { q.head = q.head.map(safe); q.rows = q.rows.map(r => r.map(safe)); });
     window.PCME_XL.report(Object.assign({ link: location.href.split('#')[0], cta: 'Made with a free tool on pharmacheme.in', close: 'Generic planning aid. Check it against your own project, codes and contract before use.' }, spec)).then(() => { btn.disabled = false; btn.textContent = t; }, e => { window.PCME_XL.fail(btn, e); btn.textContent = t; });
   }
 

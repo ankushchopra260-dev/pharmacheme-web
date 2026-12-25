@@ -32,7 +32,7 @@
     if (ENT[e] !== undefined) return ENT[e];
     try { const t = document.createElement('textarea'); t.innerHTML = m; return t.value === m ? '' : t.value; } catch (x) { return ''; }
   };
-  const strip = h => String(h == null ? '' : h).replace(/<br\s*\/?>/gi, ' ').replace(/<sup>(.*?)<\/sup>/gi, (_, x) => /^[0-9\-]+$/.test(x) ? x.replace(/[0-9\-]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || '⁻') : '^' + x).replace(/<sub>(.*?)<\/sub>/gi, (_, x) => x.replace(/[0-9]/g, c => '₀₁₂₃₄₅₆₇₈₉'[+c])).replace(/<[^>]+>/g, '').replace(/&(#?[a-z0-9]+);/gi, ent).replace(/₹\s*(?=[\d.])/g, 'Rs ').replace(/₹/g, 'Rs').replace(/\s+/g, ' ').trim();
+  const strip = h => String(h == null ? '' : h).replace(/<br\s*\/?>/gi, ' ').replace(/<sup>(.*?)<\/sup>/gi, (_, x) => /^[0-9\-]+$/.test(x) ? x.replace(/[0-9\-]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] || '⁻') : '^' + x).replace(/<sub>(.*?)<\/sub>/gi, (_, x) => x.replace(/[0-9]/g, c => '₀₁₂₃₄₅₆₇₈₉'[+c])).replace(/<\/?[a-z!][^<>]*>/gi, '').replace(/&(#?[a-z0-9]+);/gi, ent).replace(/₹\s*(?=[\d.])/g, 'Rs ').replace(/₹/g, 'Rs').replace(/\s+/g, ' ').trim();
   const slug = t => (strip(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'calculation') + '.pdf';
   const today = () => { const d = new Date(); return [d.getDate(), d.getMonth() + 1, d.getFullYear()].map(n => String(n).padStart(2, '0')).join('-'); };
   const pageUrl = () => location.href.split('#')[0].split('?')[0];
@@ -105,14 +105,16 @@
     R.table = (head, rows, widths, opt) => {
       opt = opt || {};
       const pad = 1.6, lh = 3.9, fs = opt.size || 8.6;
-      const drawRow = (cells, kind) => {
+      const drawRow = (cells, kind, pre) => {
         font(fs, kind === 'head' || kind === 'sub', kind === 'head' || kind === 'sub' ? NAVY : INK);
-        const lines = cells.map((c, i) => {
+        const lines = pre || cells.map((c, i) => {
           font(fs, kind === 'head' || kind === 'sub' || (opt.bold && opt.bold.includes(i)));
           const isNum = typeof c === 'number';
           const t = isNum ? num(c) : strip(c);
           return doc.splitTextToSize(t, widths[i] - 2 * pad);
         });
+        const maxL = Math.floor((BOT - 45) / lh), most = Math.max(...lines.map(l => l.length)); // a row taller than a page is printed in parts
+        if (!pre && kind === 'body' && most > maxL) { for (let k = 0; k < most; k += maxL) drawRow(cells, kind, lines.map(l => l.slice(k, k + maxL))); return; }
         const h = Math.max(1, ...lines.map(l => l.length)) * lh + 2 * pad - 0.6;
         if (R.ensure(h) && kind !== 'head' && head) drawRow(head, 'head');
         let x = M;
