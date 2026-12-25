@@ -288,7 +288,7 @@
   async function report(spec) {
     LINK = spec.link || null; CTA = spec.cta || ''; CLOSE = spec.close || '';
     const L = await load(), R = Report(L, spec.title, spec.sub);
-    spec.sections.forEach(sec => { R.section(sec.title); R.table(sec.head, sec.rows, sec.widths.map(f => f * R.CW), { bold: sec.bold || [] }); });
+    spec.sections.forEach(sec => { if (sec.image) R.ensure(R.CW * sec.image.h / sec.image.w + 18); R.section(sec.title); if (sec.image) { const h = R.CW * sec.image.h / sec.image.w; R.y += 2; R.doc.addImage(sec.image.data, 'PNG', R.M, R.y, R.CW, h, undefined, 'FAST'); R.y += h + 4; } R.table(sec.head, sec.rows, sec.widths.map(f => f * R.CW), { bold: sec.bold || [] }); });
     R.notes(spec.notes);
     await R.finish(slug(spec.title));
   }
