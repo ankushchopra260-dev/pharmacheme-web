@@ -157,17 +157,29 @@ const view = h => { panel.innerHTML = h; };
 const who = () => '<div class="ts-who">' + (user.photoURL ? '<img src="' + esc(user.photoURL) + '" alt="" referrerpolicy="no-referrer">' : '') + '<span>Signed in as <b>' + esc(user.email) + '</b></span><button type="button" class="ts-link" id="ex-out">Sign out</button></div>';
 const bindWho = () => { const b = document.getElementById('ex-out'); if (b) b.onclick = () => signOut(auth); };
 
+/* the Buy now button beside the price: sign in if needed, then go straight to payment */
+let wantBuy = false;
+const topBuy = document.getElementById('ex-top-buy');
+if (topBuy && panel) topBuy.addEventListener('click', e => {
+  e.preventDefault();
+  if (!user) { wantBuy = true; signIn(); } else { const b = document.getElementById('ex-req'); if (b) b.click(); }
+  const h = document.getElementById('ex-get'); h.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true });
+});
+const showTop = on => { if (topBuy) topBuy.hidden = !on; };
+
 async function noAccess() {
+  showTop(true);
   if (ITEM[ID] && ITEM[ID].hidden) { view(who() + '<p class="ts-note">This tool is not open yet.</p>'); bindWho(); return; }
   let req = null; const rid = key(user.email) + '__' + ID;
   try { const r = await getDoc(doc(db, 'requests', rid)); if (r.exists()) req = r.data(); } catch (e) { /* ignore */ }
   const amount = parseInt(String(PRICE).replace(/\D/g, ''), 10) || 0;
   if (req && req.utr) {
+    showTop(false); wantBuy = false;
     const when = req.paidAt && req.paidAt.toDate ? req.paidAt.toDate().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
     view(who() + '<div class="ts-paid"><b>Payment sent' + (when ? ' on ' + esc(when) : '') + ' (UTR ' + esc(req.utr) + ').</b> We check it and switch this item on for ' + esc(user.email) + ', usually within a few hours. You will get an email, and it will open on this page.</div><p class="ts-mute">Entered the wrong UTR? <button type="button" class="ts-link" id="ex-reutr">Enter it again</button>. Questions: ' + esc(CONTACT) + '.</p>');
     bindWho(); document.getElementById('ex-reutr').onclick = () => showPay(); return;
   }
-  if (req) return showPay();
+  if (req) { wantBuy = false; return showPay(); }
   view(who() + '<ol class="ts-steps"><li><b>Pay ' + esc(PRICE) + ' by UPI</b> here: scan the QR or tap to open your UPI app.</li><li><b>Enter the UTR</b> (12-digit reference) from your UPI app.</li><li><b>It opens here</b> for ' + esc(user.email) + ' once we see the payment, usually within a few hours. Lifetime access.</li></ol><button type="button" class="ts-btn prim" id="ex-req">Buy now, ' + esc(PRICE) + '</button>');
   bindWho();
   document.getElementById('ex-req').onclick = async e => {
@@ -176,6 +188,7 @@ async function noAccess() {
     notify(NOTIFY, { email: user.email, name: user.displayName || '', item: ID, title: TITLE, price: PRICE, url: location.href.split('#')[0] });
     showPay();
   };
+  if (wantBuy) { wantBuy = false; document.getElementById('ex-req').click(); }
   async function showPay() {
     view(who() + '<p class="ts-ok"><b>Pay ' + esc(PRICE) + ' for this item.</b></p><div id="ex-pay"></div>');
     bindWho();
@@ -200,6 +213,7 @@ function makeApi(files) {
 }
 
 async function render(it) {
+  showTop(false);
   const files = it.files || {};
   view(who() + '<p class="ts-ok">This item is open for you.</p>' + (Object.keys(files).length && it.type !== 'calculator' ? Object.entries(files).map(([k, f]) => '<button type="button" class="ts-btn prim ex-dl" data-k="' + esc(k) + '">Download ' + esc(f.name.replace(/^PharmaChemE-/, '')) + '</button>').join(' ') : '<p class="ts-mute">' + (it.type === 'book' ? 'Scroll down to open the book.' : 'Scroll down to read or use it.') + '</p>'));
   bindWho();
@@ -241,7 +255,7 @@ async function render(it) {
 }
 
 async function item() {
-  if (!user) { content.hidden = true; content.innerHTML = ''; const demo = document.querySelector('.ex-demo'); if (demo) demo.hidden = false; view('<p>Sign in with the Google account you want this item on. Access is given to that email address.</p><button type="button" class="ts-btn prim" id="ex-in">Sign in with Google</button><p class="signin-note">By signing in you confirm you are 18 or over, or have a parent&rsquo;s consent. We keep your email and access record only to unlock what you buy. <a href="' + (window.PCE_BASE || '') + '/privacy-policy/#signin">Privacy policy</a></p>'); document.getElementById('ex-in').onclick = signIn; drawPaths(); return; }
+  if (!user) { showTop(true); content.hidden = true; content.innerHTML = ''; const demo = document.querySelector('.ex-demo'); if (demo) demo.hidden = false; view('<p>Sign in with the Google account you want this item on. Access is given to that email address.</p><button type="button" class="ts-btn prim" id="ex-in">Sign in with Google</button><p class="signin-note">By signing in you confirm you are 18 or over, or have a parent&rsquo;s consent. We keep your email and access record only to unlock what you buy. <a href="' + (window.PCE_BASE || '') + '/privacy-policy/#signin">Privacy policy</a></p>'); document.getElementById('ex-in').onclick = signIn; drawPaths(); return; }
   view('<p class="ts-busy">Checking your access…</p>');
   drawPaths();
   try { const s = await getDoc(doc(db, 'items', ID)); if (s.exists()) return render(s.data()); view(who() + '<p class="ts-note">You have access, but this item is being updated. Please check again shortly.</p>'); bindWho(); }

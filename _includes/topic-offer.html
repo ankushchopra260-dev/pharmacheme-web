@@ -1,0 +1,3 @@
+{%- comment -%} Short paid-item strip inside a page. include.ids: item ids from _data/exclusive.yml, comma separated. {%- endcomment -%}
+{%- assign to_ids = include.ids | split: ',' -%}
+<aside class="topic-offer" aria-label="Paid tools for this topic"><p>Paid tools for this topic</p>{%- for to_id in to_ids -%}{%- assign to_it = site.data.exclusive.items | where: "id", to_id | first -%}{%- if to_it -%}<a href="{{ '/exclusive/' | append: to_it.slug | append: '/' | relative_url }}"><b>{{ to_it.title }}</b><span>{{ to_it.short }}</span><em>₹{{ to_it.price }}</em></a>{%- endif -%}{%- endfor -%}</aside>

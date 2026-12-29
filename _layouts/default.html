@@ -96,11 +96,14 @@
 {% include breadcrumbs.html %}
 
 <main id="main" tabindex="-1">
-{{ content }}
+{% assign mc_done = false %}{% assign mc_p = page.url | split: '/' %}{% if mc_p.size == 3 and mc_p[1] == 'solvents' and mc_p[2] != 'azeotropes' %}{% assign mc_s = content | split: '</section>' %}{% if mc_s.size > 3 and content contains 'class="sv-calc"' %}{% assign mc_done = true %}{{ mc_s[0] }}</section>{{ mc_s[1] }}</section>
+{% include topic-offer.html ids="xl-solvent-mixture-density-viscosity-calculator,pro-fug-column" %}{% for mc_x in mc_s offset: 2 %}{{ mc_x }}{% unless forloop.last %}</section>{% endunless %}{% endfor %}{% endif %}{% elsif page.compat_chem and content contains '<h2 id="mixing">' %}{% assign mc_s = content | split: '<h2 id="mixing">' %}{% assign mc_done = true %}{{ mc_s[0] }}{% include topic-offer.html ids="tpl-hazop-worksheet,xl-vessel-volume-calculator" %}
+<h2 id="mixing">{{ mc_s[1] }}{% endif %}{% unless mc_done %}{{ content }}{% endunless %}
 {% include eng-disclaimer.html %}
 </main>
 {% include excel-offer.html %}
 {% include go-deeper.html %}
+{% include gate-offer.html %}
 {% unless page.url == '/' or page.noindex %}<div class="container share-row" aria-label="Share this page"><span>Share this page</span><a class="sh-wa" data-share="wa" href="#" rel="noopener">WhatsApp</a><a class="sh-li" data-share="li" href="#" rel="noopener">LinkedIn</a><button type="button" data-share="copy">Copy link</button><button type="button" data-share="native" hidden>More&hellip;</button></div>{% endunless %}
 {% if page.last_modified_at and page.url != '/' %}<p class="container page-updated">Last updated <time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: '%-d %B %Y' }}</time></p>{% endif %}
 {% if page.url contains '/articles/' or page.url contains '/calculators/' or page.url contains '/process-safety/' or page.url contains '/whiteboard/' %}{% unless page.url == '/articles/' or page.url == '/calculators/' or page.url == '/process-safety/' or page.noindex %}{% include author-box.html %}{% endunless %}{% endif %}
@@ -113,6 +116,7 @@
 <script src="{{ '/assets/js/pwa.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/share.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/tool-use.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{% unless page.url contains '/admin/' %}<script src="{{ '/assets/js/shop-track.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endunless %}
 {% unless page.guide == false or page.noindex %}<script src="{{ '/assets/js/companion.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-img="{{ '/assets/img/guide.webp' | relative_url }}" data-face="{{ '/assets/img/guide-face.webp' | relative_url }}" data-index="{{ '/assets/data/guide-index.json' | relative_url }}" data-search="{{ '/assets/data/site-search.json' | relative_url }}" data-facts="{{ '/assets/data/solvent-facts.json' | relative_url }}"{% if page.url != '/' %} data-mini="1"{% endif %} defer></script>{% endunless %}
 
 {% if page.needs_troubleshooter %}<script src="{{ '/assets/js/troubleshooter-scenarios.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}

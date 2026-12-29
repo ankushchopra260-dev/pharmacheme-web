@@ -64,16 +64,26 @@ let upiP = null;
 const loadUPI = () => upiP || (upiP = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '/assets/js/upi-pay.js?v=2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }));
 async function alertOwner(item, title, utr) { if (!NOTIFY) return; try { const tok = user ? await user.getIdToken() : ''; fetch(NOTIFY, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tok, email: user.email, name: user.displayName || '', item, title, utr: utr || '', price: PRICE, url: location.href.split('#')[0] }) }).catch(() => {}); } catch (e) { /* ignore */ } }
 
+/* the Buy now button beside the price: sign in if needed, then go straight to payment */
+let wantBuy = false;
+const topBuy = document.getElementById('ts-top-buy');
+if (topBuy) topBuy.addEventListener('click', e => {
+  e.preventDefault();
+  if (!user) { wantBuy = true; signIn(); } else { const b = document.getElementById('ts-req'); if (b) b.click(); }
+  const h = document.getElementById('ts-get'); h.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h.focus({ preventScroll: true });
+});
+
 async function showNoAccess(expired) {
   let req = null;
   try { const r = await getDoc(doc(db, 'requests', key(user.email))); if (r.exists()) req = r.data(); } catch (e) { /* reading own request may be blocked; ignore */ }
   const head = whoHTML() + (expired ? '<p class="ts-note">Your access to the test series has ended.</p>' : '');
   if (req && req.utr) {
+    wantBuy = false; if (topBuy) topBuy.hidden = true;
     const when = req.paidAt && req.paidAt.toDate ? fmtDate(req.paidAt.toDate()) : '';
     view(head + '<div class="ts-paid"><b>Payment sent' + (when ? ' on ' + esc(when) : '') + ' (UTR ' + esc(req.utr) + ').</b> We check it and switch on the test series for ' + esc(user.email) + ', usually within a few hours. You will get an email, and the 10 mocks will appear on this page.</div><p class="ts-mute">Entered the wrong UTR? <button type="button" class="ts-link" id="ts-reutr">Enter it again</button>. Questions: ' + esc(CONTACT) + '.</p>');
     bindWho(); document.getElementById('ts-reutr').onclick = () => showPay(); return;
   }
-  if (req) return showPay();
+  if (req) { wantBuy = false; return showPay(); }
   view(head + '<ol class="ts-steps"><li><b>Pay ' + esc(PRICE) + ' by UPI</b> right here: scan the QR or tap to open your UPI app.</li><li><b>Enter the UTR</b> (12-digit reference) from your UPI app.</li><li><b>Start practising.</b> We switch on access for ' + esc(user.email) + ', usually within a few hours, and email you. The 10 mocks then appear on this page.</li></ol>' +
     '<button type="button" class="ts-btn prim" id="ts-req">Buy now, ' + esc(PRICE) + '</button>');
   bindWho();
@@ -83,6 +93,7 @@ async function showNoAccess(expired) {
     alertOwner('gate-test-series', 'GATE CH test series');
     showPay();
   };
+  if (wantBuy) { wantBuy = false; document.getElementById('ts-req').click(); }
   async function showPay() {
     view(head + '<p class="ts-ok"><b>Pay ' + esc(PRICE) + ' for the GATE CH test series.</b></p><div id="ts-pay"></div>'); bindWho();
     try { await loadUPI(); } catch (e) { document.getElementById('ts-pay').innerHTML = '<p class="ts-note">The payment box did not load. Please refresh, or write to ' + esc(CONTACT) + '.</p>'; return; }
@@ -102,6 +113,7 @@ async function loadMocks() {
 }
 
 async function showList(until) {
+  if (topBuy) topBuy.hidden = true;
   busy('Loading your mocks…');
   let mocks;
   try { mocks = await loadMocks(); } catch (e) { view(whoHTML() + '<p class="ts-note">The mocks could not be loaded (' + esc(e.code || e.message) + '). Please refresh the page. If it keeps happening, email ' + esc(CONTACT) + '.</p>'); bindWho(); return; }

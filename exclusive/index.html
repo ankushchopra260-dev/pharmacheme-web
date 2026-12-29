@@ -6,7 +6,7 @@ description: "Everything on offer in one list: courses, 3D books, calculators, E
 breadcrumbs:
   - label: "Exclusive content"
     url: /exclusive/
-last_modified_at: 2026-11-29
+last_modified_at: 2026-12-29
 structured_data: |
   {
     "@context": "https://schema.org",
@@ -50,7 +50,7 @@ structured_data: |
       <h3>{{ it.title }}</h3>
       <p>{{ it.meta | default: it.short | truncate: 130 }}</p>
       {%- if it.demo %}<div class="ex-prev" aria-hidden="true"><div class="ex-demo-stage" data-demo="{{ it.demo }}"></div></div>
-      {%- elsif it.preview %}<div class="ex-prev" aria-hidden="true"><img src="{{ it.preview | relative_url }}" alt="" loading="lazy" width="2282" height="684"></div>
+      {%- elsif it.preview %}<div class="ex-prev" aria-hidden="true"><img src="{{ it.preview | relative_url }}" alt="" loading="lazy" width="{{ it.pv_w | default: 2282 }}" height="{{ it.pv_h | default: 684 }}"></div>
       {%- elsif it.what %}<div class="ex-prev" aria-hidden="true"><ul>{% for w in it.what limit: 3 %}<li>{{ w | truncate: 78 }}</li>{% endfor %}</ul></div>
       {%- elsif g.key == "excel" %}<div class="ex-prev" aria-hidden="true"><ul><li>An Excel workbook with the same method as the free calculator</li><li>Live formulas, yellow input cells and protected formulas</li></ul></div>
       {%- endif %}
