@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-11-23"
+        "dateModified": "2027-01-01"
       },
       {
         "@type": "FAQPage",
@@ -62,7 +62,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-29
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -82,7 +82,7 @@ last_modified_at: 2026-11-29
   </ol></nav>
 
   <h2 id="fb">Feedback control in one paragraph <span class="lvl l1">Basics</span></h2>
-  <p>A controller compares the measured value (the process variable, PV) with the set point (SP), and moves an output (usually a valve) to reduce the difference, the error. It repeats this many times a second. Everything else is about <em>how much</em> to move the valve for a given error, and how to avoid overreacting.</p>
+  <p>A controller compares the measured value (the process variable, PV) with the set point (SP), and moves an output (usually a valve) to reduce the difference, the error. It repeats this at every scan, typically a few times a second to once every few seconds. Everything else is about <em>how much</em> to move the valve for a given error, and how to avoid overreacting.</p>
 
   <h2 id="pid">P, I and D <span class="lvl l1">Basics</span></h2>
   <div class="formula-box">Output = K<sub>c</sub> &times; [ e + (1/T<sub>i</sub>) &int; e dt + T<sub>d</sub> &times; de/dt ]</div>

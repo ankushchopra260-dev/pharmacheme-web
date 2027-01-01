@@ -124,7 +124,7 @@
 
   W.ph = function (r) {
     r.innerHTML = box('pH of an acid or base solution',
-      '<div class="art-ctl">' + sel('t', 'Type', [['sa', 'Strong acid (HCl, HNO₃)'], ['wa', 'Weak acid'], ['sb', 'Strong base (NaOH, KOH)'], ['wb', 'Weak base']], 'wa') + inp('c', 'Concentration', 0.1, 'mol/L') + inp('pka', 'pKa (weak only)', 4.76) + '</div><div class="art-read">' + rd('ph', 'pH at 25 °C') + rd('a', 'Fraction ionised, %') + '</div>',
+      '<div class="art-ctl">' + sel('t', 'Type', [['sa', 'Strong acid (HCl, HNO₃)'], ['wa', 'Weak acid'], ['sb', 'Strong base (NaOH, KOH)'], ['wb', 'Weak base']], 'wa') + inp('c', 'Concentration', 0.1, 'mol/L') + inp('pka', 'pKa (weak only; for a base, of its protonated form)', 4.76) + '</div><div class="art-read">' + rd('ph', 'pH at 25 °C') + rd('a', 'Fraction ionised, %') + '</div>',
       'Exact quadratic for the weak acid or base; water self-ionisation ignored, so very dilute solutions (below about 10⁻⁶ mol/L) are not reliable.');
     wire(r, function () {
       var t = val(r, 't'), C = num(r, 'c'), pka = num(r, 'pka'), h, a = 100;

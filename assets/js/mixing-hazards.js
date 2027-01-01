@@ -11,7 +11,7 @@
     HC: 'Hydrocarbon', HALO: 'Chlorinated solvent', AMIDE: 'Amide solvent (DMF, DMAc, NMP)', DMSO: 'DMSO / sulfoxide', NITRILE: 'Nitrile', NITRO: 'Nitro compound',
     ACYLX: 'Acid halide / water-reactive chloride', ANHYD: 'Acid anhydride', EPOX: 'Epoxide', ALD: 'Aldehyde', OXID: 'Strong oxidiser', PEROX: 'Hydrogen peroxide',
     HYPO: 'Hypochlorite (bleach)', NITRITE: 'Nitrite', HYDRIDE: 'Hydride / alkali metal / organolithium', AZIDE: 'Azide', CYANIDE: 'Cyanide', HYDRAZINE: 'Hydrazine',
-    CS2: 'Carbon disulfide', PHENOL: 'Phenol'
+    CS2: 'Carbon disulfide', PHENOL: 'Phenol', FURF: 'Furfuryl alcohol', TRI: 'Trichloroethylene', FORMOX: 'Formic or oxalic acid'
   };
   const ORG = ['ALC', 'KET', 'ESTER', 'ETHER', 'HC', 'HALO', 'AMIDE', 'DMSO', 'NITRILE', 'NITRO', 'ALD', 'PHENOL', 'AMINE', 'ACIDO', 'ANHYD', 'EPOX', 'CS2', 'HYDRAZINE'];
   // [groups A, groups B, severity D|C, effects, text]
@@ -73,12 +73,27 @@
     [['ANHYD'], ['DMSO'], 'C', ['Heat'], 'Acetic anhydride activates DMSO (Pfitzner–Moffatt type): exothermic.'],
     [['AZIDE'], ['HALO'], 'D', ['Explosion'], 'Sodium azide with DCM or chloroform forms di- and triazidomethane, which are explosive.'],
     [['AZIDE'], ['CS2'], 'D', ['Explosion'], 'Forms explosive azidodithiocarbonate.'],
-    [['CYANIDE'], ['OXID', 'HYPO', 'PEROX'], 'C', ['Heat'], 'Oxidation of cyanide is exothermic (used for destruction, but control the rate and pH).'],
+    [['CYANIDE'], ['OXID', 'HYPO', 'PEROX'], 'C', ['Heat'], 'Oxidation of cyanide is exothermic. Used for destruction, but only above pH 10: at lower pH bleach gives cyanogen chloride, a toxic gas.'],
     [['HYDRAZINE'], ['KET', 'ESTER'], 'C', ['Heat'], 'Hydrazone or hydrazide formation is exothermic.'],
     [['HYDRAZINE'], ['OXID', 'PEROX', 'HYPO'], 'D', ['Fire', 'Explosion'], 'Hydrazine is a strong reducer: violent reaction with oxidisers.'],
     [['HYDRAZINE'], ['HALO'], 'C', ['Heat'], 'Slow alkylation; exothermic.'],
     [['NITRO'], ['ACIDS', 'SULF'], 'C', ['Runaway'], 'Strong acids lower the decomposition temperature of nitro compounds.'],
     [['PHENOL'], ['ACYLX'], 'C', ['Heat', 'Toxic gas: HCl'], 'Exothermic with HCl release.'],
+    [['AZIDE'], ['OXID', 'HYPO', 'PEROX'], 'D', ['Explosion', 'Toxic gas'], 'Bromine, chlorine and bleach turn azide into bromine azide or chlorine azide, which explode without warning. Other strong oxidisers also react violently.'],
+    [['HCL'], ['OXID', 'PEROX'], 'D', ['Toxic gas: Cl₂', 'Heat'], 'Hydrochloric acid with permanganate, nitric acid (aqua regia) or hydrogen peroxide releases chlorine; with nitric acid also nitrosyl chloride. Never mix these wastes or store the mixture closed.'],
+    [['NIT'], ['ACYLX', 'NITRO'], 'D', ['Explosion', 'Toxic gas: NOx'], 'Nitric acid reacts violently with phosphorus chlorides and acid chlorides, and makes nitromethane much easier to detonate.'],
+    [['ACYLX'], ['EPOX'], 'D', ['Polymerisation', 'Heat'], 'Aluminium chloride, titanium tetrachloride and traces of HCl start violent polymerisation of epoxides.'],
+    [['ACYLX'], ['NITRO'], 'C', ['Heat', 'Runaway'], 'Aluminium chloride forms hot, unstable complexes with nitrobenzene and nitromethane. Test by calorimetry first.'],
+    [['FURF'], ['ACIDS', 'SULF', 'NIT', 'ACIDO', 'ACYLX'], 'D', ['Polymerisation', 'Explosion'], 'Acids polymerise furfuryl alcohol violently, sometimes after a delay. Strong acids can make it explode.'],
+    [['NITRITE'], ['CYANIDE'], 'D', ['Explosion'], 'Cyanide and nitrite explode when heated or melted together.'],
+    [['NITRITE'], ['HYDRAZINE'], 'D', ['Toxic gas: HN₃', 'Explosion'], 'Nitrite converts hydrazine to hydrazoic acid, which is very toxic and explosive.'],
+    [['PEROX'], ['HYPO', 'OXID'], 'D', ['Gas: O₂', 'Pressure', 'Heat'], 'Bleach and permanganate decompose hydrogen peroxide at once, with a burst of oxygen and heat.'],
+    [['PEROX'], ['BASE'], 'C', ['Gas: O₂', 'Runaway'], 'Alkali speeds up the decomposition of hydrogen peroxide. In a closed or unvented vessel the oxygen and heat can run away.'],
+    [['SULF'], ['FORMOX'], 'D', ['Toxic gas: CO', 'Pressure'], 'Formic and oxalic acid break down in strong sulphuric acid and release carbon monoxide, which has no smell.'],
+    [['OXID'], ['ACIDO'], 'D', ['Fire', 'Explosion'], 'Strong oxidisers react violently with organic acids, formic acid most of all.'],
+    [['OXID'], ['BASE'], 'C', ['Heat'], 'Chlorine and bromine are absorbed in caustic with a lot of heat; hot or exhausted scrubber liquor can give chlorate or release halogen again.'],
+    [['TRI'], ['BASE'], 'D', ['Explosion', 'Fire', 'Toxic gas'], 'Strong alkali turns trichloroethylene into dichloroacetylene, which is toxic, ignites in air and can explode.'],
+    [['HYDRIDE'], ['CS2'], 'D', ['Fire', 'Explosion'], 'Alkali metals and hydrides react violently with carbon disulfide.'],
   ];
   // three-way hazards: each slot matches a chemical id ('#id') or a group
   const TRIPLES = [
@@ -94,7 +109,7 @@
     ['n-butanol', 'n-Butanol', ['ALC'], '71-36-3', 'n-butanol'], ['isobutanol', 'Isobutanol', ['ALC'], '78-83-1', 'isobutanol'],
     ['sec-butanol', 'sec-Butanol', ['ALC'], '78-92-2', 'sec-butanol'], ['tert-butanol', 'tert-Butanol', ['ALC'], '75-65-0', 'tert-butanol'],
     ['benzyl-alcohol', 'Benzyl alcohol', ['ALC'], '100-51-6', 'benzyl-alcohol'], ['cyclohexanol', 'Cyclohexanol', ['ALC'], '108-93-0', 'cyclohexanol'],
-    ['furfuryl-alcohol', 'Furfuryl alcohol (FFA)', ['ALC'], '98-00-0 ffa', 'furfuryl-alcohol', 'Polymerises violently with acids.'],
+    ['furfuryl-alcohol', 'Furfuryl alcohol (FFA)', ['ALC', 'FURF'], '98-00-0 ffa', 'furfuryl-alcohol', 'Polymerises violently with acids.'],
     ['ethylene-glycol', 'Ethylene glycol (MEG)', ['ALC'], '107-21-1 meg', 'ethylene-glycol'], ['propylene-glycol', 'Propylene glycol', ['ALC'], '57-55-6', 'propylene-glycol'],
     ['diethylene-glycol', 'Diethylene glycol', ['ALC'], '111-46-6', 'diethylene-glycol'], ['glycerol', 'Glycerol', ['ALC'], '56-81-5 glycerine', 'glycerol'],
     ['2-methoxyethanol', '2-Methoxyethanol', ['ALC', 'ETHER'], '109-86-4', '2-methoxyethanol'], ['2-ethoxyethanol', '2-Ethoxyethanol', ['ALC', 'ETHER'], '110-80-5', '2-ethoxyethanol'],
@@ -121,7 +136,7 @@
     ['methylcyclohexane', 'Methylcyclohexane', ['HC'], '108-87-2', 'methylcyclohexane'], ['petroleum-ether', 'Petroleum ether', ['HC'], '8032-32-4', 'petroleum-ether'],
     ['dcm', 'Dichloromethane (MDC)', ['HALO'], '75-09-2 mdc methylene chloride', 'dichloromethane'], ['chloroform', 'Chloroform', ['HALO'], '67-66-3', 'chloroform'],
     ['ccl4', 'Carbon tetrachloride', ['HALO'], '56-23-5', 'carbon-tetrachloride'], ['edc', '1,2-Dichloroethane (EDC)', ['HALO'], '107-06-2', '1-2-dichloroethane'],
-    ['tce', 'Trichloroethylene', ['HALO'], '79-01-6', 'trichloroethylene'], ['pce', 'Tetrachloroethylene', ['HALO'], '127-18-4 perchloroethylene', 'tetrachloroethylene'],
+    ['tce', 'Trichloroethylene', ['HALO', 'TRI'], '79-01-6', 'trichloroethylene'], ['pce', 'Tetrachloroethylene', ['HALO'], '127-18-4 perchloroethylene', 'tetrachloroethylene'],
     ['chlorobenzene', 'Chlorobenzene (MCB)', ['HALO', 'HC'], '108-90-7 mcb', 'chlorobenzene'], ['odcb', 'o-Dichlorobenzene', ['HALO', 'HC'], '95-50-1', 'o-dichlorobenzene'],
     ['epichlorohydrin', 'Epichlorohydrin', ['EPOX', 'HALO'], '106-89-8 eph ech', 'epichlorohydrin'],
     ['ethylene-oxide', 'Ethylene oxide', ['EPOX', 'ETHER'], '75-21-8 eo', 'ethylene-oxide', 'Can polymerise or decompose explosively, even without air.'],
@@ -252,7 +267,7 @@
     if (sel.length > 2 && sel.length <= 14) {
       const pid = (a, b) => 'mx-p-' + [a, b].sort().join('-');
       const cell = (a, b) => { const p = pairs.find(q => (q.a === a && q.b === b) || (q.a === b && q.b === a)); const lab = p.sev === 'D' ? 'Dangerous' : p.sev === 'C' ? 'Caution' : 'No reaction listed';
-        return `<td><button type="button" class="mx-cell ${p.sev.toLowerCase()}" data-go="${pid(a, b)}" title="${esc(BY[a][1])} + ${esc(BY[b][1])}: ${lab}" aria-label="${esc(BY[a][1])} + ${esc(BY[b][1])}: ${lab}">${p.sev === 'D' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' : p.sev === 'C' ? '<b>!</b>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</button></td>`; };
+        return `<td><button type="button" class="mx-cell ${p.sev.toLowerCase()}" data-go="${pid(a, b)}" title="${esc(BY[a][1])} + ${esc(BY[b][1])}: ${lab}" aria-label="${esc(BY[a][1])} + ${esc(BY[b][1])}: ${lab}">${p.sev === 'D' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' : p.sev === 'C' ? '<b>!</b>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'}</button></td>`; };
       const short = id => { const n = BY[id][1], m = n.match(/\(([^()\s]{2,8})\)/); let t = m ? m[1] : n.replace(/\s*\(.*?\)\s*/g, ' ').trim(); return t.length > 18 ? t.slice(0, 17) + '…' : t; };
       html += `<div class="mx-matrix"><div class="mx-legend"><span><i class="mx-cell d"></i>Dangerous</span><span><i class="mx-cell c"></i>Caution</span><span><i class="mx-cell n"></i>No reaction listed</span><span class="mx-legtip">Tap a square to read that pair</span></div>` +
         `<div class="mx-gridwrap"><table class="mx-grid"><thead><tr><th></th>${sel.slice(0, -1).map(id => `<th class="ch"><div><span title="${esc(BY[id][1])}">${esc(short(id))}</span></div></th>`).join('')}</tr></thead><tbody>` +

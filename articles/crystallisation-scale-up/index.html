@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-12-19"
+        "dateModified": "2027-01-01"
       },
       {
         "@type": "FAQPage",
@@ -57,20 +57,12 @@ structured_data: |
               "@type": "Answer",
               "text": "Seed inside the metastable zone, usually about a quarter to a third of the way into it, with 0.5 to 2 % by weight of milled seed of the correct form, and hold for 30 to 60 minutes before cooling further so the seed starts growing."
             }
-          },
-          {
-            "@type": "Question",
-            "name": "Why is cubic cooling better than linear cooling?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Early in the batch, the seed has little surface area to absorb supersaturation, so cooling must be slow. As crystals grow, they can absorb more, so cooling can speed up. A cubic profile matches this and keeps supersaturation low and even, which gives larger crystals and fewer fines."
-            }
           }
         ]
       }
     ]
   }
-last_modified_at: 2026-12-19
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -108,7 +100,7 @@ last_modified_at: 2026-12-19
   <p>A good crystallisation is mostly growth: few crystals, growing large and evenly. A bad one is mostly nucleation: a shower of fines that are hard to filter and wash, hold more mother liquor (and its impurities) and dry slowly. Controlling crystallisation means keeping supersaturation in the range where growth wins.</p>
 
   <h2 id="mszw">The metastable zone <span class="lvl l2">Working level</span></h2>
-  <p>A clear solution can be cooled some way below its saturation temperature without crystallising. The region between the solubility curve and the point where it finally nucleates on its own is the <strong>metastable zone</strong>. Its width (MSZW) is typically a few degrees to about 20 &deg;C of undercooling. It is not a fixed property: faster cooling, weaker agitation and higher purity all make it wider.</p>
+  <p>A clear solution can be cooled some way below its saturation temperature without crystallising. The region between the solubility curve and the point where it finally nucleates on its own is the <strong>metastable zone</strong>. Its width (MSZW) is typically a few degrees to about 20 &deg;C of undercooling. It is not a fixed property: faster cooling and weaker agitation make it wider, and impurities can shift it either way.</p>
   <p>Inside the zone, crystals that are already present grow, but new ones form only slowly. Cross the upper limit and the solution nucleates suddenly, usually at a temperature that varies from batch to batch.</p>
   <figure class="art-fig" data-fig="mszw">
     <figcaption>Try it: a solution saturated at 70 &deg;C is cooled to 10 &deg;C. Without seed it crosses the metastable limit and nucleates. Add seed, try a cubic profile, and change the cooling time. Watch the peak supersaturation.</figcaption>
@@ -149,7 +141,7 @@ last_modified_at: 2026-12-19
     <li><strong>Cooling is slower and less even.</strong> The plant can't cool as fast as the lab, which is often good for crystal size, but the jacket wall is much colder than the bulk. Supersaturation near the wall causes encrustation and fines. Limit the jacket-to-batch temperature difference (often 10&ndash;15 &deg;C) during crystallisation.</li>
     <li><strong>Mixing is slower.</strong> Antisolvent and reagent feed points matter much more. See the <a href="{{ '/articles/mixing-scale-up/' | relative_url }}">mixing scale-up article</a>.</li>
     <li><strong>Agitator tip speed is higher.</strong> At the same power per volume, the plant impeller tip moves faster and can break needle-like crystals, creating fines. Check the crystal habit under the microscope.</li>
-    <li><strong>Time is longer.</strong> Holds at the end of crystallisation, transfers and filtration all extend the time crystals spend in contact with mother liquor, which can change their form (Ostwald ripening or a polymorph transition).</li>
+    <li><strong>Time is longer.</strong> Holds at the end of crystallisation, transfers and filtration all extend the time crystals spend in contact with mother liquor, which can change their size (Ostwald ripening) or their form (a polymorph transition).</li>
     <li><strong>Downstream feels it.</strong> Particle size sets filtration time, wash efficiency and drying. Measure specific cake resistance on plant-like slurry (see the <a href="{{ '/articles/filtration-calculation/' | relative_url }}">filtration article</a>).</li>
   </ul>
   <div class="art-note"><b>On the plant</b><p>Watch the batch temperature trace around the nucleation point. In an unseeded batch, you see a small temperature bump as crystallisation heat is released, at a different temperature every batch. A seeded batch has no bump, just a smooth curve. That trace is the simplest evidence that seeding is working.</p></div>

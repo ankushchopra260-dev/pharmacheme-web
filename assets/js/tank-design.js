@@ -36,6 +36,8 @@
     const bad = [];
     if (!(D > 0)) bad.push('diameter'); if (!(H > 0)) bad.push('shell height'); if (!(HL > 0)) bad.push('design liquid level'); if (!(G > 0)) bad.push('specific gravity');
     if (!(V > 0)) bad.push('wind speed'); if (!(plateL > 0)) bad.push('plate length');
+    if (D > 120) return { error: 'The diameter is above 120 m. Check the figure and the unit: it is in metres.' };
+    if (V > 400) return { error: 'The wind speed is above 400 km/h. Check the figure and the unit: it is in km/h.' };
     if (bad.length) return { error: 'Enter a value above zero for the ' + bad.join(', ') + '.' };
     if ([CAs, CAb, CAr, Pi, Pe, Lr0, Sn, LLv].some(v => !(v >= 0))) return { error: 'Corrosion allowances, pressures, loads and the low level cannot be negative.' };
     if (!(w >= 0.5)) return { error: 'Course height must be at least 0.5 m (plates are normally 1.8 to 3 m wide).' };
@@ -57,9 +59,10 @@
       const Hd = Math.max(0, Hc + Pi / (9.8 * G));
       const td = Hd > 0.3 ? 4.9 * D * (Hd - 0.3) * G / M.Sd + CAs : CAs;
       const tt = Hc > 0.3 ? 4.9 * D * (Hc - 0.3) / M.St : 0;
-      const req = Math.max(td, tt, tmin);
+      const tm = i === 0 && D < 15 && D > 3.2 ? Math.max(6, tmin) : tmin;        // 5.6.1.1 note 4: lowest course at least 6 mm
+      const req = Math.max(td, tt, tm);
       const t = up(req);
-      courses.push({ i: i + 1, z, h, Hc, td, tt, tmin, req, t, gov: req === tmin ? 'minimum' : td >= tt ? 'design' : 'test' });
+      courses.push({ i: i + 1, z, h, Hc, td, tt, tmin: tm, req, t, gov: req === tm ? 'minimum' : td >= tt ? 'design' : 'test' });
       if (t == null) warn.push('Course ' + (i + 1) + ' needs more than 45 mm: outside the plate limit of API 650 (4.2.1.4). Use a stronger plate or a smaller diameter.');
       else if (t > M.tmax) warn.push('Course ' + (i + 1) + ' at ' + t + ' mm is thicker than ' + M.name + ' is normally allowed (' + M.tmax + ' mm, see 4.2). Choose a stronger plate.');
       z += h;

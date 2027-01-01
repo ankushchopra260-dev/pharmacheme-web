@@ -57,6 +57,18 @@
           b.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
       });
+      // wide dropdowns: shift sideways so that they never leave the screen
+      links.querySelectorAll('.has-sub').forEach(function (li) {
+        var s = li.querySelector('.sub');
+        function fit() {
+          s.style.translate = '';
+          if (window.innerWidth < 1181) return;
+          var r = s.getBoundingClientRect(), w = document.documentElement.clientWidth, d = 0;
+          if (r.left < 8) d = 8 - r.left; else if (r.right > w - 8) d = w - 8 - r.right;
+          if (d) s.style.translate = d + 'px 0';
+        }
+        li.addEventListener('mouseenter', fit); li.addEventListener('focusin', fit);
+      });
       // Escape closes an open dropdown for keyboard users
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && links.contains(document.activeElement)) {

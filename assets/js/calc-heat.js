@@ -116,7 +116,7 @@
       var kcalhm = q / KC, yr = q * v.L * v.hrs / KC / 1000 * v.cost; // per 1000 kcal
       var notes = [['Heat loss = (T<sub>pipe</sub> − T<sub>air</sub>) / (R<sub>insulation</sub> + R<sub>surface</sub>); the surface resistance combines convection and radiation and is solved for the surface temperature.', 'lead']];
       if (Ts - 273.15 > 60) notes.push(['Surface above 60 °C: a burn risk on contact. Many plants insulate for personnel protection to keep surfaces at or below about 60 °C (see ASTM C1055 for burn-injury guidance).', 'warn']);
-      return { rows: [['Heat loss', F(kcalhm, 0), 'kcal/h per metre (' + F(q, 0) + ' W/m)'], ['Heat loss for the length', F(kcalhm * v.L, 0), 'kcal/h'], ['Outer surface temperature', F(Ts - 273.15, 1), '°C'],
+      return { rows: [[kcalhm < 0 ? 'Heat gained' : 'Heat loss', F(kcalhm, 0), 'kcal/h per metre (' + F(q, 0) + ' W/m)'], [kcalhm < 0 ? 'Heat gained over the length' : 'Heat loss for the length', F(kcalhm * v.L, 0), 'kcal/h'], ['Outer surface temperature', F(Ts - 273.15, 1), '°C'],
           ['Yearly heat lost', F(q * v.L * v.hrs / KC / 1e6, 1), 'million kcal'], ['Yearly cost', '₹ ' + F(yr, 0), 'at your cost of heat'], ['Convection / radiation coefficient', F(hc, 1) + ' / ' + F(hr, 1), 'W/m²·K']], notes: notes };
     },
     refs: ['Natural convection from a horizontal cylinder: Churchill S.W., Chu H.H.S., <i>Int. J. Heat Mass Transfer</i> 18 (1975) 1049. Cross flow: Churchill S.W., Bernstein M., <i>J. Heat Transfer</i> 99 (1977) 300.',
@@ -158,7 +158,7 @@
         else if (Fc < 0.75) notes.push(['F below 0.75: the exchanger is inefficient and sensitive to small changes. Use more shell passes or counter-current flow (common design practice keeps F above about 0.75 to 0.8).', 'warn']);
         notes.unshift(['R = ' + F(R, 3) + ', P = ' + F(P, 3) + '. F from the Bowman, Mueller and Nagle equation' + (Ns > 1 ? ', applied per shell for shells in series.' : '.'), 'lead']);
       }
-      var rows = [['Corrected mean temperature difference', F(lm * Fc, 2), '°C'], ['LMTD (counter-current basis)', F(lm, 2), '°C'], ['F correction factor', isFinite(Fc) ? F(Fc, 3) : '–', '']];
+      var rows = [['Corrected mean temperature difference', F(lm * Fc, 2), '°C'], [co ? 'LMTD (co-current)' : 'LMTD (counter-current basis)', F(lm, 2), '°C'], ['F correction factor', isFinite(Fc) ? F(Fc, 3) : '–', '']];
       if (v.Q > 0 && v.U > 0 && isFinite(Fc)) rows.push(['Area required', F(v.Q / (v.U * lm * Fc), 2), 'm²']);
       return { rows: rows, notes: notes };
     },

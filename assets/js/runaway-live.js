@@ -27,12 +27,12 @@
 
   /* 1. Adiabatic temperature rise: dTad = dH * c / cp */
   F.s1 = function (host) {
-    var html = '<div class="tk-row">' + slider('a-h', 'Heat of reaction', 'kJ/mol', 40, 300, 10, 160) + slider('a-c', 'Reagent in the mixture', 'mol/kg', 0.2, 3, 0.1, 1) + slider('a-cp', 'Heat capacity cp', 'kJ/kg/K', 1.5, 3, 0.1, 2) + '</div>' +
+    var html = '<div class="tk-row">' + slider('a-h', 'Heat of reaction', 'kcal/mol', 10, 70, 1, 38) + slider('a-c', 'Reagent in the mixture', 'mol/kg', 0.2, 3, 0.1, 1) + slider('a-cp', 'Heat capacity cp', 'kcal/kg&middot;&deg;C', 0.35, 0.7, 0.01, 0.48) + '</div>' +
       '<div class="tk-row">' + slider('a-t', 'Process temperature', '&deg;C', 20, 100, 5, 60) + slider('a-b', 'Boiling point of the solvent', '&deg;C', 50, 140, 5, 85) + '</div><div class="tk-out" id="a-o"></div>';
-    station(host, html, function () { var r = calc(); return r.fin > r.b ? ['bad', 'If all the heat stays in, the batch reaches ' + fmt(r.fin, 0) + ' &deg;C, ' + fmt(r.fin - r.b, 0) + ' K above boiling. Vapour and pressure follow.'] : r.fin > r.b - 15 ? ['warn', 'Final temperature ' + fmt(r.fin, 0) + ' &deg;C is within 15 K of boiling. Very little margin.'] : ['ok', 'Final temperature ' + fmt(r.fin, 0) + ' &deg;C stays below boiling by ' + fmt(r.b - r.fin, 0) + ' K.']; });
+    station(host, html, function () { var r = calc(); return r.fin > r.b ? ['bad', 'If all the heat stays in, the batch reaches ' + fmt(r.fin, 0) + ' &deg;C, ' + fmt(r.fin - r.b, 0) + ' &deg;C above boiling. Vapour and pressure follow.'] : r.fin > r.b - 15 ? ['warn', 'Final temperature ' + fmt(r.fin, 0) + ' &deg;C is within 15 &deg;C of boiling. Very little margin.'] : ['ok', 'Final temperature ' + fmt(r.fin, 0) + ' &deg;C stays below boiling by ' + fmt(r.b - r.fin, 0) + ' &deg;C.']; });
     function v(id) { return +$(host, '#' + id).value; }
     function calc() { var d = v('a-h') * v('a-c') / v('a-cp'); return { d: d, fin: v('a-t') + d, b: v('a-b') }; }
-    function upd() { var r = calc(); $(host, '#a-o').innerHTML = '<div><b>' + fmt(r.d, 0) + ' K</b><span>&Delta;T<sub>ad</sub> = Q / (m&middot;cp)</span></div><div><b>' + fmt(r.fin, 0) + ' &deg;C</b><span>temperature with no cooling</span></div><div><b>' + fmt(v('a-h') * v('a-c'), 0) + ' kJ/kg</b><span>heat per kg of mixture</span></div>'; }
+    function upd() { var r = calc(); $(host, '#a-o').innerHTML = '<div><b>' + fmt(r.d, 0) + ' &deg;C</b><span>&Delta;T<sub>ad</sub> = Q / (m&middot;cp)</span></div><div><b>' + fmt(r.fin, 0) + ' &deg;C</b><span>temperature with no cooling</span></div><div><b>' + fmt(v('a-h') * v('a-c'), 0) + ' kcal/kg</b><span>heat per kg of mixture</span></div>'; }
     host.addEventListener('input', upd); bindSliders(host); upd();
   };
 
@@ -44,7 +44,7 @@
     function v(id) { return +$(host, '#' + id).value; }
     function calc() { var k = Math.LN2 / v('b-h'), kt = k * v('b-d'), x = (1 - Math.exp(-kt)) / kt; return { k: k, x: x, mtsr: v('b-t') + x * v('b-a'), mtt: v('b-m') }; }
     function upd() {
-      var r = calc(); $(host, '#b-o').innerHTML = '<div><b>' + fmt(100 * r.x, 0) + ' %</b><span>unreacted reagent at end of dosing</span></div><div><b>' + fmt(r.x * v('b-a'), 0) + ' K</b><span>X<sub>acc</sub> &times; &Delta;T<sub>ad</sub></span></div><div><b>' + fmt(r.mtsr, 0) + ' &deg;C</b><span>MTSR = Tp + X<sub>acc</sub>&times;&Delta;T<sub>ad</sub></span></div>';
+      var r = calc(); $(host, '#b-o').innerHTML = '<div><b>' + fmt(100 * r.x, 0) + ' %</b><span>unreacted reagent at end of dosing</span></div><div><b>' + fmt(r.x * v('b-a'), 0) + ' &deg;C</b><span>X<sub>acc</sub> &times; &Delta;T<sub>ad</sub></span></div><div><b>' + fmt(r.mtsr, 0) + ' &deg;C</b><span>MTSR = Tp + X<sub>acc</sub>&times;&Delta;T<sub>ad</sub></span></div>';
       var max = Math.max(r.mtsr, r.mtt, 100) * 1.1, bar = $(host, '#b-b'); bar.firstChild.style.width = Math.min(100, 100 * r.mtsr / max) + '%'; bar.lastChild.style.left = (100 * r.mtt / max) + '%'; bar.firstChild.style.background = r.mtsr > r.mtt ? '#E8706B' : r.mtsr > r.mtt - 10 ? '#F2A33C' : '#5FD09A';
     }
     host.addEventListener('input', upd); bindSliders(host); upd();
@@ -54,7 +54,7 @@
   /* 3. Stoessel criticality class from the ordering of Tp, MTSR, MTT, TD24 (simplified teaching scheme). */
   F.s3 = function (host) {
     var html = '<div class="tk-row">' + slider('c-p', 'Process temperature Tp', '&deg;C', 20, 120, 5, 60) + slider('c-s', 'MTSR', '&deg;C', 40, 250, 5, 110) + slider('c-m', 'MTT', '&deg;C', 60, 200, 5, 100) + slider('c-d', 'TD24', '&deg;C', 60, 250, 5, 140) + '</div><div class="tk-out" id="c-o"></div>';
-    var DES = { 1: 'No boiling and no decomposition. Keep the controls.', 2: 'MTSR is below both limits. Keep MTT in mind.', 3: 'Boiling is reached. The vent and condenser must cope with the vapour.', 4: 'Decomposition is triggered after MTT. Prove the safeguards.', 5: 'Decomposition is triggered before MTT. Change the process or conditions.' };
+    var DES = { 1: 'No boiling and no decomposition. Keep the controls.', 2: 'MTSR is below both limits, but TD24 lies below boiling. Do not hold the batch hot for long.', 3: 'Boiling is reached. The vent and condenser must cope with the vapour.', 4: 'Decomposition is triggered after MTT. Prove the safeguards.', 5: 'Decomposition is triggered before MTT. Change the process or conditions.' };
     station(host, html, function () { var c = cls(); return [c < 3 ? 'ok' : c === 3 ? 'warn' : 'bad', 'Criticality class ' + c + '. ' + DES[c] + ' Simplified teaching scheme.']; });
     function v(id) { return +$(host, '#' + id).value; }
     function cls() { var s = v('c-s'), m = v('c-m'), d = v('c-d'); if (s < d) { if (s < m) return m < d ? 1 : 2; return 3; } return m < d ? 4 : 5; }

@@ -23,27 +23,6 @@ structured_data: |
           "name": "PharmaChemE",
           "url": "https://www.pharmacheme.in/"
         }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How do you size a pipe line?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Take the smallest standard pipe size that keeps the velocity and the pressure drop per 100 m within the usual limits for that fluid: about 1 to 2.5 m/s and 0.4 bar/100 m for water, 15 to 30 m/s and 0.3 bar/100 m for steam, up to 10 m/s and 0.1 bar/100 m for compressed air."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What pipe size for 50 m3/h of cooling water?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "100 NB (4 inch) Schedule 40 carries 50 m3/h at about 1.6 m/s with roughly 0.25 bar pressure drop per 100 m, which is within the usual limits."
-            }
-          }
-        ]
       }
     ]
   }
@@ -52,7 +31,7 @@ breadcrumbs:
     url: /design-tools/
   - label: "Line Sizing Calculator"
     url: /design-tools/line-sizing/
-last_modified_at: 2026-11-04
+last_modified_at: 2027-01-01
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/simple-tools.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -83,6 +62,7 @@ last_modified_at: 2026-11-04
       <tr><td>Nitrogen</td><td>3 – 15</td><td>0.15</td></tr>
     </tbody>
   </table>
+  <p>For the method, read <a href="{{ '/articles/line-sizing-and-pressure-drop/' | relative_url }}">line sizing and pressure drop</a>. For a full pressure drop with fittings and lift, use the <a href="{{ '/calculators/pipe-pressure-drop/' | relative_url }}">pipe pressure drop calculator</a>.</p>
   <h2>Checking a velocity</h2>
   <p>The second panel on the page works out the fluid velocity when you already know the density, the flow and the pipe. Enter the flow in m³/h, kg/h, t/h or L/min, pick a standard size or type the inside diameter, and read the velocity to two decimals. Enter a target velocity to get the inside diameter you need. For example, 12 m³/h in a 50 mm bore gives 1.70 m/s.</p>
   <h2>Good to know</h2>

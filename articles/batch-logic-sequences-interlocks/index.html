@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-29",
-        "dateModified": "2026-11-30"
+        "dateModified": "2026-12-01"
       },
       {
         "@type": "FAQPage",
@@ -37,22 +37,34 @@ structured_data: |
           {
             "@type": "Question",
             "name": "What is the difference between a permissive and an interlock?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A permissive is a condition checked before an action may start, such as cooling water available before a batch starts. An interlock is watched continuously and acts on its own when its condition appears, such as stopping dosing when the agitator stops, whatever the sequence is doing." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A permissive is a condition checked before an action may start, such as cooling water available before a batch starts. An interlock is watched continuously and acts on its own when its condition appears, such as stopping dosing when the agitator stops, whatever the sequence is doing."
+            }
           },
           {
             "@type": "Question",
             "name": "What is a cause and effect matrix?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A table with the causes (trip conditions) as rows and the final elements (valves, motors) as columns. Each cell says what that cause does to that element, usually close, stop or open. It is the easiest way to review a set of interlocks and the document the FAT and SAT are tested against." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A table with the causes (trip conditions) as rows and the final elements (valves, motors) as columns. Each cell says what that cause does to that element, usually close, stop or open. It is the easiest way to review a set of interlocks and the document the FAT and SAT are tested against."
+            }
           },
           {
             "@type": "Question",
             "name": "Should interlocks be in the DCS or in a separate safety system?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Process interlocks that protect product quality or equipment can sit in the DCS or PLC, and a DCS interlock can be credited as one protection layer with a risk reduction of up to 10 if it is independent of the cause. A function that the LOPA needs to reduce risk by more than 10, or that has a SIL, is a safety instrumented function in a separate safety system designed to IEC 61511." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Process interlocks that protect product quality or equipment can sit in the DCS or PLC, and a DCS interlock can be credited as one protection layer with a risk reduction of up to 10 if it is independent of the cause. A function that the LOPA needs to reduce risk by more than 10, or that has a SIL, is a safety instrumented function in a separate safety system designed to IEC 61511."
+            }
           },
           {
             "@type": "Question",
             "name": "Why give each step a maximum time?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A step that waits for a condition can wait forever if an instrument fails. A charge waiting for 40 % level on a stuck transmitter keeps charging. A step overrun timer holds the sequence and raises an alarm when the step has taken much longer than it should." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A step that waits for a condition can wait forever if an instrument fails. A charge waiting for 40 % level on a stuck transmitter keeps charging. A step overrun timer holds the sequence and raises an alarm when the step has taken much longer than it should."
+            }
           }
         ]
       }

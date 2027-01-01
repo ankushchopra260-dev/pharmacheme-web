@@ -69,7 +69,7 @@
         var be = (ch - TR * a * e) / (steamKgh / 1000);
         var win = ch < vm ? 'The electric chiller' : 'The VAM';
         return [ch < vm ? 'warn' : 'ok', win + ' is cheaper here. Chiller: <b>' + inr(ch) + ' per hour</b> (' + fmt(kw / cc) + ' kW). VAM: <b>' + inr(vm) + ' per hour</b> (' + fmt(steamKgh) + ' kg/h steam plus auxiliaries). The two cost the same when steam costs about <b>' + inr(be) + ' per tonne</b>.' +
-          out([[fmt(kw) + ' kW', 'cooling duty'], [fmt(kw / cc) + ' kW', 'chiller electrical input'], [fmt(steamKgh) + ' kg/h', 'VAM steam at 2050 kJ/kg']]) +
+          out([[fmt(kw) + ' kW', 'cooling duty'], [fmt(kw / cc) + ' kW', 'chiller electrical input'], [fmt(steamKgh) + ' kg/h', 'VAM steam at 490 kcal/kg']]) +
           '<p class="tk-cite" style="margin:6px 0 0">1 TR = 3.517 kW. Compare on the price of the energy you would really save, not an average. Waste heat or spare steam changes the answer.</p>'];
       });
   };

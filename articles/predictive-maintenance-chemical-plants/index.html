@@ -30,7 +30,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-21",
-        "dateModified": "2026-12-19"
+        "dateModified": "2027-01-01"
       },
       {
         "@type": "FAQPage",
@@ -71,7 +71,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-12-19
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/digital-articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -178,7 +178,7 @@ last_modified_at: 2026-12-19
   <p>For general industrial machines, ISO 20816 classes overall vibration velocity (RMS, mm/s) into four zones: <b>A</b> newly commissioned machines, <b>B</b> acceptable for unrestricted long-term operation, <b>C</b> unsatisfactory for continuous operation (plan the repair), and <b>D</b> likely to cause damage. The boundaries depend on machine size and how it is mounted. The standard (ISO 20816-3) applies to rotating machines above 15 kW running at 120 to 30,000 rpm; it is not meant for slow agitator shafts or reciprocating machines.</p>
   <div class="dx-box">
     <h3>Vibration zone check</h3>
-    <p class="dx-sub">Boundaries from the ISO 20816 group 1 and 2 values as published by Fabrico (see sources). Check the standard and the machine maker&rsquo;s limits for your machine; trends matter more than one reading.</p>
+    <p class="dx-sub">Boundaries from the ISO 20816 group 1 and 2 values (see sources). Check the standard and the machine maker&rsquo;s limits for your machine; trends matter more than one reading.</p>
     <div class="dx-grid">
       <label>Machine group<select id="vz-g"><option value="2">Group 2: 15 to 300 kW</option><option value="1">Group 1: above 300 kW</option></select></label>
       <label>Support<select id="vz-s"><option value="r">Rigid</option><option value="f">Flexible</option></select></label>
@@ -200,7 +200,7 @@ last_modified_at: 2026-12-19
   <ol>
     <li><b>Pick 10 to 20 critical machines</b> with repeat failures and real production or safety impact. Use your criticality ranking and the last two years of breakdowns.</li>
     <li><b>Baseline them.</b> Record failures, downtime hours and repair cost for the last two years, so savings can be measured later.</li>
-    <li><b>Instrument the gaps.</b> Add wireless vibration and temperature sensors where the DCS has nothing; bring everything into the historian.</li>
+    <li><b>Instrument the gaps.</b> Add wireless vibration and temperature sensors where the DCS has nothing, certified for the zone if the machine is in a hazardous area; bring everything into the historian.</li>
     <li><b>Start with limits, then models.</b> ISO-based alarm zones give quick wins; anomaly models come once there are a few months of normal data.</li>
     <li><b>Close the loop.</b> Every alert must create a work order in the CMMS with an owner, and every finding at inspection is fed back to tune the model.</li>
     <li><b>Measure.</b> Breakdowns avoided, downtime hours, emergency work orders and spares cost, against the baseline.</li>

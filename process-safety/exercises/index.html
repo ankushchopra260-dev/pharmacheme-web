@@ -7,7 +7,7 @@ breadcrumbs:
     url: /process-safety/
   - label: "Worked exercises"
     url: /process-safety/exercises/
-last_modified_at: 2026-11-28
+last_modified_at: 2027-01-01
 ---
 
 <link rel="stylesheet" href="/assets/css/process-safety.css?v={{ site.time | date: '%s' }}">
@@ -18,14 +18,14 @@ last_modified_at: 2026-11-28
 <details class="ps-callout" style="cursor:pointer;"><summary style="font-weight:600;color:var(--brass);">Show the solution</summary><div style="margin-top:10px;">
 <p><b>1.</b> Q<sub>rx</sub> = 30.1 kcal/h × 2.5 h = 75.2 kcal for 1.2 kg, so Q′<sub>rx</sub> = <b>62.7 kcal/kg</b>. ΔT<sub>ad</sub> = 62.7 / 0.44 = <b>142 °C</b> (medium severity).</p>
 <p><b>2.</b> Total heat = 62.7 × 3000 = 1,88,100 kcal. Cooling capacity q<sub>ex</sub> = 215 × 5.5 × (60 − 10) = 59,125 kcal/h; with the 20 % margin, 49,270 kcal/h usable. t<sub>min</sub> = 1,88,100 / 49,270 ≈ <b>3.8 h → dose over 4 h</b>.</p>
-<p><b>3.</b> MTSR = 60 + 0.25 × 142 = <b>95 °C</b>. Order: T<sub>p</sub> 60 &lt; MTSR 95 &lt; MTT 111 &lt; T<sub>D24</sub> 150 → <span class="ps-cls c1">1</span> Class 1.<br>All at once: X<sub>acc</sub> = 100 %, MTSR = 60 + 142 = <b>202 °C</b>, above both the boiling point and T<sub>D24</sub>: Class 5. Also, the whole heat would have to be removed at once, far beyond 59,000 kcal/h. The same chemistry, run as a batch, is not acceptable.</p></div></details>
+<p><b>3.</b> MTSR = 60 + 0.25 × 142 = <b>95 °C</b>. Order: T<sub>p</sub> 60 &lt; MTSR 95 &lt; MTT 111 &lt; T<sub>D24</sub> 150 → <span class="ps-cls c1">1</span> Class 1.<br>All at once: X<sub>acc</sub> = 100 %, MTSR = 60 + 142 = <b>202 °C</b>, above both the boiling point and T<sub>D24</sub>. Order: T<sub>p</sub> 60 &lt; MTT 111 &lt; T<sub>D24</sub> 150 &lt; MTSR 202: Class 4. Boiling is then the only barrier, and it works only if the condenser and relief can take the vapour from the whole reaction heat. Also, the whole heat would have to be removed at once, far beyond 59,000 kcal/h. The same chemistry, run as a batch, is not acceptable.</p></div></details>
 <p class="ps-src">Check it with the <a href="/process-safety/cooling-failure-and-runaway/">dosing-time calculator</a> and the <a href="/process-safety/stoessel-criticality-classes/">class calculator</a>.</p>
 
 <h2>Exercise 2 · Reading DSC results</h2>
 <p>An alkylation is to be run at <b>70 °C</b> in a solvent boiling at 150 °C. c′<sub>p</sub> = 0.42 kcal/kg·°C. DSC (gold-plated high-pressure crucible, 4 °C/min) gives:</p>
 <ul><li>Mixture of both reagents prepared cold: exotherm 60–180 °C, <b>67 kcal/kg</b> (280 J/g on the instrument), followed by a second exotherm from about 230 °C, <b>203 kcal/kg</b> (850 J/g).</li>
 <li>Final reaction mass: flat up to 220 °C, then <b>203 kcal/kg</b> (850 J/g).</li></ul>
-<ol><li>Interpret the signals. What is the severity of the decomposition?</li><li>The chemists propose an all-in batch heated to 70 °C. What is the worst-case temperature?</li><li>The DSC onset of the decomposition is 230 °C, so “140 °C of margin”. Is that enough to approve the batch process?</li></ol>
+<ol><li>Interpret the signals. What is the severity of the decomposition?</li><li>The chemists propose an all-in batch heated to 70 °C. What is the worst-case temperature?</li><li>The DSC onset of the decomposition is 230 °C, so “160 °C of margin”. Is that enough to approve the batch process?</li></ol>
 <details class="ps-callout" style="cursor:pointer;"><summary style="font-weight:600;color:var(--brass);">Show the solution</summary><div style="margin-top:10px;">
 <p><b>1.</b> The first exotherm is the desired reaction (Q′<sub>rx</sub> = 67 kcal/kg → ΔT<sub>ad,rx</sub> = 67 / 0.42 ≈ 160 °C). The second, present in both samples, is the decomposition of the reaction mass: ΔT<sub>ad,dc</sub> = 203 / 0.42 ≈ <b>485 °C</b>, high severity (and above 120 kcal/kg, i.e. 500 J/g, so check for explosive properties).</p>
 <p><b>2.</b> All-in batch: X<sub>acc</sub> = 1, MTSR = 70 + 160 = <b>230 °C</b>. That is above the boiling point (150 °C) and right at the decomposition. If it is triggered: 70 + 160 + 485 ≈ <b>715 °C</b> in theory, with violent gas and vapour release.</p>

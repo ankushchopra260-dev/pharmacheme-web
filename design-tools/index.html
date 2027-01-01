@@ -7,10 +7,10 @@ breadcrumbs:
     url: /design-tools/
 page_search:
   items: '.tool-card'
-  groups: ''
+  groups: '.dt-group'
   heads: ''
   placeholder: "Search design tools"
-last_modified_at: 2026-12-18
+last_modified_at: 2027-01-01
 ---
 
 <section class="section" style="padding-top:32px;">
@@ -19,6 +19,34 @@ last_modified_at: 2026-12-18
       <h1 style="font-family:var(--f-display); font-size:1.9rem; color:var(--paper); margin:0 0 8px;">Design Tools</h1>
       <p style="max-width:680px;">Size a pipe line, then draw it. Each tool works on its own, in your browser, and keeps your work on this device.</p>
     </div>
+    <style>.dt-group{margin:0 0 34px;scroll-margin-top:130px}.dt-group h2{font-size:1.25rem;margin:0 0 14px}.dt-also{color:var(--muted)}</style>
+    <section class="dt-group" id="drawings-and-logic">
+    <h2>Drawings and logic</h2>
+    <div class="grid-cards">
+      <div class="tool-card">
+        <h3>PFD Drawing</h3>
+        <p>Draw a process flow diagram with the main equipment, numbered streams and a stream table, from a blank sheet or a template.</p>
+        <a href="{{ '/design-tools/pfd/' | relative_url }}" class="btn btn-outline btn-sm">Draw a PFD</a>
+      </div>
+      <div class="tool-card">
+        <h3>P&amp;ID Drawing</h3>
+        <p>Draw a P&amp;ID with 50+ equipment symbols, valves, pumps and ISA instruments. Start blank or from a template, connect with a click, type the process in plain words and let it draw the P&amp;ID with control loops, check it automatically against 27 of our <a href="{{ '/design-tools/pid/rules/' | relative_url }}">43 P&amp;ID rules</a> and download the drawing.</p>
+        <a href="{{ '/design-tools/pid/' | relative_url }}" class="btn btn-outline btn-sm">Draw a P&amp;ID</a>
+      </div>
+      <div class="tool-card">
+        <h3>P&amp;ID to Live 3D Model</h3>
+        <p>Open a P&amp;ID from the drawing tool as a live 3D model: pumps run, control valves move, jackets heat and condensate drains. Operate it, inject faults and find the fault.</p>
+        <a href="{{ '/design-tools/pid-3d/' | relative_url }}" class="btn btn-outline btn-sm">Open the 3D model</a>
+      </div>
+      <div class="tool-card">
+        <h3>Logic Sequence Builder</h3>
+        <p>Build the logic for your own batch process or start from a reactor, crystallisation, distillation or tanker sequence. Prove each interlock with faults, let the coach review the logic, and download the narrative and the C&amp;E matrix.</p>
+        <a href="{{ '/design-tools/logic-sequence-builder/' | relative_url }}" class="btn btn-outline btn-sm">Build a sequence</a>
+      </div>
+    </div>
+    </section>
+    <section class="dt-group" id="lines-and-tanks">
+    <h2>Lines and tanks</h2>
     <div class="grid-cards">
       <div class="tool-card">
         <h3>Line Sizing</h3>
@@ -30,6 +58,16 @@ last_modified_at: 2026-12-18
         <p>Look up OD, wall, ID, flow area and weight for pipe NPS 1/8 to 24, with a velocity check and a size finder.</p>
         <a href="{{ '/design-tools/pipe-dimensions/' | relative_url }}" class="btn btn-outline btn-sm">Look up a pipe</a>
       </div>
+      <div class="tool-card">
+        <h3>Storage Tank Design</h3>
+        <p>Process side: levels, working capacity, API 2000 venting, nozzles and bund. Mechanical side to API 650: shell courses, bottom, roof, wind girders and overturning, with weights, a plate list and a 3D model.</p>
+        <a href="{{ '/design-tools/storage-tank-design/' | relative_url }}" class="btn btn-outline btn-sm">Design a tank</a>
+      </div>
+    </div>
+    </section>
+    <section class="dt-group" id="project-documents">
+    <h2>Project documents</h2>
+    <div class="grid-cards">
       <div class="tool-card">
         <h3>URS Builder</h3>
         <p>Draft a URS for 34 equipment types, from reactors and filters to dryers and pumps, and export to Word, PDF or CSV.</p>
@@ -60,26 +98,11 @@ last_modified_at: 2026-12-18
         <p>Documents by discipline with issue dates, the chain that sets the end date, and progress by document.</p>
         <a href="{{ '/design-tools/detailed-engineering-schedule/' | relative_url }}" class="btn btn-outline btn-sm">Plan the documents</a>
       </div>
-      <div class="tool-card">
-        <h3>P&amp;ID Drawing</h3>
-        <p>Draw a P&amp;ID with 50+ equipment symbols, valves, pumps and ISA instruments. Start blank or from a template, connect with a click, type the process in plain words and let it draw the P&amp;ID with control loops, check it automatically against 27 of our <a href="{{ '/design-tools/pid/rules/' | relative_url }}">43 P&amp;ID rules</a> and download the drawing.</p>
-        <a href="{{ '/design-tools/pid/' | relative_url }}" class="btn btn-outline btn-sm">Draw a P&amp;ID</a>
-      </div>
-      <div class="tool-card">
-        <h3>PFD Drawing</h3>
-        <p>Draw a process flow diagram with the main equipment, numbered streams and a stream table, from a blank sheet or a template.</p>
-        <a href="{{ '/design-tools/pfd/' | relative_url }}" class="btn btn-outline btn-sm">Draw a PFD</a>
-      </div>
-      <div class="tool-card">
-        <h3>P&amp;ID to Live 3D Model</h3>
-        <p>Open a P&amp;ID from the drawing tool as a live 3D model: pumps run, control valves move, jackets heat and condensate drains. Operate it, inject faults and find the fault.</p>
-        <a href="{{ '/design-tools/pid-3d/' | relative_url }}" class="btn btn-outline btn-sm">Open the 3D model</a>
-      </div>
-      <div class="tool-card">
-        <h3>Historian Data Simulator <span class="art-new">New</span></h3>
-        <p>Make plant data for a boiler, a distillation column or a batch reactor, with faults hidden in it. Find them on the trends, check your answers and download the CSV.</p>
-        <a href="{{ '/design-tools/historian-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Make plant data</a>
-      </div>
+    </div>
+    </section>
+    <section class="dt-group" id="plant-data">
+    <h2>Plant data</h2>
+    <div class="grid-cards">
       <div class="tool-card">
         <h3>Root Cause Analysis <span class="art-new">New</span></h3>
         <p>Problem statement, fishbone, why-chains, actions and a PDF report, with the usual causes of 13 plant problems and how to check each one.</p>
@@ -91,15 +114,12 @@ last_modified_at: 2026-12-18
         <a href="{{ '/design-tools/mass-balance-checker/' | relative_url }}" class="btn btn-outline btn-sm">Check a balance</a>
       </div>
       <div class="tool-card">
-        <h3>Storage Tank Design</h3>
-        <p>Process side: levels, working capacity, API 2000 venting, nozzles and bund. Mechanical side to API 650: shell courses, bottom, roof, wind girders and overturning, with weights, a plate list and a 3D model.</p>
-        <a href="{{ '/design-tools/storage-tank-design/' | relative_url }}" class="btn btn-outline btn-sm">Design a tank</a>
-      </div>
-      <div class="tool-card">
-        <h3>Logic Sequence Builder</h3>
-        <p>Build the logic for your own batch process or start from a reactor, crystallisation, distillation or tanker sequence. Prove each interlock with faults, let the coach review the logic, and download the narrative and the C&amp;E matrix.</p>
-        <a href="{{ '/design-tools/logic-sequence-builder/' | relative_url }}" class="btn btn-outline btn-sm">Build a sequence</a>
+        <h3>Historian Data Simulator <span class="art-new">New</span></h3>
+        <p>Make plant data for a boiler, a distillation column or a batch reactor, with faults hidden in it. Find them on the trends, check your answers and download the CSV.</p>
+        <a href="{{ '/design-tools/historian-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Make plant data</a>
       </div>
     </div>
+    </section>
+    <p class="dt-also">Related: <a href="{{ '/process-modelling/batch-mass-balance-flowsheet/' | relative_url }}">batch mass balance and block flow diagram</a>, and the <a href="{{ '/gmp/#tools' | relative_url }}">GMP tools for API plants</a> (self-inspection, cleaning limits, impurity limits, stability planner and final API layout).</p>
   </div>
 </section>

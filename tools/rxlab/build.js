@@ -84,8 +84,7 @@ function page(r, i) {
   const sd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'LearningResource', name: r.name, description: r.desc, learningResourceType: 'Interactive simulation', educationalLevel: 'Undergraduate and professional', inLanguage: 'en', isAccessibleForFree: true,
       author: { '@type': 'Person', '@id': 'https://www.pharmacheme.in/about/#ankush-chopra', name: 'Ankush Chopra', url: 'https://www.pharmacheme.in/about/' },
-      publisher: { '@type': 'Organization', '@id': 'https://www.pharmacheme.in/#organization', name: 'PharmaChemE', url: 'https://www.pharmacheme.in/' } },
-    { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
+      publisher: { '@type': 'Organization', '@id': 'https://www.pharmacheme.in/#organization', name: 'PharmaChemE', url: 'https://www.pharmacheme.in/' } }] };
   const seo = r.seo + ' | PharmaChemE';
   if (seo.length > 70) console.warn('long title', seo.length, seo);
   if (r.desc.length > 160) console.warn('long desc', r.desc.length, r.slug);

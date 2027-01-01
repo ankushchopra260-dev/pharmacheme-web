@@ -27,7 +27,7 @@
     vel: ['Velocity', [['ms', 'm/s', 1], ['mmin', 'm/min', 1 / 60], ['kmh', 'km/h', 1 / 3.6], ['fts', 'ft/s', 0.3048], ['ftmin', 'ft/min', 0.00508]]]
   };
   var qOpts = Object.keys(Q).map(function (k) { return [k, Q[k][0]]; });
-  var inputs = [{ k: 'q', label: 'Quantity', type: 'sel', v: 'pressure', opts: qOpts }, { k: 'x', label: 'Value', v: 1 }];
+  var inputs = [{ k: 'q', label: 'Quantity', type: 'sel', v: 'pressure', opts: qOpts }, { k: 'x', neg: true, label: 'Value', v: 1 }];
   Object.keys(Q).forEach(function (q) { inputs.push({ k: 'u_' + q, label: 'From unit', type: 'sel', v: Q[q][1][0][0], opts: Q[q][1].map(function (u) { return [u[0], u[1]]; }), show: function (v) { return v.q === q; } }); });
   inputs.push({ k: 'pt', label: 'Pressure reading is', type: 'sel', v: 'g', opts: [['a', 'Absolute'], ['g', 'Gauge (above atmosphere)'], ['v', 'Vacuum (below atmosphere)']], show: function (v) { return v.q === 'pressure'; } });
   inputs.push({ k: 'patm', label: 'Local atmospheric pressure', unit: 'bar abs', v: 1.01325, show: function (v) { return v.q === 'pressure'; }, help: '1.01325 at sea level; about 0.95 at 500 m' });

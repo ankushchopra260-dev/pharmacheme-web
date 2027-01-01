@@ -188,7 +188,7 @@
           else {
             B = state(o.t2, A.W, p);
             var md = o.flow / A.v, q = md * (B.h - A.h) / 3600;
-            html = dl([['Heat required', F(q * 860.4, 0), 'kcal/h'], ['Heat required', F(q, 1), 'kW'], ['Dry air mass flow', F(md, 0), 'kg/h'], ['Relative humidity after heating', F(B.rh, 1), '%']]) +
+            html = dl([['Heat required', F(q * 859.85, 0), 'kcal/h'], ['Heat required', F(q, 1), 'kW'], ['Dry air mass flow', F(md, 0), 'kg/h'], ['Relative humidity after heating', F(B.rh, 1), '%']]) +
               stateTable([['A in', A], ['B heated', B]]) +
               note('', 'Heating adds no moisture, so the humidity ratio stays the same and the relative humidity falls. The wet bulb of the heated air (' + F(B.twb, 1) + ' °C) is the temperature a freely evaporating wet surface settles at, so it is a floor for the product surface temperature during constant-rate drying.');
           }
@@ -203,7 +203,7 @@
                 if (qt <= 0 || B.W > A.W + 1e-9 && B.t < A.t) {
                   html = note('bad', qt <= 0 ? 'The leaving air has more enthalpy than the entering air, so this is not a cooling coil. Check state B.' : 'The leaving air holds more moisture than the entering air. A cooling coil cannot add moisture; lower the leaving humidity.');
                 } else {
-                  html = dl([['Total cooling load', F(qt * 860.4, 0), 'kcal/h'], ['Refrigeration', F(qt / TR, 1), 'TR'], ['Total cooling load', F(qt, 1), 'kW'], ['Sensible load', F(qs, 1), 'kW'], ['Latent load', F(Math.max(ql, 0), 1), 'kW'],
+                  html = dl([['Total cooling load', F(qt * 859.85, 0), 'kcal/h'], ['Refrigeration', F(qt / TR, 1), 'TR'], ['Total cooling load', F(qt, 1), 'kW'], ['Sensible load', F(qs, 1), 'kW'], ['Latent load', F(Math.max(ql, 0), 1), 'kW'],
                     ['Sensible heat ratio', F(qt > 0 ? qs / qt : NaN, 2), ''], ['Condensate', F(Math.max(cond, 0), 1), 'kg/h'], ['Dry air mass flow', F(m, 0), 'kg/h']]) +
                     stateTable([['A entering', A], ['B leaving', B]]);
                   if (B.W > A.W) html += note('warn', 'No moisture is removed with these states. The coil only cools the air.');

@@ -438,7 +438,7 @@
       const pth = el('path', { d: path(pts.map(p => [Xs(p[0]), Y(Math.min(220, p[1]))])), fill: 'none', stroke: c.brass, 'stroke-width': 3 }, svg);
       if (!reduce) { const L = pth.getTotalLength(); pth.style.strokeDasharray = L; pth.style.strokeDashoffset = L; pth.getBoundingClientRect(); pth.style.transition = 'stroke-dashoffset .9s ease-out'; pth.style.strokeDashoffset = 0; }
       el('circle', { cx: Xs(tmx / 3600), cy: Y(Math.min(220, mx)), r: 6, fill: c.ink }, svg);
-      const cls = mx < MTT ? '1 (MTSR below boiling point)' : mx < TD24 ? '3 (boils first; boiling is the barrier)' : '4 or 5 (decomposition can be reached)';
+      const cls = mx < MTT ? '1 (MTSR below boiling point)' : mx < TD24 ? '3 (boils first; boiling is the barrier)' : '4 (boiling is the last barrier before decomposition)';
       rd.innerHTML = `<div class="hi"><span>Highest MTSR</span><b>${F(mx, 0)} °C</b></div><div><span>Peak accumulation</span><b>${F((mx - Tp) / dTad * 100, 0)} %</b></div><div><span>Criticality class</span><b style="font-size:.9rem">${cls}</b></div>`;
     }
     id.addEventListener('input', draw); it.addEventListener('input', draw); draw();
@@ -467,7 +467,7 @@
       <text x="300" y="36">M</text><text x="300" y="180" font-size="12">R-101</text><text x="525" y="44">E-101</text><text x="620" y="190">V-101</text><text x="230" y="16">PSV-101</text><text x="90" y="112">Reagent</text></g>`;
     const H = [
       [166, 114, 22, 'Control valve FV-101', 'The bow-tie is a valve; the dome-shaped actuator on top makes it a control valve. It sits on the reagent dosing line and is moved by the flow controller above it. On a real P&ID look for FC or FO next to it: on loss of air, a dosing valve should fail closed.'],
-      [166, 66, 18, 'FIC-101: flow indicating controller', 'A circle is an instrument. The letters follow ISA-5.1: the first letter is what is measured (F = flow), the next letters say what it does (I = indicate, C = control). A plain circle means it is in the field; a line through it means a control room panel or DCS.'],
+      [166, 66, 18, 'FIC-101: flow indicating controller', 'A circle is an instrument. The letters follow ISA-5.1: the first letter is what is measured (F = flow), the next letters say what it does (I = indicate, C = control). A plain circle means it is in the field; a line through it means a control room panel or DCS. FIC-101 and TIC-101 are usually DCS functions; they are drawn plain here for simplicity.'],
       [400, 190, 18, 'TT-101: temperature transmitter', 'T = temperature, T = transmitter. It measures the batch temperature and sends the signal (dashed line) to the controller. Instruments in one control loop share the same number, here 101.'],
       [400, 250, 18, 'TIC-101: temperature controller', 'It compares the batch temperature with the set point and moves the jacket valve. On a reactor with exothermic dosing, the same signal usually also drives a high-temperature trip that stops dosing.'],
       [300, 175, 40, 'R-101: jacketed reactor', 'Equipment tags: a letter for the type (R reactor, E exchanger, P pump, V vessel, T tank) and a number. The dashed outline around the vessel is the jacket. M on top is the agitator motor.'],
@@ -578,7 +578,7 @@
     fig.insertBefore(svg, fig.querySelector('figcaption'));
     const ctl = controls(fig, `<button type="button" data-c="1.10" aria-pressed="false">Process upset (10 % over)</button><button type="button" data-c="1.21" aria-pressed="true">Fire case (21 % over)</button><label>Fluid <select aria-label="Fluid">${Object.keys(FL).map(k => `<option value="${k}">${FL[k][0]}</option>`).join('')}</select></label>
       <label>Relieving load <input type="range" min="500" max="20000" step="50" value="3850" aria-label="Relieving load in kg per hour"> <output></output></label>
-      <label>Set pressure <input type="range" min="0.5" max="10" step="0.5" value="3" aria-label="Set pressure in barg"> <output></output></label>
+      <label>Set pressure <input type="range" min="1" max="10" step="0.5" value="3" aria-label="Set pressure in barg"> <output></output></label>
       <label>Relieving temperature <input type="range" min="20" max="250" step="5" value="175" aria-label="Relieving temperature"> <output></output></label>`);
     const sel = ctl.querySelector('select'), [iw, ip, it] = ctl.querySelectorAll('input'), [ow, op, ot] = ctl.querySelectorAll('output'), rd = readout(fig);
     function draw() {
@@ -940,7 +940,7 @@
         if (flam(s)) { el('rect', { x: x - 3, y: 17, width: bw + 6, height: H + 6, rx: 4, fill: 'none', stroke: c.rust, 'stroke-width': 3, class: 'anim-pulse' }, svg); }
         const words = s[0].split(' '); txt(svg, x + bw / 2, 208, words.slice(0, 2).join(' '), { 'text-anchor': 'middle', fill: c.ink, 'font-size': 10 }); txt(svg, x + bw / 2, 221, words.slice(2).join(' '), { 'text-anchor': 'middle', fill: c.ink, 'font-size': 10 }); });
       const bad = st.filter(s => flam(s));
-      rd.innerHTML = `<div class="hi"><span>Flammable steps</span><b class="${bad.length ? 'no' : ''}">${bad.length ? bad.map(b => b[0]).join(', ') : 'None'}</b></div><div><span>Rule</span><b style="font:400 .95rem var(--f-sans)">Hydrogen burns from 4 to 75 % in air; keep O₂ below about 5 % before H₂ goes in</b></div>`;
+      rd.innerHTML = `<div class="hi"><span>Flammable steps</span><b class="${bad.length ? 'no' : ''}">${bad.length ? bad.map(b => b[0]).join(', ') : 'None'}</b></div><div><span>Rule</span><b style="font:400 .95rem var(--f-sans)">Hydrogen burns from 4 to 75 % in air; bring O₂ below about 1 % before H₂ goes in</b></div>`;
       ctl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === (good ? '1' : '0')));
     }
     ctl.addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b) draw(b.dataset.s === '1'); }); draw(true);
@@ -978,7 +978,7 @@
     const [ih, il, is] = ctl.querySelectorAll('input'), [oh, ol, os] = ctl.querySelectorAll('output'), rd = readout(fig);
     function draw() {
       const hcl = +ih.value, liq = +il.value, s0 = +is.value / 100; oh.textContent = hcl + ' kg'; ol.textContent = F(liq, 0) + ' kg'; os.textContent = Math.round(s0 * 100) + ' %';
-      const naoh0 = liq * s0, per = hcl * 40 / 36.46, minFree = 0.02, nMax = Math.floor((naoh0 - minFree * liq) / per), dT = hcl / 36.46 * 57.3 * 1000 / (liq * 3.9);
+      const naoh0 = liq * s0, per = hcl * 40 / 36.46, minFree = 0.02, nMax = Math.floor((naoh0 - minFree * liq) / per), dT = hcl / 36.46 * 131 * 1000 / (liq * 3.9);
       svg.innerHTML = ''; const N = 10, bw = 46, x0 = 70, H = 140, Yp = p => 20 + H - p / 20 * H;
       [0, 5, 10, 15, 20].forEach(v => { el('line', { x1: x0, y1: Yp(v), x2: 620, y2: Yp(v), stroke: c.grid }, svg); txt(svg, x0 - 8, Yp(v) + 4, v + ' %', { 'text-anchor': 'end', fill: c.mute, 'font-size': 11 }); });
       el('line', { x1: x0, y1: Yp(2), x2: 620, y2: Yp(2), stroke: c.rust, 'stroke-dasharray': '6 5', 'stroke-width': 2 }, svg); txt(svg, 620, Yp(2) - 5, 'change liquor below ~2 % free NaOH', { 'text-anchor': 'end', fill: c.rust, 'font-size': 11 });
@@ -998,8 +998,8 @@
         m: [[118, 0.15 - 1.5, 'Endotherm: melting', 'A peak downward (with exo up) is heat absorbed: melting, evaporation or desolvation. Note it, but it is not a hazard by itself.'], [228, 0.3, 'Onset', 'Where the curve leaves the baseline, about 228 °C here. Onset depends on ramp rate and sensitivity: a 5 °C/min DSC reports a higher onset than a slow adiabatic test would. Never treat it as a safe temperature.'], [262, 2.75, 'Peak', 'Maximum heat release rate. A sharp, tall peak means a fast decomposition.'], [300, 1.2, 'Area = ΔH', 'The area under the exotherm is the energy: here about 155 kcal/kg (650 J/g on the instrument). Divide by heat capacity for the adiabatic temperature rise: 155 / 0.43 ≈ 360 °C. Above about 120 kcal/kg (500 J/g), treat as high energy and check for explosive properties.']] },
       arc: { b: 'ARC', xl: 'Temperature (°C)', yl: 'Self-heat rate (°C/min, log)', xmax: 300, ymax: 4, ys: 1, xs: 50, log: true,
         f: x => x < 150 ? NaN : Math.log10(0.02 * Math.exp((x - 150) / 13.5)) + 2, m: [[150, 0.3, 'Detected onset', 'Heat-wait-search steps up 5 °C at a time; at 150 °C the sample self-heats faster than 0.02 °C/min and the calorimeter tracks it adiabatically.'], [210, 2.2, 'Runaway', 'The rate climbs exponentially: the classic shape of a runaway. Data like this give the time to maximum rate (TMR) at each temperature.'], [250, 3.2, 'Correct for φ', 'The bomb absorbs some heat, so the sample looks milder than it is. The phi factor φ = 1 + (m·cp)bomb/(m·cp)sample, often 1.5–3 in an ARC, corrects temperature rise and onset to plant conditions.'], [110, 1.2, 'TD24', 'Extrapolating the corrected data down to where TMR = 24 h gives TD24, the temperature the batch must stay below. It is typically well below the detected onset.']] },
-      rc1: { b: 'RC1', xl: 'Time (h)', yl: 'Heat flow (W/kg)', xmax: 6, ymax: 40, ys: 10, xs: 1,
-        f: x => x < 1 ? 0 : x < 5 ? 22 * (1 - Math.exp(-(x - 1) * 4)) : 22 * Math.exp(-(x - 5) * 3.2), m: [[0.5, 3, 'Calibration', 'Before and after the reaction, a heater pulse with known power gives UA, so heat flow = UA × (Tr − Tj) can be calculated.'], [3, 24, 'Dosing plateau', 'With fast reaction, heat flow follows the dosing rate: a flat plateau. The height tells you the cooling the plant must supply per kg.'], [5.3, 14, 'Tail after dosing', 'Heat still released after dosing stops is unreacted material: the accumulation. A long tail means high accumulation and a higher MTSR.'], [4, 2, 'Integral = ΔHr', 'Integrating the curve gives the reaction heat in kcal/mol or kcal/kg, and the adiabatic temperature rise.']] },
+      rc1: { b: 'RC1', xl: 'Time (h)', yl: 'Heat flow (kcal/h per kg)', xmax: 6, ymax: 40, ys: 10, xs: 1,
+        f: x => x < 1 ? 0 : x < 5 ? 19 * (1 - Math.exp(-(x - 1) * 4)) : 19 * Math.exp(-(x - 5) * 3.2), m: [[0.5, 3, 'Calibration', 'Before and after the reaction, a heater pulse with known power gives UA, so heat flow = UA × (Tr − Tj) can be calculated.'], [3, 21, 'Dosing plateau', 'With fast reaction, heat flow follows the dosing rate: a flat plateau. The height tells you the cooling the plant must supply per kg.'], [5.3, 14, 'Tail after dosing', 'Heat still released after dosing stops is unreacted material: the accumulation. A long tail means high accumulation and a higher MTSR.'], [4, 2, 'Integral = ΔHr', 'Integrating the curve gives the reaction heat in kcal/mol or kcal/kg, and the adiabatic temperature rise.']] },
       tsu: { b: 'TSU', xl: 'Temperature (°C)', yl: 'Pressure (bar)', xmax: 300, ymax: 60, ys: 10, xs: 50,
         f: x => (x < 170 ? 1 + 0.02 * (x - 20) : 4 + 50 / (1 + Math.exp(-(x - 205) / 10))), m: [[100, 6, 'Vapour pressure', 'Below the onset, pressure rises gently with temperature as the solvent vapour pressure rises: this part is reversible.'], [180, 14, 'Exotherm and gas', 'Temperature and pressure both jump: decomposition with gas generation. The TSU gives onset, pressure rise and rates dT/dt and dP/dt from a few grams.'], [270, 52, 'Non-condensable gas', 'After cooling back to room temperature, the pressure that remains is permanent gas. Gas generation drives relief sizing and is often the bigger hazard than the heat.'], [60, 30, 'Screening tool', 'A TSU is a fast closed-cell screen, between DSC and ARC. Use it to flag hazards and decide what needs full ARC or RC1 testing.']] },
     };
@@ -1038,7 +1038,7 @@
     function draw() {
       const f = FL[sf.value], Q = +iq.value / 3600, sel = +sp.value; oq.textContent = iq.value + ' m³/h'; svg.innerHTML = '';
       const x0 = 70, w = 540, vmax = 6, X = v => x0 + Math.min(v, vmax) / vmax * w;
-      el('rect', { x: X(1), y: 8, width: X(3) - X(1), height: 170, fill: c.green, opacity: .1 }, svg); txt(svg, (X(1) + X(3)) / 2, 22, 'typical pump discharge 1–3 m/s', { 'text-anchor': 'middle', fill: c.green, 'font-size': 11 });
+      el('rect', { x: X(1.5), y: 8, width: X(3) - X(1.5), height: 170, fill: c.green, opacity: .1 }, svg); txt(svg, (X(1.5) + X(3)) / 2, 22, 'typical pump discharge 1.5–3 m/s', { 'text-anchor': 'middle', fill: c.green, 'font-size': 11 });
       el('line', { x1: X(1), y1: 8, x2: X(1), y2: 178, stroke: c.rust, 'stroke-dasharray': '4 4' }, svg); txt(svg, X(1) + 4, 172, 'static: 1 m/s filling limit', { fill: c.rust, 'font-size': 10 });
       for (let v = 0; v <= vmax; v++) { txt(svg, X(v), 196, v, { 'text-anchor': 'middle', fill: c.mute, 'font-size': 11 }); }
       txt(svg, x0 + w / 2, 214, 'Velocity (m/s)', { 'text-anchor': 'middle', fill: c.mute, 'font-size': 11 });

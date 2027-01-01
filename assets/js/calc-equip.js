@@ -58,6 +58,8 @@
         var Tk = v.T + 273.15, PA = 101325, Pv = pvap(s, v.T), Wv = Pv * s.mw / (Rg * 1000 * Tk); // kg/m3 of saturated vapour
         if (Pv >= PA) return { rows: [], notes: [['The solvent boils at this temperature at atmospheric pressure: it cannot be stored in an atmospheric tank.', 'bad']] };
         var Vv = Math.PI * v.D * v.D / 4 * Math.max(0, v.Hs - v.Hl);
+        if (v.Hl > v.Hs) return { rows: [], notes: [['The liquid height is above the shell height.', 'bad']] };
+        if (pvap(s, v.T + v.dT / 2) >= PA) return { rows: [], notes: [['At the daily peak temperature this solvent boils at atmospheric pressure. The estimate does not apply: cool the tank or use a pressure-rated vessel.', 'bad']] };
         var dPv = pvap(s, v.T + v.dT / 2) - pvap(s, v.T - v.dT / 2), KE = Math.max(0, v.dT / Tk + (dPv - v.dPb * 100) / (PA - Pv));
         var standing = 365 * Vv * Wv * KE, working = v.thru * Wv * (v.bal === 'y' ? 1 - v.eff / 100 : 1);
         var notes = [['Filling: each m³ pumped in pushes out 1 m³ of headspace gas saturated with vapour (' + G(Wv * 1000, 3) + ' g/m³ at ' + v.T + ' °C). Breathing: the vapour space expands and contracts each day by K<sub>E</sub> = ΔT/T + (Δp<sub>v</sub> − Δp<sub>vent</sub>)/(p<sub>atm</sub> − p<sub>v</sub>).', 'lead'],
@@ -92,14 +94,15 @@
       if (!(ts > 0) || P > 0.385 * S * E) return { rows: [], notes: [['The thin-wall formulas apply only while P ≤ 0.385 S E. Check the inputs or use the thick-wall rules of the Code.', 'bad']] };
       var rows = [['Shell: minimum required thickness', F(ts + v.ca, 2), 'mm including corrosion (' + F(ts, 2) + ' + ' + v.ca + ')'], ['Head: minimum required thickness', F(th + v.ca, 2), 'mm including corrosion (after forming)']];
       if (v.tn > 0) {
+        if (v.tn <= v.ca) return { rows: rows, notes: [['The chosen plate is not thicker than the corrosion allowance. Choose a thicker plate.', 'bad']] };
         var t = v.tn - v.ca, mS = S * E * t / (R + 0.6 * t), mH;
         if (v.head === 'ell') mH = 2 * S * E * t / (Dc + 0.2 * t); else if (v.head === 'tor') mH = S * E * t / (0.885 * Dc + 0.1 * t); else mH = 2 * S * E * t / (R + 0.2 * t);
         var mawp = Math.min(mS, mH);
         rows.push(['MAWP with ' + v.tn + ' mm (corroded)', F(mawp * 10, 2), 'barg (shell ' + F(mS * 10, 2) + ', head ' + F(mH * 10, 2) + ')'], ['Hydrotest pressure, 1.3 × MAWP', F(1.3 * mawp * 10, 2), 'barg (× ratio of stress at test to design temperature)']);
       }
-      return { rows: rows, notes: [['Shell t = PR/(SE − 0.6P); 2:1 head t = PD/(2SE − 0.2P); F&D head t = 0.885PL/(SE − 0.1P); hemispherical t = PR/(2SE − 0.2P). R, D, L are inside dimensions in the corroded condition.', 'lead'],
+      return { rows: rows, notes: (v.tn > 0 && mawp < P ? [['MAWP is below the design pressure: this plate is too thin.', 'bad']] : []).concat([['Shell t = PR/(SE − 0.6P); 2:1 head t = PD/(2SE − 0.2P); F&D head t = 0.885PL/(SE − 0.1P); hemispherical t = PR/(2SE − 0.2P). R, D, L are inside dimensions in the corroded condition.', 'lead'],
         ['Internal pressure only. Vessels under vacuum or with a jacket around them must also be checked for external pressure (UG-28), which often governs thin reactors. Add allowance for thinning during forming, plate tolerance, nozzle reinforcement, and static head of liquid.', 'warn'],
-        ['A screening tool: the vessel design must be done and stamped by a competent engineer to the edition of the Code that applies.']] };
+        ['A screening tool: the vessel design must be done and stamped by a competent engineer to the edition of the Code that applies.']]) };
     },
     refs: ['ASME Boiler and Pressure Vessel Code, Section VIII Division 1: UG-27 (shells under internal pressure), UG-32 (formed heads), UG-99(b) (standard hydrostatic test, 1.3 × MAWP × stress ratio).', 'Allowable stresses: ASME Section II Part D.']
   });

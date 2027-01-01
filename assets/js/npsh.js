@@ -237,7 +237,9 @@
     const R = calc(), mar = R.npsha - num(S.npshr, 0), ok = R.npsha >= need(), cav = mar < 0, flash = R.Pv > R.P * 1.0001 && S.sc !== "boiling";
     $("np-dia").innerHTML = diagram(R);
     let msg, cls;
-    if (flash) { cls = "np-bad"; msg = `The liquid is above its boiling point at the vessel pressure (vapour pressure ${f(R.Pv / MMHG, 0)} mmHg against ${f(R.P / MMHG, 0)} mmHg): it flashes before reaching the pump.`; }
+    const noReq = !(num(S.npshr, 0) > 0);
+    if (noReq && !flash) { cls = ""; msg = "Enter NPSHr from the pump curve. Without it the margin cannot be judged."; }
+    else if (flash) { cls = "np-bad"; msg = `The liquid is above its boiling point at the vessel pressure (vapour pressure ${f(R.Pv / MMHG, 0)} mmHg against ${f(R.P / MMHG, 0)} mmHg): it flashes before reaching the pump.`; }
     else if (cav) { cls = "np-bad"; msg = "Cavitation: NPSH available is below what the pump needs. Raise the level, cool the liquid, use a larger or shorter suction line, clean the strainer, or choose a pump with lower NPSHr."; }
     else if (!ok) { cls = ""; msg = `Tight: ${f(mar, 2)} m above NPSHr, less than the ${f(num(S.margin, 1), 1)} m margin you asked for.`; }
     else { cls = "np-good"; msg = `OK: ${f(mar, 2)} m above NPSHr. Check the vendor curve at the highest flow the pump will run at.`; }

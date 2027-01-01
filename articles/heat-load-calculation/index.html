@@ -1,6 +1,7 @@
 ---
 layout: default
 title: How to Calculate Heat Load & Recovery Time
+seo_title: "Heat Load Calculation: Formula and Example"
 description: "Heat load for a jacketed batch reactor: sensible and latent heat, Q = UAΔT, wetted area, heat-up and cool-down time and solvent recovery time, worked."
 breadcrumbs:
   - label: Articles
@@ -27,7 +28,7 @@ structured_data: |
           "name": "PharmaChemE",
           "url": "https://www.pharmacheme.in/"
         },
-        "dateModified": "2026-11-06",
+        "dateModified": "2027-01-01",
         "datePublished": "2026-09-30"
       },
       {
@@ -43,14 +44,6 @@ structured_data: |
           },
           {
             "@type": "Question",
-            "name": "Why does cooling a batch take longer than heating it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Because the driving temperature difference is smaller. Cooling water at 32 C has only 8 C of driving force left when the batch reaches 40 C, so the last few degrees are slow. The same batch that heats in 25 minutes on steam can take over an hour to cool from 80 to 40 C."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "How do you calculate solvent recovery time?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -61,7 +54,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -122,11 +115,11 @@ last_modified_at: 2026-11-06
   <h3>Worked example</h3>
   <p>A 5 KL glass-lined reactor with 4,000 kg of batch (c<sub>p</sub> &asymp; 0.48 kcal/kg&middot;&deg;C), 9 m&sup2; of wetted area and U &asymp; 300 kcal/h&middot;m&sup2;&middot;&deg;C. Heat from 30 to 80 &deg;C on 3 barg steam (143.6 &deg;C):</p>
   <div class="formula-box">
-    M c<sub>p</sub> / UA = 4,000 &times; 0.48 / (300 &times; 9) &asymp; 0.71 h &asymp; 42 min<br>
-    t = 42 &times; ln[(143.6 &minus; 30) / (143.6 &minus; 80)] = 42 &times; ln(1.79) &asymp; 25 min
+    M c<sub>p</sub> / UA = 4,000 &times; 0.48 / (300 &times; 9) &asymp; 0.71 h &asymp; 43 min<br>
+    t = 43 &times; ln[(143.6 &minus; 30) / (143.6 &minus; 80)] = 42 &times; ln(1.79) &asymp; 25 min
   </div>
   <p>Now cool it back from 80 to 40 &deg;C with cooling water at 32 &deg;C:</p>
-  <div class="formula-box">t = 42 &times; ln[(80 &minus; 32) / (40 &minus; 32)] = 42 &times; ln(6) &asymp; 75 min</div>
+  <div class="formula-box">t = 43 &times; ln[(80 &minus; 32) / (40 &minus; 32)] = 42 &times; ln(6) &asymp; 76 min</div>
   <p>Three times longer for a smaller temperature change. When the batch is at 40 &deg;C, the cooling water has only 8 &deg;C of driving force left. This is why plants switch to chilled water or brine for the last part of a cool-down.</p>
   <figure class="art-fig" data-fig="heatup">
     <figcaption>Try it: the same 4,000 kg batch on steam, on hot water, or being cooled. Notice how hot water at 90 &deg;C takes three times as long as steam to reach 80 &deg;C, because the driving force near the end is only 10 &deg;C. Raising U (a clean jacket, better agitation) shortens every case.</figcaption>
@@ -155,7 +148,7 @@ last_modified_at: 2026-11-06
   <p>U is not one property; it is several resistances in series, like resistors in a circuit:</p>
   <div class="formula-box">1/U = 1/h<sub>inside</sub> + wall thickness / k<sub>wall</sub> + 1/h<sub>jacket</sub> + fouling resistances</div>
   <p>The biggest one wins. In a glass-lined reactor the glass layer (k &asymp; 0.86 kcal/h&middot;m&middot;&deg;C) is a large resistance, so U is typically 170&ndash;345 kcal/h&middot;m&sup2;&middot;&deg;C. In stainless steel with good agitation and steam, 430&ndash;690 is common. Viscous batches, poor agitation and scale in the jacket all pull it down.</p>
-  <p>The practical check: record the heat-up time of a standard batch when the reactor is clean. If the same batch takes 30 % longer a year later, U has dropped by about 30 %, and the jacket probably needs descaling. Hot water jackets scale faster than steam jackets because of the hard water circulating through them.</p>
+  <p>The practical check: record the heat-up time of a standard batch when the reactor is clean. If the same batch takes 30 % longer a year later, U has dropped by about 23 % (time is proportional to 1/U, and 1/1.3 = 0.77), and the jacket probably needs descaling. Hot water jackets scale faster than steam jackets because of the hard water circulating through them.</p>
 
   <h2>Mistakes I see most often</h2>
   <ul>

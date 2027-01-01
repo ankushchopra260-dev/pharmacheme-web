@@ -4,444 +4,383 @@
 #   related: a row of links to related pages in other tabs, shown under the columns
 #   group "url"/"count": adds an "All N in <group>" link
 #   footer:  false hides the tab from the footer list
+# Order of tabs: tools used at work, then reference and learning, then students, then paid and about.
+# Rule: a page appears once in a tab. Keep "count" equal to the cards on the landing page.
 - title: Calculators
   url: /calculators/
-  ncols: 3
+  ncols: 5
   related:
-    - { title: "Free tools by job", url: /free-process-engineering-tools/ }
-    - { title: "Utilities calculators", url: /utilities/ }
-    - { title: "Design tools", url: /design-tools/ }
-    - { title: "Process safety", url: /process-safety/ }
-    - { title: "GMP tools for APIs", url: /gmp/ }
-    - { title: "Property data: Solvents", url: /solvents/ }
+    - { title: "Tools by job", url: "/free-process-engineering-tools/" }
+    - { title: "Utilities calculators", url: "/utilities/" }
+    - { title: "Design tools", url: "/design-tools/" }
+    - { title: "GMP tools", url: "/gmp/#tools" }
+    - { title: "Compatibility checker", url: "/calculators/compatibility/" }
+    - { title: "Solvent data", url: "/solvents/" }
   groups:
-    - title: "Reactor and batch"
+    - title: "Reactor, batch and mixing"
       children:
-        - { title: "Vessel Volume & Level", url: /calculators/vessel-volume-calculator/ }
-        - { title: "Batch Size Feasibility", url: /calculators/batch-size-calculator/ }
-        - { title: "Overall U", url: /calculators/overall-heat-transfer-coefficient-calculator/ }
-        - { title: "TR to Cool a Batch", url: /calculators/batch-cooling-tr-calculator/ }
-        - { title: "Safe Addition Time & Orifice", url: /calculators/safe-addition-time-orifice-calculator/ }
-    - title: "Heat and steam"
+        - { title: "Vessel Volume & Level", url: "/calculators/vessel-volume-calculator/" }
+        - { title: "Batch Size Feasibility", url: "/calculators/batch-size-calculator/" }
+        - { title: "Batch Scheduler (Gantt)", url: "/calculators/batch-schedule-gantt/" }
+        - { title: "Heat of Reaction", url: "/calculators/heat-of-reaction-calculator/" }
+        - { title: "Mixing Scale-up", url: "/calculators/mixing-scale-up-calculator/" }
+        - { title: "Agitator Simulator", url: "/calculators/agitator-simulator/" }
+    - title: "Heating and cooling"
       children:
-        - { title: "Heat Load & Recovery", url: /calculators/heat-load-calculator/ }
-        - { title: "Steam to Heat a Batch", url: /calculators/steam-heating-calculator/ }
-        - { title: "Jacketed Vessel Heat Transfer", url: /calculators/jacketed-vessel-heat-transfer/ }
-        - { title: "LMTD & F Correction", url: /calculators/lmtd-calculator/ }
-        - { title: "Insulation Heat Loss", url: /calculators/insulation-heat-loss/ }
-        - { title: "Steam Tables (IAPWS-IF97)", url: /calculators/steam-tables/ }
-        - { title: "Full Steam Table (printable)", url: /calculators/steam-tables/full-table/ }
-        - { title: "Mollier & T–s Chart", url: /calculators/steam-tables/mollier-chart/ }
-        - { title: "PRDS Desuperheater Water", url: /calculators/prds-desuperheater/ }
-        - { title: "Electric Heater Sizing", url: /calculators/electric-heater-sizing/ }
-    - title: "Flow, pumps and mixing"
+        - { title: "Heat Load & Recovery", url: "/calculators/heat-load-calculator/" }
+        - { title: "Overall U", url: "/calculators/overall-heat-transfer-coefficient-calculator/" }
+        - { title: "LMTD & F Correction", url: "/calculators/lmtd-calculator/" }
+        - { title: "Jacketed Vessel Heat Transfer", url: "/calculators/jacketed-vessel-heat-transfer/" }
+        - { title: "Steam to Heat a Batch", url: "/calculators/steam-heating-calculator/" }
+        - { title: "TR to Cool a Batch", url: "/calculators/batch-cooling-tr-calculator/" }
+        - { title: "Insulation Heat Loss", url: "/calculators/insulation-heat-loss/" }
+    - title: "Pumps, flow and units"
       children:
-        - { title: "Pipe Pressure Drop & NPSH", url: /calculators/pipe-pressure-drop/ }
-        - { title: "Control Valve Cv & Orifice", url: /calculators/control-valve-sizing/ }
-        - { title: "Pump Power", url: /calculators/pump-power-calculator/ }
-        - { title: "Compressor Power & Stages", url: /calculators/compressor-power/ }
-        - { title: "Mixing Scale-up", url: /calculators/mixing-scale-up-calculator/ }
-        - { title: "Agitator Simulator", url: /calculators/agitator-simulator/ }
-        - { title: "Unit Converter", url: /calculators/unit-converter/ }
-    - title: "Separation and drying"
+        - { title: "Pump Power", url: "/calculators/pump-power-calculator/" }
+        - { title: "Pump Head", url: "/calculators/pump-head-calculator/" }
+        - { title: "NPSH", url: "/calculators/npsh-calculator/" }
+        - { title: "Pipe Pressure Drop", url: "/calculators/pipe-pressure-drop/" }
+        - { title: "Control Valve Cv & Orifice", url: "/calculators/control-valve-sizing/" }
+        - { title: "Compressor Power", url: "/calculators/compressor-power/" }
+        - { title: "Unit Converter", url: "/calculators/unit-converter/" }
+    - title: "Distillation and recovery"
       children:
-        - { title: "McCabe-Thiele Calculator", url: /calculators/mccabe-thiele/ }
-        - { title: "Ponchon-Savarit Calculator", url: /calculators/ponchon-savarit/ }
-        - { title: "Batch Distillation Simulator", url: /calculators/batch-distillation-simulator/ }
-        - { title: "Solvent Recovery (BP under vacuum)", url: /calculators/solvent-recovery-calculator/ }
-        - { title: "Filtration", url: /calculators/filtration-calculator/ }
-        - { title: "Centrifuge Cake Weight", url: /calculators/centrifuge-cake-weight-calculator/ }
-        - { title: "Drying Agent Requirement", url: /calculators/drying-agent-calculator/ }
-        - { title: "Packed Scrubber Sizing", url: /calculators/packed-scrubber-calculator/ }
-        - { title: "Cartridge & Bag Filter Sizing", url: /calculators/cartridge-bag-filter-sizing/ }
-    - title: "Safety and equipment sizing"
+        - { title: "Solvent Recovery (BP in vacuum)", url: "/calculators/solvent-recovery-calculator/" }
+        - { title: "Batch Distillation Simulator", url: "/calculators/batch-distillation-simulator/" }
+        - { title: "McCabe-Thiele", url: "/calculators/mccabe-thiele/" }
+        - { title: "Ponchon-Savarit", url: "/calculators/ponchon-savarit/" }
+        - { title: "Azeotrope Calculator", url: "/solvents/azeotropes/" }
+    - title: "Filtration, drying, scrubbing"
       children:
-        - { title: "Relief Valve Sizing (API 520/521)", url: /calculators/relief-valve-sizing/ }
-        - { title: "Tank Vent Sizing (API 2000)", url: /calculators/tank-vent-sizing/ }
-        - { title: "Knock-out Pot Sizing", url: /calculators/knock-out-pot-sizing/ }
-        - { title: "Horizontal Separator Sizing", url: /calculators/horizontal-separator-sizing/ }
-        - { title: "Design Pressure & Temperature", url: /calculators/design-pressure-temperature/ }
-        - { title: "Tank Filling & Breathing Losses", url: /calculators/tank-breathing-losses/ }
-        - { title: "Vessel Thickness & MAWP", url: /calculators/vessel-thickness-calculator/ }
-    - title: "Drying, purging and runaway"
+        - { title: "Filtration", url: "/calculators/filtration-calculator/" }
+        - { title: "Centrifuge Cake Weight", url: "/calculators/centrifuge-cake-weight-calculator/" }
+        - { title: "Loss on Drying (LOD)", url: "/calculators/loss-on-drying-calculator/" }
+        - { title: "Dryer Drying Time", url: "/calculators/dryer-drying-time-calculator/" }
+        - { title: "Drying Agent Requirement", url: "/calculators/drying-agent-calculator/" }
+        - { title: "Packed Scrubber Sizing", url: "/calculators/packed-scrubber-calculator/" }
+        - { title: "Cartridge & Bag Filters", url: "/calculators/cartridge-bag-filter-sizing/" }
+    - title: "Relief, purge and runaway"
       children:
-        - { title: "Loss on Drying (LOD)", url: /calculators/loss-on-drying-calculator/ }
-        - { title: "Dryer Drying Time", url: /calculators/dryer-drying-time-calculator/ }
-        - { title: "Nitrogen Purge", url: /calculators/nitrogen-purge-calculator/ }
-        - { title: "MTSR & Criticality Class", url: /calculators/mtsr-calculator/ }
+        - { title: "Relief Valve (API 520/521)", url: "/calculators/relief-valve-sizing/" }
+        - { title: "Tank Vent (API 2000)", url: "/calculators/tank-vent-sizing/" }
+        - { title: "MTSR & Criticality Class", url: "/calculators/mtsr-calculator/" }
+        - { title: "Safe Addition Time & Orifice", url: "/calculators/safe-addition-time-orifice-calculator/" }
+        - { title: "Nitrogen Purge", url: "/calculators/nitrogen-purge-calculator/" }
+    - title: "Vessels and tanks"
+      children:
+        - { title: "Design Pressure & Temperature", url: "/calculators/design-pressure-temperature/" }
+        - { title: "Vessel Thickness & MAWP", url: "/calculators/vessel-thickness-calculator/" }
+        - { title: "Knock-out Pot Sizing", url: "/calculators/knock-out-pot-sizing/" }
+        - { title: "Horizontal Separator Sizing", url: "/calculators/horizontal-separator-sizing/" }
+        - { title: "Tank Breathing Losses", url: "/calculators/tank-breathing-losses/" }
+    - title: "Steam and electric heating"
+      children:
+        - { title: "Steam Tables (IAPWS-IF97)", url: "/calculators/steam-tables/" }
+        - { title: "Full Steam Table (print)", url: "/calculators/steam-tables/full-table/" }
+        - { title: "Mollier & T–s Chart", url: "/calculators/steam-tables/mollier-chart/" }
+        - { title: "PRDS Desuperheater Water", url: "/calculators/prds-desuperheater/" }
+        - { title: "Electric Heater Sizing", url: "/calculators/electric-heater-sizing/" }
+    - title: "Scale-up simulators"
+      url: "/process-modelling/"
+      count: 9
+      children:
+        - { title: "Heating & Cooling Time", url: "/process-modelling/heating-cooling-time-simulator/" }
+        - { title: "Semi-batch Dosing", url: "/process-modelling/semi-batch-dosing-simulator/" }
+        - { title: "Solvent Swap", url: "/process-modelling/solvent-swap-simulator/" }
+        - { title: "Mixing & Mass Transfer", url: "/process-modelling/mixing-mass-transfer-scale-up/" }
+        - { title: "Kinetics Fitting", url: "/process-modelling/reaction-kinetics-fitting/" }
     - title: "Plant economics"
       children:
-        - { title: "NPV, IRR & Payback", url: /calculators/npv-irr-payback-calculator/ }
-        - { title: "Break-even & Contribution", url: /calculators/break-even-calculator/ }
-        - { title: "Capex Estimate", url: /calculators/capex-estimate-calculator/ }
-        - { title: "Plant economics series", url: /plant-economics/ }
-    - title: "Scale-up simulators"
-      children:
-        - { title: "Heating & Cooling Time", url: /process-modelling/heating-cooling-time-simulator/ }
-        - { title: "Semi-batch Dosing Simulator", url: /process-modelling/semi-batch-dosing-simulator/ }
-        - { title: "Batch Reactor Digital Twin", url: /process-modelling/batch-reactor-digital-twin/ }
-        - { title: "Kinetics Fitting", url: /process-modelling/reaction-kinetics-fitting/ }
-        - { title: "Design of Experiments", url: /process-modelling/design-of-experiments/ }
-        - { title: "Mixing & Mass Transfer", url: /process-modelling/mixing-mass-transfer-scale-up/ }
-        - { title: "Solvent Swap Simulator", url: /process-modelling/solvent-swap-simulator/ }
-        - { title: "Solubility & Crystallisation", url: /process-modelling/solubility-curve-crystallisation/ }
-        - { title: "Batch Mass Balance & BFD", url: /process-modelling/batch-mass-balance-flowsheet/ }
-        - { title: "All modelling tools", url: /process-modelling/ }
+        - { title: "Capex Estimate", url: "/calculators/capex-estimate-calculator/" }
+        - { title: "NPV, IRR & Payback", url: "/calculators/npv-irr-payback-calculator/" }
+        - { title: "Break-even & Contribution", url: "/calculators/break-even-calculator/" }
+        - { title: "Plant economics series", url: "/plant-economics/" }
 - title: Solvents
   url: /solvents/
-  ncols: 4
+  ncols: 5
   related:
-    - { title: "Solvent recovery calculator", url: /calculators/solvent-recovery-calculator/ }
-    - { title: "Solvent swap simulator", url: /process-modelling/solvent-swap-simulator/ }
-    - { title: "Distillation basics", url: /articles/distillation-basics/ }
+    - { title: "Solvent swap simulator", url: "/process-modelling/solvent-swap-simulator/" }
+    - { title: "Solvent selection and swaps", url: "/articles/solvent-swap-and-selection/" }
+    - { title: "Distillation basics", url: "/articles/distillation-basics/" }
   groups:
-    - title: "Browse by type"
+    - title: "Data and properties"
+      children:
+        - { title: "Boiling point under vacuum", url: "/calculators/solvent-recovery-calculator/" }
+        - { title: "Azeotrope table and calculator", url: "/solvents/azeotropes/" }
+        - { title: "Compatibility checker", url: "/calculators/compatibility/" }
+        - { title: "Mixture Density & Viscosity", url: "/calculators/solvent-mixture-density-viscosity-calculator/" }
+        - { title: "Hydrogen Solubility", url: "/calculators/hydrogen-solubility-calculator/" }
+        - { title: "Corrosion Coupon", url: "/calculators/corrosion-coupon-calculator/" }
+    - title: "Oxygenated solvents"
       children:
         - { title: "Alcohols (17)", url: "/solvents/#alcohols" }
         - { title: "Ketones (5)", url: "/solvents/#ketones" }
         - { title: "Esters (11)", url: "/solvents/#esters" }
         - { title: "Ethers (12)", url: "/solvents/#ethers" }
-    - title: "More types"
+    - title: "Hydrocarbons, chlorinated"
       children:
         - { title: "Aromatic hydrocarbons (7)", url: "/solvents/#aromatic-hydrocarbons" }
         - { title: "Aliphatic hydrocarbons (7)", url: "/solvents/#aliphatic-hydrocarbons" }
-        - { title: "Chlorinated solvents (9)", url: "/solvents/#chlorinated-solvents" }
+        - { title: "Chlorinated solvents (10)", url: "/solvents/#chlorinated-solvents" }
+    - title: "Polar, basic and other"
+      children:
         - { title: "Polar aprotic solvents (9)", url: "/solvents/#polar-aprotic-solvents" }
-        - { title: "Amines and acids (15)", url: "/solvents/#amines-and-acids" }
+        - { title: "Amines and acids (16)", url: "/solvents/#amines-and-acids" }
         - { title: "Water (1)", url: "/solvents/#water" }
         - { title: "Other solvents (3)", url: "/solvents/#other-solvents" }
     - title: "Reagents"
       children:
-        - { title: "Acids, alkalis and reagents (14)", url: "/solvents/#acids-alkalis-and-reagents" }
+        - { title: "Acids, alkalis, reagents (14)", url: "/solvents/#acids-alkalis-and-reagents" }
         - { title: "Reactive reagents (26)", url: "/solvents/#reactive-reagents" }
-        - { title: "All solvents and reagents", url: /solvents/ }
-    - title: "Data and properties"
-      children:
-        - { title: "Azeotrope table and calculator", url: /solvents/azeotropes/ }
-        - { title: "Compatibility (material and chemical)", url: /calculators/compatibility/ }
-        - { title: "Mixture Density & Viscosity", url: /calculators/solvent-mixture-density-viscosity-calculator/ }
-        - { title: "Hydrogen Solubility", url: /calculators/hydrogen-solubility-calculator/ }
-        - { title: "Corrosion Coupon", url: /calculators/corrosion-coupon-calculator/ }
 - title: Design Tools
   url: /design-tools/
-  ncols: 2
+  ncols: 5
+  related:
+    - { title: "How to read a P&ID", url: "/articles/how-to-read-a-pid/" }
+    - { title: "Line sizing and pressure drop", url: "/articles/line-sizing-and-pressure-drop/" }
+    - { title: "URS articles", url: "/articles/#urs-equipment-specification" }
+    - { title: "Tools by job", url: "/free-process-engineering-tools/" }
   groups:
-    - title: "Draw and size"
+    - title: "Drawings and logic"
       children:
-        - { title: "Line Sizing", url: /design-tools/line-sizing/ }
-        - { title: "P&ID Drawing", url: /design-tools/pid/ }
-        - { title: "PFD Drawing", url: /design-tools/pfd/ }
-        - { title: "Pipe dimensions and schedules", url: /design-tools/pipe-dimensions/ }
-        - { title: "URS Builder", url: /design-tools/urs-builder/ }
-        - { title: "Process Document Templates", url: /design-tools/process-documents/ }
-        - { title: "Project Planner (Gantt)", url: /design-tools/project-planner/ }
-        - { title: "DEC Scope and Enquiry", url: /design-tools/dec-scope-enquiry-builder/ }
-        - { title: "DEC Bid Comparison", url: /design-tools/dec-bid-comparison/ }
-        - { title: "Detailed Engineering Schedule", url: /design-tools/detailed-engineering-schedule/ }
-        - { title: "Logic Sequence Builder", url: /design-tools/logic-sequence-builder/ }
-        - { title: "P&ID to Live 3D Model", url: /design-tools/pid-3d/ }
-        - { title: "Storage Tank Design", url: /design-tools/storage-tank-design/ }
+        - { title: "PFD Drawing", url: "/design-tools/pfd/" }
+        - { title: "P&ID Drawing", url: "/design-tools/pid/" }
+        - { title: "P&ID Rules Checklist", url: "/design-tools/pid/rules/" }
+        - { title: "P&ID to Live 3D Model", url: "/design-tools/pid-3d/" }
+        - { title: "Batch Mass Balance & BFD", url: "/process-modelling/batch-mass-balance-flowsheet/" }
+        - { title: "Logic Sequence Builder", url: "/design-tools/logic-sequence-builder/" }
+    - title: "Lines and tanks"
+      children:
+        - { title: "Line Sizing", url: "/design-tools/line-sizing/" }
+        - { title: "Pipe Dimensions & Schedules", url: "/design-tools/pipe-dimensions/" }
+        - { title: "Storage Tank Design", url: "/design-tools/storage-tank-design/" }
+    - title: "Project documents"
+      children:
+        - { title: "URS Builder", url: "/design-tools/urs-builder/" }
+        - { title: "Process Document Templates", url: "/design-tools/process-documents/" }
+        - { title: "Project Planner (Gantt)", url: "/design-tools/project-planner/" }
+        - { title: "DEC Scope and Enquiry", url: "/design-tools/dec-scope-enquiry-builder/" }
+        - { title: "DEC Bid Comparison", url: "/design-tools/dec-bid-comparison/" }
+        - { title: "Detailed Engineering Schedule", url: "/design-tools/detailed-engineering-schedule/" }
     - title: "Plant data"
       children:
-        - { title: "Historian Data Simulator", url: /design-tools/historian-simulator/ }
-        - { title: "Root Cause Analysis", url: /design-tools/root-cause-analysis/ }
-        - { title: "Mass Balance Checker", url: /design-tools/mass-balance-checker/ }
-    - title: "Related"
+        - { title: "Root Cause Analysis", url: "/design-tools/root-cause-analysis/" }
+        - { title: "Mass Balance Checker", url: "/design-tools/mass-balance-checker/" }
+        - { title: "Historian Data Simulator", url: "/design-tools/historian-simulator/" }
+    - title: "GMP tools for APIs"
       children:
-        - { title: "How to Read a P&ID", url: /articles/how-to-read-a-pid/ }
-        - { title: "P&ID Rules Checklist", url: /design-tools/pid/rules/ }
-        - { title: "Line Sizing and Pressure Drop", url: /articles/line-sizing-and-pressure-drop/ }
-        - { title: "Pipe Pressure Drop & NPSH", url: /calculators/pipe-pressure-drop/ }
+        - { title: "ICH Q7 Self-Inspection", url: "/gmp/ich-q7-self-inspection/" }
+        - { title: "Cleaning Limits (MACO)", url: "/gmp/cleaning-validation-limits/" }
+        - { title: "Impurity Limits", url: "/gmp/impurity-limits/" }
+        - { title: "Stability Planner", url: "/gmp/stability-planner/" }
+        - { title: "Final API Layout Builder", url: "/gmp/final-api-layout/" }
 - title: Utilities
   url: /utilities/
-  ncols: 3
+  ncols: 4
+  related:
+    - { title: "Compressor power", url: "/calculators/compressor-power/" }
+    - { title: "Insulation heat loss", url: "/calculators/insulation-heat-loss/" }
+    - { title: "Utility load estimation", url: "/articles/utility-load-estimation/" }
+    - { title: "Free training: utilities and energy", url: "/training/modules/utilities-energy-saving/" }
   groups:
     - title: "Calculators"
       children:
-        - { title: "Steam & Boiler", url: /utilities/steam-boiler/ }
-        - { title: "Cooling Tower", url: /utilities/cooling-tower/ }
-        - { title: "Chillers & VAM", url: /utilities/chillers-vam/ }
-        - { title: "Compressed Air & Nitrogen", url: /utilities/compressed-air-nitrogen/ }
-        - { title: "Water, DG & Power", url: /utilities/water-dg-power/ }
-        - { title: "MEE Steam Economy", url: /utilities/mee-steam-economy/ }
-        - { title: "Psychrometric Calculator", url: /utilities/psychrometric-calculator/ }
+        - { title: "Steam & Boiler", url: "/utilities/steam-boiler/" }
+        - { title: "Cooling Tower", url: "/utilities/cooling-tower/" }
+        - { title: "Chillers & VAM", url: "/utilities/chillers-vam/" }
+        - { title: "Compressed Air & Nitrogen", url: "/utilities/compressed-air-nitrogen/" }
+        - { title: "Water, DG & Power", url: "/utilities/water-dg-power/" }
+        - { title: "MEE Steam Economy", url: "/utilities/mee-steam-economy/" }
+        - { title: "Psychrometric Calculator", url: "/utilities/psychrometric-calculator/" }
     - title: "Steam tables"
       children:
-        - { title: "Steam Table Calculator", url: /calculators/steam-tables/ }
-        - { title: "Full Steam Table (printable)", url: /calculators/steam-tables/full-table/ }
-        - { title: "Mollier & T–s Chart", url: /calculators/steam-tables/mollier-chart/ }
-        - { title: "How to Read a Steam Table", url: /calculators/steam-tables/how-to-read/ }
-    - title: "Read"
-      url: /articles/#utilities
-      more: "All 6 utilities articles"
-      count: 6
+        - { title: "Steam Table Calculator", url: "/calculators/steam-tables/" }
+        - { title: "Full Steam Table (printable)", url: "/calculators/steam-tables/full-table/" }
+        - { title: "Mollier & T–s Chart", url: "/calculators/steam-tables/mollier-chart/" }
+        - { title: "How to Read a Steam Table", url: "/calculators/steam-tables/how-to-read/" }
+        - { title: "PRDS Desuperheater Water", url: "/calculators/prds-desuperheater/" }
+    - title: "Utilities articles"
       children:
-        - { title: "Steam System Efficiency", url: /articles/steam-system-efficiency/ }
-        - { title: "Cooling Tower Calculations", url: /articles/cooling-tower-calculations/ }
-        - { title: "Chiller vs VAM", url: /articles/chiller-vs-vam/ }
-        - { title: "Compressed Air & Nitrogen", url: /articles/compressed-air-and-nitrogen/ }
-        - { title: "RO, DG, Power Factor & VFDs", url: /articles/water-and-power-utilities/ }
-- title: Games
-  url: /games/
-  ncols: 3
-  groups:
-    - title: "Plant operations"
+        - { title: "Steam System Efficiency", url: "/articles/steam-system-efficiency/" }
+        - { title: "Steam Heating & Condensers", url: "/articles/steam-energy-and-condenser-selection/" }
+        - { title: "Cooling Tower Calculations", url: "/articles/cooling-tower-calculations/" }
+        - { title: "Chiller vs VAM", url: "/articles/chiller-vs-vam/" }
+        - { title: "Compressed Air & Nitrogen", url: "/articles/compressed-air-and-nitrogen/" }
+        - { title: "RO, DG, Power Factor & VFDs", url: "/articles/water-and-power-utilities/" }
+        - { title: "Utility Load Estimation", url: "/articles/utility-load-estimation/" }
+    - title: "Energy management"
+      url: "/articles/#energy-management"
+      count: 8
       children:
-        - { title: "Plant Rally", url: /games/plant-rally/ }
-        - { title: "Plant Operator", url: /games/plant-operator/ }
-        - { title: "Troubleshooter", url: /games/troubleshooter/ }
-        - { title: "Build and Run", url: /games/build-and-run/ }
-    - title: "Safety"
-      children:
-        - { title: "Runaway!", url: /games/runaway/ }
-        - { title: "Stop the Hazard", url: /games/stop-the-hazard/ }
-    - title: "Vocabulary"
-      children:
-        - { title: "Word Search", url: /games/word-search/ }
-- title: Molecules
-  url: /molecules/
-  ncols: 2
-  groups:
-    - title: "Tools"
-      children:
-        - { title: "Structure Builder", url: /molecules/structure/ }
-        - { title: "Reaction Builder", url: /molecules/reaction/ }
-        - { title: "Reaction Lab (mechanisms)", url: /molecules/reaction-lab/ }
-    - title: "Related"
-      children:
-        - { title: "Solvents and reagents", url: /solvents/ }
-        - { title: "Compatibility", url: /calculators/compatibility/ }
+        - { title: "Energy saving by utility", url: "/articles/energy-saving-opportunities-by-utility/" }
+        - { title: "Energy map and electricity bill", url: "/articles/plant-energy-map-and-electricity-bill-analysis/" }
+        - { title: "SEU, baseline and EnPI", url: "/articles/energy-review-seu-baseline-enpi/" }
+        - { title: "ISO 50001 for batch plants", url: "/articles/iso-50001-energy-management-batch-plants/" }
 - title: Articles
   url: /articles/
   ncols: 4
   related:
-    - { title: "Process safety lessons", url: /process-safety/ }
-    - { title: "Equipment and instruments", url: /equipment-instruments/ }
-    - { title: "Utilities calculators", url: /utilities/ }
+    - { title: "Free training modules", url: "/training/modules/" }
+    - { title: "Whiteboard lessons", url: "/whiteboard/" }
+    - { title: "Plant economics series", url: "/plant-economics/" }
   groups:
-    - title: "Free training modules"
-      url: /training/modules/
-      count: 6
-      children:
-        - { title: "Scale-up from lab to plant", url: /training/modules/scale-up-lab-to-plant/ }
-        - { title: "Static electricity and solvent fires", url: /training/modules/static-and-solvent-fire-safety/ }
-        - { title: "Runaway reactions and safe dosing", url: /training/modules/runaway-reactions-safe-dosing/ }
-        - { title: "HAZOP made practical", url: /training/modules/hazop-made-practical/ }
-        - { title: "Pumps, seals and vacuum", url: /training/modules/pumps-seals-vacuum/ }
-        - { title: "Utilities and energy saving", url: /training/modules/utilities-energy-saving/ }
-        - { title: "Scale-up: lab to plant", url: /training/modules/scale-up-lab-to-plant/ }
-    - title: "Process safety"
-      url: /articles/#process-safety
-      count: 14
-      children:
-        - { title: "How to Read DSC, ARC, RC1 and TSU", url: /articles/how-to-read-dsc-arc-rc1-tsu/ }
-        - { title: "HAZOP Made Practical", url: /articles/hazop-made-practical/ }
-        - { title: "Inerting and LOC", url: /articles/inerting-and-loc/ }
-        - { title: "Hydrogenator Installation in India", url: /articles/hydrogenator-installation-approvals-india/ }
-    - title: "Scale-up & reaction engineering"
-      url: /articles/#scale-up-reaction-engineering
-      count: 11
-      children:
-        - { title: "Lab to Plant Scale-up Checklist", url: /articles/lab-to-plant-scale-up-checklist/ }
-        - { title: "Semi-Batch Dosing and Accumulation", url: /articles/semi-batch-dosing-accumulation/ }
-        - { title: "Crystallisation Scale-up", url: /articles/crystallisation-scale-up/ }
-    - title: "Energy management"
-      url: /articles/#energy-management
-      count: 8
-      children:
-        - { title: "ISO 50001 for batch plants", url: /articles/iso-50001-energy-management-batch-plants/ }
-        - { title: "Energy review: SEU, baseline, EnPI", url: /articles/energy-review-seu-baseline-enpi/ }
-        - { title: "Energy saving by utility", url: /articles/energy-saving-opportunities-by-utility/ }
     - title: "Basic chemistry"
-      url: /articles/#basic-chemistry
+      url: "/articles/#basic-chemistry"
       count: 10
       children:
-        - { title: "Atomic structure and the periodic table", url: /articles/atomic-structure-and-periodic-table/ }
-        - { title: "Chemical bonding basics", url: /articles/chemical-bonding-basics/ }
-        - { title: "Mole concept and stoichiometry", url: /articles/mole-concept-and-stoichiometry/ }
+        - { title: "Mole concept and stoichiometry", url: "/articles/mole-concept-and-stoichiometry/" }
+        - { title: "Thermochemistry", url: "/articles/thermochemistry-and-heat-of-reaction/" }
     - title: "Chemical reactions"
-      url: /articles/#chemical-reactions
+      url: "/articles/#chemical-reactions"
       count: 9
       children:
-        - { title: "Common reactions in plants", url: /articles/common-chemical-reactions-in-plants/ }
-        - { title: "Common mistakes in batch reactions", url: /articles/common-mistakes-in-batch-reactions/ }
-        - { title: "Improve conversion and yield", url: /articles/improve-reaction-conversion-and-yield/ }
-    - title: "Technology transfer and scale-up"
-      url: /articles/#technology-transfer-case-study
-      count: 8
-      children:
-        - { title: "Technology Transfer, Step by Step", url: /articles/technology-transfer-end-to-end/ }
-        - { title: "Roles in Technology Transfer", url: /articles/roles-in-technology-transfer/ }
-        - { title: "Scale-up Challenges and How to Fix Them", url: /articles/scale-up-challenges-and-fixes/ }
-        - { title: "Equipment Selection for Scale-up", url: /articles/equipment-selection-for-scale-up/ }
-        - { title: "First-Time-Right Technology Transfer", url: /articles/first-time-right-technology-transfer/ }
-        - { title: "Scale-up Troubleshooting Playbook", url: /articles/scale-up-troubleshooting-playbook/ }
-        - { title: "Validation and Regulatory Aspects", url: /articles/validation-and-regulatory-in-technology-transfer/ }
-        - { title: "Case Study: An API Intermediate, Batch by Batch", url: /articles/scale-up-case-study-api-intermediate/ }
-    - title: "URS and equipment specification"
-      url: /articles/#urs-equipment-specification
-      count: 4
-      children:
-        - { title: "URS for centrifugal pumps", url: /articles/urs-for-centrifugal-pumps/ }
-        - { title: "URS for heat exchangers", url: /articles/urs-for-heat-exchangers/ }
-        - { title: "URS for batch reactors", url: /articles/urs-for-batch-reactors/ }
-    - title: "Process monitoring and fault detection"
-      url: /articles/#process-monitoring-fault-detection
-      count: 6
-      children:
-        - { title: "Control Charts for Batch Plants", url: /articles/control-charts-spc-batch-plants/ }
-        - { title: "Reading Process Trends to Find Faults", url: /articles/reading-process-trends-to-find-faults/ }
-        - { title: "Alarm Management Basics", url: /articles/alarm-management-basics-plants/ }
-        - { title: "PCA Fault Detection Explained", url: /articles/pca-fault-detection-explained/ }
-        - { title: "Tennessee Eastman Process Explained", url: /articles/tennessee-eastman-process-explained/ }
-        - { title: "Fault Detection Methods Compared", url: /articles/fault-detection-methods-compared/ }
+        - { title: "Common reactions in plants", url: "/articles/common-chemical-reactions-in-plants/" }
+        - { title: "Common mistakes in batch reactions", url: "/articles/common-mistakes-in-batch-reactions/" }
     - title: "Process design"
-      url: /articles/#process-design
-      count: 21
+      url: "/articles/#process-design"
+      count: 22
       children:
-        - { title: "Heat Exchanger Design Basics", url: /articles/heat-exchanger-design-basics/ }
-        - { title: "Design Pressure & Temperature", url: /calculators/design-pressure-temperature/ }
-        - { title: "Rules of Thumb: Myths and Facts", url: /articles/rules-of-thumb-myths-and-facts/ }
-        - { title: "Distillation Basics", url: /articles/distillation-basics/ }
-        - { title: "Line Sizing and Pressure Drop", url: /articles/line-sizing-and-pressure-drop/ }
+        - { title: "Heat Exchanger Design Basics", url: "/articles/heat-exchanger-design-basics/" }
+        - { title: "Distillation Basics", url: "/articles/distillation-basics/" }
     - title: "Plant engineering & operations"
-      url: /articles/#plant-engineering-operations
-      count: 19
+      url: "/articles/#plant-engineering-operations"
+      count: 17
       children:
-        - { title: "How to Read a P&ID", url: /articles/how-to-read-a-pid/ }
-        - { title: "Pre-commissioning and Commissioning", url: /articles/pre-commissioning-and-commissioning/ }
-        - { title: "EPC, EPCM and LSTK Explained", url: /articles/epc-epcm-lstk-project-types/ }
-        - { title: "Hiring a Detailed Engineering Consultant", url: /articles/detailed-engineering-consultant-greenfield-project/ }
-        - { title: "Batch Cycle Time and Debottlenecking", url: /articles/batch-cycle-time-debottlenecking/ }
-        - { title: "Pump and Seal Troubleshooting", url: /articles/pump-and-mechanical-seal-troubleshooting/ }
-    - title: "Utilities"
-      url: /articles/#utilities
-      count: 6
-      children:
-        - { title: "Steam System Efficiency", url: /articles/steam-system-efficiency/ }
-        - { title: "Cooling Tower Calculations", url: /articles/cooling-tower-calculations/ }
-        - { title: "Chiller vs VAM", url: /articles/chiller-vs-vam/ }
-    - title: "Digitalization & AI"
-      url: /articles/#digitalization-ai
+        - { title: "How to Read a P&ID", url: "/articles/how-to-read-a-pid/" }
+        - { title: "Pump and Seal Troubleshooting", url: "/articles/pump-and-mechanical-seal-troubleshooting/" }
+    - title: "Scale-up & reaction engineering"
+      url: "/articles/#scale-up-reaction-engineering"
       count: 13
       children:
-        - { title: "AI Basics for Chemical Engineers", url: /articles/ai-basics-for-chemical-engineers/ }
-        - { title: "AI in the Chemical Industry", url: /articles/ai-in-chemical-industry/ }
-        - { title: "Will AI Replace Chemical Engineers?", url: /articles/will-ai-replace-chemical-engineers/ }
-        - { title: "Predictive Maintenance", url: /articles/predictive-maintenance-chemical-plants/ }
+        - { title: "Lab to Plant Scale-up Checklist", url: "/articles/lab-to-plant-scale-up-checklist/" }
+        - { title: "Crystallisation Scale-up", url: "/articles/crystallisation-scale-up/" }
+    - title: "Technology transfer"
+      url: "/articles/#technology-transfer-case-study"
+      count: 9
+      children:
+        - { title: "Technology Transfer, Step by Step", url: "/articles/technology-transfer-end-to-end/" }
+        - { title: "Scale-up Troubleshooting Playbook", url: "/articles/scale-up-troubleshooting-playbook/" }
+    - title: "Process safety"
+      url: "/articles/#process-safety"
+      count: 15
+      children:
+        - { title: "HAZOP Made Practical", url: "/articles/hazop-made-practical/" }
+        - { title: "Static Electricity & Solvent Fires", url: "/articles/static-electricity-solvent-fires/" }
     - title: "GMP for APIs (ICH Q7)"
-      url: /gmp/
+      url: "/gmp/"
       count: 16
       children:
-        - { title: "ICH Q7 Explained", url: /articles/ich-q7-gmp-for-apis/ }
-        - { title: "Cleaning Validation in API Plants", url: /articles/cleaning-validation-api-plants/ }
-        - { title: "API Impurities and Limits", url: /articles/api-impurities-solvents-elemental-nitrosamines/ }
-        - { title: "ICH Q7 Self-Inspection Checklist", url: /gmp/ich-q7-self-inspection/ }
-        - { title: "Final API Layout Builder", url: /gmp/final-api-layout/ }
+        - { title: "ICH Q7 Explained", url: "/articles/ich-q7-gmp-for-apis/" }
+        - { title: "Cleaning Validation in API Plants", url: "/articles/cleaning-validation-api-plants/" }
+    - title: "Utilities"
+      url: "/articles/#utilities"
+      count: 7
+      children:
+        - { title: "Steam System Efficiency", url: "/articles/steam-system-efficiency/" }
+        - { title: "Chiller vs VAM", url: "/articles/chiller-vs-vam/" }
+    - title: "Energy management"
+      url: "/articles/#energy-management"
+      count: 8
+      children:
+        - { title: "Energy saving by utility", url: "/articles/energy-saving-opportunities-by-utility/" }
+        - { title: "ISO 50001 for batch plants", url: "/articles/iso-50001-energy-management-batch-plants/" }
+    - title: "URS and equipment specs"
+      url: "/articles/#urs-equipment-specification"
+      count: 5
+      children:
+        - { title: "URS for batch reactors", url: "/articles/urs-for-batch-reactors/" }
+        - { title: "URS for centrifugal pumps", url: "/articles/urs-for-centrifugal-pumps/" }
+    - title: "Monitoring & fault detection"
+      url: "/articles/#process-monitoring-fault-detection"
+      count: 7
+      children:
+        - { title: "Control Charts for Batch Plants", url: "/articles/control-charts-spc-batch-plants/" }
+        - { title: "Reading Process Trends", url: "/articles/reading-process-trends-to-find-faults/" }
     - title: "Plant departments"
-      url: /articles/#plant-departments
-      count: 20
+      url: "/articles/#plant-departments"
+      count: 11
       children:
-        - { title: "QC Lab Basics for Plant Engineers", url: /articles/qc-lab-basics-oos-oot/ }
-        - { title: "QA and GMP for Plant Engineers", url: /articles/qa-gmp-deviation-capa/ }
-        - { title: "Raw Material Management", url: /articles/raw-material-management/ }
+        - { title: "QC Lab Basics", url: "/articles/qc-lab-basics-oos-oot/" }
+        - { title: "Raw Material Management", url: "/articles/raw-material-management/" }
     - title: "Plant economics"
-      url: /plant-economics/
-      count: 6
+      url: "/articles/#plant-economics"
+      count: 8
       children:
-        - { title: "Fixed and Variable Costs", url: /articles/fixed-and-variable-costs-chemical-plant/ }
-        - { title: "Contribution and Break-even", url: /articles/contribution-margin-break-even-chemical-plant/ }
-        - { title: "Payback, NPV and IRR", url: /articles/payback-npv-irr-for-engineers/ }
-        - { title: "Writing a Capex Proposal", url: /articles/writing-a-capex-proposal/ }
-    - title: "Statutory compliance"
-      url: /articles/#statutory-compliance
-      count: 14
+        - { title: "Payback, NPV and IRR", url: "/articles/payback-npv-irr-for-engineers/" }
+        - { title: "Writing a Capex Proposal", url: "/articles/writing-a-capex-proposal/" }
+    - title: "Statutory compliance (India)"
+      url: "/articles/#statutory-compliance"
+      count: 16
       children:
-        - { title: "PESO Licensing", url: /articles/peso-licensing-for-chemical-plants/ }
-        - { title: "Pollution Control Consents", url: /articles/pollution-control-consent-cte-cto/ }
-        - { title: "Hazardous Waste Authorisation", url: /articles/hazardous-waste-authorisation/ }
-        - { title: "Licences for a New Chemical Plant", url: /processes/licences/ }
-- title: Videos
-  url: /videos/
-- title: GATE
-  url: /gate/
-  ncols: 2
-  related:
-    - { title: "Interview questions", url: /process-engineering-faq/ }
-    - { title: "Process engineering course", url: /exclusive/process-engineering-course/ }
-    - { title: "Chemical process industries", url: /processes/ }
-  groups:
-    - title: "Free"
+        - { title: "PESO Licensing", url: "/articles/peso-licensing-for-chemical-plants/" }
+        - { title: "Pollution Control Consents", url: "/articles/pollution-control-consent-cte-cto/" }
+    - title: "Digitalization & AI"
+      url: "/articles/#digitalization-ai"
+      count: 11
       children:
-        - { title: "GATE CH overview and syllabus", url: /gate/ }
-        - { title: "Formula sheets", url: /gate/formula-sheets/ }
-        - { title: "Practice questions", url: /gate/practice/ }
-        - { title: "Full mock test", url: /gate/mock-test/ }
-    - title: "Paid"
-      children:
-        - { title: "Test series (Paid)", url: /gate/test-series/ }
-- title: Careers
-  url: /process-engineering-faq/
-  ncols: 3
-  related:
-    - { title: "GATE practice", url: /gate/practice/ }
-    - { title: "3D Plant Tour", url: /plant-tour/ }
-  groups:
-    - title: "Start"
-      children:
-        - { title: "Why choose chemical engineering?", url: /articles/why-choose-chemical-engineering/ }
-    - title: "Get ready"
-      children:
-        - { title: "Interview questions and answers", url: /process-engineering-faq/ }
-        - { title: "Industry readiness score (free)", url: /freshers/industry-readiness-score/ }
-        - { title: "Whiteboard lessons", url: /whiteboard/ }
-    - title: "Go further"
-      children:
-        - { title: "First 30 Days in a chemical plant (Paid)", url: /exclusive/first-30-days-chemical-plant/ }
-        - { title: "Process engineering course (Paid)", url: /exclusive/process-engineering-course/ }
+        - { title: "AI Basics for Chemical Engineers", url: "/articles/ai-basics-for-chemical-engineers/" }
+        - { title: "Predictive Maintenance", url: "/articles/predictive-maintenance-chemical-plants/" }
 - title: Process Safety
   url: /process-safety/
-  ncols: 4
+  ncols: 5
   related:
-    - { title: "13 process safety articles", url: /articles/#process-safety }
-    - { title: "Course Module 6: Process safety (Paid)", url: /exclusive/process-engineering-course/ }
+    - { title: "Team training", url: "/training/" }
+    - { title: "Process engineering course (Paid)", url: "/exclusive/process-engineering-course/" }
   groups:
-    - title: Learn
+    - title: "Learn, in order"
       children:
-        - { title: "What is process safety?", url: /process-safety/what-is-process-safety/ }
-        - { title: "Spotting a high-hazard process", url: /process-safety/high-hazard-process-checklist/ }
-        - { title: "Cooling failure & runaway", url: /process-safety/cooling-failure-and-runaway/ }
-        - { title: "Stoessel criticality classes", url: /process-safety/stoessel-criticality-classes/ }
-        - { title: "DSC, ARC & RC1 testing", url: /process-safety/thermal-testing-dsc-arc-rc/ }
-        - { title: "Scale-up & tech transfer", url: /process-safety/scale-up-and-tech-transfer/ }
-        - { title: "Relief & vent sizing", url: /process-safety/emergency-relief-vent-sizing/ }
-        - { title: "Dust & powder hazards", url: /process-safety/dust-and-powder-hazards/ }
-        - { title: "Toxic & flammable releases", url: /process-safety/toxic-and-flammable-releases/ }
-    - title: "Case studies"
-      children:
-        - { title: "Bhopal, 1984", url: /process-safety/case-studies/bhopal-1984/ }
-        - { title: "Flixborough, 1974", url: /process-safety/case-studies/flixborough-1974/ }
-        - { title: "Buncefield, 2005", url: /process-safety/case-studies/buncefield-2005/ }
-        - { title: "T2 Laboratories, 2007", url: /process-safety/case-studies/t2-laboratories-2007/ }
-        - { title: "Vizag LG Polymers, 2020", url: /process-safety/case-studies/vizag-lg-polymers-2020/ }
-        - { title: "All incidents by year", url: /process-safety/incident-timeline/ }
+        - { title: "What is process safety?", url: "/process-safety/what-is-process-safety/" }
+        - { title: "Spotting a high-hazard process", url: "/process-safety/high-hazard-process-checklist/" }
+        - { title: "DSC, ARC & RC1 testing", url: "/process-safety/thermal-testing-dsc-arc-rc/" }
+        - { title: "Cooling failure & runaway", url: "/process-safety/cooling-failure-and-runaway/" }
+        - { title: "Stoessel criticality classes", url: "/process-safety/stoessel-criticality-classes/" }
+        - { title: "Scale-up & tech transfer", url: "/process-safety/scale-up-and-tech-transfer/" }
+        - { title: "Dust & powder hazards", url: "/process-safety/dust-and-powder-hazards/" }
+        - { title: "Relief & vent sizing", url: "/process-safety/emergency-relief-vent-sizing/" }
+        - { title: "Toxic & flammable releases", url: "/process-safety/toxic-and-flammable-releases/" }
     - title: "Calculate"
       children:
-        - { title: "Safe Addition Time & Orifice", url: /calculators/safe-addition-time-orifice-calculator/ }
-        - { title: "Relief Valve Sizing", url: /calculators/relief-valve-sizing/ }
-        - { title: "Semi-batch Dosing Simulator", url: /process-modelling/semi-batch-dosing-simulator/ }
-        - { title: "Knock-out Pot Sizing", url: /calculators/knock-out-pot-sizing/ }
-    - title: "Practise"
+        - { title: "MTSR & Criticality Class", url: "/calculators/mtsr-calculator/" }
+        - { title: "Safe Addition Time & Orifice", url: "/calculators/safe-addition-time-orifice-calculator/" }
+        - { title: "Semi-batch Dosing Simulator", url: "/process-modelling/semi-batch-dosing-simulator/" }
+        - { title: "Relief Valve Sizing", url: "/calculators/relief-valve-sizing/" }
+        - { title: "Tank Vent Sizing", url: "/calculators/tank-vent-sizing/" }
+        - { title: "Knock-out Pot Sizing", url: "/calculators/knock-out-pot-sizing/" }
+        - { title: "Nitrogen Purge", url: "/calculators/nitrogen-purge-calculator/" }
+        - { title: "Chemical Mixing Hazards", url: "/calculators/compatibility/?tab=chemical" }
+    - title: "Safety articles"
+      url: "/articles/#process-safety"
+      count: 15
       children:
-        - { title: "Worked exercises", url: /process-safety/exercises/ }
-        - { title: "Quiz", url: /process-safety/quiz/ }
-        - { title: "Runaway! (game)", url: /games/runaway/ }
-        - { title: "Stop the Hazard (game)", url: /games/stop-the-hazard/ }
+        - { title: "HAZOP Made Practical", url: "/articles/hazop-made-practical/" }
+        - { title: "LOPA and SIL Basics", url: "/articles/lopa-and-sil-basics/" }
+        - { title: "Permit to Work and Isolation", url: "/articles/permit-to-work-and-isolation/" }
+        - { title: "Management of Change", url: "/articles/management-of-change/" }
+        - { title: "Static and Solvent Fires", url: "/articles/static-electricity-solvent-fires/" }
+        - { title: "Inerting and LOC", url: "/articles/inerting-and-loc/" }
+    - title: "Case studies"
+      children:
+        - { title: "Flixborough, 1974", url: "/process-safety/case-studies/flixborough-1974/" }
+        - { title: "Bhopal, 1984", url: "/process-safety/case-studies/bhopal-1984/" }
+        - { title: "Buncefield, 2005", url: "/process-safety/case-studies/buncefield-2005/" }
+        - { title: "T2 Laboratories, 2007", url: "/process-safety/case-studies/t2-laboratories-2007/" }
+        - { title: "Vizag LG Polymers, 2020", url: "/process-safety/case-studies/vizag-lg-polymers-2020/" }
+        - { title: "All incidents by year", url: "/process-safety/incident-timeline/" }
+    - title: "Practise and train"
+      children:
+        - { title: "Worked exercises", url: "/process-safety/exercises/" }
+        - { title: "Quiz", url: "/process-safety/quiz/" }
+        - { title: "Runaway! (game)", url: "/games/runaway/" }
+        - { title: "Stop the Hazard (game)", url: "/games/stop-the-hazard/" }
+        - { title: "Training: solvent fires", url: "/training/modules/static-and-solvent-fire-safety/" }
+        - { title: "Training: safe dosing", url: "/training/modules/runaway-reactions-safe-dosing/" }
+        - { title: "Training: HAZOP", url: "/training/modules/hazop-made-practical/" }
 - title: Equipment
   url: /equipment-instruments/
-  ncols: 2
+  ncols: 3
   related:
-    - { title: "Chemical processes with virtual tours", url: /processes/ }
+    - { title: "Processes", url: "/processes/" }
+    - { title: "3D Plant Tour", url: "/plant-tour/" }
   groups:
     - title: "Browse"
       children:
@@ -449,75 +388,202 @@
         - { title: "Instrumentation", url: "/equipment-instruments/#instrumentation" }
         - { title: "Agitators", url: "/equipment-instruments/#agitators" }
         - { title: "Interactive labs", url: "/equipment-instruments/#labs" }
-    - title: "Related"
+    - title: "Learn"
       children:
-        - { title: "Reactor Mechanical Parts", url: /articles/reactor-mechanical-parts/ }
-        - { title: "Agitator Design Basics", url: /articles/agitator-design/ }
-        - { title: "Agitator Simulator", url: /calculators/agitator-simulator/ }
-        - { title: "Vessel Thickness & MAWP", url: /calculators/vessel-thickness-calculator/ }
+        - { title: "Reactor Mechanical Parts", url: "/articles/reactor-mechanical-parts/" }
+        - { title: "Reactor Selection", url: "/articles/reactor-selection/" }
+        - { title: "Agitator Design Basics", url: "/articles/agitator-design/" }
+        - { title: "Instrumentation Basics", url: "/articles/instrumentation-basics/" }
+        - { title: "Glass-Lined Reactor Care", url: "/articles/glass-lined-reactor-care/" }
+        - { title: "Materials of Construction", url: "/articles/materials-of-construction/" }
+    - title: "Size and specify"
+      children:
+        - { title: "Agitator Simulator", url: "/calculators/agitator-simulator/" }
+        - { title: "Vessel Thickness & MAWP", url: "/calculators/vessel-thickness-calculator/" }
+        - { title: "Storage Tank Design", url: "/design-tools/storage-tank-design/" }
+        - { title: "URS Builder", url: "/design-tools/urs-builder/" }
 - title: Processes
   url: /processes/
-  ncols: 3
+  ncols: 5
   related:
-    - { title: "3D Plant Tour", url: /plant-tour/ }
-    - { title: "Equipment and instruments", url: /equipment-instruments/ }
+    - { title: "Licences for a new plant", url: "/processes/licences/" }
+    - { title: "GATE: chemical technology sheet", url: "/gate/formula-sheets/chemical-technology/" }
+    - { title: "3D Plant Tour", url: "/plant-tour/" }
   groups:
-    - title: "Inorganic and fertilisers"
+    - title: "Inorganic chemicals"
       children:
-        - { title: "Sulfur & sulfuric acid", url: /processes/sulfur-and-sulfuric-acid/ }
-        - { title: "Nitric acid", url: /processes/nitric-acid/ }
-        - { title: "Chlor-alkali", url: /processes/chlor-alkali/ }
-        - { title: "Soda ash (Solvay)", url: /processes/soda-ash-solvay-process/ }
-        - { title: "Ammonia", url: /processes/ammonia/ }
-        - { title: "Urea", url: /processes/urea/ }
-        - { title: "Phosphoric acid", url: /processes/phosphoric-acid/ }
-    - title: "Materials and natural products"
+        - { title: "Sulfur & sulfuric acid", url: "/processes/sulfur-and-sulfuric-acid/" }
+        - { title: "Nitric acid", url: "/processes/nitric-acid/" }
+        - { title: "Chlor-alkali", url: "/processes/chlor-alkali/" }
+        - { title: "Soda ash (Solvay)", url: "/processes/soda-ash-solvay-process/" }
+    - title: "Fertilisers"
       children:
-        - { title: "Glass", url: /processes/glass/ }
-        - { title: "Cement", url: /processes/cement/ }
-        - { title: "Iron and steel", url: /processes/iron-and-steel/ }
-        - { title: "Soaps, detergents & glycerin", url: /processes/soaps-detergents-glycerin/ }
-        - { title: "Edible oils", url: /processes/edible-oils/ }
-        - { title: "Pulp and paper", url: /processes/pulp-and-paper/ }
-        - { title: "Food processing", url: /processes/food-processing/ }
+        - { title: "Ammonia", url: "/processes/ammonia/" }
+        - { title: "Urea", url: "/processes/urea/" }
+        - { title: "Phosphoric acid", url: "/processes/phosphoric-acid/" }
+    - title: "Glass, cement and metals"
+      children:
+        - { title: "Glass", url: "/processes/glass/" }
+        - { title: "Cement", url: "/processes/cement/" }
+        - { title: "Iron and steel", url: "/processes/iron-and-steel/" }
+    - title: "Natural products and food"
+      children:
+        - { title: "Soaps, detergents & glycerin", url: "/processes/soaps-detergents-glycerin/" }
+        - { title: "Edible oils", url: "/processes/edible-oils/" }
+        - { title: "Pulp and paper", url: "/processes/pulp-and-paper/" }
+        - { title: "Food processing", url: "/processes/food-processing/" }
     - title: "Petroleum and polymers"
       children:
-        - { title: "Petroleum refining", url: /processes/petroleum-refining/ }
-        - { title: "Polyethylene & polypropylene", url: /processes/polyethylene-and-polypropylene/ }
-        - { title: "Synthetic fibres", url: /processes/synthetic-fibres/ }
-        - { title: "Rubber", url: /processes/rubber/ }
-        - { title: "Paints and varnishes", url: /processes/paints-and-varnishes/ }
-        - { title: "Licences for a new plant", url: /processes/licences/ }
-        - { title: "All 19 processes", url: /processes/ }
+        - { title: "Petroleum refining", url: "/processes/petroleum-refining/" }
+        - { title: "Polyethylene & polypropylene", url: "/processes/polyethylene-and-polypropylene/" }
+        - { title: "Synthetic fibres", url: "/processes/synthetic-fibres/" }
+        - { title: "Rubber", url: "/processes/rubber/" }
+        - { title: "Paints and varnishes", url: "/processes/paints-and-varnishes/" }
+- title: Molecules
+  url: /molecules/
+  ncols: 2
+  groups:
+    - title: "Draw and learn"
+      children:
+        - { title: "Structure Builder", url: "/molecules/structure/" }
+        - { title: "Reaction Builder", url: "/molecules/reaction/" }
+        - { title: "Reaction Lab (mechanisms)", url: "/molecules/reaction-lab/" }
+    - title: "Use with"
+      children:
+        - { title: "Heat of Reaction", url: "/calculators/heat-of-reaction-calculator/" }
+        - { title: "Chemical reactions articles", url: "/articles/#chemical-reactions" }
+        - { title: "Solvents and reagents", url: "/solvents/" }
+        - { title: "Compatibility checker", url: "/calculators/compatibility/" }
+- title: Videos
+  url: /videos/
+  ncols: 4
+  related:
+    - { title: "All 25 whiteboard lessons", url: "/whiteboard/" }
+  groups:
+    - title: "Whiteboard: flow and control"
+      children:
+        - { title: "NPSH and cavitation", url: "/whiteboard/npsh-cavitation/" }
+        - { title: "Line sizing, pressure drop", url: "/whiteboard/line-sizing-pressure-drop/" }
+        - { title: "Control valves", url: "/whiteboard/control-valves/" }
+        - { title: "PID control", url: "/whiteboard/pid-control/" }
+        - { title: "Process measurement", url: "/whiteboard/process-measurement/" }
+        - { title: "Vacuum and ejectors", url: "/whiteboard/vacuum-ejectors/" }
+    - title: "Whiteboard: heat and utilities"
+      children:
+        - { title: "Heat exchangers", url: "/whiteboard/heat-exchangers/" }
+        - { title: "Batch heating and cooling", url: "/whiteboard/batch-heating-cooling/" }
+        - { title: "Steam and steam traps", url: "/whiteboard/steam-and-steam-traps/" }
+        - { title: "Cooling towers", url: "/whiteboard/cooling-towers/" }
+        - { title: "Compressed air and nitrogen", url: "/whiteboard/compressed-air-nitrogen/" }
+        - { title: "Effluent treatment", url: "/whiteboard/effluent-treatment-basics/" }
+    - title: "Whiteboard: reaction, separation"
+      children:
+        - { title: "Mass balance and yield", url: "/whiteboard/mass-balance-yield/" }
+        - { title: "Agitation and mixing", url: "/whiteboard/agitation-mixing/" }
+        - { title: "Distillation basics", url: "/whiteboard/distillation-basics/" }
+        - { title: "Extraction and work-up", url: "/whiteboard/liquid-extraction-workup/" }
+        - { title: "Crystallisation", url: "/whiteboard/crystallisation/" }
+        - { title: "Filtration and centrifuges", url: "/whiteboard/filtration-centrifuges/" }
+        - { title: "Drying basics", url: "/whiteboard/drying-basics/" }
+    - title: "Whiteboard: safety"
+      children:
+        - { title: "HAZOP basics", url: "/whiteboard/hazop-basics/" }
+        - { title: "Runaway reactions", url: "/whiteboard/runaway-reactions/" }
+        - { title: "Relief valves", url: "/whiteboard/relief-valves/" }
+        - { title: "Scrubbers", url: "/whiteboard/scrubbers/" }
+        - { title: "Dust explosions", url: "/whiteboard/dust-explosions/" }
+        - { title: "Hydrogenation safety", url: "/whiteboard/hydrogenation-safety/" }
+- title: Games
+  url: /games/
+  ncols: 2
+  related:
+    - { title: "3D Plant Tour", url: "/plant-tour/" }
+    - { title: "Process safety quiz", url: "/process-safety/quiz/" }
+  groups:
+    - title: "Start here"
+      children:
+        - { title: "Word Search", url: "/games/word-search/" }
+        - { title: "Stop the Hazard", url: "/games/stop-the-hazard/" }
+        - { title: "Troubleshooter", url: "/games/troubleshooter/" }
+    - title: "Run the plant"
+      children:
+        - { title: "Plant Operator", url: "/games/plant-operator/" }
+        - { title: "Runaway!", url: "/games/runaway/" }
+        - { title: "Plant Rally", url: "/games/plant-rally/" }
+        - { title: "Build and Run", url: "/games/build-and-run/" }
+- title: GATE
+  url: /gate/
+  ncols: 2
+  related:
+    - { title: "Interview questions", url: "/process-engineering-faq/" }
+    - { title: "Chemical process industries", url: "/processes/" }
+  groups:
+    - title: "Free"
+      children:
+        - { title: "Syllabus and weightage", url: "/gate/#syllabus" }
+        - { title: "16-week study plan", url: "/gate/#plan" }
+        - { title: "Formula sheets", url: "/gate/formula-sheets/" }
+        - { title: "Practice questions", url: "/gate/practice/" }
+        - { title: "Full mock test", url: "/gate/mock-test/" }
+    - title: "Paid"
+      children:
+        - { title: "Test series (Paid)", url: "/gate/test-series/" }
+- title: Careers
+  url: /process-engineering-faq/
+  ncols: 3
+  related:
+    - { title: "Whiteboard lessons", url: "/whiteboard/" }
+    - { title: "GATE practice", url: "/gate/practice/" }
+    - { title: "3D Plant Tour", url: "/plant-tour/" }
+  groups:
+    - title: "Get ready"
+      children:
+        - { title: "Why choose chemical engineering?", url: "/articles/why-choose-chemical-engineering/" }
+        - { title: "Industry readiness score (free)", url: "/freshers/industry-readiness-score/" }
+        - { title: "Top 50 interview questions", url: "/process-engineering-faq/#top50" }
+        - { title: "Process design interview questions", url: "/articles/process-design-engineer-interview-questions/" }
+    - title: "Free training modules"
+      children:
+        - { title: "Scale-up from lab to plant", url: "/training/modules/scale-up-lab-to-plant/" }
+        - { title: "Static and solvent fires", url: "/training/modules/static-and-solvent-fire-safety/" }
+        - { title: "Runaway and safe dosing", url: "/training/modules/runaway-reactions-safe-dosing/" }
+        - { title: "HAZOP made practical", url: "/training/modules/hazop-made-practical/" }
+        - { title: "Pumps, seals and vacuum", url: "/training/modules/pumps-seals-vacuum/" }
+        - { title: "Utilities and energy saving", url: "/training/modules/utilities-energy-saving/" }
+    - title: "Go further"
+      children:
+        - { title: "First 30 Days in a plant (Paid)", url: "/exclusive/first-30-days-chemical-plant/" }
+        - { title: "Process engineering course (Paid)", url: "/exclusive/process-engineering-course/" }
 - title: Exclusive
   url: /exclusive/
   ncols: 4
   groups:
-    - title: "Students and freshers"
+    - title: "Courses and tests"
       children:
         - { title: "Process engineering course", url: "/exclusive/process-engineering-course/" }
         - { title: "First 30 Days in a chemical plant", url: "/exclusive/first-30-days-chemical-plant/" }
+        - { title: "GATE CH test series", url: "/gate/test-series/" }
+    - title: "Books and notes"
+      children:
         - { title: "3D concept books", url: "/exclusive/#books" }
         - { title: "Concept notes", url: "/exclusive/#concepts" }
         - { title: "Learning paths", url: "/exclusive/#paths" }
-    - title: "GATE aspirants"
-      children:
-        - { title: "GATE CH test series", url: /gate/test-series/ }
-    - title: "Working engineers"
+    - title: "Calculators and apps"
       children:
         - { title: "Pro calculators", url: "/exclusive/#calculators" }
+        - { title: "Excel calculators", url: "/exclusive/#excel" }
         - { title: "Excel templates", url: "/exclusive/#templates" }
         - { title: "Plant planning apps", url: "/exclusive/#apps" }
     - title: "Companies"
       children:
-        - { title: "Custom tools for your plant", url: /custom-solutions/ }
-        - { title: "Team training", url: /training/ }
+        - { title: "Custom tools for your plant", url: "/custom-solutions/" }
+        - { title: "Team training", url: "/training/" }
 - title: About
   url: /about/
   ncols: 1
   groups:
     - title: "PharmaChemE"
       children:
-        - { title: "About", url: /about/ }
-        - { title: "Contact", url: /contact/ }
-        - { title: "Privacy policy", url: /privacy-policy/ }
+        - { title: "Contact", url: "/contact/" }
+        - { title: "Terms and refunds", url: "/terms/" }
+        - { title: "Privacy policy", url: "/privacy-policy/" }

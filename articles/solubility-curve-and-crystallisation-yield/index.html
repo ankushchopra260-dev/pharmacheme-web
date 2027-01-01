@@ -30,7 +30,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-13",
-        "dateModified": "2026-11-22"
+        "dateModified": "2027-01-01"
       },
       {
         "@type": "FAQPage",
@@ -87,7 +87,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-22
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -145,7 +145,7 @@ last_modified_at: 2026-11-22
   <p>Solubility rises roughly exponentially with temperature, so curves are fitted to ln S against 1/T, with T in kelvin.</p>
   <div class="formula-box">van't Hoff: ln S = A + B/T<br>Apelblat: ln S = A + B/T + C·ln T<br>Apparent heat of dissolution: ΔH<sub>sol</sub> ≈ −B·R (R = 1.987 cal/mol·K)
     <small>T in kelvin. The van't Hoff form needs two points or more and is good over a narrow range; the Apelblat form needs four or more and follows curvature over a wide range.</small></div>
-  <p>For the illustrative data in the tool (4.1, 6.0, 8.7, 12.4, 17.6 and 24.5 g per 100 g ethanol at 10 to 60 °C), the Apelblat fit is ln S = −58.72 − 91.08/T + 10.71·ln T. It reproduces every point within 0.3 %. The van't Hoff fit gives an apparent heat of dissolution of 6.7 kcal/mol.</p>
+  <p>For the illustrative data in the tool (4.1, 6.0, 8.7, 12.4, 17.6 and 24.5 g per 100 g ethanol at 10 to 60 °C), the Apelblat fit is ln S = −58.7242 − 91.081/T + 10.7078·ln T. It reproduces every point within 0.3 %. The van't Hoff fit gives an apparent heat of dissolution of 6.7 kcal/mol.</p>
   <figure class="art-fig"><img src="{{ '/assets/img/articles/solubility/solubility-curve-metastable-zone.svg' | relative_url }}" alt="Solubility curve fitted to lab data with the metastable limit and the batch path of a cooling crystallisation" width="640" height="330" loading="lazy" style="width:100%;height:auto">
     <figcaption>Fitted solubility curve (gold) through the data points, the metastable limit 10 °C to the left (dashed), and the batch path (green): held at 20 g per 100 g while cooling to the seed point, then down the curve to 5 °C.</figcaption></figure>
   <p>A plain polynomial, S = a + bT + cT², can fit the same points just as closely and still be dangerous. Outside the data a quadratic can turn and rise again. Then a "cold" solubility is too high, and a saturation search can find nonsense. Use the polynomial only to interpolate, and check that the curve keeps rising across every temperature the batch uses.</p>

@@ -15,9 +15,23 @@ structured_data: |
         "applicationCategory": "EngineeringApplication",
         "operatingSystem": "Any (runs in a web browser with WebGL)",
         "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-        "author": { "@type": "Person", "@id": "https://www.pharmacheme.in/about/#ankush-chopra", "name": "Ankush Chopra", "url": "https://www.pharmacheme.in/about/" },
-        "publisher": { "@type": "Organization", "@id": "https://www.pharmacheme.in/#organization", "name": "PharmaChemE", "url": "https://www.pharmacheme.in/" }
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
       },
       {
         "@type": "FAQPage",
@@ -25,22 +39,34 @@ structured_data: |
           {
             "@type": "Question",
             "name": "Can I upload any P&ID, such as a PDF or a scan?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Not directly. A scan is only a picture: it does not say which symbol is a pump or which line goes where. Open the P&ID drawing tool, load your scan, or a PDF page saved as an image, as a background with Trace over an image, draw over it, then press View in 3D. The image never leaves your browser." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not directly. A scan is only a picture: it does not say which symbol is a pump or which line goes where. Open the P&ID drawing tool, load your scan, or a PDF page saved as an image, as a background with Trace over an image, draw over it, then press View in 3D. The image never leaves your browser."
+            }
           },
           {
             "@type": "Question",
             "name": "Is this CFD?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. It is a dynamic model built from mass and energy balances: levels, flows, temperatures, pressures, steam condensing in jackets and condensate backing up, vapour going to a condenser, and PI controllers. It is meant for training and for checking a control scheme, not for equipment design." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is a dynamic model built from mass and energy balances: levels, flows, temperatures, pressures, steam condensing in jackets and condensate backing up, vapour going to a condenser, and PI controllers. It is meant for training and for checking a control scheme, not for equipment design."
+            }
           },
           {
             "@type": "Question",
             "name": "Where do the numbers come from?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Every value is labelled. Doc means it was read from the drawing, such as a tag or a vessel capacity. Calc means the model worked it out. Assumed means a default, such as the design flow of a line or a controller's tuning, which you can change in the side panel." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every value is labelled. Doc means it was read from the drawing, such as a tag or a vessel capacity. Calc means the model worked it out. Assumed means a default, such as the design flow of a line or a controller's tuning, which you can change in the side panel."
+            }
           },
           {
             "@type": "Question",
             "name": "Is my drawing sent anywhere?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. The drawing, the 3D model and the simulation all stay in your browser." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The drawing, the 3D model and the simulation all stay in your browser."
+            }
           }
         ]
       }

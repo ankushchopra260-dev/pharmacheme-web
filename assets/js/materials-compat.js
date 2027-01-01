@@ -84,8 +84,8 @@
       text: "Elastomer charts disagree on strong acids: general charts list EPDM as acid resistant, while neoprene and nitrile can degrade in concentrated or strong acids. Not recommended is kept as the cautious rating, so confirm with the seal supplier for your acid strength and temperature." },
     { mats: ["Aluminum"], chems: ["Methylene Chloride", "Chloroform", "Carbon Tetrachloride", "1,2-Dichloroethane (EDC)", "Trichloroethylene", "Tetrachloroethylene"],
       text: "Aluminium can react violently with chlorinated solvents, and the reaction can start after an induction period once the oxide film is broken (fine powder, scratches, heat or traces of aluminium chloride). Do not use aluminium vessels, pump parts or fittings in this service." },
-    { mats: ["SS316", "SS304"], chems: ["Acetyl Chloride", "Thionyl Chloride"],
-      text: "Stainless steel holds up only while the liquid is strictly dry. Any moisture hydrolyses it to hydrochloric acid (and SO₂ for thionyl chloride), which pits and cracks stainless steel. Use glass-lined steel, PTFE or Ni-Cr-Mo alloy where moisture can get in." },
+    { mats: ["SS316", "SS304"], chems: ["Acetyl Chloride", "Thionyl Chloride", "Phosphorus Trichloride (PCl3)", "Phosphorus Oxychloride (POCl3)"],
+      text: "Stainless steel holds up only while the liquid is strictly dry. Any moisture hydrolyses it to hydrochloric acid (and SO₂ for thionyl chloride, phosphorus acids for the phosphorus chlorides), which pits and cracks stainless steel. Use glass-lined steel, PTFE or Ni-Cr-Mo alloy where moisture can get in." },
   ];
 
   const RATING = {

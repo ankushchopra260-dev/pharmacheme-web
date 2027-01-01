@@ -334,7 +334,7 @@
           var st = ans[i] < 0 ? '' : j === q[2] ? 'border-color:#5FD09A;color:#5FD09A' : j === ans[i] ? 'border-color:#E8706B;color:#E8706B' : 'opacity:.55';
           return '<button type="button" class="tk-btn" data-q="' + i + '" data-o="' + j + '" style="' + st + '"' + (ans[i] >= 0 ? ' disabled' : '') + '>' + o + '</button>';
         }).join('') + '</div>' + (ans[i] >= 0 ? '<p class="tk-cite" style="margin:6px 0 0">' + (ans[i] === q[2] ? 'Correct. ' : 'Not quite. ') + q[3] + '</p>' : '') + '</div>';
-      }).join('') + '<div class="tk-verdict ' + (done < QS.length ? '' : sc >= 5 ? 'ok' : sc >= 3 ? 'warn' : 'bad') + '">' + (done < QS.length ? 'Answered ' + done + ' of ' + QS.length + '.' : 'Score: <b>' + sc + ' of ' + QS.length + '</b>. ' + (sc >= 5 ? 'Ready to ask the five questions on a real product.' : 'Go back to the slides for the ones you missed, then try again.')) + '</div>' +
+      }).join('') + '<div class="tk-verdict ' + (done < QS.length ? '' : sc >= 7 ? 'ok' : sc >= 5 ? 'warn' : 'bad') + '">' + (done < QS.length ? 'Answered ' + done + ' of ' + QS.length + '.' : 'Score: <b>' + sc + ' of ' + QS.length + '</b>. ' + (sc >= 7 ? 'Ready to ask the five questions on a real product.' : 'Go back to the slides for the ones you missed, then try again.')) + '</div>' +
         '<div class="tk-actions" style="margin:10px 0 0"><button type="button" class="tk-btn" data-reset>Start again</button></div></div>';
       host.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { ans[+b.getAttribute('data-q')] = +b.getAttribute('data-o'); render(); }; });
       $(host, '[data-reset]').onclick = function () { ans = QS.map(function () { return -1; }); render(); };

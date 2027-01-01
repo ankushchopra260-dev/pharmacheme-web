@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Solvent Recovery Calculation: Boiling Point, Heat Load & Time"
-seo_title: "Solvent Recovery Calculation: Heat Load & Time | PharmaChemE"
+seo_title: "Solvent Recovery Calculation: Worked Example"
 description: "Solvent recovery calculation: boiling point under vacuum (Antoine), heat load and recovery time, condenser checks and mixed solvents, with a toluene example."
 breadcrumbs:
   - label: Articles
@@ -28,7 +28,7 @@ structured_data: |
           "name": "PharmaChemE",
           "url": "https://www.pharmacheme.in/"
         },
-        "dateModified": "2026-11-06",
+        "dateModified": "2027-01-01",
         "datePublished": "2026-09-30"
       },
       {
@@ -57,20 +57,12 @@ structured_data: |
               "@type": "Answer",
               "text": "No. 1 mmHg is about 1.333 mbar. Entering mbar into an Antoine equation fitted in mmHg gives the wrong boiling point."
             }
-          },
-          {
-            "@type": "Question",
-            "name": "Why can't I pull deeper vacuum to recover solvent faster?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Deeper vacuum lowers the boiling point, but the condenser must be colder than the vapour to condense it. Methanol at 50 mbar boils at about 3 C, so cooling water cannot condense it and the vapour goes to the vacuum pump."
-            }
           }
         ]
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -125,7 +117,7 @@ last_modified_at: 2026-11-06
   </figure>
 
   <h2 id="antoine">Boiling point at any pressure: the Antoine equation <span class="lvl l1">Basics</span></h2>
-  <p>The relation between vapour pressure and temperature is curved: each 10 &deg;C of temperature roughly doubles a solvent's vapour pressure near its boiling point. The Antoine equation describes that curve with three constants per solvent:</p>
+  <p>The relation between vapour pressure and temperature is curved: near room temperature each 10 &deg;C raises a solvent's vapour pressure by about 1.5 to 1.7 times, and near the normal boiling point by about 1.35 times. The Antoine equation describes that curve with three constants per solvent:</p>
   <div class="formula-box">
     log&#8321;&#8320;(P) = A &minus; B / (T + C) &nbsp;&nbsp;&rArr;&nbsp;&nbsp; T<sub>b</sub> = B / (A &minus; log&#8321;&#8320;P) &minus; C
     <small>P in mmHg and T in &deg;C for the constants used here. Some tables use bar and kelvin, so always check the units of the set you use.</small>
@@ -146,7 +138,7 @@ last_modified_at: 2026-11-06
     Recovery time (h) = solvent to recover (kg) / vapour rate (kg/h)
   </div>
   <h3>Worked example</h3>
-  <p>2,000 kg of toluene to strip at 100 mmHg, at a target 500 kg/h. Toluene's latent heat is about 86 kcal/kg (a little higher at 52 &deg;C than at 110 &deg;C, which is a small extra margin).</p>
+  <p>2,000 kg of toluene to strip at 100 mmHg, at a target 500 kg/h. Toluene's latent heat is about 86 kcal/kg (the value at its normal boiling point; at 52 &deg;C it is about 94, so the real heat demand is about 10 % higher).</p>
   <div class="formula-box">
     Vapour rate = 500 kg/h<br>
     Boiling duty = 500 &times; 86 &asymp; 43,000 kcal/h<br>
@@ -159,7 +151,7 @@ last_modified_at: 2026-11-06
   <div class="formula-box">
     Hot water at 80 &deg;C, batch boiling at 52 &deg;C: &Delta;T = 28 &deg;C<br>
     With U &asymp; 260 kcal/h&middot;m&sup2;&middot;&deg;C (glass-lined, typical) and 6 m&sup2; wetted area:<br>
-    Q = 260 &times; 6 &times; 28 &asymp; 43,700 kcal/h &nbsp;&rarr;&nbsp; just enough
+    Q = 260 &times; 6 &times; 28 &asymp; 43,700 kcal/h &nbsp;&rarr;&nbsp; just enough on the 86 kcal/kg figure; with about 94 kcal/kg at 52 &deg;C it gives about 460 kg/h, or 4.3 h
   </div>
   <p>At atmospheric pressure the same toluene boils at 110.6 &deg;C; hot water can't do it at all, and even 3 barg steam (144 &deg;C) gives only about 33 &deg;C of driving force. Vacuum is often what makes a recovery possible with the utilities the plant has.</p>
   <div class="art-note"><b>On the plant</b><p>The wetted area shrinks as the solvent comes off. A reactor that starts 80 % full may be 30 % full at the end, and the jacket loses most of its useful area just when you want to finish. That is why the last 20 % of a recovery always seems slow. The <a href="{{ '/calculators/heat-load-calculator/' | relative_url }}">Heat Load calculator</a> averages the wetted area over the distillation for exactly this reason.</p></div>

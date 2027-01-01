@@ -49,7 +49,7 @@
     run(v) {
       const s = steam(v.P), dh = s.hg - 4.186 * v.Tfw, eff = v.S * dh / (v.fu * v.gcv * 4.1868) * 100, er = v.S / v.fu;
       const band = eff > 95 ? ['Above 95 % is not possible on GCV: check the steam meter, fuel weight or GCV.', 'bad'] : eff < 65 ? ['Low. Check excess air, unburnt carbon in ash, blowdown and insulation.', 'warn'] : ['Within the usual range for this kind of boiler.', 'good'];
-      return { rows: [['Boiler efficiency', F(eff, 1), '%'], ['Evaporation ratio', F(er, 2), 'kg steam per unit fuel'], ['Heat to steam', F(v.S * dh / KJ, 0), 'kcal/h']], notes: [band] };
+      return { rows: [['Boiler efficiency', F(eff, 1), '%'], ['Evaporation ratio', F(er, 2), 'kg steam per unit fuel'], ['Heat to steam', F(v.S * dh / KJ, 0), 'kcal/h']], notes: (isFinite(eff) ? [band] : [['Enter the fuel used and its GCV.', 'bad']]).concat(s.clipped ? [['Pressure is outside 0 to 20 barg; the steam table end value is used, so the result is approximate.', 'warn']] : []) };
     } };
   C.flash = { title: 'Flash steam from condensate', sub: 'How much condensate flashes when its pressure drops',
     inputs: [
@@ -59,7 +59,7 @@
       if (v.P2 >= v.P1) return { rows: [], notes: [['The flash pressure must be lower than the condensate pressure.', 'bad']] };
       const a = steam(v.P1), b = steam(v.P2), x = Math.max(0, (a.hf - b.hf) / b.hfg), fl = x * v.m;
       return { rows: [['Flash fraction', F(x * 100, 1), '%'], ['Flash steam', F(fl, 0), 'kg/h'], ['Low-pressure steam value', '₹ ' + F(fl / 1000 * v.cost * v.hrs / 1e5, 2), 'lakh per year']],
-        notes: [[`h<sub>f</sub> falls from ${F(a.hf / KJ, 0)} to ${F(b.hf / KJ, 0)} kcal/kg; that heat boils off part of the condensate.`], ['Recovered only if a flash vessel feeds a low-pressure user; otherwise it vents.']] };
+        notes: [[`h<sub>f</sub> falls from ${F(a.hf / KJ, 0)} to ${F(b.hf / KJ, 0)} kcal/kg; that heat boils off part of the condensate.`], ['Recovered only if a flash vessel feeds a low-pressure user; otherwise it vents.']].concat(a.clipped || b.clipped ? [['Pressure is outside 0 to 20 barg; the steam table end value is used, so the result is approximate.', 'warn']] : []) };
     } };
   C.condensate = { title: 'Condensate recovery savings', sub: 'Fuel and water saved by returning hot condensate',
     inputs: [
@@ -80,9 +80,10 @@
       { k: 'd', label: 'Hole or orifice diameter', unit: 'mm', v: 3 }, { k: 'P', label: 'Steam pressure', unit: 'barg', v: 7 }, { k: 'n', label: 'Number of such leaks', unit: '', v: 1 },
       { k: 'cost', label: 'Steam cost', unit: '₹/tonne', v: 2500 }, { k: 'hrs', label: 'Hours per year', unit: 'h', v: 8000 }],
     run(v) {
+      if (!(v.P > 0)) return { rows: [], notes: [['Enter a steam pressure above 0 barg.', 'bad']] };
       const m = 0.412 * v.d * v.d * (v.P + PATM) * v.n, yr = m / 1000 * v.hrs;
       return { rows: [['Steam lost', F(m, 1), 'kg/h'], ['Per year', F(yr, 0), 'tonnes'], ['Cost', '₹ ' + F(yr * v.cost / 1e5, 2), 'lakh per year']],
-        notes: [['Napier: m (kg/h) ≈ 0.412 × d² (mm²) × P (bar abs). It assumes a clean sharp hole; a trap blowing partly open loses less.']] };
+        notes: [['Napier: m (kg/h) ≈ 0.412 × d² (mm²) × P (bar abs). It assumes a clean sharp hole; a trap blowing partly open loses less.']].concat(v.P < 0.75 ? [['Below about 0.75 barg the flow is not choked, so this result is too high.', 'warn']] : []) };
     } };
 
   /* ---------------- Cooling tower ---------------- */
@@ -94,7 +95,7 @@
       const R = v.Thw - v.Tcw, A = v.Tcw - v.Twb;
       if (R <= 0 || A <= 0) return { rows: [], notes: [['Hot water must be warmer than cold water, and cold water warmer than the wet bulb.', 'bad']] };
       const eff = R / (R + A) * 100, kw = v.Q * 1000 / 3600 * 4.186 * R, E = 0.00085 * 1.8 * v.Q * R;
-      const note = A < 2.5 ? ['An approach under about 2.5 °C is hard to reach; check the wet bulb reading.', 'warn'] : A > 6 ? ['A wide approach usually means fouled fill, poor distribution or low air flow.', 'warn'] : ['Approach is in the normal 3 to 5 °C band.', 'good'];
+      const note = A < 2.5 ? ['An approach under about 2.5 °C is hard to reach; check the wet bulb reading.', 'warn'] : A > 6 ? ['A wide approach usually means fouled fill, poor distribution or low air flow.', 'warn'] : ['Approach is in or close to the normal 3 to 5 °C band.', 'good'];
       return { rows: [['Range', F(R, 1), '°C'], ['Approach', F(A, 1), '°C'], ['Effectiveness', F(eff, 0), '%'], ['Heat rejected', F(kw * 3600 / KJ, 0), 'kcal/h'], ['Heat rejected', F(kw / TR, 0), 'TR'], ['Evaporation loss', F(E, 2), 'm³/h']], notes: [note] };
     } };
   C.ctWater = { title: 'Make-up, blowdown and cycles of concentration', sub: 'Water balance of a cooling tower',
@@ -140,7 +141,7 @@
       if (v.type === 'hw') rows.push(['Hot water flow', F(heat * 3600 / KJ / (1.0 * v.dT) / 1000, 1), 'm³/h']);
       else { const s = steam(v.P), kg = heat * 3600 / s.hfg; rows.push(['Steam consumption', F(kg, 0), 'kg/h'], ['Specific steam', F(kg / v.tr, 2), 'kg/h per TR']); }
       rows.push(['Heat to cooling tower', F(ct / TR, 0), 'TR'], ['Cooling tower size vs cooling load', F(ct / kwc, 2), '× (electric chiller ≈ 1.2–1.25 ×)']);
-      return { rows, notes: [['A VAM rejects its heat input as well as the cooling load, so it needs a bigger cooling tower and more condenser water than an electric chiller.']] };
+      return { rows, notes: [['A VAM rejects its heat input as well as the cooling load, so it needs a bigger cooling tower and more condenser water than an electric chiller.']].concat(v.type !== 'hw' && steam(v.P).clipped ? [['Pressure is outside 0 to 20 barg; the steam table end value is used, so the result is approximate.', 'warn']] : []) };
     } };
   C.chillerVsVam = { title: 'Electric chiller vs VAM running cost', sub: 'Which is cheaper per year for the same cooling',
     inputs: [{ k: 'tr', label: 'Average cooling load', unit: 'TR', v: 200 }, { k: 'hrs', label: 'Running hours per year', unit: 'h', v: 6000 },
@@ -161,11 +162,12 @@
       { k: 'cd', label: 'Discharge coefficient', unit: '', v: 0.65 }, { k: 'sp', label: 'Compressor specific power', unit: 'kW per m³/min', v: 6.5 },
       { k: 'pc', label: 'Power cost', unit: '₹/kWh', v: 8 }, { k: 'hrs', label: 'Hours per year', unit: 'h', v: 8000 }],
     run(v) {
+      if (!(v.P > 0)) return { rows: [], notes: [['Enter a line pressure above 0 barg.', 'bad']] };
       const A = Math.PI / 4 * Math.pow(v.d / 1000, 2), P0 = (v.P + PATM) * 1e5, k = 1.4, R = 287, T = 293.15;
       const m = v.cd * A * P0 * Math.sqrt(k / (R * T) * Math.pow(2 / (k + 1), (k + 1) / (k - 1))); // kg/s, choked
       const fad = m / 1.204 * 60 * v.n, kw = fad * v.sp, cost = kw * v.hrs * v.pc;
       return { rows: [['Air lost', F(fad, 2), 'm³/min free air'], ['Air lost', F(fad * 35.31, 0), 'cfm'], ['Power wasted', F(kw, 1), 'kW'], ['Cost', '₹ ' + F(cost / 1e5, 2), 'lakh per year']],
-        notes: [['Choked flow through a sharp hole. Leaks are usually 20–30 % of compressor output in plants without a leak programme.']] };
+        notes: [['Choked flow through a sharp hole. Leaks are usually 20–30 % of compressor output in plants without a leak programme.']].concat(v.P < 0.9 ? [['Below about 0.9 barg the flow is not choked, so this result is too high.', 'warn']] : []) };
     } };
   C.receiver = { title: 'Air receiver size', sub: 'Volume to cover a demand peak or a compressor stop',
     inputs: [{ k: 'q', label: 'Air demand to cover', unit: 'm³/min free air', v: 10 }, { k: 't', label: 'For how long', unit: 'min', v: 1 },
@@ -194,7 +196,7 @@
       let n, nm3, rows = [];
       if (v.m === 'sweep') { nm3 = v.V * Math.log(v.c0 / v.c1); rows.push(['Nitrogen needed (ideal mixing)', F(nm3, 1), 'Nm³'], ['With a 1.5 × mixing allowance', F(nm3 * 1.5, 1), 'Nm³']); }
       else {
-        const lo = v.m === 'press' ? PATM : v.pv / 1000, hi = v.m === 'press' ? v.ph + PATM : PATM, r = lo / hi;
+        const lo = v.m === 'press' ? PATM : v.pv / 1000, hi = v.m === 'press' ? v.ph + PATM : PATM, r = lo / hi; if (!(lo > 0 && hi > lo)) return { rows: [], notes: [[v.m === 'vac' ? 'The vacuum reached must be above 0 and below atmospheric pressure (1,013 mbar abs).' : 'The nitrogen pressure must be above 0 barg.', 'bad']] };
         n = Math.ceil(Math.log(v.c1 / v.c0) / Math.log(r)); nm3 = n * v.V * (hi - lo) / PATM;
         rows.push(['Cycles needed', F(n, 0), ''], ['Oxygen after these cycles', F(v.c0 * Math.pow(r, n), 2), '%'], ['Nitrogen used', F(nm3, 1), 'Nm³']);
       }
@@ -267,7 +269,7 @@
       const hd = HF[v.head][0] * v.D, Vd = HF[v.head][1] * Math.pow(v.D, 3), A = Math.PI * v.D * v.D / 4, Vt = 2 * Vd + A * v.H, Ht = 2 * hd + v.H;
       const VL = vesselVol(v.D, v.H, v.head, Math.min(v.L, Ht));
       let lo = 0, hi = Ht; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; vesselVol(v.D, v.H, v.head, m) * 1000 < v.Vt ? lo = m : hi = m; }
-      const notes = [[`Dish depth ${F(hd * 1000, 0)} mm. Volumes are inside volumes; nozzles, agitator and baffles take a little space. The level-volume formula for the dished end is an ellipsoid approximation, within about 2 % for Klöpper heads.`]];
+      const notes = [[`Dish depth ${F(hd * 1000, 0)} mm. Volumes are inside volumes; nozzles, agitator and baffles take a little space. The level-volume formula for the dished end is an ellipsoid approximation, within about 3 % of the head volume for Klöpper heads. With only the bottom of the dish filled it reads 10 to 25 % high.`]];
       if (v.L > Ht) notes.push(['The level is above the top of the vessel.', 'bad']);
       if (v.Vt / 1000 > Vt) notes.push(['The target volume is more than the vessel holds.', 'bad']);
       return { rows: [['Total vessel volume', F(Vt * 1000, 0), 'litres'], ['Liquid volume at that level', F(VL * 1000, 0), 'litres'], ['Fill', F(VL / Vt * 100, 0), '% of total'],
@@ -322,6 +324,7 @@
     run(v) {
       const s = steam(+v.P);
       if (!(v.T2 > v.T1)) return { rows: [], notes: [['The final temperature must be above the start temperature.', 'bad']] };
+      if (!(v.T2 < s.T)) return { rows: [], notes: [[`Steam at ${v.P} barg condenses at ${F(s.T, 1)} °C, so it cannot heat the batch to ${F(v.T2, 0)} °C. Use higher-pressure steam.`, 'bad']] };
       const qb = v.m * v.cp * (v.T2 - v.T1), qv = v.mv * v.cpv * (v.T2 - v.T1), Q = (qb + qv) * (1 + v.loss / 100), S = Q / v.lam;
       return { rows: [['Heat to the batch', F(qb, 0), 'kcal'], ['Heat to the vessel metal', F(qv, 0), 'kcal'], ['Total with losses', F(Q, 0), 'kcal'],
         ['Steam needed', F(S, 0), 'kg per batch'], ['Steam per kg of batch', F(S / v.m, 3), 'kg/kg'], ['Average steam rate', F(S / v.t, 0), 'kg/h']],
@@ -378,7 +381,7 @@
   C.batchTR = { title: 'Refrigeration needed to cool a batch', sub: 'Average and peak TR, brine flow and the UA the jacket must give',
     inputs: [{ k: 'm', label: 'Batch mass', unit: 'kg', v: 4000 }, { k: 'cp', label: 'Batch cp', unit: 'kcal/kg·°C', v: 0.48 }, { k: 'T1', label: 'Start temperature', unit: '°C', v: 40 }, { k: 'T2', label: 'Final temperature', unit: '°C', v: 5 },
       { k: 't', label: 'Cooling time wanted', unit: 'h', v: 3 }, { k: 'Tb', label: 'Brine supply temperature', unit: '°C', v: -10 }, { k: 'dTb', label: 'Brine temperature rise', unit: '°C', v: 5 },
-      { k: 'cb', label: 'Brine cp', unit: 'kcal/kg·°C', v: 0.84 }, { k: 'q', label: 'Other heat (reaction, agitator)', unit: 'kcal/h', v: 4300 }, { k: 'loss', label: 'Losses and margin', unit: '%', v: 15 }],
+      { k: 'cb', label: 'Brine heat capacity by volume', unit: 'kcal/litre·°C', v: 0.84 }, { k: 'q', label: 'Other heat (reaction, agitator)', unit: 'kcal/h', v: 4300 }, { k: 'loss', label: 'Losses and margin', unit: '%', v: 15 }],
     run(v) {
       if (!(v.T1 > v.T2 && v.T2 > v.Tb)) return { rows: [], notes: [['Need start > final > brine temperature.', 'bad']] };
       const avg = (v.m * v.cp * (v.T1 - v.T2) / v.t + v.q) * (1 + v.loss / 100), r = Math.log((v.T1 - v.Tb) / (v.T2 - v.Tb)), peak = (v.m * v.cp * (v.T1 - v.T2) / v.t * (v.T1 - v.Tb) * r / (v.T1 - v.T2) + v.q) * (1 + v.loss / 100);
@@ -466,20 +469,20 @@
       if (o.err) { notes.push([o.err, 'bad']); return { rows: [['Safe addition time', F(s.t, 2), 'h'], ['MTSR at that time', F(s.mtsr, 1), '°C']], notes }; }
       if (o.dr < 1) notes.push(['The orifice comes out below 1 mm: it will block. Dose with a metering pump, or reduce the head and use a larger orifice.', 'warn']);
       if (v.mode === 'n2') notes.push([`The orifice is sized at ${F(v.pmax, 2)} bar g, the most the dosing vessel can see, so even a failed regulator cannot dose faster than the safe rate. At the normal ${F(v.pn2, 2)} bar g pad the same orifice passes less, and the addition takes longer than the time shown.`]);
-      if (v.mode === 'grav' || v.mode === 'n2') notes.push([`The flow falls from ${F(o.q1, 0)} to ${F(o.q2, 0)} L/h as the level drops, so the addition takes ${F(o.tr, 2)} h with the ${F(o.dr, 1)} mm orifice: longer than the safe minimum, never faster. The rate at the start is the one that must be safe.`]);
+      if (v.mode === 'grav' || v.mode === 'n2') notes.push([`The flow falls from ${F(o.q1, 0)} to ${F(o.q2, 0)} L/h as the level drops, so the addition takes ${F(o.tr, 2)} h with the ${F(o.dr, 1)} mm orifice${o.tr >= s.t ? ': longer than the safe minimum' : ', which is SHORTER than the safe minimum of ' + F(s.t, 2) + ' h: do not use it'}. The rate at the start is the one that must be safe.`]);
       else notes.push(['With a pump, the orifice caps the flow if the control valve fails open or the pump runs at full speed. Check the pump curve gives at least this pressure drop at the capped flow.']);
       notes.push(['Accumulation for slower dosing is scaled from the RC run (acc × t<sub>RC</sub>/t), valid when the reaction is fast compared with dosing. Never dose faster than the RC run without a new RC test, and confirm the chosen time with RC before plant use.']);
       notes.push(['Orifice: Q = Cd·A·√(2gH), sharp-edged (Cd ≈ 0.61), line friction ignored, which errs towards a smaller orifice. Drill to the size shown, rounded down, and put a tag on it so it is never drilled out.']);
       return { rows: [['Safe addition time', F(s.t, 2), 'h']].concat(ed ? [['Addition time designed for', F(v.tuse, 2), 'h']] : []).concat([['Orifice diameter (calculated)', F(o.d, 2), 'mm'], ['Drill size (rounded down to 0.1 mm)', F(o.dr, 1), 'mm'], ['Addition time with that orifice', F(o.tr, 2), 'h'],
         ['Flow at start (maximum)', F(o.q1, 0), 'L/h'], ['Flow at end', F(o.q2, 0), 'L/h'], ['Reagent volume', F(o.Vol * 1000, 0), 'L'], ['Driving head at start', F(o.H1, 2), 'm of liquid'],
-        ['Total reaction heat', F(s.Q, 0), 'kcal'], ['Adiabatic temperature rise', F(s.dTad, 1), '°C'], ['Accumulation at that time', F(s.accT, 1), '%'], ['Largest accumulation the MTT allows', F(s.accMax, 1), '%'], ['MTSR', F(s.mtsr, 1), '°C'],
+        ['Total reaction heat', F(s.Q, 0), 'kcal'], ['Adiabatic temperature rise', F(s.dTad, 1), '°C'], ['Accumulation at the safe addition time', F(s.accT, 1), '%'], ['Largest accumulation the MTT allows', F(s.accMax, 1), '%'], ['MTSR at the safe addition time', F(s.mtsr, 1), '°C'],
         ['Jacket cooling capacity', F(s.cool, 0), 'kcal/h']]), notes };
     } };
 
   /* ---------------- Process: agitation, properties, drying, scrubbing ---------------- */
-  const PRE = { water: ['Water', 997, 0.89, 18.02], meoh: ['Methanol', 791, 0.54, 32.04], etoh: ['Ethanol', 789, 1.07, 46.07], ipa: ['IPA', 786, 2.04, 60.1], ace: ['Acetone', 784, 0.31, 58.08],
-    tol: ['Toluene', 867, 0.56, 92.14], mdc: ['MDC', 1326, 0.41, 84.93], etac: ['Ethyl acetate', 897, 0.42, 88.11], thf: ['THF', 889, 0.46, 72.11], hep: ['n-Heptane', 684, 0.39, 100.2],
-    dmf: ['DMF', 944, 0.80, 73.09], acoh: ['Acetic acid', 1049, 1.13, 60.05], none: ['(not used)', 1000, 1, 100] };
+  const PRE = { water: ['Water', 997, 0.89, 18.02], meoh: ['Methanol', 787, 0.54, 32.04], etoh: ['Ethanol', 785, 1.07, 46.07], ipa: ['IPA', 781, 2.04, 60.1], ace: ['Acetone', 785, 0.31, 58.08],
+    tol: ['Toluene', 862, 0.56, 92.14], mdc: ['MDC', 1317, 0.41, 84.93], etac: ['Ethyl acetate', 895, 0.42, 88.11], thf: ['THF', 883, 0.46, 72.11], hep: ['n-Heptane', 680, 0.39, 100.2],
+    dmf: ['DMF', 944, 0.80, 73.09], acoh: ['Acetic acid', 1045, 1.06, 60.05], none: ['(not used)', 1000, 1, 100] };
   const comp = (i, d, w) => [{ k: 'c' + i, label: 'Component ' + i, type: 'sel', v: d, opts: Object.entries(PRE).map(([k, p]) => [k, p[0]]) }, { k: 'w' + i, label: 'Component ' + i + ' mass', unit: '%', v: w },
     { k: 'r' + i, label: 'Component ' + i + ' density', unit: 'kg/m³', v: PRE[d][1] }, { k: 'm' + i, label: 'Component ' + i + ' viscosity', unit: 'cP', v: PRE[d][2] }, { k: 'M' + i, label: 'Component ' + i + ' molar mass', unit: 'g/mol', v: PRE[d][3] }];
   C.mixProps = { title: 'Density and viscosity of a solvent mixture', sub: 'Ideal mixing rules for up to three liquids at about 25 °C',
@@ -498,8 +501,8 @@
 
   const ABS = { s3a: ['Molecular sieve 3A', 10], s4a: ['Molecular sieve 4A', 10], na2so4: ['Sodium sulphate (anhydrous)', 15], mgso4: ['Magnesium sulphate (anhydrous)', 20], sg: ['Silica gel', 10] };
   C.moisture = { title: 'Moisture absorbent requirement', sub: 'How much drying agent to bring a solvent down to a water specification',
-    inputs: [{ k: 'V', label: 'Solvent volume', unit: 'litres', v: 2000 }, { k: 'rho', label: 'Solvent density', unit: 'kg/m³', v: 870 }, { k: 'w0', label: 'Water now (KF)', unit: 'ppm', v: 2000 },
-      { k: 'w1', label: 'Water target', unit: 'ppm', v: 200 }, { k: 'ab', label: 'Absorbent', type: 'sel', v: 's3a', opts: Object.entries(ABS).map(([k, a]) => [k, a[0]]) },
+    inputs: [{ k: 'V', label: 'Solvent volume', unit: 'litres', v: 2000 }, { k: 'rho', label: 'Solvent density', unit: 'kg/m³', v: 870 }, { k: 'w0', label: 'Water now (KF)', unit: 'ppm', v: 300 },
+      { k: 'w1', label: 'Water target', unit: 'ppm', v: 50 }, { k: 'ab', label: 'Absorbent', type: 'sel', v: 's3a', opts: Object.entries(ABS).map(([k, a]) => [k, a[0]]) },
       { k: 'cap', label: 'Working capacity', unit: 'g water per 100 g', v: 10 }, { k: 'sf', label: 'Safety factor', unit: '', v: 1.3 }],
     onSel: (k, val) => k === 'ab' ? { cap: ABS[val][1] } : null,
     run(v) {
@@ -564,7 +567,7 @@
       notes.push(['NTU = ln(1/(1−η)) assumes a fast reaction with no back-pressure of the gas over the liquor, true for acid gases in excess reagent. Check the gas velocity against the packing supplier\'s flooding chart (aim for 60–80 % of flood). Heats are from standard enthalpies of formation, about ±10 %.']);
       return { rows: [['Column diameter', F(D * 1000, 0), 'mm'], ['Packed height (NTU × HTU)', F(Z, 2), 'm'], ['With 20 % margin', F(Z * 1.2, 2), 'm'], ['Recirculation flow', F(v.wr * A, 1), 'm³/h'],
         ['Number of transfer units', F(ntu, 2), ''], [ag + ' used at peak', F(re, 2), 'kg/h'], [F(v.cs, 0) + ' % solution used at peak', F(re / (v.cs / 100), 1), 'kg/h'], ['Heat released at peak', F(heatPk, 0), 'kcal/h'],
-        [ag + ' used per batch (with excess)', F(design, 1), 'kg'], ['Batches per liquor charge', isFinite(nb) ? String(nb) : '–', 'before change-out'], ['Minimum charge for one batch', F(minCharge, 0), 'kg of ' + F(v.cs, 0) + ' % liquor'],
+        [ag + ' used per batch (with excess)', F(design, 1), 'kg'], ['Batches per liquor charge', isFinite(nb) && nb >= 0 ? String(nb) : '–', 'before change-out'], ['Minimum charge for one batch', F(minCharge, 0), 'kg of ' + F(v.cs, 0) + ' % liquor'],
         ['Heat per batch', F(heatB, 0), 'kcal'], ['Liquor temperature rise per batch', F(dT, 1), '°C, no cooling'], [P[7] + ' formed per batch', F(prod, 1), 'kg']], notes };
     },
     xl: [['Qa', 'Actual gas flow', `{Q}*(273.15+{T})/273.15/3600`, 'm³/s'], ['D', 'Column diameter', `SQRT(4*{Qa}/(PI()*{u}))*1000`, 'mm'], ['A', 'Column area', `PI()*({D}/1000)^2/4`, 'm²'],

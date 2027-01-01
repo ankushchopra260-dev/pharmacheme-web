@@ -30,7 +30,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-21",
-        "dateModified": "2026-12-19"
+        "dateModified": "2027-01-01"
       },
       {
         "@type": "FAQPage",
@@ -63,7 +63,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-12-19
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/digital-articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
@@ -88,7 +88,7 @@ last_modified_at: 2026-12-19
   <figure class="art-fig" style="margin:18px 0 24px;">
     <svg viewBox="0 0 720 130" width="100%" role="img" aria-labelledby="dt-title dt-desc" style="max-width:720px;color:currentColor;display:block;">
       <title id="dt-title">Model, shadow and twin compared</title>
-      <desc id="dt-desc">A model is run offline. A shadow runs alongside the plant on live data but does not feed back. A twin is linked to live data and its results inform operating decisions.</desc>
+      <desc id="dt-desc">A model is run offline. A shadow runs alongside the plant on live data but does not feed back. A twin takes live data and its results change the plant automatically, within limits.</desc>
       <g fill="none" stroke="currentColor" stroke-width="2">
         <rect x="10" y="30" width="210" height="80" rx="6"/>
         <rect x="255" y="30" width="210" height="80" rx="6"/>
@@ -100,7 +100,7 @@ last_modified_at: 2026-12-19
         <text x="360" y="58" font-weight="700">Shadow</text>
         <text x="360" y="80" font-size="12">follows live data, no feedback</text>
         <text x="605" y="58" font-weight="700">Twin</text>
-        <text x="605" y="80" font-size="12">linked to live data, informs decisions</text>
+        <text x="605" y="80" font-size="12">live data in, acts on the plant</text>
       </g>
     </svg>
     <figcaption style="font-size:.9em;opacity:.8;margin-top:6px;">Each step adds a live link. Most plants should start with a shadow before trusting a twin to advise operators.</figcaption>
@@ -165,7 +165,7 @@ last_modified_at: 2026-12-19
     <li>Run the model live: at each heat-up it predicts the time to temperature, and the operator sees predicted against actual.</li>
     <li>Use it for decisions: when to descale the jacket, whether a new product&rsquo;s cool-down fits in this reactor, and how long a dosing step must be to stay within the cooling.</li>
   </ol>
-  <p>That is a twin in the sense used above: a model kept in step with live data, supporting named decisions. It needs no special software, only trusted tags and someone who owns the model. Once it works, the same pattern extends to condensers, distillation columns and dryers.</p>
+  <p>By the table above that is a digital shadow: a model kept in step with live data, supporting decisions that people make. It needs no special software, only trusted tags and someone who owns the model. Once it works, the same pattern extends to condensers, distillation columns and dryers.</p>
 
   <h2 id="mistakes">Mistakes I see most often</h2>
   <ul>

@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-10-17",
-        "dateModified": "2026-11-21"
+        "dateModified": "2027-01-01"
       },
       {
         "@type": "FAQPage",
@@ -41,28 +41,12 @@ structured_data: |
               "@type": "Answer",
               "text": "Yes. Most solvent vapours ignite with 0.1 to 1 mJ of spark energy. A person in ordinary shoes charged to 10 kV stores about 10 mJ, so a spark you can barely feel is many times what toluene or methanol vapour needs."
             }
-          },
-          {
-            "@type": "Question",
-            "name": "What resistance is acceptable for earthing against static?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "For static dissipation, a resistance to earth below 1 megohm is enough. For metal-to-metal bonds, a continuity check below 10 ohms is common practice because it shows the bond is real, not just touching."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Why are toluene and hexane more hazardous for static than methanol?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "They have very low electrical conductivity, so charge stays in the liquid for seconds to minutes even inside an earthed tank. Methanol and acetone conduct well, so charge leaks away quickly if the equipment is earthed."
-            }
           }
         ]
       }
     ]
   }
-last_modified_at: 2026-11-21
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
@@ -116,7 +100,7 @@ last_modified_at: 2026-11-21
   <ul>
     <li><strong>Low conductivity, below about 50 pS/m (standards differ on the exact boundary):</strong> toluene, xylene, hexane, heptane, many hydrocarbons. Charge can stay in the liquid for tens of seconds, even inside an earthed metal tank.</li>
     <li><strong>Medium, up to about 10,000 pS/m:</strong> some esters and ethers.</li>
-    <li><strong>High, above 10,000 pS/m:</strong> alcohols, ketones, water. Charge drains in microseconds, but only if the container is earthed. In a plastic can, even methanol charges up.</li>
+    <li><strong>High, above 10,000 pS/m:</strong> alcohols, ketones, water. Charge drains in milliseconds or less, but only if the container is earthed. In a plastic can, even methanol charges up.</li>
   </ul>
   <p>The time charge stays in a liquid is its relaxation time, &tau; = &epsilon;&epsilon;<sub>0</sub>/&kappa; (permittivity divided by conductivity). For toluene it is around 20 seconds; for very dry hexane it can be many minutes. That is why you wait before dipping or sampling a tank of low-conductivity solvent, and why a sample can on a nylon rope lowered into a freshly filled tank is a classic ignition source.</p>
 
@@ -126,7 +110,7 @@ last_modified_at: 2026-11-21
   <h3>2. Fill slowly and from the bottom</h3>
   <p>Splash filling from a top nozzle breaks the liquid into droplets and mist, which generates charge and fills the vapour space with a fine flammable mist. Use a dip pipe to the bottom. For low-conductivity solvents, keep the velocity at 1 m/s or less until the pipe outlet is covered by liquid. Avoid air or water slugs in the line, and give the liquid time to relax after a filter before it reaches the tank.</p>
   <h3>3. Take the oxygen away</h3>
-  <p>Most solvent vapours cannot burn below about 10&ndash;12 % oxygen, the limiting oxygen concentration (LOC). Inerting with nitrogen to 8 % or less with a continuous oxygen analyser (about 6 % if you only spot-check), removes one side of the fire triangle. It is the main control where charge cannot be avoided, such as powder charging or low-conductivity solvents. See the <a href="{{ '/utilities/compressed-air-nitrogen/' | relative_url }}">nitrogen purging calculator</a>.</p>
+  <p>Solvent vapours cannot burn below their limiting oxygen concentration (LOC), roughly 9&ndash;12 % oxygen for most common solvents in nitrogen, and about 8 % for methanol. Inerting to at least 2 points below the LOC with a continuous oxygen analyser and interlock, or at least 4.5 points below it if you only spot-check, removes one side of the fire triangle. For an LOC of 10 % that means 8 % and 5.5 %; for methanol, about 6 % and 3.5 %. It is the main control where charge cannot be avoided, such as powder charging or low-conductivity solvents. See the <a href="{{ '/utilities/compressed-air-nitrogen/' | relative_url }}">nitrogen purging calculator</a>.</p>
   <h3>4. Control the people</h3>
   <p>ESD (antistatic) footwear only works on a conductive floor, so check both. No mobile phones in solvent areas. Touch an earthed point before opening a manhole. Cotton or FR clothing rather than synthetics; never take off a jacket or wipe with a dry cloth near open solvent.</p>
   <div class="art-note"><b>On the plant</b><p>Managers set the standard here more than any SOP. If a visitor or a senior person walks into the solvent store in leather-soled shoes, talking on a phone, the rule is dead for everyone who saw it.</p></div>

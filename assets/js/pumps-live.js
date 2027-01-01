@@ -149,6 +149,7 @@
       function () { var r = +$(host, '#p5n').value / 100, Q = +$(host, '#p5q').value, H = +$(host, '#p5h').value, P = +$(host, '#p5w').value, Hs = +$(host, '#p5s').value;
         var H2 = H * r * r; var msg = 'Speed ' + fmt(100 * (r - 1), 0) + ' %: flow ' + fmt(100 * (r - 1), 0) + ' %, head ' + fmt(100 * (r * r - 1), 0) + ' %, power ' + fmt(100 * (r * r * r - 1), 0) + ' %.';
         if (Hs > 0 && H2 <= Hs) return ['bad', msg + ' But the pump head falls to ' + fmt(H2) + ' m, at or below the ' + fmt(Hs) + ' m static head, so the flow stops. The laws only hold for the same impeller; with static head the system curve does not scale.'];
+        if (Hs > 0) return ['warn', msg + ' These figures are for the pump curve only. With ' + fmt(Hs) + ' m of static head, read the new duty where the new pump curve crosses the system curve.'];
         if (r > 1.02) return ['warn', msg + ' Power rises with the cube of speed. Check the motor rating and NPSH required, which also goes up.'];
         return ['ok', msg + ' New duty: ' + fmt(Q * r, 0) + ' m&sup3;/h at ' + fmt(H2) + ' m, ' + fmt(P * r * r * r) + ' kW. With friction-only systems the operating point moves along the same system curve.']; });
     function upd() { var r = +$(host, '#p5n').value / 100, Q = +$(host, '#p5q').value, H = +$(host, '#p5h').value, P = +$(host, '#p5w').value; $(host, '#p5nv').textContent = $(host, '#p5n').value;

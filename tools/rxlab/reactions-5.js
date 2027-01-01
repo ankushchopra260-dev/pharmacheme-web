@@ -104,7 +104,7 @@ module.exports = [
     ],
     lab: [
       { cap: 'Under nitrogen, charge the phosphonium salt in dry THF and cool to −78 °C.', level: 0.4, color: '#f0eee6', T: -78, n2: true, cool: true },
-      { cap: 'Dose base (e.g. n-BuLi or NaH) to generate the ylide; the solution turns deep orange-red.', dose: { color: '#f5f2df', name: 'Base' }, T: -78, color: '#c9532f', level: 0.5, cool: true },
+      { cap: 'Dose base (n-BuLi here) to generate the ylide; the solution turns deep orange-red.', dose: { color: '#f5f2df', name: 'Base' }, T: -78, color: '#c9532f', level: 0.5, cool: true },
       { cap: 'Dose the aldehyde slowly at low temperature; the colour fades as the ylide is consumed.', dose: { color: '#f5f5f5', name: 'Aldehyde' }, T: -70, color: '#e8e3d2', level: 0.6, cool: true },
       { cap: 'Warm slowly to room temperature to let the oxaphosphetane collapse.', heat: true, T: 20, level: 0.6 },
       { cap: 'Quench and separate: the alkene in the organic layer, triphenylphosphine oxide mostly removed on work-up or by chromatography.', layers: ['#eef1e3', '#d9ecf7'], T: 20 }
@@ -150,7 +150,7 @@ module.exports = [
     ],
     gas: [], gasNote: 'None under normal operation',
     care: [
-      'Carbon tetrabromide and bromoform are both suspected carcinogens; handle in a fume hood with appropriate PPE.',
+      'Carbon tetrabromide and bromoform are both toxic, and bromoform is suspected of causing cancer; handle in a fume hood with appropriate PPE.',
       'The reaction inverts the stereochemistry at the carbon bearing the leaving oxygen; this matters for chiral substrates.',
       'Triphenylphosphine oxide is difficult to remove by distillation; plan filtration, chromatography or extraction.',
       'The reagent combination is also moisture sensitive in the early steps; dry solvent improves yield.'
@@ -187,7 +187,7 @@ module.exports = [
       { cap: 'Wash with water to remove the base salt and any excess chloroformate.', dose: { color: '#e6f2fb', name: 'Water' }, T: 15, level: 0.75 },
       { cap: 'Separate: the carbamate in the organic layer.', layers: ['#eef1e3', '#d9ecf7'], T: 20 }
     ],
-    gas: [{ n: 'Hydrogen chloride', s: 'Cl[2H]', mol: 1, note: 'Usually absorbed by the base present, but any excess must be vented to a scrubber.' }],
+    gas: [{ n: 'Hydrogen chloride', s: 'Cl[2H]', mol: 1, note: 'Taken up by the base. With bicarbonate this releases about 1 mol of CO₂ per mol, so keep the vent open and expect foaming.' }],
     care: [
       'Ethyl chloroformate is a lachrymator and reacts readily with water; keep the system closed and well vented.',
       'Use a base (bicarbonate, triethylamine) to mop up HCl as it forms, or the amine substrate itself is consumed as its hydrochloride salt.',
@@ -252,7 +252,7 @@ module.exports = [
     seo: 'Hofmann Rearrangement: Mechanism, Isocyanate, CO₂',
     desc: 'Hofmann rearrangement of a primary amide with bromine and base to a one-carbon-shorter amine: animated mechanism, isocyanate intermediate and CO₂ loss.',
     intro: 'Base and bromine convert a primary amide’s N–H into an N–Br bond. A second deprotonation sets up a concerted 1,2-shift, exactly like the Curtius rearrangement: the R group migrates from carbon to nitrogen as bromide leaves, giving an isocyanate. Water adds to the isocyanate and the resulting carbamic acid loses carbon dioxide at once, leaving an amine one carbon shorter than the starting amide.',
-    eq: { r: [['CC(=O)N', 'Primary amide (acetamide shown)'], ['BrBr', 'Bromine (1 eq consumed; typically dosed in slight excess)'], ['[OH-]', 'Hydroxide (excess)']], p: [['CN', 'Amine (one carbon shorter)'], ['O=C=O', 'Carbon dioxide'], ['[Br-]', 'Bromide (2 eq: one from N-bromination, one when the same N–Br bond leaves in the migration step)']], cond: 'aq. NaOH, 0–25 °C', note: 'only 1 eq of Br₂ reacts in the mechanism; excess is used in practice to drive N-bromination to completion' },
+    eq: { r: [['CC(=O)N', 'Primary amide (acetamide shown)'], ['BrBr', 'Bromine (1 eq consumed; typically dosed in slight excess)'], ['[OH-]', 'Hydroxide (excess)']], p: [['CN', 'Amine (one carbon shorter)'], ['O=C=O', 'Carbon dioxide'], ['[Br-]', 'Bromide (2 eq: one from N-bromination, one when the same N–Br bond leaves in the migration step)']], cond: 'aq. NaOH, 0–25 °C', note: 'overall: RCONH₂ + Br₂ + 4 NaOH → RNH₂ + Na₂CO₃ + 2 NaBr + 2 H₂O' },
     mech: [
       { cap: 'Hydroxide removes one N–H proton from the amide.',
         sp: [{ s: '[OH-]', lp: [0] }, { s: 'CC(=O)N[2H]' }], ar: [{ f: ['l', 0, 0], t: ['n', 0, 0, 1, 4] }, { f: ['b', 1, 3, 4], t: ['a', 1, 3] }] },
@@ -271,20 +271,20 @@ module.exports = [
     lab: [
       { cap: 'Charge the amide into cold aqueous sodium hydroxide.', level: 0.45, color: '#eef0e6', T: 5, cool: true },
       { cap: 'Dose bromine slowly; the N-bromoamide forms with a yellow tinge that fades.', dose: { color: '#e8a45a', name: 'Bromine' }, T: 8, level: 0.55, cool: true },
-      { cap: 'Warm gently; the rearrangement proceeds with steady gas evolution as the carbamic acid decarboxylates.', heat: true, gas: { name: 'CO₂' }, T: 35, level: 0.6 },
-      { cap: 'Hold until gas evolution stops.', heat: true, T: 40, gas: { name: 'CO₂', slow: true } },
-      { cap: 'Cool, acidify to free the amine as its salt if needed, and separate.', cool: true, T: 15, layers: ['#eef1e3', '#d9ecf7'] }
+      { cap: 'Warm gently; the rearrangement runs and gives off heat. In excess caustic the CO₂ stays in solution as carbonate, so expect little gas here.', heat: true, gas: { name: 'CO₂' }, T: 35, level: 0.6 },
+      { cap: 'Hold until a sample shows no N-bromoamide left. Do not use gas as the end point.', heat: true, T: 40, gas: { name: 'CO₂', slow: true } },
+      { cap: 'Cool and separate the amine. If you acidify to make the salt, add the acid slowly with the vent open: all the carbonate gives up its CO₂ now.', cool: true, T: 15, layers: ['#eef1e3', '#d9ecf7'] }
     ],
-    gas: [{ n: 'Carbon dioxide', s: 'O=C=O', mol: 1, note: 'Released as the carbamic acid intermediate decarboxylates; vent as the mixture warms.' }],
+    gas: [{ n: 'Carbon dioxide', s: 'O=C=O', mol: 1, note: 'Held as carbonate while the mixture is alkaline; released when acid is added. Size the vent for the acid step.' }],
     care: [
       'Bromine is corrosive and the N-bromoamide intermediate can be unstable; keep the mixture cold until dosing is complete.',
       'Excess hydroxide is needed through to the end: it is consumed in both deprotonations and in neutralising HBr formed.',
       'The migrating group retains its configuration (no free carbocation forms), which matters for chiral substrates.',
-      'CO₂ evolution can be vigorous on warming; control the heating rate and vent adequately.'
+      'CO₂ comes off when the alkaline mixture is acidified; add acid slowly and vent well.'
     ],
     byp: [
       ['Unreacted amide', 'Insufficient bromine or base. Check both charges before warming.'],
-      ['N,N-dibromoamide', 'Excess bromine brominates both N–H bonds, which can divert the rearrangement. Limit bromine to about 1 equivalent beyond what reacts.'],
+      ['N,N-dibromoamide', 'Excess bromine brominates both N–H bonds, which can divert the rearrangement. Keep bromine to about 1.0 to 1.1 equivalents in total.'],
       ['Symmetrical urea', 'The free amine product can react with unreacted isocyanate. Keep the amine product protonated (as its salt) until isocyanate is consumed.']
     ],
     moist: { lvl: 'Low', txt: 'The reaction is run in water throughout; water is in fact required for the final hydrolysis-decarboxylation step. No special drying is needed.' },
@@ -335,7 +335,7 @@ module.exports = [
     seo: 'Wolff–Kishner Reduction: Mechanism, Hydrazone, N₂',
     desc: 'Wolff–Kishner reduction of a ketone to an alkane through its hydrazone: animated mechanism, nitrogen gas evolution and plant control notes.',
     intro: 'Hydrazine first condenses with a ketone to give a hydrazone. Strong base and heat then remove both hydrazone protons; the resulting anion loses nitrogen gas and is protonated by the solvent, replacing the original carbonyl carbon’s double bond with two C–H bonds. It is the usual way to deoxygenate a ketone completely, without going through an alcohol.',
-    eq: { r: [['CC(=O)c1ccccc1', 'Ketone (acetophenone shown)'], ['NN', 'Hydrazine']], p: [['CCc1ccccc1', 'Alkane (ethylbenzene)'], ['N#N', 'Nitrogen']], cond: 'KOH, diethylene glycol, 180–200 °C' },
+    eq: { r: [['CC(=O)c1ccccc1', 'Ketone (acetophenone shown)'], ['NN', 'Hydrazine']], p: [['CCc1ccccc1', 'Alkane (ethylbenzene)'], ['N#N', 'Nitrogen'], ['O', 'Water']], cond: 'KOH, diethylene glycol, 180–200 °C' },
     mech: [
       { cap: 'Hydrazine’s lone pair attacks the ketone carbon; the C=O π bond moves onto oxygen.',
         sp: [{ s: 'NN', lp: [0] }, { s: 'CC(=O)c1ccccc1' }], ar: [{ f: ['l', 0, 0], t: ['n', 0, 0, 1, 1] }, { f: ['b', 1, 1, 2], t: ['a', 1, 2] }] },
@@ -378,7 +378,7 @@ module.exports = [
     seo: 'Darzens Glycidic Ester Synthesis: Mechanism',
     desc: 'Darzens condensation of an aldehyde with ethyl chloroacetate to a glycidic ester: animated enolate and intramolecular ring-closure mechanism.',
     intro: 'Base deprotonates ethyl chloroacetate between the ester and the chlorine, both of which help stabilise the resulting carbanion. This enolate adds to an aldehyde, and the resulting alkoxide then closes onto the adjacent carbon in an intramolecular SN2, displacing chloride and forming the three-membered epoxide ring: a glycidic ester.',
-    eq: { r: [['O=Cc1ccccc1', 'Aldehyde (benzaldehyde shown)'], ['ClCC(=O)OCC', 'Ethyl chloroacetate']], p: [['O=C(OCC)C1OC1c1ccccc1', 'Ethyl glycidate (epoxide ester)'], ['[Cl-]', 'Chloride']], cond: 'NaOEt, ethanol, 0–25 °C' },
+    eq: { r: [['O=Cc1ccccc1', 'Aldehyde (benzaldehyde shown)'], ['ClCC(=O)OCC', 'Ethyl chloroacetate']], p: [['O=C(OCC)C1OC1c1ccccc1', 'Ethyl glycidate (epoxide ester)'], ['[Cl-]', 'Chloride']], cond: 'NaOEt, ethanol, 0–25 °C', note: 'overall: aldehyde + ClCH₂CO₂Et + NaOEt → glycidic ester + NaCl + EtOH' },
     mech: [
       { cap: 'Ethoxide removes the proton between the ester and the chlorine, giving a doubly stabilised enolate.',
         sp: [{ s: 'CC[O-]', lp: [2] }, { s: 'ClC([2H])C(=O)OCC' }], ar: [{ f: ['l', 0, 2], t: ['n', 0, 2, 1, 2] }, { f: ['b', 1, 1, 2], t: ['b', 1, 1, 3] }, { f: ['b', 1, 3, 4], t: ['a', 1, 4] }] },

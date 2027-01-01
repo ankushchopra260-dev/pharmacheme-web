@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Heat Load & Recovery Calculator
+seo_title: "Heat Load Calculator for Batch Reactors"
 description: "Free heat load calculator for batch solvent recovery: heat-up and boil-off duty, recovery time and jacket checks for a batch reactor, in kcal and °C."
 needs_calculators: true
 calc_init: |
@@ -14,7 +15,7 @@ breadcrumbs:
     url: /calculators/
   - label: Heat Load & Recovery Calculator
     url: /calculators/heat-load-calculator/
-last_modified_at: 2026-11-03
+last_modified_at: 2027-01-01
 ---
 
 <div class="container calc-page-head">
@@ -36,7 +37,7 @@ last_modified_at: 2026-11-03
     Hot water supply = flow &times; (T<sub>supply</sub> &minus; T<sub>return</sub>)<br>
     Recovery time = Q / (smaller of jacket duty and supply &times; (1 &minus; losses))
   </div>
-  <p>m is the mass distilled, C<sub>p</sub> its specific heat, T<sub>b</sub> the boiling point at your vacuum, T<sub>1</sub> the starting temperature and &lambda; the latent heat. The jacket area is the wetted area: the dished bottom plus the shell up to the liquid level, set by the reactor occupancy and averaged as the level falls.</p>
+  <p>m is the mass distilled (heat to warm the liquid left in the reactor is not included; add it when only part of the batch is distilled), C<sub>p</sub> its specific heat, T<sub>b</sub> the boiling point at your vacuum, T<sub>1</sub> the starting temperature and &lambda; the latent heat. The jacket area is the wetted area: the dished bottom plus the shell up to the liquid level, set by the reactor occupancy and averaged as the level falls.</p>
 
   <h2>Worked Example</h2>
   <p>A 7,000 L SS reactor, 80 % full, distils 3,600 L of MDC at atmospheric pressure (T<sub>b</sub> = 39.8 &deg;C) from 20 &deg;C, using hot water at 90/80 &deg;C and 6 m&sup3;/h.</p>

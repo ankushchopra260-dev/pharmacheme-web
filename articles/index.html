@@ -10,7 +10,7 @@ page_search:
   groups: '.art-group'
   heads: ''
   placeholder: "Search articles: e.g. HAZOP, distillation, scrubber"
-last_modified_at: 2026-12-12
+last_modified_at: 2027-01-01
 ---
 
 <style>.art-students{background:var(--panel);border:1px solid var(--grid-line);border-left:4px solid var(--brass);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 18px;color:var(--paper)}.art-students a{color:var(--brass)}.art-start{margin-bottom:28px}.art-start h2{font-size:1.15rem;margin:0 0 10px}.art-start ol{margin:0;padding-left:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px}.art-start li{color:var(--muted);line-height:1.5}.art-start a{color:var(--paper);font-weight:600;margin-right:6px}.art-start a:hover{color:var(--brass)}.art-start span{font-size:.86rem}.art-group{margin:8px 0 36px;scroll-margin-top:130px}.art-group h2{font-size:1.25rem;margin:0 0 14px}.art-group-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.art-group-nav a{font-size:.82rem;padding:5px 12px;border:1px solid var(--line,#2a3440);border-radius:999px;color:inherit;text-decoration:none}.art-group-nav a:hover{border-color:currentColor}.tool-card .art-new{font-size:.7rem;font-weight:600;color:var(--brass);margin-left:6px;vertical-align:middle}</style>
@@ -19,18 +19,22 @@ last_modified_at: 2026-12-12
   <p>Plain explanations that start from the basics and go deep, with worked examples, interactive figures and notes from the plant floor.</p>
   <nav class="art-group-nav" aria-label="Article areas">
     <a href="#basic-chemistry">Basic chemistry</a>
-    <a href="#process-safety">Process safety</a>
-    <a href="#scale-up-reaction-engineering">Scale-up &amp; reaction engineering</a>
-    <a href="#technology-transfer-case-study">Technology transfer &amp; scale-up</a>
-    <a href="#urs-equipment-specification">URS &amp; equipment specification</a>
-    <a href="#process-monitoring-fault-detection">Process monitoring &amp; fault detection</a>
-    <a href="#plant-economics">Plant economics</a> <a href="#process-design">Process design</a>
+    <a href="#chemical-reactions">Chemical reactions</a>
+    <a href="#process-design">Process design</a>
     <a href="#plant-engineering-operations">Plant engineering &amp; operations</a>
-    <a href="#digitalization-ai">Digitalization &amp; AI</a>
+    <a href="#scale-up-reaction-engineering">Scale-up &amp; reaction engineering</a>
+    <a href="#technology-transfer-case-study">Technology transfer and scale-up case study</a>
+    <a href="#process-safety">Process safety</a>
+    <a href="#gmp-for-apis">GMP for APIs (ICH Q7)</a>
     <a href="#utilities">Utilities</a>
-    <a href="#gmp-for-apis">GMP for APIs</a>
+    <a href="#energy-management">Energy management</a>
+    <a href="#urs-equipment-specification">URS and equipment specification</a>
+    <a href="#process-monitoring-fault-detection">Process monitoring and fault detection</a>
     <a href="#plant-departments">Plant departments</a>
-    <a href="#statutory-compliance">Statutory compliance</a>
+    <a href="#plant-economics">Plant economics</a>
+    <a href="#statutory-compliance">Statutory compliance (India)</a>
+    <a href="#digitalization-ai">Digitalization &amp; AI</a>
+    <a href="#careers">Careers in chemical engineering</a>
   </nav>
 </div>
 <div class="container art-start">
@@ -46,191 +50,6 @@ last_modified_at: 2026-12-12
   </ol>
 </div>
 <div class="container section" style="padding-top:0;">
-  <section class="art-group" id="process-safety">
-    <h2>Process safety</h2>
-    <div class="grid-cards">
-    <div class="tool-card">
-      <h3>Fault Tree Analysis (FTA) <span class="art-new">New</span></h3>
-      <p>Top events, AND and OR gates, top event frequency, minimal cut sets and common cause failures.</p>
-      <a href="{{ '/articles/fault-tree-analysis/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>How to Read DSC, ARC, RC1 and TSU</h3>
-      <p>The basics of each thermal safety test and how to read onset, energy, phi factor, TD24, heat flow and gas.</p>
-      <a href="{{ '/articles/how-to-read-dsc-arc-rc1-tsu/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>LOPA and SIL Basics</h3>
-      <p>Independent protection layers, LOPA arithmetic, tolerable risk and what SIL 1 and SIL 2 really mean.</p>
-      <a href="{{ '/articles/lopa-and-sil-basics/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Hydrogenation Safety</h3>
-      <p>Hydrogen hazards, the nitrogen-hydrogen-nitrogen purge, pyrophoric catalysts and safe filtration.</p>
-      <a href="{{ '/articles/hydrogenation-safety/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Hydrogenator Installation in India <span class="art-new">New</span></h3>
-      <p>PESO limits for hydrogen, distances, autoclave papers, building, vents and hazardous area, with a licence check and PDF checklist.</p>
-      <a href="{{ '/articles/hydrogenator-installation-approvals-india/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Hazardous Reagents and Quench Design</h3>
-      <p>NaH, LiAlH₄, SOCl₂, azides, and how to design a controlled quench with safe gas venting.</p>
-      <a href="{{ '/articles/hazardous-reagents-and-quench/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Scrubber Design for Process Vents</h3>
-      <p>Choosing the liquor, caustic consumption and change-out, peak sizing and preventing suck-back.</p>
-      <a href="{{ '/articles/scrubber-design/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Gas Scrubbing Agents</h3>
-      <p>Which liquid for which gas: HCl, HF, SO<sub>2</sub>, SO<sub>3</sub>, Cl<sub>2</sub>, phosgene, NOx, HCN, NH<sub>3</sub>, H<sub>2</sub>S, with kg of agent per kg of gas.</p>
-      <a href="{{ '/articles/gas-scrubbing-agents/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Permit to Work and Isolation</h3>
-      <p>Permit types, the isolation hierarchy, LOTO and verification, and the Piper Alpha lesson.</p>
-      <a href="{{ '/articles/permit-to-work-and-isolation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Dust Explosions</h3>
-      <p>The explosion pentagon, Kst and MIE of dusts, hybrid mixtures, secondary explosions and the controls that work.</p>
-      <a href="{{ '/articles/dust-explosions/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Management of Change (MOC)</h3>
-      <p>What counts as a change, replacement in kind, the MOC steps, temporary changes and the Flixborough lesson.</p>
-      <a href="{{ '/articles/management-of-change/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Inerting and LOC</h3>
-      <p>The flammability diagram, limiting oxygen concentration, safe O₂ targets, purging methods and blanketing.</p>
-      <a href="{{ '/articles/inerting-and-loc/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Static Electricity and Solvent Fires</h3>
-      <p>How charge builds up, spark energy against MIE, bonding, earthing, filling, inerting and powder charging.</p>
-      <a href="{{ '/articles/static-electricity-solvent-fires/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>HAZOP Made Practical</h3>
-      <p>Nodes, design intent, guidewords, filling a row properly, risk ranking, batch HAZOP and closing actions.</p>
-      <a href="{{ '/articles/hazop-made-practical/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    </div>
-  </section>
-  <section class="art-group" id="scale-up-reaction-engineering">
-    <h2>Scale-up &amp; reaction engineering</h2>
-    <div class="grid-cards">
-    <div class="tool-card">
-      <h3>Work-up and Phase Separation</h3>
-      <p>Stokes settling, why plant separations are slower, emulsions and rag layers.</p>
-      <a href="{{ '/articles/workup-and-phase-separation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Gas-Liquid Reactions and kLa</h3>
-      <p>Gas solubility, kLa, mass-transfer vs kinetic limits, and hydrogenation scale-up.</p>
-      <a href="{{ '/articles/gas-liquid-mass-transfer-kla/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Hydrogen Solubility in Solvents</h3>
-      <p>How much hydrogen methanol, toluene, THF, IPA and water hold, how pressure and temperature change it, and what it means for hydrogenation.</p>
-      <a href="{{ '/articles/hydrogen-solubility-in-solvents/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Solvent Selection and Swaps</h3>
-      <p>Choosing solvents, ICH classes, put-and-take vs constant-volume swaps, and azeotropes.</p>
-      <a href="{{ '/articles/solvent-swap-and-selection/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Continuous and Flow Chemistry</h3>
-      <p>Residence time, heat transfer and safety benefits, limits, and scaling a flow process.</p>
-      <a href="{{ '/articles/continuous-flow-chemistry/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Crystallisation Scale-up</h3>
-      <p>Solubility, the metastable zone, seeding, cubic cooling, antisolvent addition and polymorphs.</p>
-      <a href="{{ '/articles/crystallisation-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Drying and Dryer Scale-up</h3>
-      <p>Constant- and falling-rate drying, why plant drying is slower, dryer types and drying endpoints.</p>
-      <a href="{{ '/articles/drying-and-dryer-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Process Modelling for Scale-up</h3>
-      <p>What process modelling does in scale-up, the five questions it answers, and how to start with free tools.</p>
-      <a href="{{ '/articles/process-modelling-for-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Design of Experiments for Process Development <span class="art-new">New</span></h3>
-      <p>Factorial, fractional and central composite designs, effects and aliasing, worked from screening to confirmed conditions on a coupling step.</p>
-      <a href="{{ '/articles/design-of-experiments-process-development/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Lab to Plant Scale-up Checklist</h3>
-      <p>What changes with scale (heat, mixing, solids, time) and a practical technology transfer checklist.</p>
-      <a href="{{ '/articles/lab-to-plant-scale-up-checklist/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Semi-Batch Dosing and Accumulation</h3>
-      <p>Why dosing time and reaction temperature set the MTSR, cooling capacity at scale, and why colder isn't always safer.</p>
-      <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Mixing &amp; Scale-up Calculations</h3>
-      <p>Why constant tip speed, constant P/V and constant Reynolds number give different answers.</p>
-      <a href="{{ '/articles/mixing-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    </div>
-  </section>
-  <section class="art-group" id="energy-management">
-    <h2>Energy management</h2>
-    <div class="grid-cards">
-    <div class="tool-card">
-      <h3>ISO 50001 for Batch Plants</h3>
-      <p>Clause map, batch-plant issues, documents you need, a first-year roadmap, and why most energy management systems stall.</p>
-      <a href="{{ '/articles/iso-50001-energy-management-batch-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Energy Review: SEU, Baseline and EnPI</h3>
-      <p>Choosing significant energy uses, building baselines (with a worked regression example), choosing EnPIs and setting targets.</p>
-      <a href="{{ '/articles/energy-review-seu-baseline-enpi/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Plant Energy Map and Electricity Bill Analysis</h3>
-      <p>Draw a plant energy map, make it match the bill, then read demand, power factor and time-of-day charges to find savings.</p>
-      <a href="{{ '/articles/plant-energy-map-and-electricity-bill-analysis/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>When Energy-Saving Projects Backfire</h3>
-      <p>Why VFDs at full speed, one big compressor and nameplate savings can raise energy use, and how to verify results by measurement.</p>
-      <a href="{{ '/articles/when-energy-saving-projects-backfire/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Energy-Saving Opportunities by Utility</h3>
-      <p>A checklist for chilled water, compressed air, steam, electrical and pumps, with what to measure first.</p>
-      <a href="{{ '/articles/energy-saving-opportunities-by-utility/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Life Cycle Cost of Plant Equipment</h3>
-      <p>Why energy outweighs purchase price for motors, pumps, chillers and compressors, with a worked 10-year cost, NPV and payback.</p>
-      <a href="{{ '/articles/life-cycle-cost-plant-equipment/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Climate Action for Indian Industry</h3>
-      <p>Greenhouse gas basics, Scope 1, 2 and 3 with a worked plant inventory, India's targets, PAT and carbon credit trading.</p>
-      <a href="{{ '/articles/climate-action-for-industry-india/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Solar and Renewables for Industrial Plants</h3>
-      <p>Rooftop, captive, group captive and open access solar: net metering, a worked payback, sizing and plant safety checks.</p>
-      <a href="{{ '/articles/solar-and-renewables-for-industrial-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    </div>
-  </section>
   <section class="art-group" id="basic-chemistry">
     <h2>Basic chemistry</h2>
     <p style="color:var(--muted);margin:-6px 0 14px">A refresher on the chemistry behind plant calculations, written for engineers, with a working calculator in every article. Start at the top if it has been a while.</p>
@@ -337,152 +156,14 @@ last_modified_at: 2026-12-12
     </div>
     </div>
   </section>
-  <section class="art-group" id="technology-transfer-case-study">
-    <h2>Technology transfer and scale-up case study</h2>
-    <p>From lab to plant: how it is done, who does what, what goes wrong and how to get it right first time. Start with the first article and finish with the worked case study.</p>
-    <div class="grid-cards">
-    <div class="tool-card">
-      <h3>Technology Transfer, Step by Step <span class="art-new">New</span></h3>
-      <p>The stages from lab to commercial plant, what gets handed over, gates, and a worked scale-factor example.</p>
-      <a href="{{ '/articles/technology-transfer-end-to-end/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Roles in Technology Transfer <span class="art-new">New</span></h3>
-      <p>Who does what: R&D, QC, QA, production, engineering, EHS and regulatory, with a RACI table and critical path example.</p>
-      <a href="{{ '/articles/roles-in-technology-transfer/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Scale-up Challenges and How to Fix Them <span class="art-new">New</span></h3>
-      <p>Heat removal, mixing, addition, filtration, drying and impurities: why plants differ from the lab and what to do.</p>
-      <a href="{{ '/articles/scale-up-challenges-and-fixes/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Equipment Selection for Scale-up <span class="art-new">New</span></h3>
-      <p>Fit-gap check of reactors, filters and dryers against a transferred process, with materials, URS, FAT and SAT.</p>
-      <a href="{{ '/articles/equipment-selection-for-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>First-Time-Right Technology Transfer <span class="art-new">New</span></h3>
-      <p>Readiness gates, FMEA, proven ranges, engineering batch, go/no-go criteria and right-first-time KPIs.</p>
-      <a href="{{ '/articles/first-time-right-technology-transfer/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Scale-up Troubleshooting Playbook <span class="art-new">New</span></h3>
-      <p>A fixed order for finding why plant batches lose yield, add impurities or fail tests, with a worked mass balance.</p>
-      <a href="{{ '/articles/scale-up-troubleshooting-playbook/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Validation and Regulatory Aspects <span class="art-new">New</span></h3>
-      <p>Process validation stages, CQAs and CPPs, PPQ batches, method transfer, change control and DMF or CEP impact.</p>
-      <a href="{{ '/articles/validation-and-regulatory-in-technology-transfer/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Case Study: An API Intermediate, Batch by Batch <span class="art-new">New</span></h3>
-      <p>A hypothetical lab-to-plant transfer with exotherm, slow filtration and a new impurity, plus root causes and fixes.</p>
-      <a href="{{ '/articles/scale-up-case-study-api-intermediate/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    </div>
-  </section>
-  <section class="art-group" id="urs-equipment-specification">
-    <h2>URS and equipment specification</h2>
-    <p>Write the requirements before you ask for quotes. Try the <a href="{{ '/design-tools/urs-builder/' | relative_url }}">URS Builder</a> to draft one.</p>
-    <div class="grid-cards">
-    <div class="tool-card">
-      <h3>URS for Centrifugal Pumps <span class="art-new">New</span></h3>
-      <p>Fluid data, duty range, NPSH, seals, materials and drive, with a worked example.</p>
-      <a href="{{ '/articles/urs-for-centrifugal-pumps/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>URS for Heat Exchangers <span class="art-new">New</span></h3>
-      <p>Process data, duty check, fouling, leak safety and materials for exchangers and condensers.</p>
-      <a href="{{ '/articles/urs-for-heat-exchangers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>URS for Distillation Columns <span class="art-new">New</span></h3>
-      <p>Feed and product specs, reflux, internals, utilities and safety, with a worked duty example.</p>
-      <a href="{{ '/articles/urs-for-distillation-columns/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>URS for Batch Reactors <span class="art-new">New</span></h3>
-      <p>Working volume, heat duty, agitation, relief basis and qualification for jacketed reactors.</p>
-      <a href="{{ '/articles/urs-for-batch-reactors/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    </div>
-  </section>
-  <section class="art-group" id="process-monitoring-fault-detection">
-    <h2>Process monitoring and fault detection</h2>
-    <p>Spot trouble early: trends, control charts, alarms and data-driven detection.</p>
-    <div class="grid-cards">
-    <div class="tool-card">
-      <h3>Control Charts for Batch Plants <span class="art-new">New</span></h3>
-      <p>Individuals and X-bar/R control charts, run rules and Cp/Cpk for batch yield and assay data, with a worked example and common mistakes.</p>
-      <a href="{{ '/articles/control-charts-spc-batch-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Reading Process Trends to Find Faults <span class="art-new">New</span></h3>
-      <p>Learn to read plant trends: drift, step, oscillation, flatline and saturation, and how to tell a sensor fault from a process fault.</p>
-      <a href="{{ '/articles/reading-process-trends-to-find-faults/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Alarm Management Basics <span class="art-new">New</span></h3>
-      <p>Fix a noisy alarm system: philosophy, rationalisation, priorities, chattering and standing alarms, EEMUA 191 and ISA-18.2 KPIs.</p>
-      <a href="{{ '/articles/alarm-management-basics-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>PCA Fault Detection Explained <span class="art-new">New</span></h3>
-      <p>How PCA learns normal plant behaviour, then flags broken relationships and extreme moves with T2 and Q, plus contribution plots.</p>
-      <a href="{{ '/articles/pca-fault-detection-explained/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Tennessee Eastman Process Explained <span class="art-new">New</span></h3>
-      <p>What the Tennessee Eastman benchmark is, its units, 52 variables and fault scenarios, and where it falls short for real plants.</p>
-      <a href="{{ '/articles/tennessee-eastman-process-explained/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Fault Detection Methods Compared <span class="art-new">New</span></h3>
-      <p>Limit alarms, SPC, model-based, PCA and machine learning compared, with a false alarm vs detection delay example.</p>
-      <a href="{{ '/articles/fault-detection-methods-compared/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    </div>
-  </section>
-  <section class="art-group" id="plant-economics">
-    <h2>Plant economics</h2>
-    <div class="grid-cards">
-    <div class="tool-card">
-      <h3>Fixed and Variable Costs in a Plant <span class="art-new">New</span></h3>
-      <p>Which costs move with output, how to split a utility bill from monthly data, and why fixed cost per kg misleads.</p>
-      <a href="{{ '/articles/fixed-and-variable-costs-chemical-plant/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Contribution Margin and Break-even <span class="art-new">New</span></h3>
-      <p>Break-even volume, why profit swings more than sales, the special-order test and contribution per reactor-hour.</p>
-      <a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Capacity Utilisation and Cost per kg <span class="art-new">New</span></h3>
-      <p>Nameplate vs effective capacity, where batch hours go, the bottleneck, and when running full backfires.</p>
-      <a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Working Capital for Plant Engineers <span class="art-new">New</span></h3>
-      <p>Inventory, debtor and creditor days, what stock costs, and the plant levers that free cash.</p>
-      <a href="{{ '/articles/working-capital-for-plant-engineers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Payback, NPV and IRR for Engineers <span class="art-new">New</span></h3>
-      <p>Two projects compared: why payback can pick the wrong one, hurdle rates, tax and the usual traps.</p>
-      <a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>How to Write a Capex Proposal That Gets Approved <span class="art-new">New</span></h3>
-      <p>Options, estimate accuracy, benefit basis, financial case, risks and the one-page summary.</p>
-      <a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    </div>
-  </section>
   <section class="art-group" id="process-design">
     <h2>Process design</h2>
     <div class="grid-cards">
+    <div class="tool-card">
+      <h3>Material and Energy Balance</h3>
+      <p>Batch mass balance and closure, component balances, and steam and cooling water for distillation.</p>
+      <a href="{{ '/articles/material-and-energy-balance/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
     <div class="tool-card">
       <h3>Rules of Thumb: Myths and Facts <span class="art-new">New</span></h3>
       <p>31 common rules, including mixing and agitation, checked against the physics and the codes: which hold, which hold only within limits, and which are myths.</p>
@@ -534,11 +215,6 @@ last_modified_at: 2026-12-12
       <a href="{{ '/articles/storage-tank-breathing-losses/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Consumption Norms and Cost per kg</h3>
-      <p>Yield, consumption norms, solvent make-up, conversion cost and what really drives cost per kg.</p>
-      <a href="{{ '/articles/consumption-norms-and-cost-per-kg/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
       <h3>Distillation Basics</h3>
       <p>Relative volatility, theoretical stages, McCabe-Thiele, reflux ratio and batch distillation.</p>
       <a href="{{ '/articles/distillation-basics/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
@@ -547,16 +223,6 @@ last_modified_at: 2026-12-12
       <h3>McCabe-Thiele and Ponchon-Savarit <span class="art-new">New</span></h3>
       <p>Both graphical distillation methods worked through with real solvents: q-line, minimum reflux, tangent pinch, difference points and reboiler duty.</p>
       <a href="{{ '/articles/mccabe-thiele-ponchon-savarit/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Solubility Curves and Crystallisation Yield <span class="art-new">New</span></h3>
-      <p>Measure and fit a solubility curve, estimate it from the melting point, seed in the metastable zone and calculate cooling and antisolvent yield.</p>
-      <a href="{{ '/articles/solubility-curve-and-crystallisation-yield/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Process Design Engineer Interview Questions <span class="art-new">New</span></h3>
-      <p>For experienced engineers going into design and EPC: deliverables, line sizing, relief, control philosophy, datasheets and codes, with a self-test.</p>
-      <a href="{{ '/articles/process-design-engineer-interview-questions/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
       <h3>Storage Tank Design for Process Engineers <span class="art-new">New</span></h3>
@@ -588,6 +254,21 @@ last_modified_at: 2026-12-12
       <p>Hydraulic power, shaft power, NPSH and motor sizing, with a full worked example.</p>
       <a href="{{ '/articles/pump-power-calculation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
+    <div class="tool-card">
+      <h3>Pump Curves and System Curves <span class="art-new">New</span></h3>
+      <p>Read a pump curve, draw the system curve, find the operating point. BEP, minimum flow, throttle vs VFD, parallel and series, with an interactive curve.</p>
+      <a href="{{ '/articles/pump-curves-and-system-curves/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Filtration Performance</h3>
+      <p>Turning a bench filtration trial into specific cake resistance and plant filtration time.</p>
+      <a href="{{ '/articles/filtration-calculation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Centrifuge Cake Weight &amp; G-Force</h3>
+      <p>Basket G-force and cake mass from geometry and bulk density.</p>
+      <a href="{{ '/articles/centrifuge-cake-weight/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
     </div>
   </section>
   <section class="art-group" id="plant-engineering-operations">
@@ -607,16 +288,6 @@ last_modified_at: 2026-12-12
       <h3>Hiring a Detailed Engineering Consultant <span class="art-new">New</span></h3>
       <p>How to scope, compare and manage a design consultant for a greenfield plant, with three free tools.</p>
       <a href="{{ '/articles/detailed-engineering-consultant-greenfield-project/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Pump Curves and System Curves <span class="art-new">New</span></h3>
-      <p>Read a pump curve, draw the system curve, find the operating point. BEP, minimum flow, throttle vs VFD, parallel and series, with an interactive curve.</p>
-      <a href="{{ '/articles/pump-curves-and-system-curves/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Equipment Qualification: DQ, IQ, OQ, PQ <span class="art-new">New</span></h3>
-      <p>The V-model, writing a testable URS, FAT and SAT, what IQ, OQ and PQ check, and requalification.</p>
-      <a href="{{ '/articles/equipment-qualification-dq-iq-oq-pq/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
       <h3>Process Instrumentation Basics</h3>
@@ -649,9 +320,9 @@ last_modified_at: 2026-12-12
       <a href="{{ '/articles/etp-basics/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Material and Energy Balance</h3>
-      <p>Batch mass balance and closure, component balances, and steam and cooling water for distillation.</p>
-      <a href="{{ '/articles/material-and-energy-balance/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Reducing ETP Load at Source <span class="art-new">ETP</span></h3>
+      <p>Load accounting, solvent in effluent, salt reduction, washing practice and segregation at the plant.</p>
+      <a href="{{ '/articles/etp-load-reduction-at-source/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
       <h3>Pump and Seal Troubleshooting</h3>
@@ -679,119 +350,215 @@ last_modified_at: 2026-12-12
       <a href="{{ '/articles/batch-cycle-time-debottlenecking/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Filtration Performance</h3>
-      <p>Turning a bench filtration trial into specific cake resistance and plant filtration time.</p>
-      <a href="{{ '/articles/filtration-calculation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Centrifuge Cake Weight &amp; G-Force</h3>
-      <p>Basket G-force and cake mass from geometry and bulk density.</p>
-      <a href="{{ '/articles/centrifuge-cake-weight/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    </div>
-  </section>
-  <section class="art-group" id="digitalization-ai">
-    <h2>Digitalization &amp; AI</h2>
-    <div class="grid-cards">
-    <div class="tool-card">
-      <h3>AI Basics for Chemical Engineers <span class="art-new">New</span></h3>
-      <p>Never used AI? What it is, your first prompts (with a prompt builder), AI tools by role and safe-use rules.</p>
-      <a href="{{ '/articles/ai-basics-for-chemical-engineers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>AI in the Chemical Industry: Real Plant Examples <span class="art-new">New</span></h3>
-      <p>15 sourced plant examples with results, use cases by department, the data stack, GMP rules and a readiness self-check.</p>
-      <a href="{{ '/articles/ai-in-chemical-industry/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Will AI Replace Chemical Engineers? <span class="art-new">New</span></h3>
-      <p>A plant engineer&rsquo;s week, task by task: what AI already does, what it gets wrong and what stays with you. Check your own week.</p>
-      <a href="{{ '/articles/will-ai-replace-chemical-engineers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Predictive Maintenance in Chemical Plants <span class="art-new">New</span></h3>
-      <p>Condition monitoring, the P-F interval with a check-interval calculator, ISO 20816 vibration zones and starting a pilot.</p>
-      <a href="{{ '/articles/predictive-maintenance-chemical-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Soft Sensors in Chemical Plants <span class="art-new">New</span></h3>
-      <p>Predict lab values from process data: try a regression on your own data, validation, drift and GMP use.</p>
-      <a href="{{ '/articles/soft-sensors-chemical-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Digital Twins for Process Plants <span class="art-new">New</span></h3>
-      <p>Model vs shadow vs twin with a classifier, uses in batch plants, ISO 23247 and what a twin really costs.</p>
-      <a href="{{ '/articles/digital-twins-process-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Generative AI for SOPs and Deviations <span class="art-new">New</span></h3>
-      <p>Drafting SOPs and investigations with AI safely: a deviation prompt builder, RAG, NIST risks and GMP rules.</p>
-      <a href="{{ '/articles/generative-ai-sops-deviations/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Process Historian Basics <span class="art-new">New</span></h3>
-      <p>How historians store plant data, compression with a live demo, tag naming, data integrity and getting data out.</p>
-      <a href="{{ '/articles/process-historian-basics/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>MES and Electronic Batch Records <span class="art-new">New</span></h3>
-      <p>What an MES does, paper vs eBMR, review by exception (demo), Part 11, Annex 11 and rollout steps.</p>
-      <a href="{{ '/articles/mes-electronic-batch-records/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Project Execution: URS to Handover <span class="art-new">Projects</span></h3>
+      <p>URS, basic and detailed engineering, procurement, construction, commissioning, qualification and handover.</p>
+      <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
       <h3>OEE in Batch Plants <span class="art-new">New</span></h3>
       <p>Availability, performance and quality for reactors, a batch OEE calculator that shows where the hours go.</p>
       <a href="{{ '/articles/oee-batch-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
+    </div>
+  </section>
+  <section class="art-group" id="scale-up-reaction-engineering">
+    <h2>Scale-up &amp; reaction engineering</h2>
+    <div class="grid-cards">
     <div class="tool-card">
-      <h3>OT Cybersecurity for Chemical Plants <span class="art-new">New</span></h3>
-      <p>The TRITON attack, IEC 62443 zones and conduits, CERT-In six-hour reporting and a 12-point self-check.</p>
-      <a href="{{ '/articles/ot-cybersecurity-chemical-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Work-up and Phase Separation</h3>
+      <p>Stokes settling, why plant separations are slower, emulsions and rag layers.</p>
+      <a href="{{ '/articles/workup-and-phase-separation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Plant KPI Dashboard <span class="art-new">New</span></h3>
-      <p>Start from cost per kg: an interactive KPI tree with formulas, three dashboard levels, data sources and rules.</p>
-      <a href="{{ '/articles/plant-kpi-dashboard/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Gas-Liquid Reactions and kLa</h3>
+      <p>Gas solubility, kLa, mass-transfer vs kinetic limits, and hydrogenation scale-up.</p>
+      <a href="{{ '/articles/gas-liquid-mass-transfer-kla/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Business Case for a Digital or AI Project <span class="art-new">New</span></h3>
-      <p>Turn plant losses into money: NPV, payback and IRR calculator with a risk-adjusted case and a one-page template.</p>
-      <a href="{{ '/articles/digital-project-business-case/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Hydrogen Solubility in Solvents</h3>
+      <p>How much hydrogen methanol, toluene, THF, IPA and water hold, how pressure and temperature change it, and what it means for hydrogenation.</p>
+      <a href="{{ '/articles/hydrogen-solubility-in-solvents/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Solvent Selection and Swaps</h3>
+      <p>Choosing solvents, ICH classes, put-and-take vs constant-volume swaps, and azeotropes.</p>
+      <a href="{{ '/articles/solvent-swap-and-selection/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Continuous and Flow Chemistry</h3>
+      <p>Residence time, heat transfer and safety benefits, limits, and scaling a flow process.</p>
+      <a href="{{ '/articles/continuous-flow-chemistry/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Crystallisation Scale-up</h3>
+      <p>Solubility, the metastable zone, seeding, cubic cooling, antisolvent addition and polymorphs.</p>
+      <a href="{{ '/articles/crystallisation-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Drying and Dryer Scale-up</h3>
+      <p>Constant- and falling-rate drying, why plant drying is slower, dryer types and drying endpoints.</p>
+      <a href="{{ '/articles/drying-and-dryer-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Process Modelling for Scale-up</h3>
+      <p>What process modelling does in scale-up, the five questions it answers, and how to start with free tools.</p>
+      <a href="{{ '/articles/process-modelling-for-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Design of Experiments for Process Development <span class="art-new">New</span></h3>
+      <p>Factorial, fractional and central composite designs, effects and aliasing, worked from screening to confirmed conditions on a coupling step.</p>
+      <a href="{{ '/articles/design-of-experiments-process-development/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Lab to Plant Scale-up Checklist</h3>
+      <p>What changes with scale (heat, mixing, solids, time) and a practical technology transfer checklist.</p>
+      <a href="{{ '/articles/lab-to-plant-scale-up-checklist/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Semi-Batch Dosing and Accumulation</h3>
+      <p>Why dosing time and reaction temperature set the MTSR, cooling capacity at scale, and why colder isn't always safer.</p>
+      <a href="{{ '/articles/semi-batch-dosing-accumulation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Mixing &amp; Scale-up Calculations</h3>
+      <p>Why constant tip speed, constant P/V and constant Reynolds number give different answers.</p>
+      <a href="{{ '/articles/mixing-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Solubility Curves and Crystallisation Yield <span class="art-new">New</span></h3>
+      <p>Measure and fit a solubility curve, estimate it from the melting point, seed in the metastable zone and calculate cooling and antisolvent yield.</p>
+      <a href="{{ '/articles/solubility-curve-and-crystallisation-yield/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     </div>
   </section>
-  <section class="art-group" id="utilities">
-    <h2>Utilities</h2>
+  <section class="art-group" id="technology-transfer-case-study">
+    <h2>Technology transfer and scale-up case study</h2>
+    <p>From lab to plant: how it is done, who does what, what goes wrong and how to get it right first time. Start with the first article and finish with the worked case study.</p>
     <div class="grid-cards">
     <div class="tool-card">
-      <h3>Steam Energy and Condenser Selection <span class="art-new">New</span></h3>
-      <p>Latent vs sensible heat, choosing steam pressure, steam use for a duty and sizing a reactor condenser.</p>
-      <a href="{{ '/articles/steam-energy-and-condenser-selection/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Technology Transfer, Step by Step <span class="art-new">New</span></h3>
+      <p>The stages from lab to commercial plant, what gets handed over, gates, and a worked scale-factor example.</p>
+      <a href="{{ '/articles/technology-transfer-end-to-end/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Steam System Efficiency</h3>
-      <p>Cost of steam, boiler losses and blowdown, failed traps, flash steam and condensate recovery.</p>
-      <a href="{{ '/articles/steam-system-efficiency/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Roles in Technology Transfer <span class="art-new">New</span></h3>
+      <p>Who does what: R&D, QC, QA, production, engineering, EHS and regulatory, with a RACI table and critical path example.</p>
+      <a href="{{ '/articles/roles-in-technology-transfer/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Cooling Tower Calculations</h3>
-      <p>Range, approach, heat load, evaporation, blowdown and cycles of concentration.</p>
-      <a href="{{ '/articles/cooling-tower-calculations/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Scale-up Challenges and How to Fix Them <span class="art-new">New</span></h3>
+      <p>Heat removal, mixing, addition, filtration, drying and impurities: why plants differ from the lab and what to do.</p>
+      <a href="{{ '/articles/scale-up-challenges-and-fixes/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Chiller vs VAM</h3>
-      <p>Chiller TR, kW/TR and COP from field readings, VAM steam use and which is cheaper to run.</p>
-      <a href="{{ '/articles/chiller-vs-vam/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Equipment Selection for Scale-up <span class="art-new">New</span></h3>
+      <p>Fit-gap check of reactors, filters and dryers against a transferred process, with materials, URS, FAT and SAT.</p>
+      <a href="{{ '/articles/equipment-selection-for-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Compressed Air &amp; Nitrogen</h3>
-      <p>Leak cost, what pressure costs, receiver size, dryers, and nitrogen for purging and blanketing.</p>
-      <a href="{{ '/articles/compressed-air-and-nitrogen/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>First-Time-Right Technology Transfer <span class="art-new">New</span></h3>
+      <p>Readiness gates, FMEA, proven ranges, engineering batch, go/no-go criteria and right-first-time KPIs.</p>
+      <a href="{{ '/articles/first-time-right-technology-transfer/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>RO, DG, Power Factor &amp; VFDs</h3>
-      <p>RO recovery, DG cost per unit, capacitor kVAR, motor loading and VFD savings.</p>
-      <a href="{{ '/articles/water-and-power-utilities/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+      <h3>Scale-up Troubleshooting Playbook <span class="art-new">New</span></h3>
+      <p>A fixed order for finding why plant batches lose yield, add impurities or fail tests, with a worked mass balance.</p>
+      <a href="{{ '/articles/scale-up-troubleshooting-playbook/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Validation and Regulatory Aspects <span class="art-new">New</span></h3>
+      <p>Process validation stages, CQAs and CPPs, PPQ batches, method transfer, change control and DMF or CEP impact.</p>
+      <a href="{{ '/articles/validation-and-regulatory-in-technology-transfer/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Case Study: An API Intermediate, Batch by Batch <span class="art-new">New</span></h3>
+      <p>A hypothetical lab-to-plant transfer with exotherm, slow filtration and a new impurity, plus root causes and fixes.</p>
+      <a href="{{ '/articles/scale-up-case-study-api-intermediate/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Technology Transfer from R&amp;D to Plant <span class="art-new">Technology Transfer</span></h3>
+      <p>The TT dossier, equipment mapping, gap assessment, trial and validation batches, and closure.</p>
+      <a href="{{ '/articles/technology-transfer-documents/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    </div>
+  </section>
+  <section class="art-group" id="process-safety">
+    <h2>Process safety</h2>
+    <div class="grid-cards">
+    <div class="tool-card">
+      <h3>Fault Tree Analysis (FTA) <span class="art-new">New</span></h3>
+      <p>Top events, AND and OR gates, top event frequency, minimal cut sets and common cause failures.</p>
+      <a href="{{ '/articles/fault-tree-analysis/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>How to Read DSC, ARC, RC1 and TSU</h3>
+      <p>The basics of each thermal safety test and how to read onset, energy, phi factor, TD24, heat flow and gas.</p>
+      <a href="{{ '/articles/how-to-read-dsc-arc-rc1-tsu/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>LOPA and SIL Basics</h3>
+      <p>Independent protection layers, LOPA arithmetic, tolerable risk and what SIL 1 and SIL 2 really mean.</p>
+      <a href="{{ '/articles/lopa-and-sil-basics/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Hydrogenation Safety</h3>
+      <p>Hydrogen hazards, the nitrogen-hydrogen-nitrogen purge, pyrophoric catalysts and safe filtration.</p>
+      <a href="{{ '/articles/hydrogenation-safety/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Hydrogenator Installation in India <span class="art-new">New</span></h3>
+      <p>PESO limits for hydrogen, distances, autoclave papers, building, vents and hazardous area, with a licence check and PDF checklist.</p>
+      <a href="{{ '/articles/hydrogenator-installation-approvals-india/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Hazardous Reagents and Quench Design</h3>
+      <p>NaH, LiAlH₄, SOCl₂, azides, and how to design a controlled quench with safe gas venting.</p>
+      <a href="{{ '/articles/hazardous-reagents-and-quench/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Scrubber Design for Process Vents</h3>
+      <p>Choosing the liquor, caustic consumption and change-out, peak sizing and preventing suck-back.</p>
+      <a href="{{ '/articles/scrubber-design/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Gas Scrubbing Agents</h3>
+      <p>Which liquid for which gas: HCl, HF, SO<sub>2</sub>, SO<sub>3</sub>, Cl<sub>2</sub>, phosgene, NOx, HCN, NH<sub>3</sub>, H<sub>2</sub>S, with kg of agent per kg of gas.</p>
+      <a href="{{ '/articles/gas-scrubbing-agents/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Permit to Work and Isolation</h3>
+      <p>Permit types, the isolation hierarchy, LOTO and verification, and the Piper Alpha lesson.</p>
+      <a href="{{ '/articles/permit-to-work-and-isolation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Dust Explosions</h3>
+      <p>The explosion pentagon, Kst and MIE of dusts, hybrid mixtures, secondary explosions and the controls that work.</p>
+      <a href="{{ '/articles/dust-explosions/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Management of Change (MOC)</h3>
+      <p>What counts as a change, replacement in kind, the MOC steps, temporary changes and the Flixborough lesson.</p>
+      <a href="{{ '/articles/management-of-change/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Inerting and LOC</h3>
+      <p>The flammability diagram, limiting oxygen concentration, safe O₂ targets, purging methods and blanketing.</p>
+      <a href="{{ '/articles/inerting-and-loc/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Static Electricity and Solvent Fires</h3>
+      <p>How charge builds up, spark energy against MIE, bonding, earthing, filling, inerting and powder charging.</p>
+      <a href="{{ '/articles/static-electricity-solvent-fires/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>HAZOP Made Practical</h3>
+      <p>Nodes, design intent, guidewords, filling a row properly, risk ranking, batch HAZOP and closing actions.</p>
+      <a href="{{ '/articles/hazop-made-practical/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Risk Assessment: HIRA, JSA and the Risk Matrix <span class="art-new">Risk Assessment</span></h3>
+      <p>HIRA for activities, JSA for jobs, the risk matrix, hierarchy of controls, and links to HAZOP and LOPA.</p>
+      <a href="{{ '/articles/hira-and-jsa-risk-assessment/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     </div>
   </section>
@@ -881,6 +648,163 @@ last_modified_at: 2026-12-12
     </div>
     </div>
   </section>
+  <section class="art-group" id="utilities">
+    <h2>Utilities</h2>
+    <div class="grid-cards">
+    <div class="tool-card">
+      <h3>Steam Energy and Condenser Selection <span class="art-new">New</span></h3>
+      <p>Latent vs sensible heat, choosing steam pressure, steam use for a duty and sizing a reactor condenser.</p>
+      <a href="{{ '/articles/steam-energy-and-condenser-selection/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Steam System Efficiency</h3>
+      <p>Cost of steam, boiler losses and blowdown, failed traps, flash steam and condensate recovery.</p>
+      <a href="{{ '/articles/steam-system-efficiency/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Cooling Tower Calculations</h3>
+      <p>Range, approach, heat load, evaporation, blowdown and cycles of concentration.</p>
+      <a href="{{ '/articles/cooling-tower-calculations/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Chiller vs VAM</h3>
+      <p>Chiller TR, kW/TR and COP from field readings, VAM steam use and which is cheaper to run.</p>
+      <a href="{{ '/articles/chiller-vs-vam/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Compressed Air &amp; Nitrogen</h3>
+      <p>Leak cost, what pressure costs, receiver size, dryers, and nitrogen for purging and blanketing.</p>
+      <a href="{{ '/articles/compressed-air-and-nitrogen/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>RO, DG, Power Factor &amp; VFDs</h3>
+      <p>RO recovery, DG cost per unit, capacitor kVAR, motor loading and VFD savings.</p>
+      <a href="{{ '/articles/water-and-power-utilities/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Utility Load Estimation for a New Block <span class="art-new">Utilities</span></h3>
+      <p>Peak and average duties, diversity, steam, chilling, power, nitrogen, air and water for a new block.</p>
+      <a href="{{ '/articles/utility-load-estimation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    </div>
+  </section>
+  <section class="art-group" id="energy-management">
+    <h2>Energy management</h2>
+    <div class="grid-cards">
+    <div class="tool-card">
+      <h3>ISO 50001 for Batch Plants</h3>
+      <p>Clause map, batch-plant issues, documents you need, a first-year roadmap, and why most energy management systems stall.</p>
+      <a href="{{ '/articles/iso-50001-energy-management-batch-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Energy Review: SEU, Baseline and EnPI</h3>
+      <p>Choosing significant energy uses, building baselines (with a worked regression example), choosing EnPIs and setting targets.</p>
+      <a href="{{ '/articles/energy-review-seu-baseline-enpi/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Plant Energy Map and Electricity Bill Analysis</h3>
+      <p>Draw a plant energy map, make it match the bill, then read demand, power factor and time-of-day charges to find savings.</p>
+      <a href="{{ '/articles/plant-energy-map-and-electricity-bill-analysis/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>When Energy-Saving Projects Backfire</h3>
+      <p>Why VFDs at full speed, one big compressor and nameplate savings can raise energy use, and how to verify results by measurement.</p>
+      <a href="{{ '/articles/when-energy-saving-projects-backfire/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Energy-Saving Opportunities by Utility</h3>
+      <p>A checklist for chilled water, compressed air, steam, electrical and pumps, with what to measure first.</p>
+      <a href="{{ '/articles/energy-saving-opportunities-by-utility/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Life Cycle Cost of Plant Equipment</h3>
+      <p>Why energy outweighs purchase price for motors, pumps, chillers and compressors, with a worked 10-year cost, NPV and payback.</p>
+      <a href="{{ '/articles/life-cycle-cost-plant-equipment/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Climate Action for Indian Industry</h3>
+      <p>Greenhouse gas basics, Scope 1, 2 and 3 with a worked plant inventory, India's targets, PAT and carbon credit trading.</p>
+      <a href="{{ '/articles/climate-action-for-industry-india/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Solar and Renewables for Industrial Plants</h3>
+      <p>Rooftop, captive, group captive and open access solar: net metering, a worked payback, sizing and plant safety checks.</p>
+      <a href="{{ '/articles/solar-and-renewables-for-industrial-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    </div>
+  </section>
+  <section class="art-group" id="urs-equipment-specification">
+    <h2>URS and equipment specification</h2>
+    <p>Write the requirements before you ask for quotes. Try the <a href="{{ '/design-tools/urs-builder/' | relative_url }}">URS Builder</a> to draft one.</p>
+    <div class="grid-cards">
+    <div class="tool-card">
+      <h3>URS for Centrifugal Pumps <span class="art-new">New</span></h3>
+      <p>Fluid data, duty range, NPSH, seals, materials and drive, with a worked example.</p>
+      <a href="{{ '/articles/urs-for-centrifugal-pumps/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>URS for Heat Exchangers <span class="art-new">New</span></h3>
+      <p>Process data, duty check, fouling, leak safety and materials for exchangers and condensers.</p>
+      <a href="{{ '/articles/urs-for-heat-exchangers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>URS for Distillation Columns <span class="art-new">New</span></h3>
+      <p>Feed and product specs, reflux, internals, utilities and safety, with a worked duty example.</p>
+      <a href="{{ '/articles/urs-for-distillation-columns/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>URS for Batch Reactors <span class="art-new">New</span></h3>
+      <p>Working volume, heat duty, agitation, relief basis and qualification for jacketed reactors.</p>
+      <a href="{{ '/articles/urs-for-batch-reactors/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Equipment Qualification: DQ, IQ, OQ, PQ <span class="art-new">New</span></h3>
+      <p>The V-model, writing a testable URS, FAT and SAT, what IQ, OQ and PQ check, and requalification.</p>
+      <a href="{{ '/articles/equipment-qualification-dq-iq-oq-pq/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    </div>
+  </section>
+  <section class="art-group" id="process-monitoring-fault-detection">
+    <h2>Process monitoring and fault detection</h2>
+    <p>Spot trouble early: trends, control charts, alarms and data-driven detection.</p>
+    <div class="grid-cards">
+    <div class="tool-card">
+      <h3>Control Charts for Batch Plants <span class="art-new">New</span></h3>
+      <p>Individuals and X-bar/R control charts, run rules and Cp/Cpk for batch yield and assay data, with a worked example and common mistakes.</p>
+      <a href="{{ '/articles/control-charts-spc-batch-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Reading Process Trends to Find Faults <span class="art-new">New</span></h3>
+      <p>Learn to read plant trends: drift, step, oscillation, flatline and saturation, and how to tell a sensor fault from a process fault.</p>
+      <a href="{{ '/articles/reading-process-trends-to-find-faults/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Alarm Management Basics <span class="art-new">New</span></h3>
+      <p>Fix a noisy alarm system: philosophy, rationalisation, priorities, chattering and standing alarms, EEMUA 191 and ISA-18.2 KPIs.</p>
+      <a href="{{ '/articles/alarm-management-basics-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>PCA Fault Detection Explained <span class="art-new">New</span></h3>
+      <p>How PCA learns normal plant behaviour, then flags broken relationships and extreme moves with T2 and Q, plus contribution plots.</p>
+      <a href="{{ '/articles/pca-fault-detection-explained/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Tennessee Eastman Process Explained <span class="art-new">New</span></h3>
+      <p>What the Tennessee Eastman benchmark is, its units, 52 variables and fault scenarios, and where it falls short for real plants.</p>
+      <a href="{{ '/articles/tennessee-eastman-process-explained/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Fault Detection Methods Compared <span class="art-new">New</span></h3>
+      <p>Limit alarms, SPC, model-based, PCA and machine learning compared, with a false alarm vs detection delay example.</p>
+      <a href="{{ '/articles/fault-detection-methods-compared/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Process Historian Basics <span class="art-new">New</span></h3>
+      <p>How historians store plant data, compression with a live demo, tag naming, data integrity and getting data out.</p>
+      <a href="{{ '/articles/process-historian-basics/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    </div>
+  </section>
   <section class="art-group" id="plant-departments">
     <h2>Plant departments</h2>
     <div class="grid-cards">
@@ -910,19 +834,9 @@ last_modified_at: 2026-12-12
       <a href="{{ '/articles/chemical-warehouse-storage/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Reducing ETP Load at Source <span class="art-new">ETP</span></h3>
-      <p>Load accounting, solvent in effluent, salt reduction, washing practice and segregation at the plant.</p>
-      <a href="{{ '/articles/etp-load-reduction-at-source/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
       <h3>Process R&amp;D: Route Selection and Development <span class="art-new">R&D</span></h3>
       <p>Route selection criteria, DoE, critical process parameters, safety screening and impurity fate.</p>
       <a href="{{ '/articles/process-rd-route-selection/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Technology Transfer from R&amp;D to Plant <span class="art-new">Technology Transfer</span></h3>
-      <p>The TT dossier, equipment mapping, gap assessment, trial and validation batches, and closure.</p>
-      <a href="{{ '/articles/technology-transfer-documents/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
       <h3>What Process Engineering Delivers <span class="art-new">Process Engineering</span></h3>
@@ -930,49 +844,14 @@ last_modified_at: 2026-12-12
       <a href="{{ '/articles/process-engineering-deliverables/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Reducing OPEX in API Plants <span class="art-new">OPEX</span></h3>
-      <p>The cost buckets, yield and recovery, cycle time, utilities and effluent, and how to run cost projects.</p>
-      <a href="{{ '/articles/opex-reduction-api-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Project Execution: URS to Handover <span class="art-new">Projects</span></h3>
-      <p>URS, basic and detailed engineering, procurement, construction, commissioning, qualification and handover.</p>
-      <a href="{{ '/articles/project-execution-urs-to-handover/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
       <h3>Maintenance Planning: Preventive, Predictive, MTBF and MTTR <span class="art-new">Maintenance</span></h3>
       <p>Breakdown, preventive and predictive maintenance, criticality, MTBF, MTTR, availability and spares.</p>
       <a href="{{ '/articles/maintenance-planning-mtbf-mttr/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
-      <h3>Utility Load Estimation for a New Block <span class="art-new">Utilities</span></h3>
-      <p>Peak and average duties, diversity, steam, chilling, power, nitrogen, air and water for a new block.</p>
-      <a href="{{ '/articles/utility-load-estimation/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
       <h3>Regulatory Affairs Basics for API Plants <span class="art-new">Regulatory Affairs</span></h3>
       <p>US DMF, EU ASMF and CEP, the CTD, impurity guidelines, and how plant changes affect filings.</p>
       <a href="{{ '/articles/regulatory-affairs-dmf-cep/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Risk Assessment: HIRA, JSA and the Risk Matrix <span class="art-new">Risk Assessment</span></h3>
-      <p>HIRA for activities, JSA for jobs, the risk matrix, hierarchy of controls, and links to HAZOP and LOPA.</p>
-      <a href="{{ '/articles/hira-and-jsa-risk-assessment/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Plant Administration and Statutory Compliance <span class="art-new">Administration</span></h3>
-      <p>Labour codes, pollution consents, hazardous waste, PESO, boilers, fire, drug licences and a compliance calendar.</p>
-      <a href="{{ '/articles/plant-admin-statutory-compliance/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>The New Labour Codes: What Changes for Plants <span class="art-new">Labour Law</span></h3>
-      <p>The four codes from 21 November 2025: wages, hours, overtime, fixed-term staff, health checks and IR changes.</p>
-      <a href="{{ '/articles/new-labour-codes-for-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
-    </div>
-    <div class="tool-card">
-      <h3>Why Choose Chemical Engineering? <span class="art-new">Students</span></h3>
-      <p>For class 12 students: what chemical engineers do, where they work in India, what you study and a quick quiz on which path suits you.</p>
-      <a href="{{ '/articles/why-choose-chemical-engineering/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     <div class="tool-card">
       <h3>HR in Chemical and Pharma Plants <span class="art-new">HR</span></h3>
@@ -986,9 +865,59 @@ last_modified_at: 2026-12-12
     </div>
     </div>
   </section>
+  <section class="art-group" id="plant-economics">
+    <h2>Plant economics</h2>
+    <div class="grid-cards">
+    <div class="tool-card">
+      <h3>Fixed and Variable Costs in a Plant <span class="art-new">New</span></h3>
+      <p>Which costs move with output, how to split a utility bill from monthly data, and why fixed cost per kg misleads.</p>
+      <a href="{{ '/articles/fixed-and-variable-costs-chemical-plant/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Contribution Margin and Break-even <span class="art-new">New</span></h3>
+      <p>Break-even volume, why profit swings more than sales, the special-order test and contribution per reactor-hour.</p>
+      <a href="{{ '/articles/contribution-margin-break-even-chemical-plant/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Capacity Utilisation and Cost per kg <span class="art-new">New</span></h3>
+      <p>Nameplate vs effective capacity, where batch hours go, the bottleneck, and when running full backfires.</p>
+      <a href="{{ '/articles/capacity-utilisation-and-cost-per-kg/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Working Capital for Plant Engineers <span class="art-new">New</span></h3>
+      <p>Inventory, debtor and creditor days, what stock costs, and the plant levers that free cash.</p>
+      <a href="{{ '/articles/working-capital-for-plant-engineers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Payback, NPV and IRR for Engineers <span class="art-new">New</span></h3>
+      <p>Two projects compared: why payback can pick the wrong one, hurdle rates, tax and the usual traps.</p>
+      <a href="{{ '/articles/payback-npv-irr-for-engineers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>How to Write a Capex Proposal That Gets Approved <span class="art-new">New</span></h3>
+      <p>Options, estimate accuracy, benefit basis, financial case, risks and the one-page summary.</p>
+      <a href="{{ '/articles/writing-a-capex-proposal/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Reducing OPEX in API Plants <span class="art-new">OPEX</span></h3>
+      <p>The cost buckets, yield and recovery, cycle time, utilities and effluent, and how to run cost projects.</p>
+      <a href="{{ '/articles/opex-reduction-api-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Consumption Norms and Cost per kg</h3>
+      <p>Yield, consumption norms, solvent make-up, conversion cost and what really drives cost per kg.</p>
+      <a href="{{ '/articles/consumption-norms-and-cost-per-kg/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    </div>
+  </section>
   <section class="art-group" id="statutory-compliance">
     <h2>Statutory compliance (India)</h2>
     <div class="grid-cards">
+    <div class="tool-card">
+      <h3>Plant Administration and Statutory Compliance <span class="art-new">Administration</span></h3>
+      <p>Labour codes, pollution consents, hazardous waste, PESO, boilers, fire, drug licences and a compliance calendar.</p>
+      <a href="{{ '/articles/plant-admin-statutory-compliance/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
     <div class="tool-card">
       <h3>PESO Licensing for Chemical and Pharma Plants <span class="art-new">PESO</span></h3>
       <p>Petroleum classes and exempt quantities, tank farms, gas cylinders, SMPV vessels, flameproof equipment.</p>
@@ -1058,6 +987,86 @@ last_modified_at: 2026-12-12
       <h3>Public Liability Insurance Act, 1991 <span class="art-new">PLI Act</span></h3>
       <p>Who must insure, no-fault relief to the public, cover linked to paid-up capital and the Environment Relief Fund.</p>
       <a href="{{ '/articles/public-liability-insurance-act/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>The New Labour Codes: What Changes for Plants <span class="art-new">Labour Law</span></h3>
+      <p>The four codes from 21 November 2025: wages, hours, overtime, fixed-term staff, health checks and IR changes.</p>
+      <a href="{{ '/articles/new-labour-codes-for-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    </div>
+  </section>
+  <section class="art-group" id="digitalization-ai">
+    <h2>Digitalization &amp; AI</h2>
+    <div class="grid-cards">
+    <div class="tool-card">
+      <h3>AI Basics for Chemical Engineers <span class="art-new">New</span></h3>
+      <p>Never used AI? What it is, your first prompts (with a prompt builder), AI tools by role and safe-use rules.</p>
+      <a href="{{ '/articles/ai-basics-for-chemical-engineers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>AI in the Chemical Industry: Real Plant Examples <span class="art-new">New</span></h3>
+      <p>15 sourced plant examples with results, use cases by department, the data stack, GMP rules and a readiness self-check.</p>
+      <a href="{{ '/articles/ai-in-chemical-industry/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Will AI Replace Chemical Engineers? <span class="art-new">New</span></h3>
+      <p>A plant engineer&rsquo;s week, task by task: what AI already does, what it gets wrong and what stays with you. Check your own week.</p>
+      <a href="{{ '/articles/will-ai-replace-chemical-engineers/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Predictive Maintenance in Chemical Plants <span class="art-new">New</span></h3>
+      <p>Condition monitoring, the P-F interval with a check-interval calculator, ISO 20816 vibration zones and starting a pilot.</p>
+      <a href="{{ '/articles/predictive-maintenance-chemical-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Soft Sensors in Chemical Plants <span class="art-new">New</span></h3>
+      <p>Predict lab values from process data: try a regression on your own data, validation, drift and GMP use.</p>
+      <a href="{{ '/articles/soft-sensors-chemical-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Digital Twins for Process Plants <span class="art-new">New</span></h3>
+      <p>Model vs shadow vs twin with a classifier, uses in batch plants, ISO 23247 and what a twin really costs.</p>
+      <a href="{{ '/articles/digital-twins-process-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Generative AI for SOPs and Deviations <span class="art-new">New</span></h3>
+      <p>Drafting SOPs and investigations with AI safely: a deviation prompt builder, RAG, NIST risks and GMP rules.</p>
+      <a href="{{ '/articles/generative-ai-sops-deviations/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>MES and Electronic Batch Records <span class="art-new">New</span></h3>
+      <p>What an MES does, paper vs eBMR, review by exception (demo), Part 11, Annex 11 and rollout steps.</p>
+      <a href="{{ '/articles/mes-electronic-batch-records/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>OT Cybersecurity for Chemical Plants <span class="art-new">New</span></h3>
+      <p>The TRITON attack, IEC 62443 zones and conduits, CERT-In six-hour reporting and a 12-point self-check.</p>
+      <a href="{{ '/articles/ot-cybersecurity-chemical-plants/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Plant KPI Dashboard <span class="art-new">New</span></h3>
+      <p>Start from cost per kg: an interactive KPI tree with formulas, three dashboard levels, data sources and rules.</p>
+      <a href="{{ '/articles/plant-kpi-dashboard/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Business Case for a Digital or AI Project <span class="art-new">New</span></h3>
+      <p>Turn plant losses into money: NPV, payback and IRR calculator with a risk-adjusted case and a one-page template.</p>
+      <a href="{{ '/articles/digital-project-business-case/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    </div>
+  </section>
+  <section class="art-group" id="careers">
+    <h2>Careers in chemical engineering</h2>
+    <div class="grid-cards">
+    <div class="tool-card">
+      <h3>Why Choose Chemical Engineering? <span class="art-new">Students</span></h3>
+      <p>For class 12 students: what chemical engineers do, where they work in India, what you study and a quick quiz on which path suits you.</p>
+      <a href="{{ '/articles/why-choose-chemical-engineering/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
+    </div>
+    <div class="tool-card">
+      <h3>Process Design Engineer Interview Questions <span class="art-new">New</span></h3>
+      <p>For experienced engineers going into design and EPC: deliverables, line sizing, relief, control philosophy, datasheets and codes, with a self-test.</p>
+      <a href="{{ '/articles/process-design-engineer-interview-questions/' | relative_url }}" class="btn btn-outline btn-sm">Read Article</a>
     </div>
     </div>
   </section>

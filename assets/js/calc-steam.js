@@ -26,7 +26,7 @@
     sub: 'Temperature, latent heat and enthalpy at any pressure, or pressure at any temperature',
     inputs: [
       { k: 'mode', label: 'Look up by', type: 'sel', v: 'p', opts: [['p', 'Pressure'], ['t', 'Temperature']] },
-      { k: 'p', label: 'Pressure', v: 7, show: function (v) { return v.mode === 'p'; } },
+      { k: 'p', neg: true, label: 'Pressure', v: 7, show: function (v) { return v.mode === 'p'; } },
       { k: 'u', label: 'Pressure unit', type: 'sel', v: 'barg', opts: K.pOpts(PKEYS), show: function (v) { return v.mode === 'p'; } },
       { k: 't', label: 'Temperature', unit: '°C', v: 150, show: function (v) { return v.mode === 't'; } }
     ],
@@ -46,7 +46,7 @@
     title: 'Steam or water properties at any pressure and temperature',
     sub: 'Superheated steam or compressed water: enthalpy, entropy, density, degrees of superheat',
     inputs: [
-      { k: 'p', label: 'Pressure', v: 10 }, { k: 'u', label: 'Pressure unit', type: 'sel', v: 'barg', opts: K.pOpts(PKEYS) },
+      { k: 'p', neg: true, label: 'Pressure', v: 10 }, { k: 'u', label: 'Pressure unit', type: 'sel', v: 'barg', opts: K.pOpts(PKEYS) },
       { k: 't', label: 'Temperature', unit: '°C', v: 250 }
     ],
     example: { v: { p: 40, u: 'barg', t: 400 } },
@@ -70,9 +70,9 @@
     sub: 'How much condensate flashes to steam when its pressure drops (trap to a flash vessel or the condensate tank)',
     inputs: [
       { k: 'm', label: 'Condensate flow', unit: 'kg/h', v: 2000 },
-      { k: 'p1', label: 'Condensate pressure (before the trap)', v: 10 }, { k: 'u1', label: 'Unit', type: 'sel', v: 'barg', opts: K.pOpts(PKEYS) },
+      { k: 'p1', neg: true, label: 'Condensate pressure (before the trap)', v: 10 }, { k: 'u1', label: 'Unit', type: 'sel', v: 'barg', opts: K.pOpts(PKEYS) },
       { k: 'sub', label: 'Subcooling of condensate below saturation', unit: '°C', v: 0, help: '0 for condensate at saturation; traps that hold back condensate (thermostatic) give some subcooling' },
-      { k: 'p2', label: 'Flash vessel or tank pressure', v: 0.5 }, { k: 'u2', label: 'Unit', type: 'sel', v: 'barg', opts: K.pOpts(PKEYS) },
+      { k: 'p2', neg: true, label: 'Flash vessel or tank pressure', v: 0.5 }, { k: 'u2', label: 'Unit', type: 'sel', v: 'barg', opts: K.pOpts(PKEYS) },
       { k: 'vel', label: 'Design vapour velocity in the flash vessel (optional)', unit: 'm/s', v: 3, help: 'For a quick vessel diameter; a common rule is up to about 3 m/s upward velocity', optional: true }
     ],
     example: { v: { m: 1500, p1: 7, u1: 'barg', sub: 0, p2: 0, u2: 'barg', vel: 3 } },
@@ -98,7 +98,7 @@
     sub: 'Water injected to bring superheated steam down to a target temperature',
     inputs: [
       { k: 'm', label: 'Superheated steam flow (inlet)', unit: 'kg/h', v: 5000 },
-      { k: 'p', label: 'Steam pressure', v: 10 }, { k: 'u', label: 'Unit', type: 'sel', v: 'barg', opts: K.pOpts(PKEYS) },
+      { k: 'p', neg: true, label: 'Steam pressure', v: 10 }, { k: 'u', label: 'Unit', type: 'sel', v: 'barg', opts: K.pOpts(PKEYS) },
       { k: 't1', label: 'Inlet steam temperature', unit: '°C', v: 300 },
       { k: 't2', label: 'Target outlet temperature', unit: '°C', v: 195 },
       { k: 'tw', label: 'Spray water temperature', unit: '°C', v: 105 }
@@ -111,6 +111,7 @@
       if (w.region !== 1) return { rows: [], notes: [['The spray water is hotter than its boiling point at the injection pressure (about 1.2 times the steam pressure). Use a lower spray water temperature.', 'bad']] };
       if (s1.region !== 2) return { rows: [], notes: [['The inlet is not superheated at this pressure (saturation ' + F(ts, 1) + ' °C).', 'bad']] };
       if (v.t2 <= ts) return { rows: [], notes: [['The target is at or below saturation (' + F(ts, 1) + ' °C): water would not evaporate. Aim at least a few degrees above saturation.', 'bad']] };
+      if (v.t2 >= v.t1) return { rows: [], notes: [['The target must be below the inlet temperature. Spray water only cools the steam.', 'bad']] };
       var mw = v.m * (s1.h - s2.h) / (s2.h - w.h);
       var notes = [['Water = steam × (h<sub>in</sub> − h<sub>out</sub>) / (h<sub>out</sub> − h<sub>water</sub>).', 'lead']];
       if (v.t2 - ts < 5) notes.push(['Within 5 °C of saturation: control is difficult and unevaporated water can reach users. Most designs keep 5 to 10 °C or more of superheat.', 'warn']);

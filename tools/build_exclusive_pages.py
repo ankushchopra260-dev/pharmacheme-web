@@ -44,7 +44,7 @@ def main():
             return t
         base = title if len(title) <= 58 else title.split(':')[0]
         base = cut(base); base = base[:1].upper() + base[1:]
-        seo = base + ' | PharmaChemE'
+        seo = (it.get('seo') or base) + ' | PharmaChemE'
         desc = it.get('meta') or (it['short'] + ' ₹' + str(it['price']) + ' by UPI.')
         if it['group'] == 'excel':
             cs = open(os.path.join(ROOT, it['calc'].strip('/'), 'index.html'), encoding='utf-8').read()

@@ -90,7 +90,8 @@
     ],
     example: { v: { Q: 3, rho: 998, dp: 6, D: 26.6, C: 0.61, p1: 8, pv: 0.05 } },
     run: function (v) {
-      var D = v.D / 1000, Qs = v.Q / 3600, lo = 0.05, hi = 0.8, beta, d, dpd;
+      var D = v.D / 1000, Qs = v.Q / 3600, lo = 0.002, hi = 0.8, beta, d, dpd;
+      if (v.dp >= v.p1 + 1.01325) return { rows: [], notes: [['The drop is more than the absolute upstream pressure, so it is not possible. Check the pressures.', 'bad']] };
       for (var i = 0; i < 80; i++) {
         beta = (lo + hi) / 2; d = beta * D;
         var r = permRatio(beta, v.C); dpd = v.dp * 1e5 / r; // differential at the taps
@@ -98,6 +99,7 @@
         if (q > Qs) hi = beta; else lo = beta;
       }
       var notes = [['Q = C / &radic;(1 − &beta;⁴) · (&pi;d²/4) · &radic;(2&Delta;p/&rho;), with the permanent loss related to the tap differential by ISO 5167-2.', 'lead']];
+      if (beta > 0.799 || beta < 0.0021) return { rows: [], notes: [['No single bore in this pipe gives that drop at that flow. Change the line size, or split the drop.', 'bad']] };
       if (beta > 0.75 || beta < 0.1) notes.push(['&beta; outside 0.1 to 0.75: accuracy falls; consider a different line size or a multi-hole or multi-stage orifice.', 'warn']);
       var P1 = v.p1 + 1.01325;
       if (v.dp > 0.5 * (P1 - v.pv)) notes.push(['The drop is more than half of (P1 − Pv): a single plate is likely to cavitate. Use a multi-stage restriction orifice and check with the vendor.', 'warn']);
@@ -117,6 +119,7 @@
     example: { v: { W: 30, p1: 4, p2: 0.05, t: 25, M: 28.01, k: 1.4, Z: 1, C: 0.61 } },
     run: function (v) {
       var P1 = (v.p1 + 1.01325) * 1e5, P2 = (v.p2 + 1.01325) * 1e5, T = v.t + 273.15, Rg = 8314.462618, rho1 = P1 * v.M / (v.Z * Rg * T), w = v.W / 3600;
+      if (P2 >= P1) return { rows: [], notes: [['The downstream pressure must be below the upstream pressure.', 'bad']] };
       var rc = Math.pow(2 / (v.k + 1), v.k / (v.k - 1)), choked = P2 / P1 <= rc, A;
       if (choked) A = w / (v.C * P1 * Math.sqrt(v.k * v.M / (v.Z * Rg * T) * Math.pow(2 / (v.k + 1), (v.k + 1) / (v.k - 1))));
       else { var r = P2 / P1, flux = Math.sqrt(2 * rho1 * P1 * (v.k / (v.k - 1)) * (Math.pow(r, 2 / v.k) - Math.pow(r, (v.k + 1) / v.k))); A = w / (v.C * flux); }

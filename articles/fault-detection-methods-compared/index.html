@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-05",
-        "dateModified": "2026-11-06"
+        "dateModified": "2027-01-01"
       },
       {
         "@type": "FAQPage",
@@ -78,7 +78,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-06
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -178,7 +178,7 @@ last_modified_at: 2026-11-06
     <li><b>Detector A, a fixed high limit.</b> Alarm when a single reading exceeds about 81.4 °C (80 + 2.74 × 0.5 = 81.37), which is 2.74 standard deviations above normal.</li>
     <li><b>Detector B, a one-sided CUSUM.</b> It accumulates the amount by which each standardised reading exceeds 0.5, resets at zero, and alarms when the sum passes 4.</li>
   </ul>
-  <p>The limit for A was chosen so both detectors have the same false alarm behaviour, about one false alarm per 330 readings, which is roughly one every 5.5 hours. That makes the comparison fair. I then simulated each detector many thousands of times with a step increase in the mean of 0.5, 1, 2 and 3 standard deviations, and recorded the average number of minutes to alarm.</p>
+  <p>The limit for A was chosen so both detectors have the same false alarm behaviour, about one false alarm per 330 readings, which is roughly one every 5.5 hours. That makes the comparison fair. I then simulated each detector 4,000 times per case with a step increase in the mean of 0.5, 1, 2 and 3 standard deviations, and recorded the average number of minutes to alarm.</p>
   <div class="art-table-wrap"><table class="art-table">
     <thead><tr><th>Shift in mean</th><th>Size in °C</th><th>Limit alarm (min)</th><th>CUSUM (min)</th></tr></thead>
     <tbody>

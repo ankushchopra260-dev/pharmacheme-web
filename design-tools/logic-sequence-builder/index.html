@@ -15,9 +15,23 @@ structured_data: |
         "applicationCategory": "EngineeringApplication",
         "operatingSystem": "Any (runs in a web browser)",
         "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-        "author": { "@type": "Person", "@id": "https://www.pharmacheme.in/about/#ankush-chopra", "name": "Ankush Chopra", "url": "https://www.pharmacheme.in/about/" },
-        "publisher": { "@type": "Organization", "@id": "https://www.pharmacheme.in/#organization", "name": "PharmaChemE", "url": "https://www.pharmacheme.in/" }
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.pharmacheme.in/about/#ankush-chopra",
+          "name": "Ankush Chopra",
+          "url": "https://www.pharmacheme.in/about/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.pharmacheme.in/#organization",
+          "name": "PharmaChemE",
+          "url": "https://www.pharmacheme.in/"
+        }
       },
       {
         "@type": "FAQPage",
@@ -25,32 +39,50 @@ structured_data: |
           {
             "@type": "Question",
             "name": "What is the difference between a permissive and an interlock?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A permissive is checked once, before an action is allowed to start: the sequence will not start unless cooling water is available and the vessel is empty. An interlock is watched all the time and acts on its own when its condition appears: in the reactor sequence, if the temperature reaches 75 °C, dosing and heating stop and cooling opens, whatever step the sequence is in." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A permissive is checked once, before an action is allowed to start: the sequence will not start unless cooling water is available and the vessel is empty. An interlock is watched all the time and acts on its own when its condition appears: in the reactor sequence, if the temperature reaches 75 °C, dosing and heating stop and cooling opens, whatever step the sequence is in."
+            }
           },
           {
             "@type": "Question",
             "name": "What does latched mean?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A latched interlock stays tripped after its cause has gone. The operator has to find out why it tripped and press reset before the sequence can resume. A non-latched action, such as stopping the agitator at low level, clears by itself when the level comes back, and the motor runs again only when a step asks for it." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A latched interlock stays tripped after its cause has gone. The operator has to find out why it tripped and press reset before the sequence can resume. A non-latched action, such as stopping the agitator at low level, clears by itself when the level comes back, and the motor runs again only when a step asks for it."
+            }
           },
           {
             "@type": "Question",
             "name": "Why does the high-high level interlock use a separate switch?",
-            "acceptedAnswer": { "@type": "Answer", "text": "If the level transmitter sticks, the sequence keeps charging because it never sees the target level. An interlock on the same transmitter would not trip either. A separate high-high level switch is not affected by that failure. Try the stuck level transmitter fault in the tool to see it." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If the level transmitter sticks, the sequence keeps charging because it never sees the target level. An interlock on the same transmitter would not trip either. A separate high-high level switch is not affected by that failure. Try the stuck level transmitter fault in the tool to see it."
+            }
           },
           {
             "@type": "Question",
             "name": "Can I use the narrative and cause and effect matrix on my plant?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Use them as a starting draft and a training aid. Real trip settings come from the HAZOP, the LOPA and the reaction safety data, and safety instrumented functions must be designed and verified to IEC 61511." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use them as a starting draft and a training aid. Real trip settings come from the HAZOP, the LOPA and the reaction safety data, and safety instrumented functions must be designed and verified to IEC 61511."
+            }
           },
           {
             "@type": "Question",
             "name": "Can I build a sequence for my own process?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Start from the ready sequence closest to your process and edit it: rename, add, move or delete steps, choose what each step turns on and waits for, add operator prompts, permissives and your own interlocks. Save it in your browser or export it as a file to share." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Start from the ready sequence closest to your process and edit it: rename, add, move or delete steps, choose what each step turns on and waits for, add operator prompts, permissives and your own interlocks. Save it in your browser or export it as a file to share."
+            }
           },
           {
             "@type": "Question",
             "name": "What does the logic review check?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Steps that wait with no time limit, heating with no high-temperature trip, heating and cooling on together, feeds with no high-high level trip, dosing with no agitator or cooling interlock, distillate take-off with no receiver high-high level trip, heating a still without condenser water, charging before inerting, inerting that stops at or above the oxygen trip, trip settings inside or close to the normal operating range, an interlock reading the same level transmitter as the sequence, trips that do not latch, interlocks with no action or referring to a deleted step, no emergency stop interlock, no start permissives, and bypassed interlocks." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Steps that wait with no time limit, heating with no high-temperature trip, heating and cooling on together, feeds with no high-high level trip, dosing with no agitator or cooling interlock, distillate take-off with no receiver high-high level trip, heating a still without condenser water, charging before inerting, inerting that stops at or above the oxygen trip, trip settings inside or close to the normal operating range, an interlock reading the same level transmitter as the sequence, trips that do not latch, interlocks with no action or referring to a deleted step, no emergency stop interlock, no start permissives, and bypassed interlocks."
+            }
           }
         ]
       }

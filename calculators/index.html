@@ -10,7 +10,7 @@ page_search:
   groups: '.art-group'
   heads: ''
   placeholder: "Search calculators: e.g. vessel volume, LMTD, scrubber"
-last_modified_at: 2026-12-12
+last_modified_at: 2027-01-01
 ---
 
 <style>.art-group{margin:8px 0 36px;scroll-margin-top:130px}.art-group h2{font-size:1.25rem;margin:0 0 14px}.art-group-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.art-group-nav a{font-size:.82rem;padding:5px 12px;border:1px solid var(--line,#2a3440);border-radius:999px;color:inherit;text-decoration:none}.art-group-nav a:hover{border-color:currentColor}.tool-card .art-new{font-size:.7rem;font-weight:600;color:var(--brass);margin-left:6px;vertical-align:middle}.calc-new{margin:14px 0 0;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.calc-new a{color:var(--brass)}</style>
@@ -21,18 +21,17 @@ last_modified_at: 2026-12-12
       <p style="max-width:680px;">The everyday sums of a pharma or chemical plant: solvent recovery and batch distillation, heat load and steam, agitation, relief and control valves, pressure drop, filtration, pumps and vessels. Built for process engineers, production teams and engineering students. Every calculator has a <strong>Download PDF</strong> button. Not sure which one you need? <a href="{{ '/free-process-engineering-tools/' | relative_url }}">Find the tool for each job</a>.</p>
     </div>
   <nav class="art-group-nav" aria-label="Calculator categories">
-    <a href="#reactor-batch">Reactor and batch</a>
-    <a href="#heat-solvent-recovery">Heat load and solvent recovery</a>
-    <a href="#mixing-pumps">Mixing and pumps</a>
-    <a href="#separation-drying">Separation, drying and vents</a>
-    <a href="#process-modelling">Process modelling (scale-up)</a>
-    <a href="#fluid-valves">Fluid flow and valves</a>
-    <a href="#relief">Relief and overpressure</a>
-    <a href="#heat-transfer">Heat transfer and steam</a>
-    <a href="#distillation-vle">Distillation and VLE</a>
-    <a href="#drying-inerting">Drying, purging and runaway</a> <a href="#economics">Plant economics</a> <a href="#equipment">Equipment sizing</a>
+    <a href="#reactor-batch">Reactor, batch and mixing</a>
+    <a href="#heat-transfer">Heating and cooling</a>
+    <a href="#fluid-valves">Pumps, flow and units</a>
+    <a href="#distillation-vle">Distillation and recovery</a>
+    <a href="#separation-drying">Filtration, drying, scrubbing</a>
+    <a href="#relief">Relief, purge and runaway</a>
+    <a href="#equipment">Vessels and tanks</a>
+    <a href="#steam">Steam and electric heating</a>
+    <a href="#process-modelling">Scale-up simulators</a>
+    <a href="#economics">Plant economics</a>
     <a href="#materials-properties">Materials and properties</a>
-    <a href="#solvent-data">Solvent data</a>
     <a href="{{ '/utilities/' | relative_url }}">Utilities (steam, cooling, air, power)</a>
   </nav>
   <p class="calc-new">New: <a href="{{ '/calculators/steam-tables/full-table/' | relative_url }}">Full steam table</a> <a href="{{ '/calculators/steam-tables/mollier-chart/' | relative_url }}">Mollier chart</a> <a href="{{ '/calculators/pump-head-calculator/' | relative_url }}">Pump head</a> <a href="{{ '/calculators/npsh-calculator/' | relative_url }}">NPSH</a> <a href="{{ '/calculators/ponchon-savarit/' | relative_url }}">Ponchon-Savarit</a> <a href="{{ '/calculators/mccabe-thiele/' | relative_url }}">McCabe-Thiele</a> <a href="{{ '/calculators/batch-distillation-simulator/' | relative_url }}">Batch distillation</a> <a href="{{ '/calculators/relief-valve-sizing/' | relative_url }}">Relief valves</a> <a href="{{ '/calculators/control-valve-sizing/' | relative_url }}">Control valve Cv</a> <a href="{{ '/calculators/steam-tables/' | relative_url }}">Steam tables</a> <a href="{{ '/calculators/pipe-pressure-drop/' | relative_url }}">Pressure drop &amp; NPSH</a> <a href="{{ '/calculators/jacketed-vessel-heat-transfer/' | relative_url }}">Jacket heat transfer</a> <a href="{{ '/solvents/azeotropes/' | relative_url }}">Azeotropes</a> <a href="{{ '/calculators/release-notes/' | relative_url }}">All updates</a></p>
@@ -40,7 +39,7 @@ last_modified_at: 2026-12-12
 </section>
 <div class="container section" style="padding-top:24px;">
   <section class="art-group" id="reactor-batch">
-    <h2>Reactor and batch</h2>
+    <h2>Reactor, batch and mixing</h2>
     <div class="grid-cards">
       <div class="tool-card">
         <h3>Vessel Volume &amp; Level</h3>
@@ -53,31 +52,6 @@ last_modified_at: 2026-12-12
         <a href="{{ '/calculators/batch-size-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
       <div class="tool-card">
-        <h3>Overall U</h3>
-        <p>U from film coefficients, wall, glass lining and fouling, with each resistance share.</p>
-        <a href="{{ '/calculators/overall-heat-transfer-coefficient-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>TR to Cool a Batch</h3>
-        <p>Average and peak refrigeration, brine flow and the jacket UA needed.</p>
-        <a href="{{ '/calculators/batch-cooling-tr-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Steam to Heat a Batch</h3>
-        <p>Steam consumption for heating a reactor: batch and vessel metal heat, losses, kg per batch and kg/h.</p>
-        <a href="{{ '/calculators/steam-heating-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>PRDS Desuperheater Water <span class="art-new">New</span></h3>
-        <p>Spray water needed to cool reduced-pressure steam to a set superheat, from IAPWS-IF97 steam properties.</p>
-        <a href="{{ '/calculators/prds-desuperheater/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Electric Heater Sizing <span class="art-new">New</span></h3>
-        <p>Heater kW, elements per phase, current and watt density for liquid or gas heating.</p>
-        <a href="{{ '/calculators/electric-heater-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
         <h3>Batch Scheduler (Gantt) <span class="art-new">New</span></h3>
         <p>Gantt chart of batches through a multi-stage train: BCT, start-to-end time, analysis holds, downtime and WIP.</p>
         <a href="{{ '/calculators/batch-schedule-gantt/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
@@ -88,31 +62,6 @@ last_modified_at: 2026-12-12
         <a href="{{ '/calculators/heat-of-reaction-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
       <div class="tool-card">
-        <h3>Safe Addition Time &amp; Dosing Orifice</h3>
-        <p>Safe addition time from RC data, then the restriction orifice for gravity, nitrogen or pump dosing.</p>
-        <a href="{{ '/calculators/safe-addition-time-orifice-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-    </div>
-  </section>
-  <section class="art-group" id="heat-solvent-recovery">
-    <h2>Heat load and solvent recovery</h2>
-    <div class="grid-cards">
-      <div class="tool-card">
-        <h3>Solvent Recovery</h3>
-        <p>Batch vacuum distillation in four parts: boiling point at vacuum, heat load &amp; recovery time, condenser sizing and vacuum pump capacity.</p>
-        <a href="{{ '/calculators/solvent-recovery-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Heat Load &amp; Recovery</h3>
-        <p>How long will the batch take to strip, and how much heat does it need? Opens straight into that part of Solvent Recovery.</p>
-        <a href="{{ '/calculators/heat-load-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-    </div>
-  </section>
-  <section class="art-group" id="mixing-pumps">
-    <h2>Mixing and pumps</h2>
-    <div class="grid-cards">
-      <div class="tool-card">
         <h3>Mixing / Scale-up</h3>
         <p>Put reactors from different plants or scales in one table. Reynolds number, tip speed, power, P/V and torque for each.</p>
         <a href="{{ '/calculators/mixing-scale-up-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
@@ -122,81 +71,56 @@ last_modified_at: 2026-12-12
         <p>Compare two agitator setups side by side: animated flow pattern, blend time, solids suspension and crystallisation for 17 agitator types.</p>
         <a href="{{ '/calculators/agitator-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Open Simulator</a>
       </div>
+    </div>
+  </section>
+  <section class="art-group" id="heat-transfer">
+    <h2>Heating and cooling</h2>
+    <div class="grid-cards">
+      <div class="tool-card">
+        <h3>Heat Load &amp; Recovery</h3>
+        <p>How long will the batch take to strip, and how much heat does it need? Opens straight into that part of Solvent Recovery.</p>
+        <a href="{{ '/calculators/heat-load-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Overall U</h3>
+        <p>U from film coefficients, wall, glass lining and fouling, with each resistance share.</p>
+        <a href="{{ '/calculators/overall-heat-transfer-coefficient-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>LMTD and F Correction <span class="art-new">New</span></h3>
+        <p>LMTD, F correction for 1-2 and 2-4 shell-and-tube exchangers, and the area for your duty.</p>
+        <a href="{{ '/calculators/lmtd-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Jacketed Vessel Heat Transfer <span class="art-new">New</span></h3>
+        <p>Batch-side film from the agitator, jacket side for steam, limpet coil or baffled jacket, overall U and duty.</p>
+        <a href="{{ '/calculators/jacketed-vessel-heat-transfer/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Steam to Heat a Batch</h3>
+        <p>Steam consumption for heating a reactor: batch and vessel metal heat, losses, kg per batch and kg/h.</p>
+        <a href="{{ '/calculators/steam-heating-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>TR to Cool a Batch</h3>
+        <p>Average and peak refrigeration, brine flow and the jacket UA needed.</p>
+        <a href="{{ '/calculators/batch-cooling-tr-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Insulation Heat Loss <span class="art-new">New</span></h3>
+        <p>Heat lost from insulated or bare pipes, surface temperature for personnel protection and yearly cost.</p>
+        <a href="{{ '/calculators/insulation-heat-loss/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+    </div>
+  </section>
+  <section class="art-group" id="fluid-valves">
+    <h2>Pumps, flow and units</h2>
+    <div class="grid-cards">
       <div class="tool-card">
         <h3>Pump Power Rating</h3>
         <p>Theoretical hydraulic power, pump shaft power, and motor power from flow, head, and efficiencies.</p>
         <a href="{{ '/calculators/pump-power-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
-      <div class="tool-card">
-        <h3>Compressor Power &amp; Stages <span class="art-new">New</span></h3>
-        <p>Gas compressor stages, discharge temperature, shaft power, motor size and intercooler duty.</p>
-        <a href="{{ '/calculators/compressor-power/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-    </div>
-  </section>
-  <section class="art-group" id="separation-drying">
-    <h2>Separation, drying and vents</h2>
-    <div class="grid-cards">
-      <div class="tool-card">
-        <h3>Filtration Evaluation</h3>
-        <p>Enter your Büchner trial readings and get specific cake resistance, flux and a Good/Moderate/Slow verdict.</p>
-        <a href="{{ '/calculators/filtration-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Centrifuge Cake Weight</h3>
-        <p>Basket centrifuge cake weight and G-force from basket geometry, cake thickness, and bulk density.</p>
-        <a href="{{ '/calculators/centrifuge-cake-weight-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Drying Agent Requirement</h3>
-        <p>Molecular sieve or salt needed to bring a solvent to its water specification.</p>
-        <a href="{{ '/calculators/drying-agent-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Packed Scrubber Sizing</h3>
-        <p>Pick the gas (HCl, SO<sub>2</sub>, Cl<sub>2</sub>, HF, phosgene, NOx, NH<sub>3</sub>, H<sub>2</sub>S…): the scrubbing agent and reaction follow, then column size, solution needed, batches per charge and heat.</p>
-        <a href="{{ '/calculators/packed-scrubber-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Cartridge &amp; Bag Filter Sizing <span class="art-new">New</span></h3>
-        <p>Number of cartridges or bags for a liquid flow, corrected for viscosity, with clean and change-out pressure drop.</p>
-        <a href="{{ '/calculators/cartridge-bag-filter-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-    </div>
-  </section>
-  <section class="art-group" id="process-modelling">
-    <h2>Process modelling (scale-up)</h2>
-    <div class="grid-cards">
-      <div class="tool-card">
-        <h3>Heating &amp; Cooling Time</h3>
-        <p>Batch temperature curve, jacket duty and steam or TR for a jacketed reactor.</p>
-        <a href="{{ '/process-modelling/heating-cooling-time-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
-      </div>
-      <div class="tool-card">
-        <h3>Semi-batch Dosing Simulator</h3>
-        <p>Heat release, accumulation and MTSR through the dose, and the shortest safe dosing time.</p>
-        <a href="{{ '/process-modelling/semi-batch-dosing-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
-      </div>
-      <div class="tool-card">
-        <h3>Kinetics Fitting</h3>
-        <p>Fit k and the activation energy to lab data and predict the plant batch time.</p>
-        <a href="{{ '/process-modelling/reaction-kinetics-fitting/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
-      </div>
-      <div class="tool-card">
-        <h3>Mixing &amp; Mass Transfer</h3>
-        <p>Lab vs plant P/V, Njs, kLa and process-side h, with the plant speed for each rule.</p>
-        <a href="{{ '/process-modelling/mixing-mass-transfer-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
-      </div>
-      <div class="tool-card">
-        <h3>Solvent Swap Simulator</h3>
-        <p>Put-and-take vs constant-volume: solvent used, distillate and time.</p>
-        <a href="{{ '/process-modelling/solvent-swap-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
-      </div>
-    </div>
-  </section>
-  <section class="art-group" id="fluid-valves">
-    <h2>Fluid flow and valves</h2>
-    <div class="grid-cards">
       <div class="tool-card">
         <h3>Pump Head Calculator <span class="art-new">New</span></h3>
         <p>Total head on a tank-to-pump-to-destination diagram: static, pressure, friction and velocity head, gauge readings at the pump, power and motor size.</p>
@@ -218,14 +142,89 @@ last_modified_at: 2026-12-12
         <a href="{{ '/calculators/control-valve-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
       <div class="tool-card">
+        <h3>Compressor Power &amp; Stages <span class="art-new">New</span></h3>
+        <p>Gas compressor stages, discharge temperature, shaft power, motor size and intercooler duty.</p>
+        <a href="{{ '/calculators/compressor-power/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
         <h3>Unit Converter <span class="art-new">New</span></h3>
         <p>Gauge, absolute and vacuum pressure, kcal/h, kW and TR, U values, viscosity, and gas flow in Nm³/h, Sm³/h and SCFM.</p>
         <a href="{{ '/calculators/unit-converter/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
     </div>
   </section>
+  <section class="art-group" id="distillation-vle">
+    <h2>Distillation and recovery</h2>
+    <div class="grid-cards">
+      <div class="tool-card">
+        <h3>Solvent Recovery</h3>
+        <p>Batch vacuum distillation in four parts: boiling point at vacuum, heat load &amp; recovery time, condenser sizing and vacuum pump capacity.</p>
+        <a href="{{ '/calculators/solvent-recovery-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Batch Distillation Simulator <span class="art-new">New</span></h3>
+        <p>Solvent recovery cuts with stages, reflux and real (non-ideal) mixture behaviour: cut purity, time and steam.</p>
+        <a href="{{ '/calculators/batch-distillation-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>McCabe-Thiele Calculator <span class="art-new">New</span></h3>
+        <p>Theoretical stages, minimum reflux, feed stage and real trays for a binary column, with real solvent VLE and the full diagram.</p>
+        <a href="{{ '/calculators/mccabe-thiele/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Ponchon-Savarit Calculator <span class="art-new">New</span></h3>
+        <p>Distillation stages from the enthalpy-composition diagram: changing flows, difference points and exact condenser and reboiler duties.</p>
+        <a href="{{ '/calculators/ponchon-savarit/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Azeotrope Calculator and Table <span class="art-new">New</span></h3>
+        <p>216 measured azeotropes, plus estimates for any solvent pair at your vacuum or pressure, with T-x-y and x-y diagrams.</p>
+        <a href="{{ '/solvents/azeotropes/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+    </div>
+  </section>
+  <section class="art-group" id="separation-drying">
+    <h2>Filtration, drying, scrubbing</h2>
+    <div class="grid-cards">
+      <div class="tool-card">
+        <h3>Filtration Evaluation</h3>
+        <p>Enter your Büchner trial readings and get specific cake resistance, flux and a Good/Moderate/Slow verdict.</p>
+        <a href="{{ '/calculators/filtration-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Centrifuge Cake Weight</h3>
+        <p>Basket centrifuge cake weight and G-force from basket geometry, cake thickness, and bulk density.</p>
+        <a href="{{ '/calculators/centrifuge-cake-weight-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Loss on Drying (LOD) <span class="art-new">New</span></h3>
+        <p>LOD from sample weights, solvent left in a wet cake, and the wet weight to charge.</p>
+        <a href="{{ '/calculators/loss-on-drying-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Dryer Drying Time <span class="art-new">New</span></h3>
+        <p>Vacuum drying time from cake load, heated area, jacket and vacuum, or scaled up from a trial.</p>
+        <a href="{{ '/calculators/dryer-drying-time-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Drying Agent Requirement</h3>
+        <p>Molecular sieve or salt needed to bring a solvent to its water specification.</p>
+        <a href="{{ '/calculators/drying-agent-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Packed Scrubber Sizing</h3>
+        <p>Pick the gas (HCl, SO<sub>2</sub>, Cl<sub>2</sub>, HF, phosgene, NOx, NH<sub>3</sub>, H<sub>2</sub>S…): the scrubbing agent and reaction follow, then column size, solution needed, batches per charge and heat.</p>
+        <a href="{{ '/calculators/packed-scrubber-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Cartridge &amp; Bag Filter Sizing <span class="art-new">New</span></h3>
+        <p>Number of cartridges or bags for a liquid flow, corrected for viscosity, with clean and change-out pressure drop.</p>
+        <a href="{{ '/calculators/cartridge-bag-filter-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+    </div>
+  </section>
   <section class="art-group" id="relief">
-    <h2>Relief and overpressure</h2>
+    <h2>Relief, purge and runaway</h2>
     <div class="grid-cards">
       <div class="tool-card">
         <h3>Relief Valve Sizing (API 520/521) <span class="art-new">New</span></h3>
@@ -237,10 +236,55 @@ last_modified_at: 2026-12-12
         <p>In-breathing and out-breathing from pumping and weather, emergency venting for fire, and the vent nozzle size.</p>
         <a href="{{ '/calculators/tank-vent-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
+      <div class="tool-card">
+        <h3>MTSR and Criticality Class <span class="art-new">New</span></h3>
+        <p>The temperature a batch reaches if cooling fails, and its Stoessel class.</p>
+        <a href="{{ '/calculators/mtsr-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Safe Addition Time &amp; Dosing Orifice</h3>
+        <p>Safe addition time from RC data, then the restriction orifice for gravity, nitrogen or pump dosing.</p>
+        <a href="{{ '/calculators/safe-addition-time-orifice-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Nitrogen Purge <span class="art-new">New</span></h3>
+        <p>Purge cycles and nitrogen needed to bring oxygen below the LOC.</p>
+        <a href="{{ '/calculators/nitrogen-purge-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
     </div>
   </section>
-  <section class="art-group" id="heat-transfer">
-    <h2>Heat transfer and steam</h2>
+  <section class="art-group" id="equipment">
+    <h2>Vessels and tanks</h2>
+    <div class="grid-cards">
+      <div class="tool-card">
+        <h3>Design Pressure &amp; Temperature <span class="art-new">New</span></h3>
+        <p>Design pressure and temperature from operating data, pump shut-off, vacuum and static head, with a DP-DT diagram.</p>
+        <a href="{{ '/calculators/design-pressure-temperature/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Vessel Thickness and MAWP <span class="art-new">New</span></h3>
+        <p>Shell and head thickness for internal pressure and MAWP to ASME VIII Div. 1.</p>
+        <a href="{{ '/calculators/vessel-thickness-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Knock-out Pot Sizing <span class="art-new">New</span></h3>
+        <p>Vertical separator or catch pot diameter from the Souders–Brown velocity and the liquid hold-up height.</p>
+        <a href="{{ '/calculators/knock-out-pot-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Horizontal Separator Sizing <span class="art-new">New</span></h3>
+        <p>Two-phase horizontal drum: diameter, length, liquid levels, inlet momentum and vortex breaker check.</p>
+        <a href="{{ '/calculators/horizontal-separator-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+      <div class="tool-card">
+        <h3>Tank Filling and Breathing Losses <span class="art-new">New</span></h3>
+        <p>Solvent lost each year from a fixed-roof tank vent, with vapour balancing and conservation vent settings.</p>
+        <a href="{{ '/calculators/tank-breathing-losses/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
+    </div>
+  </section>
+  <section class="art-group" id="steam">
+    <h2>Steam and electric heating</h2>
     <div class="grid-cards">
       <div class="tool-card">
         <h3>Steam Tables (IAPWS-IF97) <span class="art-new">New</span></h3>
@@ -258,76 +302,75 @@ last_modified_at: 2026-12-12
         <a href="{{ '/calculators/steam-tables/mollier-chart/' | relative_url }}" class="btn btn-outline btn-sm">Open chart</a>
       </div>
       <div class="tool-card">
-        <h3>Jacketed Vessel Heat Transfer <span class="art-new">New</span></h3>
-        <p>Batch-side film from the agitator, jacket side for steam, limpet coil or baffled jacket, overall U and duty.</p>
-        <a href="{{ '/calculators/jacketed-vessel-heat-transfer/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+        <h3>PRDS Desuperheater Water <span class="art-new">New</span></h3>
+        <p>Spray water needed to cool reduced-pressure steam to a set superheat, from IAPWS-IF97 steam properties.</p>
+        <a href="{{ '/calculators/prds-desuperheater/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
       <div class="tool-card">
-        <h3>LMTD and F Correction <span class="art-new">New</span></h3>
-        <p>LMTD, F correction for 1-2 and 2-4 shell-and-tube exchangers, and the area for your duty.</p>
-        <a href="{{ '/calculators/lmtd-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Insulation Heat Loss <span class="art-new">New</span></h3>
-        <p>Heat lost from insulated or bare pipes, surface temperature for personnel protection and yearly cost.</p>
-        <a href="{{ '/calculators/insulation-heat-loss/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+        <h3>Electric Heater Sizing <span class="art-new">New</span></h3>
+        <p>Heater kW, elements per phase, current and watt density for liquid or gas heating.</p>
+        <a href="{{ '/calculators/electric-heater-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
     </div>
   </section>
-  <section class="art-group" id="distillation-vle">
-    <h2>Distillation and VLE</h2>
+  <section class="art-group" id="process-modelling">
+    <h2>Scale-up simulators</h2>
     <div class="grid-cards">
       <div class="tool-card">
-        <h3>McCabe-Thiele Calculator <span class="art-new">New</span></h3>
-        <p>Theoretical stages, minimum reflux, feed stage and real trays for a binary column, with real solvent VLE and the full diagram.</p>
-        <a href="{{ '/calculators/mccabe-thiele/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+        <h3>Heating &amp; Cooling Time</h3>
+        <p>Batch temperature curve, jacket duty and steam or TR for a jacketed reactor.</p>
+        <a href="{{ '/process-modelling/heating-cooling-time-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
       </div>
       <div class="tool-card">
-        <h3>Ponchon-Savarit Calculator <span class="art-new">New</span></h3>
-        <p>Distillation stages from the enthalpy-composition diagram: changing flows, difference points and exact condenser and reboiler duties.</p>
-        <a href="{{ '/calculators/ponchon-savarit/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+        <h3>Semi-batch Dosing Simulator</h3>
+        <p>Heat release, accumulation and MTSR through the dose, and the shortest safe dosing time.</p>
+        <a href="{{ '/process-modelling/semi-batch-dosing-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
       </div>
       <div class="tool-card">
-        <h3>Batch Distillation Simulator <span class="art-new">New</span></h3>
-        <p>Solvent recovery cuts with stages, reflux and real (non-ideal) mixture behaviour: cut purity, time and steam.</p>
-        <a href="{{ '/calculators/batch-distillation-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+        <h3>Solvent Swap Simulator</h3>
+        <p>Put-and-take vs constant-volume: solvent used, distillate and time.</p>
+        <a href="{{ '/process-modelling/solvent-swap-simulator/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
       </div>
       <div class="tool-card">
-        <h3>Azeotrope Calculator and Table <span class="art-new">New</span></h3>
-        <p>216 measured azeotropes, plus estimates for any solvent pair at your vacuum or pressure, with T-x-y and x-y diagrams.</p>
-        <a href="{{ '/solvents/azeotropes/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+        <h3>Mixing &amp; Mass Transfer</h3>
+        <p>Lab vs plant P/V, Njs, kLa and process-side h, with the plant speed for each rule.</p>
+        <a href="{{ '/process-modelling/mixing-mass-transfer-scale-up/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
+      </div>
+      <div class="tool-card">
+        <h3>Kinetics Fitting</h3>
+        <p>Fit k and the activation energy to lab data and predict the plant batch time.</p>
+        <a href="{{ '/process-modelling/reaction-kinetics-fitting/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
+      </div>
+      <div class="tool-card">
+        <h3>Batch Reactor Digital Twin</h3>
+        <p>A live reactor feeds historian data to a twin that works out accumulation, MTSR and jacket fouling, and catches five faults.</p>
+        <a href="{{ '/process-modelling/batch-reactor-digital-twin/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
+      </div>
+      <div class="tool-card">
+        <h3>Design of Experiments (DoE)</h3>
+        <p>Plan factorial, fractional and central composite designs, then find the factors that matter and the best settings.</p>
+        <a href="{{ '/process-modelling/design-of-experiments/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
+      </div>
+      <div class="tool-card">
+        <h3>Solubility and Crystallisation</h3>
+        <p>Fit or estimate a solubility curve, then plan cooling or antisolvent crystallisation: seeding, yield and losses.</p>
+        <a href="{{ '/process-modelling/solubility-curve-crystallisation/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
+      </div>
+      <div class="tool-card">
+        <h3>Batch Mass Balance and BFD</h3>
+        <p>Enter a lab procedure step by step, scale it to the plant batch and get the block flow diagram, stream table, yield and PMI.</p>
+        <a href="{{ '/process-modelling/batch-mass-balance-flowsheet/' | relative_url }}" class="btn btn-outline btn-sm">Open Tool</a>
       </div>
     </div>
   </section>
-  <section class="art-group" id="drying-inerting">
-    <h2>Drying, purging and runaway</h2>
-    <div class="grid-cards">
-      <div class="tool-card">
-        <h3>Loss on Drying (LOD) <span class="art-new">New</span></h3>
-        <p>LOD from sample weights, solvent left in a wet cake, and the wet weight to charge.</p>
-        <a href="{{ '/calculators/loss-on-drying-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Dryer Drying Time <span class="art-new">New</span></h3>
-        <p>Vacuum drying time from cake load, heated area, jacket and vacuum, or scaled up from a trial.</p>
-        <a href="{{ '/calculators/dryer-drying-time-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Nitrogen Purge <span class="art-new">New</span></h3>
-        <p>Purge cycles and nitrogen needed to bring oxygen below the LOC.</p>
-        <a href="{{ '/calculators/nitrogen-purge-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>MTSR and Criticality Class <span class="art-new">New</span></h3>
-        <p>The temperature a batch reaches if cooling fails, and its Stoessel class.</p>
-        <a href="{{ '/calculators/mtsr-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-    </div>
-  </section>
-
   <section class="art-group" id="economics">
     <h2>Plant economics</h2>
     <div class="grid-cards">
+      <div class="tool-card">
+        <h3>Capex Estimate <span class="art-new">New</span></h3>
+        <p>Six-tenths rule with a cost index, or plant cost from equipment with Lang factors.</p>
+        <a href="{{ '/calculators/capex-estimate-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
+      </div>
       <div class="tool-card">
         <h3>NPV, IRR and Payback <span class="art-new">New</span></h3>
         <p>Year-by-year project cash flow with tax and depreciation, NPV, IRR and payback, in ₹ lakh.</p>
@@ -337,41 +380,6 @@ last_modified_at: 2026-12-12
         <h3>Break-even and Contribution <span class="art-new">New</span></h3>
         <p>Contribution per kg, break-even volume, cost per kg against capacity use and the special-order test.</p>
         <a href="{{ '/calculators/break-even-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Capex Estimate <span class="art-new">New</span></h3>
-        <p>Six-tenths rule with a cost index, or plant cost from equipment with Lang factors.</p>
-        <a href="{{ '/calculators/capex-estimate-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-    </div>
-  </section>
-  <section class="art-group" id="equipment">
-    <h2>Equipment sizing</h2>
-    <div class="grid-cards">
-      <div class="tool-card">
-        <h3>Knock-out Pot Sizing <span class="art-new">New</span></h3>
-        <p>Vertical separator or catch pot diameter from the Souders–Brown velocity and the liquid hold-up height.</p>
-        <a href="{{ '/calculators/knock-out-pot-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Horizontal Separator Sizing <span class="art-new">New</span></h3>
-        <p>Two-phase horizontal drum: diameter, length, liquid levels, inlet momentum and vortex breaker check.</p>
-        <a href="{{ '/calculators/horizontal-separator-sizing/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Design Pressure &amp; Temperature <span class="art-new">New</span></h3>
-        <p>Design pressure and temperature from operating data, pump shut-off, vacuum and static head, with a DP-DT diagram.</p>
-        <a href="{{ '/calculators/design-pressure-temperature/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Vessel Thickness and MAWP <span class="art-new">New</span></h3>
-        <p>Shell and head thickness for internal pressure and MAWP to ASME VIII Div. 1.</p>
-        <a href="{{ '/calculators/vessel-thickness-calculator/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
-      </div>
-      <div class="tool-card">
-        <h3>Tank Filling and Breathing Losses <span class="art-new">New</span></h3>
-        <p>Solvent lost each year from a fixed-roof tank vent, with vapour balancing and conservation vent settings.</p>
-        <a href="{{ '/calculators/tank-breathing-losses/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
     </div>
   </section>
@@ -398,11 +406,6 @@ last_modified_at: 2026-12-12
         <p>Chemical to material: SS316, Hastelloy, glass-lined, PTFE, plastics and gaskets. Chemical to chemical: dangerous mixtures of POCl<sub>3</sub>, NaH, DMF, acids, oxidisers and 130+ solvents and reagents.</p>
         <a href="{{ '/calculators/compatibility/' | relative_url }}" class="btn btn-outline btn-sm">Open Calculator</a>
       </div>
-    </div>
-  </section>
-  <section class="art-group" id="solvent-data">
-    <h2>Solvent data</h2>
-    <div class="grid-cards">
       <div class="tool-card">
         <h3>Solvent Boiling Points Under Vacuum</h3>
         <p>86 plant solvents: boiling point at every vacuum level, vapour pressure, flash point, water miscibility and ICH class.</p>

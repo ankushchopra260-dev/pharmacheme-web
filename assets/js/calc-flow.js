@@ -36,13 +36,13 @@
       sub: 'Pipe friction (Darcy–Weisbach, Churchill) plus fittings and valves by the Darby 3-K method, entrance, exit and elevation',
       inputs: [
         { k: 'fluid', label: 'Liquid', type: 'sel', v: 'water', opts: solOpts() },
-        { k: 'rho', label: 'Density', unit: 'kg/m³', v: 998 }, { k: 'mu', label: 'Viscosity', unit: 'cP', v: 0.89 },
+        { k: 'rho', label: 'Density', unit: 'kg/m³', v: 997 }, { k: 'mu', label: 'Viscosity', unit: 'cP', v: 0.89 },
         { k: 'q', label: 'Flow', unit: 'm³/h', v: 10 },
         { k: 'nb', label: 'Pipe size', type: 'sel', v: '50', opts: PIPE.map(function (p) { return [String(p[0]), p[0] + ' NB (' + INCH[p[0]] + ')']; }) },
         { k: 'sch', label: 'Schedule', type: 'sel', v: 's40', opts: [['s10', 'Sch 10S'], ['s40', 'Sch 40'], ['s80', 'Sch 80']] },
         { k: 'mat', label: 'Pipe material', type: 'sel', v: 'ss', opts: ROUGH.map(function (r) { return [r[0], r[1]]; }) },
         { k: 'L', label: 'Straight pipe length', unit: 'm', v: 50 },
-        { k: 'dz', label: 'Outlet higher than inlet by', unit: 'm', v: 5, help: 'Negative if the outlet is lower' },
+        { k: 'dz', neg: true, label: 'Outlet higher than inlet by', unit: 'm', v: 5, help: 'Negative if the outlet is lower' },
         { k: 'ent', label: 'Entrances from a tank (sharp-edged, K = 0.5)', v: 1, step: 1 },
         { k: 'ext', label: 'Exits into a tank (K = 1.0)', v: 1, step: 1 }
       ].concat(fitInputs).concat([
@@ -101,7 +101,7 @@
         if (Pv > P) notes.push(['The liquid is above its boiling point at the vessel pressure: it will flash in the suction line.', 'bad']);
         else if (mar < 0) notes.push(['NPSH available is less than the pump needs: the pump will cavitate. Raise the level, cool the liquid, reduce suction losses or choose a pump with lower NPSHr.', 'bad']);
         else if (mar < 1 || npsha / v.npshr < 1.3) notes.push(['Small margin. NPSHr is the 3 % head-drop point, where cavitation has already started; ANSI/HI 9.6.1 recommends margin ratios above 1 depending on the application. Check with the pump vendor.', 'warn']);
-        else notes.push(['Margin looks adequate; confirm against the vendor curve at the maximum flow.', 'good']);
+        else if (!note.length) notes.push(['Margin looks adequate; confirm against the vendor curve at the maximum flow.', 'good']);
         if (P < 0.5e5) notes.push(['Vacuum vessel: every metre of liquid level counts. Pumps from vacuum receivers usually need the pump well below the vessel.', 'warn']);
         return { rows: [['NPSH available', F(npsha, 2), 'm'], ['Margin over NPSH required', F(mar, 2), 'm'], ['NPSHa / NPSHr', F(npsha / v.npshr, 2), ''], ['Pressure head above vapour pressure', F(hP, 2), 'm'],
           ['Static head', F(v.z, 2), 'm'], ['Suction loss', F(hfm, 2), 'm'], ['Vessel pressure', F(P / 1e5, 4), 'bar abs']], notes: notes };

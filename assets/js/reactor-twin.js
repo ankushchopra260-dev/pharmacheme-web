@@ -39,7 +39,7 @@
 
   // ---------- the plant (the truth, hidden from the twin) ----------
   function newPlant(fault, faultAt) {
-    return { t: 0, nA: P.nA0, nB: 0, dosed: 0, m: P.mass0, T: P.Tset, valve: 0, integ: 0, Uf: 1, dosing: true, fault, faultAt, drift: 0, Tin: P.Tin, agit: true, seed: 12345 };
+    return { t: 0, nA: P.nA0, nB: 0, dosed: 0, m: P.mass0, T: P.Tset, valve: 0, integ: 0, Uf: 1, Tout: P.Tset, F: 0, dosing: true, fault, faultAt, drift: 0, Tin: P.Tin, agit: true, seed: 12345 };
   }
   function rnd(p) { p.seed = (p.seed * 16807) % 2147483647; return p.seed / 2147483647; }
   function noise(p, s) { return (rnd(p) + rnd(p) + rnd(p) - 1.5) * s; }

@@ -29,7 +29,7 @@ structured_data: |
           "url": "https://www.pharmacheme.in/"
         },
         "datePublished": "2026-11-04",
-        "dateModified": "2026-11-06"
+        "dateModified": "2027-01-01"
       },
       {
         "@type": "FAQPage",
@@ -70,7 +70,7 @@ structured_data: |
       }
     ]
   }
-last_modified_at: 2026-11-28
+last_modified_at: 2027-01-01
 ---
 <link rel="stylesheet" href="{{ '/assets/css/articles.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <div class="container article-body" style="padding:32px 20px 64px;">
@@ -138,7 +138,7 @@ last_modified_at: 2026-11-28
     Energy (kWh/month) &asymp; 18,900 + 293 &times; Production (t)
     <small>Fixed part about 18,900 kWh a month. Variable part about 293 kWh per tonne. The fit explains about 99 percent of the month-to-month variation (R&sup2; &asymp; 0.99).</small>
   </div>
-  <p>This is now the baseline. It says that at 45 t, the plant should use about 18,900 + 293 &times; 45 &asymp; 32,000 kWh. Suppose next April it makes 45 t and uses 34,500 kWh. The plant used about 2,500 kWh more than the baseline predicts, about 8 percent. With the simple average it would have looked fine: 34,500 / 45 = 767 kWh/t is above 665, but a manager could say the product is different. The regression answers the question properly, because it compares against what this tonnage should have used.</p>
+  <p>This is now the baseline. It says that at 45 t, the plant should use about 18,900 + 293 &times; 45 &asymp; 32,000 kWh. Suppose next April it makes 45 t and uses 34,500 kWh. The plant used about 2,500 kWh more than the baseline predicts, about 8 percent. The simple average cannot tell you this. 34,500 / 45 = 767 kWh/t looks 15 percent worse than the 665 average, but most of that gap is only the low tonnage: at 45 t the baseline itself works out at about 712 kWh/t. The regression separates the two, because it compares against what this tonnage should have used.</p>
   <div class="art-note"><b>How to check the fit</b><p>Plot the points and the line. If the points scatter widely, the model is missing a variable (product mix, weather). Add one at a time. If a month sits far from the line, find out why before deciding whether to keep it. A high R&sup2; alone does not make a model good: a model with only two or three points can fit perfectly.</p></div>
 
   <h2 id="adjust">When the baseline must change <span class="lvl l3">Going deeper</span></h2>
@@ -165,7 +165,7 @@ last_modified_at: 2026-11-28
   <p>With the SEUs, baselines and EnPIs in hand, set objectives and targets in a way that traces to the review. A good target names the SEU, the indicator, the baseline value, the target value, the date, the action and the owner.</p>
   <ul>
     <li><strong>Weak:</strong> reduce energy use by 5 percent.</li>
-    <li><strong>Better:</strong> bring compressed air specific power from 6.7 to 6.0 kW per m&sup3;/min by March by fixing leaks and lowering the setpoint by 0.5 bar. Owner: utilities engineer.</li>
+    <li><strong>Better:</strong> cut compressed air leakage from 25 to 10 percent of output by March by fixing leaks, and lower the setpoint by 0.5 bar. Track monthly kWh of the compressor house against the baseline. Owner: utilities engineer.</li>
   </ul>
   <p>Rank opportunities by saving, investment, ease of implementation and any link to safety or compliance. Operating changes with no investment come first. They cost nothing and build credibility for projects that need budget.</p>
 
@@ -191,8 +191,8 @@ last_modified_at: 2026-11-28
   <h2>Sources and further reading</h2>
   <ul class="art-sources">
     <li>ISO 50001:2018, <i>Energy management systems: Requirements with guidance for use</i></li>
-    <li>ISO 50006, <i>Energy management systems: Measuring energy performance using energy baselines (EnB) and energy performance indicators (EnPI)</i></li>
-    <li>ISO 50002, <i>Energy audits: Requirements with guidance for use</i></li>
+    <li>ISO 50006:2023, <i>Energy management systems: Evaluating energy performance using energy performance indicators and energy baselines</i></li>
+    <li>ISO 50002-1:2025, <i>Energy audits, Part 1: General requirements with guidance for use</i></li>
     <li>Bureau of Energy Efficiency, Government of India: <a href="https://beeindia.gov.in/" rel="noopener">beeindia.gov.in</a></li>
   </ul>
 
