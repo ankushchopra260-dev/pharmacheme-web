@@ -56,3 +56,19 @@
 .ac-read b { font-family: var(--f-mono); color: var(--paper); font-size: 1rem; }
 .ac-read .hi b { color: var(--brass); }
 .ac-calc { position: static; margin: 18px 0; }
+
+/* PESO licence checker */
+.ps-app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; background: var(--panel); border: 1px solid var(--grid-line); border-top: 3px solid var(--brass); border-radius: 10px; padding: 18px; margin-bottom: 30px; }
+.ps-in > label { display: block; font-size: .82rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+#ps-q { width: 100%; font: inherit; color: var(--paper); background: var(--bg-deep); border: 1px solid var(--grid-line); border-radius: 6px; padding: 10px; }
+#ps-q:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+.ps-list { display: flex; flex-direction: column; margin: 4px 0 14px; }
+.ps-list button { font: inherit; text-align: left; color: var(--paper); background: transparent; border: 0; border-bottom: 1px solid var(--grid-line); padding: 11px 8px; cursor: pointer; }
+.ps-list button:hover, .ps-list button:focus-visible { background: var(--bg-deep); }
+.ps-ans, .ps-lic { border-left: 4px solid var(--muted); padding: 4px 0 4px 14px; margin-bottom: 16px; }
+.ps-ans.yes, .ps-lic.bad { border-color: #e06c5a; } .ps-ans.ask, .ps-lic.warn { border-color: var(--brass); } .ps-ans.no, .ps-lic.ok { border-color: #4caf7d; }
+.ps-h { font-size: 1.15rem; font-weight: 700; color: var(--paper); margin: 0 0 6px; }
+.ps-ans p, .ps-lic p { margin: 0 0 8px; } .ps-empty { color: var(--muted); }
+.ps-no th { white-space: nowrap; vertical-align: top; }
+.ps-src li { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .ps-app { grid-template-columns: minmax(0, 1fr); padding: 14px; } .ps-no th, .ps-no td { display: block; } }

@@ -62,7 +62,7 @@ T = lambda u: NAMES.get(u) or (pages[u]['t'] if u in pages else u)
 
 colls = {k: [] for k in ORDER}
 for c, nm, text, k in COLL:
-    n = sum(1 for u in pages if u.startswith(c) and u != c and u != '/solvents/azeotropes/')
+    n = sum(1 for u in pages if u.startswith(c) and u != c and u not in ('/solvents/azeotropes/', '/solvents/peso-licence/'))
     colls[k].append({'u': c, 't': nm, 'n': n, 's': text.format(n=n)})
 total = {k: len(units[k]) + sum(c['n'] for c in colls[k]) for k in ORDER}
 tagof = {u: tag(u, pages[u]['kind']) for k in ORDER for u in units[k]}

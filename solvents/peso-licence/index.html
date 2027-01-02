@@ -1,0 +1,158 @@
+---
+layout: default
+title: "PESO Licence for Solvents: Class A, B, C List and Quantity Checker"
+seo_title: "PESO Licence for Solvents: Class A, B, C List"
+description: "Does your solvent need a PESO licence? Check 138 chemicals: petroleum class, exempt quantity, and the form and authority for drums or tanks."
+breadcrumbs:
+  - label: Solvent Data
+    url: /solvents/
+  - label: PESO licence
+    url: /solvents/peso-licence/
+last_modified_at: 2027-01-02
+structured_data: |
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "PESO licence checker for solvents",
+      "url": "https://www.pharmacheme.in/solvents/peso-licence/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "description": "Check whether a solvent comes under PESO in India, its petroleum class and the licence form for your quantity.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does toluene need a PESO licence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, above 30 litres. Toluene is a liquid hydrocarbon with a flash point near 4 °C, so it is petroleum Class A, and PESO names it in its list. One 200 litre drum already needs a licence from the District Authority. Above 300 litres in drums, or in any tank above 1,000 litres, the licence comes from PESO."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is methanol under PESO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Methyl alcohol is named in the Inflammable Substances Act, 1952, and PESO treats it under the Petroleum Rules, 2002. With a flash point of 9 to 11 °C it is Class A."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ethyl acetate, IPA or THF under PESO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are not hydrocarbons and neither Act names them, and they are not in PESO's published list. A flammable mixture that contains a liquid hydrocarbon is covered, for example ethyl acetate with hexane. For a tank farm, write to your PESO circle office and keep the reply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is MDC under PESO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Dichloromethane is not a hydrocarbon and has no flash point in normal tests, so it has no petroleum class."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Class A, B and C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The flash point. Class A is below 23 °C, Class B is 23 °C to below 65 °C, and Class C is 65 °C to below 93 °C. At 93 °C and above no licence is needed under the Petroleum Act."
+          }
+        }
+      ]
+    }
+  ]
+---
+<link rel="stylesheet" href="{{ '/assets/css/solvents.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<div class="container sv-head">
+  <h1>Does your solvent need a PESO licence?</h1>
+  <p>Choose a chemical and enter how much you keep. You get its petroleum class and the licence that applies in India. PESO is the Petroleum and Explosives Safety Organisation.</p>
+</div>
+
+<div class="container">
+  <section class="ps-app" id="peso-app" aria-labelledby="ps-t">
+    <h2 id="ps-t" class="sv-sr">PESO licence checker</h2>
+    <div class="ps-in">
+      <label for="ps-q">Chemical</label>
+      <input id="ps-q" type="search" placeholder="Type a name or CAS no.: toluene, MDC, 67-63-0" autocomplete="off">
+      <div id="ps-list" class="ps-list"></div>
+      <div class="sv-row">
+        <label>Total quantity (litres) <input id="ps-v" type="number" min="0" step="any" inputmode="decimal" value="200"></label>
+        <label>Kept in <select id="ps-h"><option value="drum">Drums, cans or IBCs up to 1,000 L each</option><option value="bulk">A tank above 1,000 L</option></select></label>
+      </div>
+    </div>
+    <div id="ps-out" class="ps-out" aria-live="polite"><p class="ps-empty">Loading the list.</p></div>
+  </section>
+</div>
+
+<div class="container article-body sv-body">
+  <h2>How the law decides</h2>
+  <ol>
+    <li><b>Is it a liquid hydrocarbon?</b> The Petroleum Act, 1934 covers any liquid hydrocarbon, any mixture of hydrocarbons, and any flammable mixture that contains one.<sup><a href="#r1">[1]</a></sup></li>
+    <li><b>Is it named?</b> The Inflammable Substances Act, 1952 adds acetone, ethyl alcohol, methyl alcohol and wood naphtha.<sup><a href="#r2">[2]</a></sup> PESO deals with these under the Petroleum Rules too.<sup><a href="#r3">[3]</a> <a href="#r4">[4]</a></sup></li>
+    <li><b>What is the flash point?</b> It sets the class: A below 23 &deg;C, B from 23 to below 65 &deg;C, C from 65 to below 93 &deg;C.<sup><a href="#r1">[1]</a></sup></li>
+  </ol>
+  <p>So a low flash point alone does not make a liquid petroleum. Ethyl acetate, IPA, THF and acetonitrile burn as easily as toluene, but neither Act names them.</p>
+
+  <h2>Quantity limits and who gives the licence</h2>
+  <div class="sv-scroll"><table class="sv-table sv-grid ps-tab">
+    <thead><tr><th>Class</th><th>No licence up to</th><th>District Authority</th><th>PESO</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>30 L, not for sale</td><td>Form XII: up to 300 L, not in bulk</td><td>Form XVI: above 300 L in drums</td></tr>
+      <tr><td>B</td><td>2,500 L, no container above 1,000 L</td><td>Form XIII: up to 25,000 L, not in bulk</td><td>Form XVI: above 25,000 L in drums</td></tr>
+      <tr><td>C</td><td>45,000 L</td><td>&ndash;</td><td>Form XVI: above 45,000 L in drums</td></tr>
+      <tr><td>Storage tanks</td><td>Class C up to 45,000 L only</td><td>&ndash;</td><td>Form XV: installation</td></tr>
+    </tbody>
+  </table></div>
+  <p>Bulk means a tank or container above 1,000 litres. These limits and forms are from PESO&rsquo;s procedure for the Petroleum Rules, 2002.<sup><a href="#r5">[5]</a></sup> PESO&rsquo;s FAQ says Class C below 45,000 litres needs no licence but does need a one-time approval from its office.<sup><a href="#r4">[4]</a></sup></p>
+
+  <h2>Chemicals that come under PESO as petroleum</h2>
+  <div class="sv-scroll"><table class="sv-table sv-grid ps-tab">
+    <thead><tr><th>Chemical</th><th>Class</th><th>Flash point</th><th>Why it is covered</th></tr></thead>
+    <tbody><!-- yes:start --><tr><td><a href="{{ '/solvents/acetone/' | relative_url }}">Acetone</a></td><td>Class A</td><td>about -20 °C</td><td>Named in the Inflammable Substances Act</td></tr><tr><td><a href="{{ '/solvents/benzene/' | relative_url }}">Benzene</a></td><td>Class A</td><td>about -11 °C</td><td>Named in PESO&rsquo;s list</td></tr><tr><td><a href="{{ '/solvents/n-butyllithium/' | relative_url }}">n-Butyllithium (in hexanes)</a></td><td>Class A</td><td>about -22 °C</td><td>Mixture containing hexane</td></tr><tr><td><a href="{{ '/solvents/cyclohexane/' | relative_url }}">Cyclohexane</a></td><td>Class A</td><td>about -18 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/ethanol/' | relative_url }}">Ethanol</a></td><td>Class A</td><td>about 13 °C</td><td>Named in the Inflammable Substances Act</td></tr><tr><td><a href="{{ '/solvents/ethylbenzene/' | relative_url }}">Ethylbenzene</a></td><td>Class A</td><td>about 15 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/n-heptane/' | relative_url }}">n-Heptane</a></td><td>Class A</td><td>-7 to -4 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/n-hexane/' | relative_url }}">n-Hexane</a></td><td>Class A</td><td>about -22 °C</td><td>Named in PESO&rsquo;s list</td></tr><tr><td><a href="{{ '/solvents/isooctane/' | relative_url }}">Isooctane</a></td><td>Class A</td><td>about -12 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/methanol/' | relative_url }}">Methanol</a></td><td>Class A</td><td>9 to 11 °C</td><td>Named in the Inflammable Substances Act</td></tr><tr><td><a href="{{ '/solvents/methylcyclohexane/' | relative_url }}">Methylcyclohexane</a></td><td>Class A</td><td>about -4 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/n-octane/' | relative_url }}">n-Octane</a></td><td>Class A</td><td>about 13 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/n-pentane/' | relative_url }}">n-Pentane</a></td><td>Class A</td><td>-49 to -40 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/petroleum-ether/' | relative_url }}">Petroleum ether (light petroleum, 60 to 80 °C)</a></td><td>Class A</td><td>about -40 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/special-denatured-spirit/' | relative_url }}">Special denatured spirit (SDS)</a></td><td>Class A</td><td>about 13 °C</td><td>As ethyl alcohol</td></tr><tr><td><a href="{{ '/solvents/toluene/' | relative_url }}">Toluene</a></td><td>Class A</td><td>about 4 °C</td><td>Named in PESO&rsquo;s list</td></tr><tr><td><a href="{{ '/solvents/cumene/' | relative_url }}">Cumene</a></td><td>Class B</td><td>about 31 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/mesitylene/' | relative_url }}">Mesitylene</a></td><td>Class B</td><td>about 44 °C</td><td>Liquid hydrocarbon</td></tr><tr><td><a href="{{ '/solvents/xylene/' | relative_url }}">Xylene (mixed isomers)</a></td><td>Class B</td><td>25 to 27 °C</td><td>Named in PESO&rsquo;s list</td></tr><!-- yes:end --></tbody>
+  </table></div>
+  <p>Chlorine and ethylene oxide also come under PESO, but as compressed gases. The Gas Cylinders Rules, 2016 allow up to five cylinders of a toxic gas for your own use without a licence.<sup><a href="#r6">[6]</a></sup> For hydrogen, see <a href="{{ '/articles/hydrogenator-installation-approvals-india/' | relative_url }}">approvals for a hydrogenator</a>.</p>
+
+  <h2>Flammable, but not named in either Act</h2>
+  <p>These have a flash point below 93 &deg;C but are not hydrocarbons, and we did not find them in the two Acts or in PESO&rsquo;s list. That is our reading of the published text, not a ruling by PESO. Before you build a tank farm, write to your PESO circle office, name the chemical and the quantity, and keep the reply.</p>
+  <div class="sv-scroll"><table class="sv-table ps-no">
+    <tbody><!-- no:start --><tr><th>Below 23 &deg;C</th><td><a href="{{ '/solvents/1-2-dichloroethane/' | relative_url }}">1,2-Dichloroethane (EDC)</a>, <a href="{{ '/solvents/1-2-dimethoxyethane/' | relative_url }}">1,2-Dimethoxyethane (DME)</a>, <a href="{{ '/solvents/1-4-dioxane/' | relative_url }}">1,4-Dioxane</a>, <a href="{{ '/solvents/2-methyltetrahydrofuran/' | relative_url }}">2-Methyltetrahydrofuran (2-MeTHF)</a>, <a href="{{ '/solvents/acetonitrile/' | relative_url }}">Acetonitrile</a>, <a href="{{ '/solvents/acetyl-chloride/' | relative_url }}">Acetyl chloride</a>, <a href="{{ '/solvents/carbon-disulfide/' | relative_url }}">Carbon disulfide (CS2)</a>, <a href="{{ '/solvents/chlorotrimethylsilane/' | relative_url }}">Chlorotrimethylsilane (TMCS)</a>, <a href="{{ '/solvents/diethyl-ether/' | relative_url }}">Diethyl ether</a>, <a href="{{ '/solvents/diethylamine/' | relative_url }}">Diethylamine</a>, <a href="{{ '/solvents/diisopropyl-ether/' | relative_url }}">Diisopropyl ether (DIPE)</a>, <a href="{{ '/solvents/diisopropylamine/' | relative_url }}">Diisopropylamine</a>, <a href="{{ '/solvents/ethyl-acetate/' | relative_url }}">Ethyl acetate</a>, <a href="{{ '/solvents/ethyl-formate/' | relative_url }}">Ethyl formate</a>, <a href="{{ '/solvents/isobutyl-acetate/' | relative_url }}">Isobutyl acetate</a>, <a href="{{ '/solvents/isopropanol/' | relative_url }}">Isopropanol (IPA)</a>, <a href="{{ '/solvents/isopropyl-acetate/' | relative_url }}">Isopropyl acetate</a>, <a href="{{ '/solvents/isopropylamine/' | relative_url }}">Isopropylamine (MIPA)</a>, <a href="{{ '/solvents/methyl-acetate/' | relative_url }}">Methyl acetate</a>, <a href="{{ '/solvents/methyl-ethyl-ketone/' | relative_url }}">Methyl ethyl ketone (MEK)</a>, <a href="{{ '/solvents/methyl-formate/' | relative_url }}">Methyl formate</a>, <a href="{{ '/solvents/mibk/' | relative_url }}">Methyl isobutyl ketone (MIBK)</a>, <a href="{{ '/solvents/mtbe/' | relative_url }}">Methyl tert-butyl ether (MTBE)</a>, <a href="{{ '/solvents/methylal/' | relative_url }}">Methylal (dimethoxymethane)</a>, <a href="{{ '/solvents/dipea/' | relative_url }}">N,N-Diisopropylethylamine (DIPEA)</a>, <a href="{{ '/solvents/n-butyl-acetate/' | relative_url }}">n-Butyl acetate</a>, <a href="{{ '/solvents/n-propanol/' | relative_url }}">n-Propanol</a>, <a href="{{ '/solvents/n-propyl-acetate/' | relative_url }}">n-Propyl acetate</a>, <a href="{{ '/solvents/pyridine/' | relative_url }}">Pyridine</a>, <a href="{{ '/solvents/tert-butanol/' | relative_url }}">tert-Butanol</a>, <a href="{{ '/solvents/tert-butyl-acetate/' | relative_url }}">tert-Butyl acetate</a>, <a href="{{ '/solvents/thf/' | relative_url }}">Tetrahydrofuran (THF)</a>, <a href="{{ '/solvents/triethylamine/' | relative_url }}">Triethylamine (TEA)</a></td></tr><tr><th>23 to below 65 &deg;C</th><td><a href="{{ '/solvents/2-ethoxyethanol/' | relative_url }}">2-Ethoxyethanol</a>, <a href="{{ '/solvents/2-methoxyethanol/' | relative_url }}">2-Methoxyethanol</a>, <a href="{{ '/solvents/acetic-acid/' | relative_url }}">Acetic acid</a>, <a href="{{ '/solvents/acetic-anhydride/' | relative_url }}">Acetic anhydride</a>, <a href="{{ '/solvents/anisole/' | relative_url }}">Anisole</a>, <a href="{{ '/solvents/benzonitrile/' | relative_url }}">Benzonitrile</a>, <a href="{{ '/solvents/chlorobenzene/' | relative_url }}">Chlorobenzene</a>, <a href="{{ '/solvents/cyclohexanol/' | relative_url }}">Cyclohexanol</a>, <a href="{{ '/solvents/cyclohexanone/' | relative_url }}">Cyclohexanone</a>, <a href="{{ '/solvents/cyclopentanone/' | relative_url }}">Cyclopentanone</a>, <a href="{{ '/solvents/dibutyl-ether/' | relative_url }}">Dibutyl ether</a>, <a href="{{ '/solvents/diethyl-carbonate/' | relative_url }}">Diethyl carbonate</a>, <a href="{{ '/solvents/diglyme/' | relative_url }}">Diglyme</a>, <a href="{{ '/solvents/dmac/' | relative_url }}">Dimethylacetamide (DMAc)</a>, <a href="{{ '/solvents/dmf/' | relative_url }}">Dimethylformamide (DMF)</a>, <a href="{{ '/solvents/epichlorohydrin/' | relative_url }}">Epichlorohydrin (ECH)</a>, <a href="{{ '/solvents/ethylenediamine/' | relative_url }}">Ethylenediamine (EDA)</a>, <a href="{{ '/solvents/formaldehyde/' | relative_url }}">Formaldehyde and formalin (37 %)</a>, <a href="{{ '/solvents/formic-acid/' | relative_url }}">Formic acid</a>, <a href="{{ '/solvents/furfuryl-alcohol/' | relative_url }}">Furfuryl alcohol (FFA)</a>, <a href="{{ '/solvents/isobutanol/' | relative_url }}">Isobutanol</a>, <a href="{{ '/solvents/morpholine/' | relative_url }}">Morpholine</a>, <a href="{{ '/solvents/n-n-dimethylaniline/' | relative_url }}">N,N-Dimethylaniline (DMA)</a>, <a href="{{ '/solvents/n-butanol/' | relative_url }}">n-Butanol</a>, <a href="{{ '/solvents/nitromethane/' | relative_url }}">Nitromethane</a>, <a href="{{ '/solvents/propionic-acid/' | relative_url }}">Propionic acid</a>, <a href="{{ '/solvents/sec-butanol/' | relative_url }}">sec-Butanol</a></td></tr><tr><th>65 to below 93 &deg;C</th><td><a href="{{ '/solvents/aniline/' | relative_url }}">Aniline</a>, <a href="{{ '/solvents/benzoyl-chloride/' | relative_url }}">Benzoyl chloride</a>, <a href="{{ '/solvents/dmso/' | relative_url }}">Dimethyl sulfoxide (DMSO)</a>, <a href="{{ '/solvents/ethyl-acetoacetate/' | relative_url }}">Ethyl acetoacetate</a>, <a href="{{ '/solvents/hydrazine-hydrate/' | relative_url }}">Hydrazine hydrate (80 to 100 %)</a>, <a href="{{ '/solvents/n-n-diethylaniline/' | relative_url }}">N,N-Diethylaniline</a>, <a href="{{ '/solvents/nmp/' | relative_url }}">N-Methyl-2-pyrrolidone (NMP)</a>, <a href="{{ '/solvents/nitrobenzene/' | relative_url }}">Nitrobenzene</a>, <a href="{{ '/solvents/o-dichlorobenzene/' | relative_url }}">o-Dichlorobenzene (ODCB)</a>, <a href="{{ '/solvents/p-dichlorobenzene/' | relative_url }}">p-Dichlorobenzene (PDCB)</a>, <a href="{{ '/solvents/paraformaldehyde/' | relative_url }}">Paraformaldehyde (PFA)</a>, <a href="{{ '/solvents/phenol/' | relative_url }}">Phenol</a></td></tr><!-- no:end --></tbody>
+  </table></div>
+  <p>They still need safe storage, a fire NOC and a place in your factory licence. The <a href="{{ '/articles/msihc-rules-emergency-planning/' | relative_url }}">MSIHC Rules</a> also apply to flammable liquids above a threshold quantity. See <a href="{{ '/articles/chemical-warehouse-storage/' | relative_url }}">chemical warehouse storage</a> and <a href="{{ '/design-tools/storage-tank-design/' | relative_url }}">storage tank design</a>.</p>
+
+  <h2>Questions people ask</h2>
+  <h3>Does toluene need a PESO licence?</h3>
+  <p>Yes, above 30 litres. Toluene is a liquid hydrocarbon with a flash point near 4 °C, so it is petroleum Class A, and PESO names it in its list. One 200 litre drum already needs a licence from the District Authority. Above 300 litres in drums, or in any tank above 1,000 litres, the licence comes from PESO.</p>
+  <h3>Is methanol under PESO?</h3>
+  <p>Yes. Methyl alcohol is named in the Inflammable Substances Act, 1952, and PESO treats it under the Petroleum Rules, 2002. With a flash point of 9 to 11 °C it is Class A.</p>
+  <h3>Is ethyl acetate, IPA or THF under PESO?</h3>
+  <p>They are not hydrocarbons and neither Act names them, and they are not in PESO's published list. A flammable mixture that contains a liquid hydrocarbon is covered, for example ethyl acetate with hexane. For a tank farm, write to your PESO circle office and keep the reply.</p>
+  <h3>Is MDC under PESO?</h3>
+  <p>No. Dichloromethane is not a hydrocarbon and has no flash point in normal tests, so it has no petroleum class.</p>
+  <h3>What is the difference between Class A, B and C?</h3>
+  <p>The flash point. Class A is below 23 °C, Class B is 23 °C to below 65 °C, and Class C is 65 °C to below 93 °C. At 93 °C and above no licence is needed under the Petroleum Act.</p>
+
+  <h2 id="sources">Sources</h2>
+  <ol class="ps-src">
+    <li id="r1"><a href="https://aptel.gov.in/sites/default/files/uploads/PETROLEUM_ACT.pdf" rel="noopener">The Petroleum Act, 1934</a>, sections 2, 7 and 8</li>
+    <li id="r2"><a href="https://www.indiacode.nic.in/bitstream/123456789/2165/3/A1952-20.pdf" rel="noopener">The Inflammable Substances Act, 1952</a>, section 3, India Code</li>
+    <li id="r3">PESO: <a href="https://peso.gov.in/sites/default/files/2024-12/List%20of%20Petroleum%20Requiring%20License.pdf" rel="noopener">List of petroleum requiring licence</a></li>
+    <li id="r4">PESO: <a href="https://peso.gov.in/sites/default/files/2024-08/Revised%20FAQs%20on%20PR%202002%20PDF.pdf" rel="noopener">Revised FAQs on the Petroleum Rules, 2002</a></li>
+    <li id="r5">PESO: <a href="https://peso.gov.in/sites/default/files/2025-01/Petroleum%20Rules%202002%20-%20SOP.pdf" rel="noopener">Procedure (SOP) for the Petroleum Rules, 2002</a></li>
+    <li id="r6"><a href="https://indiankanoon.org/doc/31206605/" rel="noopener">The Gas Cylinders Rules, 2016, rule 44</a></li>
+  </ol>
+  <p class="sv-mute">Flash points are typical closed cup values from our <a href="{{ '/solvents/' | relative_url }}">solvent data</a>. Use the one on your supplier&rsquo;s SDS. This page explains published rules and is not legal advice. The Act, the Rules and your licence decide.</p>
+</div>
+<script>window.PCE_BASE = window.PCE_BASE || '{{ site.baseurl }}';</script>
+<script src="{{ '/assets/js/peso.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
