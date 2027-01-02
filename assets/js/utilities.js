@@ -584,7 +584,7 @@
   function mount(el) {
     const id = el.dataset.calc, c = C[id]; if (!c) return;
     const v = {}; c.inputs.forEach(i => v[i.k] = i.v); v.__edited = {};
-    { const st = pcmeRead('ut'); if (st && st.id === id && st.v) Object.keys(v).forEach(k => { if (st.v[k] !== undefined && st.v[k] !== null) v[k] = st.v[k]; }); if (!v.__edited || typeof v.__edited !== 'object') v.__edited = {}; }
+    { const st = pcmeRead('ut'); if (st && st.id === id && st.v) { c.inputs.forEach(i => { const x = st.v[i.k]; if (i.type === 'sel') { if (i.opts.some(o => o[0] === x)) v[i.k] = x; } else if (typeof x === 'number' && isFinite(x)) v[i.k] = x; }); const ed = st.v.__edited; if (ed && typeof ed === 'object') c.inputs.forEach(i => { if (ed[i.k] === true) v.__edited[i.k] = true; }); } } // values from a link or an opened file are not trusted: numbers must be numbers, choices must be on the list, text is cut to a safe length
     const autoFill = () => c.inputs.forEach(i => { if (!i.auto || v.__edited[i.k]) return; v[i.k] = i.auto(v); const f = form && form.querySelector(`[data-k="${i.k}"]`); if (f && document.activeElement !== f) f.value = isFinite(v[i.k]) ? v[i.k] : ''; });
     el.innerHTML = `<div class="ut-card"><div class="ut-hd"><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p></div><div class="ut-body"><form class="ut-in" autocomplete="off"></form><div class="ut-out" aria-live="polite"></div></div><div class="ut-tools"><button type="button" class="ut-xl">Download PDF</button><span>inputs and results</span></div></div>`;
     const form = el.querySelector('.ut-in'), out = el.querySelector('.ut-out'), xb = el.querySelector('.ut-xl');

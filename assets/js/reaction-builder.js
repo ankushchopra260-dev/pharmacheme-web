@@ -498,7 +498,8 @@
   }
   function loadState(o) {
     if (!o || !Array.isArray(o.c)) return false;
-    comps = o.c.map((x) => ({ id: nextId++, role: x.r === "P" ? "P" : "R", kind: x.k === "by" ? "by" : "main", label: x.l || "", smiles: x.s || "", source: x.o || "", cid: x.i || null, coeff: num(x.n, 1), eq: x.e, purity: num(x.p, 100), density: x.d || "", status: x.s ? "ok" : "" }));
+    const str = (q, n) => (typeof q === "string" ? q.slice(0, n) : "");  // a link is not trusted: text stays text, numbers must be numbers
+    comps = o.c.slice(0, 40).filter((x) => x && typeof x === "object").map((x) => ({ id: nextId++, role: x.r === "P" ? "P" : "R", kind: x.k === "by" ? "by" : "main", label: str(x.l, 200), smiles: str(x.s, 1000), source: str(x.o, 200), cid: Number.isInteger(+x.i) && +x.i > 0 ? +x.i : null, coeff: num(x.n, 1), eq: num(x.e, undefined), purity: num(x.p, 100), density: num(x.d, ""), status: x.s ? "ok" : "" }));
     basisId = comps[o.b] ? comps[o.b].id : null;
     basisAmt = num(o.a, 100); basisUnit = o.u === "kmol" ? "kmol" : "kg"; yieldPct = num(o.y, 100); viewMode = o.vm === "sheet" ? "sheet" : "table";
     return true;

@@ -72,7 +72,7 @@
   function shell(el, spec) {
     const v = {}; spec.groups.forEach(g => g.inputs.forEach(i => v[i.k] = i.v));
     const toolId = el.dataset.tool;
-    { const st = pcmeRead('pm'); if (st && st.id === toolId && st.v) Object.keys(v).forEach(k => { if (st.v[k] !== undefined) v[k] = st.v[k]; }); }
+    { const st = pcmeRead('pm'); if (st && st.id === toolId && st.v) Object.keys(v).forEach(k => { const x = st.v[k], i = find(k); if (x === undefined || !i) return; if (i.type === 'sel') { if (i.opts.some(o => o[0] === x)) v[k] = x; } else if (i.type === 'area') { if (typeof x === 'string') v[k] = x.slice(0, 20000); } else if (typeof x === 'number' && isFinite(x)) v[k] = x; }); } // values from a link or an opened file are not trusted: numbers must be numbers, choices must be on the list, text is cut to a safe length
     el.innerHTML = `<div class="ut-card pm-card"><div class="ut-hd"><h2>${esc(spec.title)}</h2><p>${esc(spec.sub)}</p></div>
       <div class="ut-body"><form class="ut-in pm-in" autocomplete="off"></form><div class="ut-out" aria-live="polite"></div></div>
       <div class="pm-more"></div>

@@ -271,7 +271,8 @@
   try {
     if (/^#s=/.test(location.hash)) {
       var hs = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3)))));
-      if (hs && hs.mats && hs.steps) {
+      if (hs && Array.isArray(hs.mats) && Array.isArray(hs.steps) && hs.basis && typeof hs.basis === 'object') {
+        hs = JSON.parse(JSON.stringify(hs, function (k, x) { return typeof x === 'string' ? x.replace(/[<>"]/g, '').slice(0, 200) : x; }));  // a link is not trusted: no HTML in any text
         var from = hs._from; delete hs._from;
         if (st && st.mats && JSON.stringify(st) !== JSON.stringify(hs)) { try { localStorage.setItem(STORE + '-prev', JSON.stringify(st)); } catch (e) { /* ignore */ } notice = { from: from, prev: true }; }
         else notice = { from: from, prev: false };

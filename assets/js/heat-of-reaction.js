@@ -214,7 +214,7 @@
   function loadState(o) {
     if (!o || !Array.isArray(o.c)) return false;
     comps = []; nextId = 1;
-    o.c.forEach((a) => comps.push({ id: nextId++, role: a[0] === "P" ? "P" : "R", label: a[1] || "", smiles: a[2] === "[HH]" ? "[H][H]" : a[2] || "", coeff: a[3] === undefined || a[3] === "" || !isFinite(+a[3]) ? 1 : +a[3], phase: a[4] || "", over: a[5] || "", phaseSet: !!a[6], status: a[2] ? "ok" : "" }));
+    o.c.forEach((a) => comps.push({ id: nextId++, role: a[0] === "P" ? "P" : "R", label: a[1] || "", smiles: a[2] === "[HH]" ? "[H][H]" : a[2] || "", coeff: a[3] === undefined || a[3] === "" || !isFinite(+a[3]) ? 1 : +a[3], phase: ["g", "l", "s"].includes(a[4]) ? a[4] : "", over: a[5] !== "" && isFinite(+a[5]) && a[5] != null ? String(a[5]) : "", phaseSet: !!a[6], status: a[2] ? "ok" : "" }));
     basisId = o.bi >= 0 && comps[o.bi] ? comps[o.bi].id : null; basisKg = isFinite(+o.k) && o.k !== undefined ? +o.k : 1000;
     return true;
   }

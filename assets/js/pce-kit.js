@@ -30,7 +30,11 @@
     const v = {}, meta = { project: '', tag: '', engineer: '' };
     const reset = () => c.inputs.forEach(i => { v[i.k] = i.v; });
     reset();
-    const st = readHash(id); if (st) { Object.keys(v).forEach(k => { if (st.v && st.v[k] !== undefined) v[k] = st.v[k]; }); Object.assign(meta, st.m || {}); }
+    // values from a link or an opened file are not trusted: numbers must be numbers, choices must be on the list, text is cut to a safe length
+    function take(nv) { c.inputs.forEach(i => { const x = nv && nv[i.k]; if (x === undefined || x === null || i.type === 'head') return;
+      if (i.type === 'sel') { const o = i.opts.find(q => String(q[0]) === String(x)); if (o) v[i.k] = o[0]; } else if (i.type === 'text') { if (typeof x === 'string') v[i.k] = x.slice(0, 2000); } else if (x === '' && i.optional) v[i.k] = ''; else if (typeof x === 'number' && isFinite(x)) v[i.k] = x; }); }
+    function takeMeta(m) { Object.keys(meta).forEach(k => { if (m && typeof m[k] === 'string') meta[k] = m[k].slice(0, 80); }); }
+    const st = readHash(id); if (st) { take(st.v); takeMeta(st.m); }
     el.innerHTML = `<div class="ut-card"><div class="ut-hd"><h3>${esc(c.title)}</h3><p>${esc(c.sub || '')}</p></div>
       <details class="pk-meta"><summary>Project, tag and engineer (printed on the PDF)</summary><div class="pk-meta-f">
         <label><span>Project</span><input data-m="project" maxlength="80"></label><label><span>Equipment tag</span><input data-m="tag" maxlength="40"></label><label><span>Engineer</span><input data-m="engineer" maxlength="60"></label></div></details>
@@ -94,7 +98,7 @@
     });
     fileIn.addEventListener('change', () => {
       const f = fileIn.files[0]; if (!f) return;
-      f.text().then(t => { const o = JSON.parse(t); if (o.pharmacheme !== id) throw new Error('This file was saved from a different calculator (' + (o.pharmacheme || 'unknown') + ').'); Object.assign(meta, o.meta || {}); el.querySelectorAll('[data-m]').forEach(inp => { inp.value = meta[inp.dataset.m] || ''; }); reset(); setAll(o.inputs || {}); })
+      f.text().then(t => { const o = JSON.parse(t); if (o.pharmacheme !== id) throw new Error('This file was saved from a different calculator (' + (o.pharmacheme || 'unknown') + ').'); takeMeta(o.meta); el.querySelectorAll('[data-m]').forEach(inp => { inp.value = meta[inp.dataset.m] || ''; }); reset(); take(o.inputs); drawInputs(); calc(); })
         .catch(err => alert(err.message && /calculator/.test(err.message) ? err.message : 'This file could not be opened. Choose a file saved from this calculator.'));
       fileIn.value = '';
     });
